@@ -1,4 +1,8 @@
 {
+  "enabledPlugins": {
+    "coach@coach": true,
+    "coach-design@coach": true
+  },
   "extraKnownMarketplaces": {
     "coach": {
       "source": {
@@ -7,9 +11,5 @@
       },
       "autoUpdate": true
     }
-  },
-  "enabledPlugins": {
-    "coach@coach": true,
-    "coach-design@coach": true
   }
 }

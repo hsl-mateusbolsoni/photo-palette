@@ -10,7 +10,7 @@
 - **Before ending a session that changed the project**, run `coach check` and fix what fails.
 - Nothing is done until its check has passed. Say what wasn't checked.
 - Ask questions in one round, as selectable options, with the recommended one first.
-- Commit each working change with a message that says why. Ask before pushing or publishing.
+- Commit each working change with a message that says why. At the end of each session, push to the private GitHub repo (`origin`). Ask before publishing, deploying or making the repo public.
 - Keep secrets and personal documents out of git: put them in `private/`, which `.gitignore` excludes.
 
 ## Project context
