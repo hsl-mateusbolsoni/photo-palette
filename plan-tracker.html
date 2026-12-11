@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Palette - Plan of Execution</title>
+  <style>
+    :root{--bg:#fff;--fg:#222;--border:#222}
+    *,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--bg)}
+    body{font-family:monospace;font-size:14px;line-height:130%;color:var(--fg);background:var(--bg);padding:2rem;margin:2rem;position:relative;border:1px solid var(--border)}
+    a{color:inherit;text-decoration:underline}
+    table{border-collapse:collapse;width:100%}
+    th{text-align:left;font-weight:bold;text-transform:uppercase}
+    td{border-bottom:1px dotted var(--border)}
+    tr{display:grid;grid-template-columns:repeat(12,1fr)}
+    tr>*:nth-child(1){grid-column:1/span 2}
+    tr>*:nth-child(2){grid-column:5/span 3}
+    tr>*:nth-child(3){grid-column:8/span 5}
+    section{padding-bottom:4rem;border-top:1px solid var(--border)}
+    section:first-of-type{border-top:none}
+    section:first-of-type td{border-bottom:none}
+    @media(max-width:768px){body{margin:1rem;padding:1rem}tr{grid-template-columns:repeat(4,1fr)}tr>*:nth-child(1):not(:empty){grid-column:1/span 4}tr>*:nth-child(1):empty{display:none}tr>*:nth-child(2){grid-column:1/span 2}tr>*:nth-child(3){grid-column:3/span 2}th{margin-bottom:18px}}
+  </style>
+  <style>td,th{overflow-wrap:anywhere}summary{cursor:pointer;padding:1rem 0}</style>
+</head>
+<body>
+  <main>
+
+  <section>
+    <table role="table">
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Just set up. The brief comes next.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-11</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <table role="table">
+      <tr role="row"><th role="rowheader">Brief</th><td role="cell"></td><td role="cell">[One or two sentences.]</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <table role="table">
+      <tr role="row"><th role="rowheader">Done means</th><td role="cell">[Result]</td><td role="cell"></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <table role="table">
+      <tr role="row"><th role="rowheader">Plan</th><td role="cell">[First milestone]</td><td role="cell">Not Started</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <table role="table">
+      <tr role="row"><th role="rowheader">Generated</th><td role="cell">Source</td><td role="cell">GET_STARTED.md + decision-log.md</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Date</td><td role="cell">2026-12-11</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Toolkit by</td><td role="cell">Mateus Bolsoni · <a href="https://bolsoni.work/">bolsoni.work</a></td></tr>
+    </table>
+  </section>
+
+  </main>
+</body>
+</html>

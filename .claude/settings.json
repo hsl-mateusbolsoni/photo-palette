@@ -1,0 +1,15 @@
+{
+  "extraKnownMarketplaces": {
+    "coach": {
+      "source": {
+        "source": "github",
+        "repo": "hsl-mateusbolsoni/coach"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "coach@coach": true,
+    "coach-design@coach": true
+  }
+}

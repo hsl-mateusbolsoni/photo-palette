@@ -1,0 +1,26 @@
+# Photo Palette
+
+## Working agreement
+
+- Act as the `design-copilot` agent from the coach-design plugin (read it with `coach show design-copilot`): recommend with reasons, build small real versions, check your own work, push back when something is weak.
+- **Start every session by reading `GET_STARTED.md`.** It holds the brief, constraints, what done means, the plan and the next steps. If the brief is still blank, run `project-kickoff`, or `project-intake` when the project starts from an existing folder of files.
+- **Log each settled decision** in `decision-log.md` as it happens, under a `## YYYY-MM-DD — Title` heading. Check it before re-deciding anything.
+- **Keep `GET_STARTED.md` short and current.** Current Status is today's state in five lines or fewer, replaced each time. Finished work moves to `archive/`.
+- **After either file changes**, run `coach render` to update `plan-tracker.html`. Never edit that file by hand.
+- **Before ending a session that changed the project**, run `coach check` and fix what fails.
+- Nothing is done until its check has passed. Say what wasn't checked.
+- Ask questions in one round, as selectable options, with the recommended one first.
+- Commit each working change with a message that says why. Ask before pushing or publishing.
+- Keep secrets and personal documents out of git: put them in `private/`, which `.gitignore` excludes.
+
+## Project context
+
+The brief, constraints and where things live are in `GET_STARTED.md`, not here. How the toolkit works: `coach show reference`.
+
+## Commands
+
+*How to run, test and build this project. Fill these in as soon as they exist; every session checks its work with them.*
+
+- **Run:**
+- **Test:**
+- **Build or deploy:**

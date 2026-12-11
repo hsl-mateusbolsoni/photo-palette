@@ -1,0 +1,14 @@
+# Coach: secrets and personal files never go into git. Keep personal documents in private/.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+private/
+.DS_Store
+node_modules/
+.venv/
+venv/
+__pycache__/
+.wrangler/
