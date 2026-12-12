@@ -246,6 +246,6 @@
 
 **Why:** He asked for the import to be done for him. All 50 values read back from Figma match the file's hex exactly.
 
-**Affects:** This went through the Plugin API, not Figma's built-in JSON import, so it proves the values and names map cleanly but not that Figma's importer reads the file. Whether the names work in practice is still his call.
+**Affects:** This went through the Plugin API, not Figma's built-in JSON import, so it proves the values and names map cleanly but not that Figma's importer reads the file. Mateus looked at them in Figma and said the names work, which closes slice 3.
 
 **Status:** Active

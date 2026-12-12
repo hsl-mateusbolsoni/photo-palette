@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** All four slices built; 1, 2 and 4 approved. The opera-house export is imported into a Figma file as 50 colour variables, all values matching. `npm test` passes 23 of 23. Waiting on Mateus to judge the names in Figma.
+**Current Status:** All four slices built and approved. Mateus checked the exported names as Figma variables and they work. `npm test` passes 23 of 23. Next decision: whether to put the page online.
 
 ---
 
@@ -48,7 +48,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 | Contrast numbers are right | **auto (passing):** a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds |
 | The same photo gives the same palette | **auto (passing):** extracting twice from a test image gives identical hex values |
 | UI ramps give usable text pairs | **auto (passing), user (passed 2026-12-12):** every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1 |
-| Exported tokens load in other tools | **auto (passing):** the DTCG JSON parses, every token has `$type: color` and a 2025.10 sRGB `$value` whose components match its hex, and every CSS variable matches its JSON value. Style Dictionary 5 builds the JSON into the same CSS with no warnings |
+| Exported tokens load in other tools | **auto (passing), user (passed 2026-12-12):** the DTCG JSON parses, every token has `$type: color` and a 2025.10 sRGB `$value` whose components match its hex, and every CSS variable matches its JSON value. Style Dictionary 5 builds the JSON into the same CSS with no warnings |
 
 ## Where Things Live
 
@@ -66,7 +66,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 |---|---|---|
 | 1. Graphic mode + contrast, on five photos | Done | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
 | 2. UI mode: OKLCH ramps | Done | Mateus approved 2026-12-12 |
-| 3. Export: DTCG JSON + CSS | Waiting on review | Built; names in the decision log |
+| 3. Export: DTCG JSON + CSS | Done | Names approved in Figma 2026-12-12 |
 | 4. Swap in the ds-generator DOS theme | Done | DOS files copied into `vendor/dos/`; Mono and Paper themes |
 
 <!-- The portfolio-coach skill adds its own "Portfolio Plan" section here when needed. -->
@@ -82,5 +82,4 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: look at the variables in the Figma file (https://www.figma.com/design/bjxmSsKmO7az9KRHlshb1O) and say whether the names work.
-2. Then decide whether to put it online (needs your go-ahead; see `go-live`).
+1. Decide whether to put it online (needs your go-ahead; see `go-live`).
