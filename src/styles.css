@@ -7,12 +7,18 @@ h2 { font-size: inherit; }
 [hidden] { display: none !important; }
 .dos-bar { padding-right: 0; }
 
-/* Drop: a whole row you can click or drop a photo onto. Not a box: a dashed line means disabled in DOS. */
+/* Choose: a row you can click. Dropping works anywhere on the page (see app.js); while a file is held over the
+   window, the whole page gets an outline. Not a dashed box: a dashed line means disabled in DOS. */
 .drop { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--dos-inset-2); cursor: pointer; }
 .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .drop:focus-within .dos-button { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
 .drop:hover .dos-button { text-decoration: underline; }
-.drop.over { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-inset-1); }
+body.dropping::after {
+  content: ""; position: fixed; inset: var(--dos-inset-1); pointer-events: none; z-index: 10;
+  outline: calc(var(--dos-line-width) * 3) solid var(--dos-text);
+}
+/* Phones and tablets can't drag a file in, so don't offer it. */
+@media (pointer: coarse) { .drop-hint { display: none; } }
 
 .error::before { content: "Error: "; font-weight: 700; }
 
@@ -29,15 +35,17 @@ h2 { font-size: inherit; }
 
 
 /* Swatches and tables show the photo's colours; badges are plain black and white chips on them. */
-/* Swatches: the colour and its hex, nothing else. Each one is a button that copies its hex. */
+/* Swatches: the colour, its hex, then its OKLCH value and share of the photo. Each one is a button that copies its hex. */
 .palette { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .palette li { flex: 1 1 14ch; }
 .palette button {
-  display: flex; align-items: flex-end; width: 100%; min-height: calc(var(--dos-line-height) * 6);
-  padding: var(--dos-inset-1); border: 0; border-radius: 0; font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; width: 100%;
+  min-height: calc(var(--dos-line-height) * 6);
+  padding: var(--dos-inset-1); border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer;
   text-underline-offset: calc(var(--dos-line-width) * 3);
 }
-.palette button:hover { text-decoration: underline; }
+.palette button b { font-weight: 700; }
+.palette button:hover b { text-decoration: underline; }
 .palette button:focus-visible { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); position: relative; }
 
 .actions { display: flex; flex-wrap: wrap; gap: var(--dos-inset-1); margin-top: var(--dos-space-1); }
@@ -50,7 +58,6 @@ h2 { font-size: inherit; }
 .grid th, .ramps th { padding: 0 var(--dos-inset-1) 0 0; font-weight: 400; color: var(--dos-muted); white-space: nowrap; text-align: left; }
 .grid th i { display: inline-block; width: 1ch; height: 1ch; margin-right: var(--dos-inset-1); outline: var(--dos-line-width) solid var(--dos-line); }
 .grid td { width: 12ch; height: calc(var(--dos-line-height) * 3); padding: 0 var(--dos-inset-1); vertical-align: top; }
-.grid td.same { background: repeating-conic-gradient(var(--dos-line) 0 25%, transparent 0 50%) 0 0 / calc(var(--dos-line-width) * 2) calc(var(--dos-line-width) * 2); }
 .grid .aa { display: block; font-weight: 700; }
 .badge { display: inline-block; padding: 0 0.5ch; background: var(--dos-grey-10); color: var(--dos-grey-0); white-space: nowrap; }
 .grid td[data-level="Fail"] .badge { background: var(--dos-grey-0); color: var(--dos-grey-10); }
@@ -59,7 +66,8 @@ h2 { font-size: inherit; }
 .ramps td b { display: block; }
 .ramps td.key { outline: calc(var(--dos-line-width) * 3) solid var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
 .ramps .badge { margin-right: 0.5ch; }
-.ramps .badge[data-level="Fail"], .ramps .badge[data-level="AA Large"] { background: transparent; color: inherit; text-decoration: line-through; }
+/* A miss has no chip and ends in ×; the number itself stays plain and readable. */
+.ramps .badge[data-level="Fail"], .ramps .badge[data-level="AA Large"] { background: transparent; color: inherit; }
 
 @media (max-width: 600px) {
   .source { flex-direction: column; }

@@ -47,13 +47,15 @@ let ramps = null; // built the first time "Make UI ramps" is opened, per photo
 
 function render() {
   if (!pixels) return;
-  const count = Math.min(10, Math.max(3, Number($('count').value) || 6));
+  const count = clampCount();
   palette = extractPalette(pixels, { count });
   renderPalette(palette);
   if ($('contrast').open) renderGrid(palette);
   $('result').hidden = false;
   document.body.dataset.ready = 'true';
 }
+
+const clampCount = () => Math.min(10, Math.max(3, Math.round(Number($('count').value)) || 6));
 
 function showRamps() {
   if (!pixels || !$('ui').open) return;
@@ -74,39 +76,43 @@ function renderPalette(colours) {
       button.type = 'button';
       button.style.background = c.hex;
       button.style.color = inkFor(c.rgb);
-      button.textContent = c.hex;
-      button.title = `${oklchText(c.oklch)}, ${pct(c.share)} of the photo. Click to copy.`;
-      button.setAttribute('aria-label', `${c.hex}, ${pct(c.share)} of the photo. Copy hex`);
-      button.addEventListener('click', () => flash(button, c.hex, c.hex));
+      const hex = document.createElement('b');
+      hex.textContent = c.hex;
+      const value = document.createElement('span');
+      value.textContent = oklchText(c.oklch);
+      const share = document.createElement('span');
+      share.textContent = `${pct(c.share)} of photo`;
+      button.append(hex, value, share);
+      button.setAttribute('aria-label', `${c.hex}, ${oklchText(c.oklch)}, ${pct(c.share)} of the photo. Copy hex`);
+      button.addEventListener('click', () => flash(hex, c.hex, c.hex));
       li.append(button);
       return li;
     }),
   );
 }
 
+// Contrast is the same either way round, so each pair shows once: rows 2…N against columns 1…N−1, lower triangle only.
 function renderGrid(palette) {
   const table = $('grid');
   const head = document.createElement('tr');
   head.append(document.createElement('th'));
-  for (const bg of palette) {
+  for (const bg of palette.slice(0, -1)) {
     const th = document.createElement('th');
     th.scope = 'col';
     th.innerHTML = `<i></i>${bg.hex}`;
     th.firstChild.style.background = bg.hex;
     head.append(th);
   }
-  const rows = palette.map((fg) => {
+  const rows = palette.slice(1).map((fg, row) => {
     const tr = document.createElement('tr');
     const th = document.createElement('th');
     th.scope = 'row';
     th.innerHTML = `<i></i>${fg.hex}`;
     th.firstChild.style.background = fg.hex;
     tr.append(th);
-    for (const bg of palette) {
+    palette.slice(0, -1).forEach((bg, col) => {
       const td = document.createElement('td');
-      if (fg === bg) {
-        td.className = 'same';
-      } else {
+      if (col <= row) {
         const ratio = contrastRatio(fg.rgb, bg.rgb);
         const level = wcagLevel(ratio);
         td.style.background = bg.hex;
@@ -116,7 +122,7 @@ function renderGrid(palette) {
         td.title = `${fg.hex} on ${bg.hex}: ${ratio.toFixed(2)}:1, ${level}`;
       }
       tr.append(td);
-    }
+    });
     return tr;
   });
   table.replaceChildren(head, ...rows);
@@ -148,15 +154,20 @@ function renderRamps(ramps) {
       if (s.isKey) td.className = 'key';
       const onWhite = contrastRatio(s.rgb, [255, 255, 255]);
       const onBlack = contrastRatio(s.rgb, [0, 0, 0]);
-      td.innerHTML = `<b>${s.hex}</b>`
-        + `<span class="badge" data-level="${wcagLevel(onWhite)}">W ${ratioText(onWhite)}</span>`
-        + `<span class="badge" data-level="${wcagLevel(onBlack)}">B ${ratioText(onBlack)}</span>`;
+      td.innerHTML = `<b>${s.hex}</b>${rampBadge('W', onWhite)}${rampBadge('B', onBlack)}`;
       td.title = `${ramp.name} ${s.step}: ${s.hex}. White text ${onWhite.toFixed(2)}:1 (${wcagLevel(onWhite)}), black text ${onBlack.toFixed(2)}:1 (${wcagLevel(onBlack)})`;
       tr.append(td);
     }
     return tr;
   });
   table.replaceChildren(head, ...rows);
+}
+
+// Body text needs AA; anything less is marked × rather than struck through, so the number stays readable.
+function rampBadge(ink, ratio) {
+  const level = wcagLevel(ratio);
+  const miss = level === 'Fail' || level === 'AA Large';
+  return `<span class="badge" data-level="${level}">${ink} ${ratioText(ratio)}${miss ? ' ×' : ''}</span>`;
 }
 
 // Export: the swatches, or the ramps. Built from what's on screen, saved from memory.
@@ -201,12 +212,21 @@ for (const radio of document.querySelectorAll('input[name="theme"]')) {
 
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
 $('count').addEventListener('input', render);
+// Once the field is left, show the count actually used (typing 20 gives 10).
+$('count').addEventListener('change', () => { $('count').value = clampCount(); });
 
-const drop = $('drop');
-drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
-drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-drop.addEventListener('drop', (e) => {
+// Drop anywhere: the whole window takes the photo. Without this, a drop that misses a small target makes the
+// browser open the image in this tab, replacing the page and the palette.
+const holdsFile = (e) => [...(e.dataTransfer?.types ?? [])].includes('Files');
+let dragDepth = 0; // dragenter/dragleave fire for every child, so count them
+const setDropping = (on) => document.body.classList.toggle('dropping', on);
+document.addEventListener('dragenter', (e) => { if (holdsFile(e)) { dragDepth += 1; setDropping(true); } });
+document.addEventListener('dragleave', (e) => { if (holdsFile(e) && --dragDepth <= 0) { dragDepth = 0; setDropping(false); } });
+document.addEventListener('dragover', (e) => { if (holdsFile(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+document.addEventListener('drop', (e) => {
+  if (!holdsFile(e)) return;
   e.preventDefault();
-  drop.classList.remove('over');
+  dragDepth = 0;
+  setDropping(false);
   loadFile(e.dataTransfer.files[0]);
 });

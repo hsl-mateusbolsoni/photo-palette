@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">All four slices built and approved. Mateus checked the exported names as Figma variables and they work. npm test passes 23 of 23. A design critique (reviews/2026-12-12-design-critique.md) found one blocking issue: a near-miss drop replaces the page. Going online is on hold.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">All four slices approved. Every item from the 2026-12-12 design critique is fixed, including the blocker: a photo can now be dropped anywhere on the page. npm test passes 23 of 23, and the preview link is updated. Waiting on Mateus to try the fixes.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-12</td></tr>
     </table>
@@ -79,11 +79,12 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Style Dictionary as a test-only check (2026-12-12)</td><td role="cell">&quot;Loads in other tools&quot; needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The DOS design system, copied into the repo (2026-12-12)</td><td role="cell">A static page served from one place has to carry its own files, and the CSP only allows the page&#x27;s own origin. Copying keeps the page working with no build step.</td></tr>
     </table>
-    <details><summary>3 older</summary>
+    <details><summary>4 older</summary>
     <table role="table">
       <tr role="row"><th role="rowheader"></th><td role="cell">Swatches first, the rest on request (2026-12-12)</td><td role="cell">Mateus asked for the complexity to be disclosed step by step. Most visits want the colours; the mode switch made you choose before seeing anything. Each section exporting itself keeps it clear what a file holds.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Preview link as a private Claude artifact (2026-12-12)</td><td role="cell">He asked for a link to look at, not a launch. A private artifact needs no hosting decision and can be replaced later.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Export imported into Figma variables (2026-12-12)</td><td role="cell">He asked for the import to be done for him. All 50 values read back from Figma match the file&#x27;s hex exactly.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Critique fixes: drop anywhere, named exports, visible OKLCH, half grid (2026-12-12)</td><td role="cell">Mateus asked to fix all of them after reading the critique.</td></tr>
     </table>
     </details>
   </section>
@@ -97,7 +98,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: choose which critique fixes to make (the drop target is the recommended first).</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: try the fixes on the preview link (drop a photo anywhere; read the swatches and the half grid).</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Later: decide whether to put it online (needs your go-ahead; see go-live).</td></tr>
     </table>
   </section>

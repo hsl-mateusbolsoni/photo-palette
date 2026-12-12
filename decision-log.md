@@ -249,3 +249,25 @@
 **Affects:** This went through the Plugin API, not Figma's built-in JSON import, so it proves the values and names map cleanly but not that Figma's importer reads the file. Mateus looked at them in Figma and said the names work, which closes slice 3.
 
 **Status:** Active
+
+## 2026-12-12 — Critique fixes: drop anywhere, named exports, visible OKLCH, half grid
+
+**Decision:** All eight items from `reviews/2026-12-12-design-critique.md` are acted on:
+- The whole window takes a dropped photo, with an outline round the page while a file is held. A near miss used to open the image in place of the page.
+- The export buttons say what they export ("Copy palette CSS", "Download ramp tokens").
+- Each swatch shows its OKLCH value and its share of the photo under the hex, not only in a tooltip.
+- The contrast grid shows each pair once, as the lower triangle. The caption says swapping them gives the same ratio.
+- The colour count shows "3–10" and snaps to the count used once the field is left.
+- Ramp ratios that miss AA end in "×" instead of being struck through.
+- On a touch screen, the "drop" hint is hidden.
+- Swatches stay equal widths: with the share now written on each one, proportional widths add little.
+
+**Alternatives considered:**
+- For the grid, keeping the full 6×6 so one background's column can be scanned. Rejected: it shows every result twice.
+- For ramp misses, greying them out. Rejected: it lowers the contrast of the number being read.
+
+**Why:** Mateus asked to fix all of them after reading the critique.
+
+**Affects:** The browser test now drops a photo on the bottom disclosure and checks it loads without leaving the page; it fails if the drop listens only on the choose row. It also checks the count snaps from 20 to 10, and that the grid has 6 cells for 4 colours. The preview artifact is republished.
+
+**Status:** Active

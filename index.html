@@ -27,7 +27,7 @@
     <label class="drop" id="drop">
       <input type="file" id="file" accept="image/*">
       <span class="dos-button dos-button-primary" aria-hidden="true">Choose a photo</span>
-      <span class="dos-muted">or drop one here</span>
+      <span class="dos-muted drop-hint">or drop one anywhere on the page</span>
     </label>
 
     <p class="error" id="error" role="alert" hidden></p>
@@ -38,7 +38,8 @@
         <div class="controls">
           <div class="count">
             <label for="count">Colours</label>
-            <input type="number" id="count" min="3" max="10" value="6">
+            <input type="number" id="count" min="3" max="10" value="6" aria-describedby="count-range">
+            <span class="dos-muted" id="count-range">3–10</span>
           </div>
           <p class="dos-muted">Click a colour to copy its hex.</p>
         </div>
@@ -46,23 +47,23 @@
 
       <ol class="palette" id="palette" aria-label="Palette"></ol>
       <div class="actions">
-        <button type="button" class="dos-button" data-copy="palette">Copy CSS</button>
-        <button type="button" class="dos-button" data-download="palette">Download tokens</button>
+        <button type="button" class="dos-button" data-copy="palette">Copy palette CSS</button>
+        <button type="button" class="dos-button" data-download="palette">Download palette tokens</button>
       </div>
 
       <details class="dos-disclosure" id="contrast">
         <summary>Check contrast</summary>
-        <p class="dos-muted">Text colour down the side, background across the top. WCAG 2.2: <b>AA</b> is 4.5:1 for body text, <b>AA Large</b> is 3:1 for large text and UI parts, <b>AAA</b> is 7:1.</p>
+        <p class="dos-muted">Each pair shows once: text colour down the side, background across the top. Swapping them gives the same ratio. WCAG 2.2: <b>AA</b> is 4.5:1 for body text, <b>AA Large</b> is 3:1 for large text and UI parts, <b>AAA</b> is 7:1.</p>
         <div class="dos-table-wrap"><table class="grid" id="grid"></table></div>
       </details>
 
       <details class="dos-disclosure" id="ui">
         <summary>Make UI ramps</summary>
-        <p class="dos-muted">Tonal ramps for an interface, built in OKLCH from the photo's key colours. The outlined step is the photo's own colour. Each step shows its contrast with white text (W) and black text (B); <b>AA</b> needs 4.5:1.</p>
+        <p class="dos-muted">Tonal ramps for an interface, built in OKLCH from the photo's key colours. The outlined step is the photo's own colour. Each step shows its contrast with white text (W) and black text (B). <b>AA</b> needs 4.5:1; a ratio marked × misses it.</p>
         <div class="dos-table-wrap"><table class="ramps" id="ramps"></table></div>
         <div class="actions">
-          <button type="button" class="dos-button" data-copy="ramps">Copy CSS</button>
-          <button type="button" class="dos-button" data-download="ramps">Download tokens</button>
+          <button type="button" class="dos-button" data-copy="ramps">Copy ramp CSS</button>
+          <button type="button" class="dos-button" data-download="ramps">Download ramp tokens</button>
         </div>
       </details>
 

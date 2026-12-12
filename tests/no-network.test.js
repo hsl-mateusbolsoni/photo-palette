@@ -59,7 +59,7 @@ test('the page sends nothing anywhere while making a palette', async () => {
     await page.waitForSelector('#grid td[data-level]');
     const cells = await page.locator('#grid td[data-level]').count();
     console.log(`palette: ${swatches} colours, contrast grid: ${cells} pairs`);
-    assert.equal(cells, 12, 'contrast grid did not render');
+    assert.equal(cells, 6, 'contrast grid should show each of the 6 pairs of 4 colours once');
 
     await page.click('#ui > summary');
     await page.waitForSelector('#ramps td');
@@ -74,6 +74,26 @@ test('the page sends nothing anywhere while making a palette', async () => {
       const json = JSON.parse(await readFile(await saved.path(), 'utf8'));
       assert.match(check(json)?.$value?.hex ?? '', /^#[0-9a-f]{6}$/, `${what} export is missing its first token`);
     }
+
+    // A count out of range is snapped to what was used once the field is left.
+    await page.fill('#count', '20');
+    await page.locator('#count').blur();
+    assert.equal(await page.inputValue('#count'), '10', 'count field should show the 10 colours actually used');
+
+    // Dropping a photo well away from the choose button still loads it, and the page stays put.
+    const before = await page.getAttribute('#photo', 'src');
+    const bytes = [...fixtureBmp()];
+    await page.evaluate((bytes) => {
+      const dt = new DataTransfer();
+      dt.items.add(new File([new Uint8Array(bytes)], 'dropped.bmp', { type: 'image/bmp' }));
+      const target = document.querySelector('.dos-disclosure:last-of-type');
+      for (const type of ['dragenter', 'dragover', 'drop']) {
+        target.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
+      }
+    }, bytes);
+    await page.waitForFunction((before) => document.getElementById('photo').src !== before, before, { timeout: 5000 });
+    assert.equal(page.url(), origin + '/', 'a drop away from the button navigated away from the page');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('dropping')), false, 'drop outline left on');
 
     const foreign = requests.filter((u) => {
       if (u.startsWith('blob:') || u.startsWith('data:')) return false; // the photo, read locally

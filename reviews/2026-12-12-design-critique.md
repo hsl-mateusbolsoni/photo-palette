@@ -48,6 +48,10 @@ A colour covering 40% of the photo gets the same width as one covering 3%. Equal
 
 **Fix the drop target first.** It's the only issue that can throw away a result, and the fix is a few lines. After that, rename the export buttons: it's the cheapest change and removes a guess that comes up every time both sections are open.
 
+## Outcome
+
+Mateus asked to fix all of them; done the same day. See the decision log entry "Critique fixes". Screenshots after the fixes are `private/shots/fix-*.png`.
+
 ## Not checked
 
 - I didn't run the real drag-and-drop by hand. The near-miss behaviour is from the code (listeners only on `#drop`) and standard browser behaviour, not observed.
