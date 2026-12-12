@@ -3,8 +3,8 @@
 *The living plan: what we're building, where it stands, what's next. Not a transcript.*
 
 **Started:** 2026-12-11
-**Last Updated:** 2026-12-12
-**Current Status:** All four slices approved. The fixes from the 2026-12-12 design critique are in and Mateus approved them on the preview link. `npm test` passes 23 of 23. Next decision: whether to put the page online.
+**Last Updated:** 2026-12-13
+**Current Status:** All four slices and the critique fixes approved. The site now has a logo and favicon (mark B: a picture above its swatches), on the preview link too. `npm test` passes 23 of 23. Waiting on Mateus to see the mark in place; then decide on going online.
 
 ---
 
@@ -57,6 +57,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - Reference: [OKpalette](https://okpalette.color.pizza/) by David Aerne.
 - Preview (private artifact): https://claude.ai/artifact/KRsRokiJD2hqfCce6a5qnG
 - Reviews: `reviews/` (design critiques).
+- Mark: `brand/make-mark.mjs` writes `favicon.svg` and the PNG icons (`npm run mark`).
 - Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
 
 ## Plan of Execution
@@ -83,4 +84,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Decide whether to put it online (needs your go-ahead; see `go-live`).
+1. Mateus: look at the mark in the tab and header on the preview link.
+2. Decide whether to put it online (needs your go-ahead; see `go-live`).

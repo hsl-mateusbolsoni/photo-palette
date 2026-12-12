@@ -6,6 +6,8 @@ main > * + * { margin-top: var(--dos-space-1); }
 h2 { font-size: inherit; }
 [hidden] { display: none !important; }
 .dos-bar { padding-right: 0; }
+/* The mark: a 16px pixel drawing shown at 24px (one DOS line), kept sharp. */
+.dos-bar-title .mark { display: inline-block; vertical-align: top; margin: 0 1ch 0 0; image-rendering: pixelated; }
 
 /* Choose: a row you can click. Dropping works anywhere on the page (see app.js); while a file is held over the
    window, the whole page gets an outline. Not a dashed box: a dashed line means disabled in DOS. */

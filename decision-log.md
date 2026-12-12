@@ -271,3 +271,18 @@
 **Affects:** The browser test now drops a photo on the bottom disclosure and checks it loads without leaving the page; it fails if the drop listens only on the choose row. It also checks the count snaps from 20 to 10, and that the grid has 6 cells for 4 colours. The preview artifact is republished, and Mateus approved the fixes there.
 
 **Status:** Active
+
+## 2026-12-13 — The mark: a picture above its swatches
+
+**Decision:** The logo and favicon are one 16×16 pixel mark on a black tile, in DOS greys. It shows a framed picture (a hill and a sun), with three swatches below it: dark grey, mid grey and white. In the header it sits at 24px, one DOS line, before "Photo Palette" in Hashdot Bold. `brand/make-mark.mjs` is the source and writes `favicon.svg`, `favicon-32.png` (2×) and `apple-touch-icon.png` (11× on a 2px margin); run it with `npm run mark`. Only whole-pixel scales are used, so the pixels stay sharp.
+
+**Alternatives considered:**
+- A, a grey ramp. The cleanest, but it says "palette", not "photo".
+- C, a sampled pixel. It turned to a blob at 16px and vanished on dark tab bars.
+- B with live colours, where the favicon swatches turn into the loaded photo's colours. Recommended, but Mateus chose plain B; it can be added later without changing the mark.
+
+**Why:** Mateus picked B. It reads clearest in the header and still holds at 16px. It keeps the page black and white, so the photo's colours stay the only colour.
+
+**Affects:** The no-network test allows the three icon files. Comparison image: `private/logo/compare.png` (not in git). In the Mono header the black tile merges into the black bar, so only the white parts show.
+
+**Status:** Active

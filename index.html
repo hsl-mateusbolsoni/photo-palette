@@ -7,6 +7,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Photo Palette</title>
   <meta name="claude:search" content="A colour palette tool: choose a photo and get a few distinct swatches from it, with hex codes to copy. On request it checks WCAG contrast between the colours and builds OKLCH tonal ramps for an interface, exported as design tokens or CSS. Black-and-white DOS-style interface in a monospace font; the photo stays in the browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="vendor/dos/tokens.css">
   <link rel="stylesheet" href="vendor/dos/components.css">
   <link rel="stylesheet" href="src/styles.css">
@@ -14,7 +17,7 @@
 </head>
 <body>
   <header class="dos-bar">
-    <h1 class="dos-bar-title">Photo Palette</h1>
+    <h1 class="dos-bar-title"><img class="mark" src="favicon.svg" alt="" width="24" height="24">Photo Palette</h1>
     <fieldset class="dos-tabs" aria-label="Theme">
       <label><input type="radio" name="theme" value="mono" checked> Mono</label>
       <label><input type="radio" name="theme" value="paper"> Paper</label>
