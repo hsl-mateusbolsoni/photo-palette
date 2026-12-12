@@ -34,6 +34,18 @@
 
 -->
 
+## 2026-12-12 — Slice 1 passes: Graphic mode method kept
+
+**Decision:** Slice 1 is done. Mateus judged the five palettes "pretty nice", and the extraction method stays as it is.
+
+**Alternatives considered:** Compared on the same five photos (`private/compare.html`): plain OKLab k-means with 6 groups, the approach okolors and Elixir's Image.Palette describe; and the 6 most common colours, the Color Thief style. Also checked against how Material Color Utilities (quantize, then score for chroma, proportion and hue variety) and Vibrant/Android Palette (swatches by saturation and lightness targets) describe their approach.
+
+**Why:** Plain k-means matches the photo's pixels most closely on average. That is what it optimises, but it gives muddy palettes: four dark greys for the opera house, and no vivid orange for the dusk. The most-common approach repeats one colour (five blues for the cliff, five darks for the dusk). Ours keeps the most distinct colours in four of five photos and is the only one to find the accents: the red cubes and green umbrellas, the lime and the dusk orange. The cost is a slightly looser overall fit, which suits a palette. Its weak spot is the anthurium's two near-identical reds. A rule penalising picks closer than 0.1 was tried and didn't fix it, so it wasn't added.
+
+**Affects:** UI mode ramps build on these key colours.
+
+**Status:** Active
+
 ## 2026-12-12 — Graphic mode extraction: grouping, then distinct picks
 
 **Decision:** Graphic mode groups the photo's pixels with k-means in OKLab (32 groups, seeded so the same photo always gives the same result). Vivid pixels (chroma ≥ 0.12) are grouped again on their own so small accents get a chance. The palette is then picked one at a time: the largest group first, then whichever group best combines coverage, vividness and difference from the picks so far. Hue and chroma differences count twice as much as lightness, both when grouping and when picking.

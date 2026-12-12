@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** Slice 1 built: Graphic palette plus a WCAG contrast grid, as a static page. `npm test` passes 8 of 8, including the no-network check. Waiting on Mateus to rate the five palettes (screenshots in `private/shots/`). UI mode and export not started.
+**Current Status:** Slice 1 done: Graphic palette plus a WCAG contrast grid, as a static page. `npm test` passes 8 of 8. Mateus approved the palettes, and a comparison against plain k-means and most-common-colour palettes backed the method (`private/compare.html`). Next: slice 2, UI mode ramps.
 
 ---
 
@@ -44,7 +44,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 | Result | Check |
 |---|---|
 | The photo never leaves the device | **auto (passing):** a headless test loads the page, extracts a palette from a test image, and fails on any network request after the page's own files |
-| Graphic palettes feel like the photo | **user:** Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he'd remove |
+| Graphic palettes feel like the photo | **user (passed 2026-12-12):** Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he'd remove |
 | Contrast numbers are right | **auto (passing):** a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds |
 | The same photo gives the same palette | **auto (passing):** extracting twice from a test image gives identical hex values |
 | UI ramps give usable text pairs | **auto:** every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1 |
@@ -63,7 +63,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 | Milestone | Status | Notes |
 |---|---|---|
-| 1. Graphic mode + contrast, on five photos | Waiting on review | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
+| 1. Graphic mode + contrast, on five photos | Done | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
 | 2. UI mode: OKLCH ramps | Not Started | Built from the same key colours, once slice 1 passes |
 | 3. Export: DTCG JSON + CSS | Not Started | Token names per mode decided here |
 | 4. Swap in the ds-generator DOS theme | Not Started | When that theme exists |
@@ -74,13 +74,12 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Once answered, move the answer to `decision-log.md`.*
 
-- How many colours Graphic mode gives: fixed, or adjustable by the user? Settle in slice 1 after seeing results.
+- How many colours Graphic mode gives. It's adjustable from 3 to 10 (default 6) for now; keep that unless it gets in the way.
+- Anthurium gives two near-identical reds. A minimum-distance rule didn't fix it; revisit if it shows up on other photos.
 - Token names in Graphic mode, where colours have no roles. Settle in slice 3.
 
 ## Next Steps
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: rate each of the five palettes (does it feel like the photo, and is there a colour you'd remove?). Passes at 4 of 5.
-2. Tune extraction on what he says, then settle the colour count (now adjustable from 3 to 10, default 6).
-3. Once slice 1 passes, start slice 2: UI mode ramps.
+1. Slice 2: UI mode. Build OKLCH ramps from the same key colours, and check them against the "UI ramps give usable text pairs" row of Done Means.

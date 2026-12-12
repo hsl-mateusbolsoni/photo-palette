@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slice 1 built: Graphic palette plus a WCAG contrast grid, as a static page. npm test passes 8 of 8, including the no-network check. Waiting on Mateus to rate the five palettes (screenshots in private/shots/). UI mode and export not started.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slice 1 done: Graphic palette plus a WCAG contrast grid, as a static page. npm test passes 8 of 8. Mateus approved the palettes, and a comparison against plain k-means and most-common-colour palettes backed the method (private/compare.html). Next: slice 2, UI mode ramps.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-12</td></tr>
     </table>
@@ -44,7 +44,7 @@
   <section>
     <table role="table">
       <tr role="row"><th role="rowheader">Done means</th><td role="cell">The photo never leaves the device</td><td role="cell">auto (passing): a headless test loads the page, extracts a palette from a test image, and fails on any network request after the page&#x27;s own files</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Graphic palettes feel like the photo</td><td role="cell">user: Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he&#x27;d remove</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Graphic palettes feel like the photo</td><td role="cell">user (passed 2026-12-12): Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he&#x27;d remove</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Contrast numbers are right</td><td role="cell">auto (passing): a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The same photo gives the same palette</td><td role="cell">auto (passing): extracting twice from a test image gives identical hex values</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">UI ramps give usable text pairs</td><td role="cell">auto: every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1</td></tr>
@@ -54,7 +54,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Plan</th><td role="cell">1. Graphic mode + contrast, on five photos</td><td role="cell">Waiting on review · Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye</td></tr>
+      <tr role="row"><th role="rowheader">Plan</th><td role="cell">1. Graphic mode + contrast, on five photos</td><td role="cell">Done · Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">2. UI mode: OKLCH ramps</td><td role="cell">Not Started · Built from the same key colours, once slice 1 passes</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">3. Export: DTCG JSON + CSS</td><td role="cell">Not Started · Token names per mode decided here</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">4. Swap in the ds-generator DOS theme</td><td role="cell">Not Started · When that theme exists</td></tr>
@@ -63,7 +63,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">Graphic mode extraction: grouping, then distinct picks (2026-12-12)</td><td role="cell">On Mateus&#x27;s photos, plain OKLab merged the cliff&#x27;s shadowed foliage into the browns, picked two near-identical blues, and missed the opera house&#x27;s red cubes.</td></tr>
+      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">Slice 1 passes: Graphic mode method kept (2026-12-12)</td><td role="cell">Plain k-means matches the photo&#x27;s pixels most closely on average. That is what it optimises, but it gives muddy palettes: four dark greys for the opera house, and no vivid orange for the dusk.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Graphic mode extraction: grouping, then distinct picks (2026-12-12)</td><td role="cell">On Mateus&#x27;s photos, plain OKLab merged the cliff&#x27;s shadowed foliage into the browns, picked two near-identical blues, and missed the opera house&#x27;s red cubes.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Two layers keep the photo on the device (2026-12-12)</td><td role="cell">The policy blocks a request even if code that sends one is added by mistake, and the test catches it if the policy is ever removed.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">First slice: Graphic mode and contrast, UI mode second (2026-12-12)</td><td role="cell">Both modes start from the same key colours, so those are the riskiest part. If they don&#x27;t feel like the photo, the ramps built from them are wrong too.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Two modes: Graphic and UI (2026-12-12)</td><td role="cell">Mateus&#x27;s call. A graphic designer and a UI designer need different output from the same photo, and one palette shape would serve one of them badly.</td></tr>
@@ -76,16 +77,15 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Open</th><td role="cell">1</td><td role="cell">How many colours Graphic mode gives: fixed, or adjustable by the user? Settle in slice 1 after seeing results.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Token names in Graphic mode, where colours have no roles. Settle in slice 3.</td></tr>
+      <tr role="row"><th role="rowheader">Open</th><td role="cell">1</td><td role="cell">How many colours Graphic mode gives. It&#x27;s adjustable from 3 to 10 (default 6) for now; keep that unless it gets in the way.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Anthurium gives two near-identical reds. A minimum-distance rule didn&#x27;t fix it; revisit if it shows up on other photos.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Token names in Graphic mode, where colours have no roles. Settle in slice 3.</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: rate each of the five palettes (does it feel like the photo, and is there a colour you&#x27;d remove?). Passes at 4 of 5.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Tune extraction on what he says, then settle the colour count (now adjustable from 3 to 10, default 6).</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Once slice 1 passes, start slice 2: UI mode ramps.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Slice 2: UI mode. Build OKLCH ramps from the same key colours, and check them against the &quot;UI ramps give usable text pairs&quot; row of Done Means.</td></tr>
     </table>
   </section>
 
