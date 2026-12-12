@@ -48,28 +48,32 @@ test('the page sends nothing anywhere while making a palette', async () => {
     await page.fill('#count', '4'); // re-run with another count
     await page.waitForTimeout(300);
 
+    // First view: swatches only. Contrast and ramps wait until they're opened.
     const swatches = await page.locator('#palette li').count();
-    const cells = await page.locator('#grid td[data-level]').count();
     console.log(`requests: ${requests.join(' ')}`);
-    console.log(`palette: ${swatches} colours, contrast grid: ${cells} pairs, requests: ${requests.length}`);
     assert.equal(swatches, 4, 'palette did not render');
+    assert.equal(await page.locator('#grid td').count(), 0, 'contrast grid shown before it was asked for');
+    assert.equal(await page.locator('#ramps td').count(), 0, 'ramps built before they were asked for');
+
+    await page.click('#contrast > summary');
+    await page.waitForSelector('#grid td[data-level]');
+    const cells = await page.locator('#grid td[data-level]').count();
+    console.log(`palette: ${swatches} colours, contrast grid: ${cells} pairs`);
     assert.equal(cells, 12, 'contrast grid did not render');
 
-    await page.check('input[name="mode"][value="ui"]');
+    await page.click('#ui > summary');
     await page.waitForSelector('#ramps td');
     const rampRows = await page.locator('#ramps tr').count();
-    console.log(`ramps: ${rampRows - 1} rows`);
+    console.log(`ramps: ${rampRows - 1} rows, requests: ${requests.length}`);
     assert.ok(rampRows >= 3, 'UI ramps did not render');
 
-    // The export shows the UI tokens, and saving it makes a local file, not a request.
-    const json = JSON.parse(await page.locator('#export-json').textContent());
-    assert.ok(json.color.primary['500'].$value.hex, 'UI export is missing color.primary.500');
-    assert.match(await page.locator('#export-css').textContent(), /--color-primary-500: #[0-9a-f]{6};/);
-    const [saved] = await Promise.all([
-      page.waitForEvent('download'),
-      page.click('[data-download="export-json"]'),
-    ]);
-    assert.equal(saved.suggestedFilename(), 'palette-ui.tokens.json');
+    // Each export saves a local file, not a request, and holds the right tokens.
+    for (const [what, check] of [['palette', (j) => j.color.palette['1']], ['ramps', (j) => j.color.primary['500']]]) {
+      const [saved] = await Promise.all([page.waitForEvent('download'), page.click(`[data-download="${what}"]`)]);
+      assert.equal(saved.suggestedFilename(), `${what}.tokens.json`);
+      const json = JSON.parse(await readFile(await saved.path(), 'utf8'));
+      assert.match(check(json)?.$value?.hex ?? '', /^#[0-9a-f]{6}$/, `${what} export is missing its first token`);
+    }
 
     const foreign = requests.filter((u) => {
       if (u.startsWith('blob:') || u.startsWith('data:')) return false; // the photo, read locally

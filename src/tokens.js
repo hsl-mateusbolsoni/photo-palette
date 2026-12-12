@@ -3,7 +3,7 @@
 // two files always say the same thing.
 //
 // Names:
-//   Graphic mode  color.palette.1 … color.palette.N   (light to dark, as shown)
+//   Graphic mode  color.palette.1 … color.palette.N   (dark to light, as shown)
 //   UI mode       color.<ramp>.<step>                  (e.g. color.primary.500)
 // CSS uses the same path joined with dashes: --color-primary-500.
 

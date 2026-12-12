@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">All four slices built. Slices 1 and 2 approved; 3 (export) and 4 (DOS theme) waiting on Mateus. The page now uses the DOS design system copied into vendor/dos/ (Mono and Paper themes). npm test passes 23 of 23.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">All four slices built, and the page now discloses step by step: a photo gives simple swatches (click to copy, Copy CSS, Download tokens); contrast, UI ramps and file details open on request. Slices 1–2 approved; 3, 4 and this layout waiting on Mateus. npm test passes 23 of 23.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-12</td></tr>
     </table>
@@ -37,7 +37,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Brief</th><td role="cell"></td><td role="cell">A page that takes a photo and returns a colour palette a designer can use: checked for contrast and exported as design tokens. It has two modes. Graphic picks a few distinct colours that feel like the photo. UI turns the photo&#x27;s key colours into OKLCH tonal ramps for an interface. It&#x27;s for Mateus&#x27;s own design work first.</td></tr>
+      <tr role="row"><th role="rowheader">Brief</th><td role="cell"></td><td role="cell">A page that takes a photo and returns a colour palette a designer can use: checked for contrast and exported as design tokens. It starts simple: a few distinct colours that feel like the photo. On request it checks their contrast or turns the photo&#x27;s key colours into OKLCH tonal ramps for an interface. It&#x27;s for Mateus&#x27;s own design work first.</td></tr>
     </table>
   </section>
 
@@ -68,7 +68,7 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Graphic mode extraction: grouping, then distinct picks (2026-12-12)</td><td role="cell">On Mateus&#x27;s photos, plain OKLab merged the cliff&#x27;s shadowed foliage into the browns, picked two near-identical blues, and missed the opera house&#x27;s red cubes.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Two layers keep the photo on the device (2026-12-12)</td><td role="cell">The policy blocks a request even if code that sends one is added by mistake, and the test catches it if the policy is ever removed.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">First slice: Graphic mode and contrast, UI mode second (2026-12-12)</td><td role="cell">Both modes start from the same key colours, so those are the riskiest part. If they don&#x27;t feel like the photo, the ramps built from them are wrong too.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Two modes: Graphic and UI (2026-12-12)</td><td role="cell">Mateus&#x27;s call. A graphic designer and a UI designer need different output from the same photo, and one palette shape would serve one of them badly.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Two modes: Graphic and UI (2026-12-12) · Partly superseded by &quot;Swatches first, the rest on request&quot;:…</td><td role="cell">Mateus&#x27;s call. A graphic designer and a UI designer need different output from the same photo, and one palette shape would serve one of them badly.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Graphic mode: OKpalette&#x27;s goal, our own method (2026-12-12)</td><td role="cell">It keeps the project clearly its own. A quick GitHub search found no repository for it under David Aerne&#x27;s name, so its licence isn&#x27;t known.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">WCAG 2.2 for contrast (2026-12-12)</td><td role="cell">It&#x27;s what audits and clients ask for, and it&#x27;s easy to explain. APCA is still a draft.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Export as DTCG JSON plus CSS (2026-12-12)</td><td role="cell">Tokens Studio, Style Dictionary and Figma variable importers read DTCG. CSS can be pasted straight into code. ds-generator can read DTCG too.</td></tr>
@@ -79,6 +79,11 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Style Dictionary as a test-only check (2026-12-12)</td><td role="cell">&quot;Loads in other tools&quot; needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The DOS design system, copied into the repo (2026-12-12)</td><td role="cell">A static page served from one place has to carry its own files, and the CSP only allows the page&#x27;s own origin. Copying keeps the page working with no build step.</td></tr>
     </table>
+    <details><summary>1 older</summary>
+    <table role="table">
+      <tr role="row"><th role="rowheader"></th><td role="cell">Swatches first, the rest on request (2026-12-12)</td><td role="cell">Mateus asked for the complexity to be disclosed step by step. Most visits want the colours; the mode switch made you choose before seeing anything. Each section exporting itself keeps it clear what a file holds.</td></tr>
+    </table>
+    </details>
   </section>
 
   <section>
@@ -90,7 +95,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: look at the page in the DOS theme (private/shots/dos-*.png, or npm start), in Mono and Paper.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: try the step-by-step page (npm start, or private/shots/pd-*.png), in Mono and Paper.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Mateus: import an exported JSON into the tool you&#x27;d use (Figma variables, Tokens Studio) and say whether the names work.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Then decide whether to put it online (needs your go-ahead; see go-live).</td></tr>
     </table>

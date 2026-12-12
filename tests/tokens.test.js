@@ -57,6 +57,9 @@ for (const [mode, tokens] of Object.entries(exports)) {
 test('names: Graphic is color.palette.1…N, UI is color.<ramp>.<step>', () => {
   const g = exports.graphic.map((t) => t.path.join('.'));
   assert.deepEqual(g, g.map((_, i) => `color.palette.${i + 1}`));
+  // Numbered dark to light, as on the page and in the docs.
+  const L = extractPalette(pixels, { count: 6 }).map((c) => c.oklch[0]);
+  assert.deepEqual(L, [...L].sort((a, b) => a - b), 'palette is not dark to light');
   const ramps = buildRamps(pixels);
   for (const ramp of ramps) {
     const names = exports.ui.filter((t) => t.path[1] === ramp.name).map((t) => t.path[2]);

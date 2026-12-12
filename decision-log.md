@@ -104,7 +104,7 @@
 
 **Affects:** Contrast checking differs by mode: a grid of every pair in Graphic, ramp steps in UI. Token names differ too (settled in slice 3).
 
-**Status:** Active
+**Status:** Partly superseded by "Swatches first, the rest on request": both outputs remain, but there is no mode switch.
 
 ## 2026-12-12 — Graphic mode: OKpalette's goal, our own method
 
@@ -180,7 +180,7 @@
 
 ## 2026-12-12 — Token names
 
-**Decision:** Graphic mode: `color.palette.1` … `color.palette.N`, light to dark, as shown on the page. UI mode: `color.<ramp>.<step>`, for example `color.primary.500` and `color.neutral.50`. CSS joins the path with dashes: `--color-primary-500`.
+**Decision:** Graphic mode: `color.palette.1` … `color.palette.N`, dark to light, as shown on the page. (First written as "light to dark" by mistake; corrected the same day.) UI mode: `color.<ramp>.<step>`, for example `color.primary.500` and `color.neutral.50`. CSS joins the path with dashes: `--color-primary-500`.
 
 **Alternatives considered:** Graphic colours named by hue ("blue", "red"); named by share ("dominant"); role names (background, text) in UI mode.
 
@@ -211,5 +211,17 @@
 **Why:** A static page served from one place has to carry its own files, and the CSP only allows the page's own origin. Copying keeps the page working with no build step. The photo's colours stay the only colour on the page, which suits a colour tool.
 
 **Affects:** Updating the theme means rebuilding in ds-generator and copying the files again. The no-network test lists the copied files as the page's own. Swatches and contrast tables keep their own layout, since no DOS component shows colour. The drop area isn't a dashed box, because a dashed line means disabled in DOS.
+
+**Status:** Active
+
+## 2026-12-12 — Swatches first, the rest on request
+
+**Decision:** The page no longer asks for a mode. A photo gives simple swatches (colour and hex; click copies the hex) with Copy CSS and Download tokens under them. Three closed sections open on request: Check contrast, Make UI ramps (built only when opened, with its own Copy and Download), and What's in the files. OKLCH and share moved to each swatch's tooltip; the code previews are gone.
+
+**Alternatives considered:** Keeping the Graphic/UI switch; one combined export with palette and ramps together.
+
+**Why:** Mateus asked for the complexity to be disclosed step by step. Most visits want the colours; the mode switch made you choose before seeing anything. Each section exporting itself keeps it clear what a file holds.
+
+**Affects:** Replaces the "two modes" layout; the two outputs (palette, ramps) and their token names stay. Uses DOS's disclosure component. The browser test checks that contrast and ramps aren't built until opened.
 
 **Status:** Active

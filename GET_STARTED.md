@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** All four slices built. Slices 1 and 2 approved; 3 (export) and 4 (DOS theme) waiting on Mateus. The page now uses the DOS design system copied into `vendor/dos/` (Mono and Paper themes). `npm test` passes 23 of 23.
+**Current Status:** All four slices built, and the page now discloses step by step: a photo gives simple swatches (click to copy, Copy CSS, Download tokens); contrast, UI ramps and file details open on request. Slices 1–2 approved; 3, 4 and this layout waiting on Mateus. `npm test` passes 23 of 23.
 
 ---
 
@@ -21,7 +21,7 @@
 
 *What it is, who it's for, and why. Two or three sentences.*
 
-A page that takes a photo and returns a colour palette a designer can use: checked for contrast and exported as design tokens. It has two modes. **Graphic** picks a few distinct colours that feel like the photo. **UI** turns the photo's key colours into OKLCH tonal ramps for an interface. It's for Mateus's own design work first.
+A page that takes a photo and returns a colour palette a designer can use: checked for contrast and exported as design tokens. It starts simple: a few distinct colours that feel like the photo. On request it checks their contrast or turns the photo's key colours into OKLCH tonal ramps for an interface. It's for Mateus's own design work first.
 
 ## Constraints
 
@@ -81,6 +81,6 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: look at the page in the DOS theme (`private/shots/dos-*.png`, or `npm start`), in Mono and Paper.
+1. Mateus: try the step-by-step page (`npm start`, or `private/shots/pd-*.png`), in Mono and Paper.
 2. Mateus: import an exported JSON into the tool you'd use (Figma variables, Tokens Studio) and say whether the names work.
 3. Then decide whether to put it online (needs your go-ahead; see `go-live`).

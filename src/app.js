@@ -1,4 +1,4 @@
-// Page logic for both modes and the export. Everything happens on this device: the photo
+// Page logic: swatches first, then contrast, ramps and export when asked for. Everything happens on this device: the photo
 // is read from the file the user picks, drawn to a canvas and never sent anywhere.
 import { extractPalette, contrastRatio, wcagLevel } from './color.js';
 import { buildRamps, STEPS } from './ramps.js';
@@ -36,31 +36,29 @@ async function loadFile(file) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.drawImage(img, 0, 0, w, h);
   pixels = ctx.getImageData(0, 0, w, h).data;
+  ramps = null;
   render();
+  showRamps();
 }
+
+// What's on screen now. Swatches first; contrast and ramps only when opened.
+let palette = [];
+let ramps = null; // built the first time "Make UI ramps" is opened, per photo
 
 function render() {
   if (!pixels) return;
-  const mode = document.querySelector('input[name="mode"]:checked').value;
-  $('graphic').hidden = mode !== 'graphic';
-  $('count-control').hidden = mode !== 'graphic';
-  $('ui').hidden = mode !== 'ui';
-  $('mode-hint').textContent = mode === 'graphic'
-    ? 'A few distinct colours that feel like the photo.'
-    : 'Tonal ramps for an interface, built from the photo’s key colours.';
-  if (mode === 'graphic') {
-    const count = Math.min(10, Math.max(3, Number($('count').value) || 6));
-    const palette = extractPalette(pixels, { count });
-    renderPalette(palette);
-    renderGrid(palette);
-    renderExport(graphicTokens(palette), 'graphic');
-  } else {
-    const ramps = buildRamps(pixels);
-    renderRamps(ramps);
-    renderExport(uiTokens(ramps), 'ui');
-  }
+  const count = Math.min(10, Math.max(3, Number($('count').value) || 6));
+  palette = extractPalette(pixels, { count });
+  renderPalette(palette);
+  if ($('contrast').open) renderGrid(palette);
   $('result').hidden = false;
   document.body.dataset.ready = 'true';
+}
+
+function showRamps() {
+  if (!pixels || !$('ui').open) return;
+  ramps ??= buildRamps(pixels);
+  renderRamps(ramps);
 }
 
 const pct = (share) => (share < 0.01 ? '<1%' : `${Math.round(share * 100)}%`);
@@ -68,14 +66,19 @@ const oklchText = ([L, C, h]) => `oklch(${(L * 100).toFixed(1)}% ${C.toFixed(3)}
 // Black or white, whichever reads better on this colour.
 const inkFor = (rgb) => (contrastRatio(rgb, [0, 0, 0]) >= contrastRatio(rgb, [255, 255, 255]) ? '#000' : '#fff');
 
-function renderPalette(palette) {
-  const list = $('palette');
-  list.replaceChildren(
-    ...palette.map((c) => {
+function renderPalette(colours) {
+  $('palette').replaceChildren(
+    ...colours.map((c) => {
       const li = document.createElement('li');
-      li.style.background = c.hex;
-      li.style.color = inkFor(c.rgb);
-      li.innerHTML = `<b>${c.hex}</b><span>${oklchText(c.oklch)}</span><span>${pct(c.share)} of the photo</span>`;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.style.background = c.hex;
+      button.style.color = inkFor(c.rgb);
+      button.textContent = c.hex;
+      button.title = `${oklchText(c.oklch)}, ${pct(c.share)} of the photo. Click to copy.`;
+      button.setAttribute('aria-label', `${c.hex}, ${pct(c.share)} of the photo. Copy hex`);
+      button.addEventListener('click', () => flash(button, c.hex, c.hex));
+      li.append(button);
       return li;
     }),
   );
@@ -156,49 +159,40 @@ function renderRamps(ramps) {
   table.replaceChildren(head, ...rows);
 }
 
-const EXPORT_HINT = {
-  graphic: 'The palette above, named color.palette.1 to color.palette.N from light to dark.',
-  ui: 'Every ramp step above, named color.<ramp>.<step>, for example color.primary.500.',
-};
-let exportMode = 'graphic';
-
-function renderExport(tokens, mode) {
-  exportMode = mode;
-  $('export-hint').textContent = EXPORT_HINT[mode];
-  $('export-json').textContent = toDtcg(tokens);
-  $('export-css').textContent = toCss(tokens);
-}
-
-const FILES = {
-  'export-json': { ext: 'tokens.json', type: 'application/json' },
-  'export-css': { ext: 'css', type: 'text/css' },
+// Export: the swatches, or the ramps. Built from what's on screen, saved from memory.
+const TOKENS = {
+  palette: () => graphicTokens(palette),
+  ramps: () => uiTokens(ramps ?? []),
 };
 
-// Saved straight from memory: nothing is sent anywhere.
-function download(id) {
-  const blob = new Blob([$(id).textContent], { type: FILES[id].type });
+function download(what) {
+  const blob = new Blob([toDtcg(TOKENS[what]())], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `palette-${exportMode}.${FILES[id].ext}`;
+  a.download = `${what}.tokens.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-async function copy(button) {
-  const text = $(button.dataset.copy).textContent;
+// Copy text, say so on the button for a moment, then put its label back.
+async function flash(button, text, label) {
   try {
     await navigator.clipboard.writeText(text);
     button.textContent = 'Copied';
   } catch {
     button.textContent = 'Couldn’t copy';
   }
-  setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+  setTimeout(() => { button.textContent = label; }, 1500);
 }
 
-for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => copy(b));
+for (const b of document.querySelectorAll('[data-copy]')) {
+  const label = b.textContent;
+  b.addEventListener('click', () => flash(b, toCss(TOKENS[b.dataset.copy]()), label));
+}
 for (const b of document.querySelectorAll('[data-download]')) b.addEventListener('click', () => download(b.dataset.download));
 
-for (const radio of document.querySelectorAll('input[name="mode"]')) radio.addEventListener('change', render);
+$('contrast').addEventListener('toggle', () => { if ($('contrast').open) renderGrid(palette); });
+$('ui').addEventListener('toggle', showRamps);
 
 // DOS theme: Mono (dark) or Paper (light), so the colours can be judged on both.
 for (const radio of document.querySelectorAll('input[name="theme"]')) {

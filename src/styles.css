@@ -16,7 +16,7 @@ h2 { font-size: inherit; }
 
 .error::before { content: "Error: "; font-weight: 700; }
 
-.source { display: flex; gap: var(--dos-inset-2); align-items: flex-start; margin-bottom: var(--dos-space-2); }
+.source { display: flex; gap: var(--dos-inset-2); align-items: flex-start; margin-bottom: var(--dos-space-1); }
 .source img { display: block; max-height: calc(var(--dos-line-height) * 10); max-width: 50%; }
 .controls { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dos-space-1); }
 .count { display: flex; gap: var(--dos-inset-1); align-items: center; }
@@ -27,13 +27,24 @@ h2 { font-size: inherit; }
 }
 .count input:focus-visible { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
 
-.dos-panel { margin-top: var(--dos-space-2); }
-.dos-panel > p { margin-bottom: var(--dos-space-1); }
 
 /* Swatches and tables show the photo's colours; badges are plain black and white chips on them. */
+/* Swatches: the colour and its hex, nothing else. Each one is a button that copies its hex. */
 .palette { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-.palette li { flex: 1 1 16ch; min-height: calc(var(--dos-line-height) * 5); padding: var(--dos-inset-1); display: flex; flex-direction: column; justify-content: flex-end; }
-.palette b { font-weight: 700; }
+.palette li { flex: 1 1 14ch; }
+.palette button {
+  display: flex; align-items: flex-end; width: 100%; min-height: calc(var(--dos-line-height) * 6);
+  padding: var(--dos-inset-1); border: 0; border-radius: 0; font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+  text-underline-offset: calc(var(--dos-line-width) * 3);
+}
+.palette button:hover { text-decoration: underline; }
+.palette button:focus-visible { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); position: relative; }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--dos-inset-1); margin-top: var(--dos-space-1); }
+.dos-disclosure { margin-top: var(--dos-space-1); }
+.dos-disclosure > p { margin-bottom: var(--dos-space-1); }
+.dos-disclosure .dos-facts { max-width: 72ch; }
+.dos-disclosure .dos-facts dd { white-space: normal; }
 
 .grid, .ramps { border-collapse: collapse; }
 .grid th, .ramps th { padding: 0 var(--dos-inset-1) 0 0; font-weight: 400; color: var(--dos-muted); white-space: nowrap; text-align: left; }
@@ -49,17 +60,6 @@ h2 { font-size: inherit; }
 .ramps td.key { outline: calc(var(--dos-line-width) * 3) solid var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
 .ramps .badge { margin-right: 0.5ch; }
 .ramps .badge[data-level="Fail"], .ramps .badge[data-level="AA Large"] { background: transparent; color: inherit; text-decoration: line-through; }
-
-/* Export: two blocks of code under a rule each, not boxes (a box never sits inside a box). */
-.export { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 44ch), 1fr)); gap: var(--dos-space-1) var(--dos-inset-2); }
-.export figure { margin: 0; min-width: 0; }
-.export figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--dos-inset-1); }
-.export figcaption span { flex: 1 0 100%; font-weight: 700; }
-.export pre {
-  height: calc(var(--dos-line-height) * 12); margin: var(--dos-space-1) 0 0; padding-top: var(--dos-space-1); overflow: auto;
-  font: inherit; color: var(--dos-muted); border-top: var(--dos-line-width) solid var(--dos-line);
-}
-.export pre:focus-visible { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
 
 @media (max-width: 600px) {
   .source { flex-direction: column; }
