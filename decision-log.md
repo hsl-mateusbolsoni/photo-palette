@@ -222,7 +222,7 @@
 
 **Why:** Mateus asked for the complexity to be disclosed step by step. Most visits want the colours; the mode switch made you choose before seeing anything. Each section exporting itself keeps it clear what a file holds.
 
-**Affects:** Replaces the "two modes" layout; the two outputs (palette, ramps) and their token names stay. Uses DOS's disclosure component. The browser test checks that contrast and ramps aren't built until opened.
+**Affects:** Mateus approved it, DOS look included (2026-12-12). Replaces the "two modes" layout; the two outputs (palette, ramps) and their token names stay. Uses DOS's disclosure component. The browser test checks that contrast and ramps aren't built until opened.
 
 **Status:** Active
 

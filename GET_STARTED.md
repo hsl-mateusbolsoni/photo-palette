@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** All four slices built, and the page now discloses step by step: a photo gives simple swatches (click to copy, Copy CSS, Download tokens); contrast, UI ramps and file details open on request. Slices 1–2 approved; 3, 4 and this layout waiting on Mateus. `npm test` passes 23 of 23.
+**Current Status:** All four slices built. Mateus approved the swatches-first flow in the DOS theme (2026-12-12); private preview link works. `npm test` passes 23 of 23. Only open check: an export imported into his design tool.
 
 ---
 
@@ -67,7 +67,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 | 1. Graphic mode + contrast, on five photos | Done | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
 | 2. UI mode: OKLCH ramps | Done | Mateus approved 2026-12-12 |
 | 3. Export: DTCG JSON + CSS | Waiting on review | Built; names in the decision log |
-| 4. Swap in the ds-generator DOS theme | Waiting on review | DOS files copied into `vendor/dos/`; Mono and Paper themes |
+| 4. Swap in the ds-generator DOS theme | Done | DOS files copied into `vendor/dos/`; Mono and Paper themes |
 
 <!-- The portfolio-coach skill adds its own "Portfolio Plan" section here when needed. -->
 
@@ -82,6 +82,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: try the step-by-step page (`npm start`, or `private/shots/pd-*.png`), in Mono and Paper.
-2. Mateus: import an exported JSON into the tool you'd use (Figma variables, Tokens Studio) and say whether the names work.
-3. Then decide whether to put it online (needs your go-ahead; see `go-live`).
+1. Mateus: import an exported JSON into the tool you'd use (Figma variables, Tokens Studio) and say whether the names work.
+2. Then decide whether to put it online (needs your go-ahead; see `go-live`).
