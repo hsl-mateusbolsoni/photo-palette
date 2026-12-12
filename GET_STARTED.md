@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** Slices 1 and 2 done and approved. Slice 3 built: both modes export DTCG 2025.10 JSON and CSS, with copy and download. `npm test` passes 23 of 23, including a build through Style Dictionary 5. Waiting on Mateus to try an export in the tool he'd use.
+**Current Status:** All four slices built. Slices 1 and 2 approved; 3 (export) and 4 (DOS theme) waiting on Mateus. The page now uses the DOS design system copied into `vendor/dos/` (Mono and Paper themes). `npm test` passes 23 of 23.
 
 ---
 
@@ -34,7 +34,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - A plain static page with no build step, so it runs from any static host.
 - Colours should look right together, not just be the most common ones. Mateus judges that by eye.
 - Don't copy OKpalette. Same goal for Graphic mode, written from scratch without reading its code. The difference is the contrast check, the UI mode and the export.
-- Uses the design system from `ds-generator` once its DOS theme exists. Until then, plain styles that are easy to replace.
+- Uses the DOS design system from `ds-generator`, copied into `vendor/dos/`. Page styles use only its tokens; the photo's colours are the only colour on the page.
 - Check the license before using anyone's code or fonts, and list what's used in the README.
 
 ## Done Means
@@ -55,7 +55,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 *Files, links, repos, the live address. For a Figma file, note whether the Figma connector can reach it or there are only exports.*
 
 - Reference: [OKpalette](https://okpalette.color.pizza/) by David Aerne.
-- Design system: `~/Projects/ds-generator`.
+- Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
 
 ## Plan of Execution
 
@@ -66,7 +66,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 | 1. Graphic mode + contrast, on five photos | Done | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
 | 2. UI mode: OKLCH ramps | Done | Mateus approved 2026-12-12 |
 | 3. Export: DTCG JSON + CSS | Waiting on review | Built; names in the decision log |
-| 4. Swap in the ds-generator DOS theme | Not Started | When that theme exists |
+| 4. Swap in the ds-generator DOS theme | Waiting on review | DOS files copied into `vendor/dos/`; Mono and Paper themes |
 
 <!-- The portfolio-coach skill adds its own "Portfolio Plan" section here when needed. -->
 
@@ -81,5 +81,6 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: import an exported JSON into the tool you'd use (Figma variables, Tokens Studio) and say whether the names work.
-2. Then slice 4 when the ds-generator DOS theme exists.
+1. Mateus: look at the page in the DOS theme (`private/shots/dos-*.png`, or `npm start`), in Mono and Paper.
+2. Mateus: import an exported JSON into the tool you'd use (Figma variables, Tokens Studio) and say whether the names work.
+3. Then decide whether to put it online (needs your go-ahead; see `go-live`).

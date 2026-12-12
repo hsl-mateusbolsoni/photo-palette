@@ -11,8 +11,10 @@ import { chromium } from 'playwright-core';
 import { fixtureBmp } from './fixture.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/styles.css']);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/styles.css',
+  // The DOS design system, copied into this repo and served from the same place.
+  '/vendor/dos/tokens.css', '/vendor/dos/components.css', '/vendor/dos/fonts/Hashdot.woff2', '/vendor/dos/fonts/Hashdot-Bold.woff2']);
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 
 function serve() {
   const server = http.createServer(async (req, res) => {

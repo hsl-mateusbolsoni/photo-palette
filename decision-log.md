@@ -201,3 +201,15 @@
 **Affects:** `npm audit` reports 4 moderate issues in its file-matching dependencies (minimatch/glob). They only matter to the test run, never to the page, so they're accepted. It doesn't catch every spec mistake (it ignored a malformed `$extensions`), so the shape test stays.
 
 **Status:** Active
+
+## 2026-12-12 — The DOS design system, copied into the repo
+
+**Decision:** The page uses ds-generator's DOS build. `tokens.css`, `components.css` and the Hashdot fonts are copied into `vendor/dos/`, with the source commit in `vendor/dos/README.md`. The page uses its bar, tabs, buttons and panels. `src/styles.css` holds only layout and uses only DOS tokens. A Mono/Paper switch lets the colours be judged on a dark and a light page.
+
+**Alternatives considered:** Linking to ds-generator's files by path (breaks once the page is hosted alone); a git submodule (more setup for three files).
+
+**Why:** A static page served from one place has to carry its own files, and the CSP only allows the page's own origin. Copying keeps the page working with no build step. The photo's colours stay the only colour on the page, which suits a colour tool.
+
+**Affects:** Updating the theme means rebuilding in ds-generator and copying the files again. The no-network test lists the copied files as the page's own. Swatches and contrast tables keep their own layout, since no DOS component shows colour. The drop area isn't a dashed box, because a dashed line means disabled in DOS.
+
+**Status:** Active

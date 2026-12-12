@@ -200,6 +200,11 @@ for (const b of document.querySelectorAll('[data-download]')) b.addEventListener
 
 for (const radio of document.querySelectorAll('input[name="mode"]')) radio.addEventListener('change', render);
 
+// DOS theme: Mono (dark) or Paper (light), so the colours can be judged on both.
+for (const radio of document.querySelectorAll('input[name="theme"]')) {
+  radio.addEventListener('change', () => { document.documentElement.dataset.theme = radio.value; });
+}
+
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
 $('count').addEventListener('input', render);
 

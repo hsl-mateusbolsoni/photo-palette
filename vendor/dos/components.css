@@ -1,0 +1,193 @@
+/* DOS components. Built from components/; don't edit. */
+/* Base: the page itself. Every value is a token; "dos-" becomes the system's prefix in the build. */
+*, *::before, *::after { box-sizing: border-box; }
+:where(html) {
+  background: var(--dos-page);
+  color: var(--dos-text);
+  font: var(--dos-font-size) / var(--dos-line-height) var(--dos-font);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+}
+:where(body, h1, h2, h3, p, dl, dd, table) { margin: 0; }
+:where(h1, h2, h3, th, button, input) { font: inherit; color: inherit; }
+:where(b, strong) { font-weight: 700; }
+:focus-visible { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
+.dos-muted { color: var(--dos-muted); }
+
+/* Bar: the strip at the top or bottom of a screen. A title on the left, actions on the right. */
+.dos-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--dos-inset-2);
+  min-height: var(--dos-target);
+  padding: 0 0 0 var(--dos-inset-2);
+  border-bottom: var(--dos-line-width) solid var(--dos-line);
+}
+.dos-bar-foot { border-bottom: 0; border-top: var(--dos-line-width) solid var(--dos-line); }
+.dos-bar-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.dos-bar-actions { display: flex; }
+.dos-bar-actions .dos-button { border-top: 0; border-bottom: 0; border-right: 0; }
+
+/* Button: one action. Primary (and pressed) is inverse. Forced-state classes (.dos-is-*) are for the docs' States grid. */
+.dos-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dos-inset-1);
+  min-height: var(--dos-target);
+  padding: 0 var(--dos-inset-2);
+  background: var(--dos-page);
+  color: var(--dos-text);
+  border: var(--dos-line-width) solid var(--dos-line);
+  border-radius: var(--dos-radius);
+  font: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--dos-line-width) * 3);
+  cursor: pointer;
+}
+.dos-button:hover, .dos-button.dos-is-hover { text-decoration: underline; }
+.dos-button:focus-visible, .dos-button.dos-is-focus { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
+.dos-button-primary, .dos-button[aria-pressed="true"] { background: var(--dos-selected); color: var(--dos-on-selected); border-color: var(--dos-selected); }
+.dos-button:disabled, .dos-button.dos-is-disabled {
+  background: var(--dos-page);
+  color: var(--dos-muted);
+  border: var(--dos-line-width) dashed var(--dos-line);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+.dos-button-icon { width: var(--dos-target); padding: 0; }
+
+/* Disclosure: a section that opens and closes. [+] when closed, [-] when open. */
+.dos-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--dos-inset-1);
+  min-height: var(--dos-target);
+  list-style: none;
+  text-underline-offset: calc(var(--dos-line-width) * 3);
+  cursor: pointer;
+}
+.dos-disclosure > summary::-webkit-details-marker { display: none; }
+.dos-disclosure > summary::before { content: "[+]"; content: "[+]" / ""; color: var(--dos-muted); }
+.dos-disclosure[open] > summary::before { content: "[-]"; content: "[-]" / ""; }
+.dos-disclosure > summary:hover, .dos-disclosure > summary.dos-is-hover { text-decoration: underline; }
+.dos-disclosure > summary:focus-visible, .dos-disclosure > summary.dos-is-focus { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
+.dos-disclosure > :not(summary) { padding-left: calc(var(--dos-inset-2) * 2); }
+.dos-disclosure[open] { padding-bottom: var(--dos-space-1); }
+
+/* Facts: labelled values in two columns, joined by a dotted leader so the eye can follow the row. */
+.dos-facts { margin: 0; }
+.dos-facts > div { display: flex; gap: var(--dos-inset-1); }
+.dos-facts dt { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; color: var(--dos-muted); }
+.dos-facts dt::after { content: " ........................................................................................................"; content: " ........................................................................................................" / ""; }
+.dos-facts dd { margin: 0; text-align: right; white-space: nowrap; }
+
+/* Icon: a drawing from the system's icons.svg, in the text colour. Size it with .dos-icon-<px>; the default is one row.
+   Small sizes get an outline (stroke) so no line draws thinner than the rules' min-line. */
+.dos-icon {
+  --dos-icon-size: var(--dos-line-height);
+  --dos-icon-thicken: 0;
+  display: inline-block;
+  flex: none;
+  width: var(--dos-icon-size);
+  height: var(--dos-icon-size);
+  vertical-align: middle;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: var(--dos-icon-thicken);
+  stroke-linejoin: miter;
+  overflow: visible;
+}
+
+/* Panel: one single-line box, its title set into the top border. */
+.dos-panel {
+  position: relative;
+  border: var(--dos-line-width) solid var(--dos-line);
+  padding: var(--dos-space-2) var(--dos-inset-2) var(--dos-space-1);
+  margin-top: var(--dos-space-1);
+}
+.dos-panel-title {
+  position: absolute;
+  top: calc(var(--dos-line-height) / -2);
+  left: var(--dos-inset-1);
+  padding: 0 var(--dos-inset-1);
+  background: var(--dos-page);
+  font-weight: 700;
+}
+.dos-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--dos-inset-2);
+  margin-top: var(--dos-space-1);
+  color: var(--dos-muted);
+}
+
+/* Progress: how far along, in whole character cells. Set --dos-value from 0 to 1 on the element.
+   Done cells are solid; the rest are a fine dither, like DOS's shaded blocks. Always show the number beside it. */
+.dos-progress {
+  --dos-value: 0;
+  --dos-cells: 20;
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(var(--dos-cells) * var(--dos-inset-1));
+  max-width: 100%;
+  height: var(--dos-space-1);
+  background:
+    linear-gradient(var(--dos-text), var(--dos-text)) 0 0 / calc(round(down, var(--dos-value) * var(--dos-cells), 1) * var(--dos-inset-1)) 100% no-repeat,
+    repeating-conic-gradient(var(--dos-muted) 0 25%, transparent 0 50%) 0 0 / calc(var(--dos-line-width) * 2) calc(var(--dos-line-width) * 2);
+}
+
+/* Table: rows on the character grid. Headers sit on a rule; a row turns inverse on hover or focus. */
+.dos-table { border-collapse: collapse; width: 100%; }
+.dos-table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--dos-muted);
+  white-space: nowrap;
+  background: linear-gradient(var(--dos-line), var(--dos-line)) center / 100% var(--dos-line-width) no-repeat;
+}
+.dos-table th span { background: var(--dos-page); padding-right: var(--dos-inset-1); }
+.dos-table td, .dos-table th { padding: 0 var(--dos-inset-1) 0 0; vertical-align: top; }
+.dos-table td:last-child, .dos-table th:last-child { padding-right: 0; }
+.dos-table .dos-num { text-align: right; white-space: nowrap; }
+.dos-table th.dos-num span { padding: 0 0 0 var(--dos-inset-1); }
+.dos-table .dos-clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dos-table tbody tr:hover, .dos-table tbody tr:focus-within, .dos-table tbody tr[aria-selected="true"] {
+  background: var(--dos-selected);
+  color: var(--dos-on-selected);
+}
+.dos-table tbody tr:hover .dos-muted, .dos-table tbody tr:focus-within .dos-muted, .dos-table tbody tr[aria-selected="true"] .dos-muted {
+  color: var(--dos-on-selected);
+}
+.dos-table-wrap { overflow-x: auto; }
+
+/* Tabs: one choice from a few, side by side. Radio inputs inside labels, so it works without scripts. */
+.dos-tabs { display: inline-flex; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+.dos-tabs label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dos-target);
+  padding: 0 var(--dos-inset-2);
+  border: var(--dos-line-width) solid var(--dos-line);
+  border-radius: var(--dos-radius);
+  text-underline-offset: calc(var(--dos-line-width) * 3);
+  cursor: pointer;
+}
+.dos-tabs label + label { margin-left: calc(var(--dos-line-width) * -1); }
+.dos-tabs input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: inherit; }
+.dos-tabs label:hover, .dos-tabs label.dos-is-hover { text-decoration: underline; }
+.dos-tabs label:has(:checked) { background: var(--dos-selected); color: var(--dos-on-selected); border-color: var(--dos-selected); z-index: 1; }
+.dos-tabs label:has(:focus-visible), .dos-tabs label.dos-is-focus { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); z-index: 2; }
+.dos-tabs label:has(:disabled) { color: var(--dos-muted); border-style: dashed; text-decoration: none; cursor: not-allowed; }
+
+/* Icon sizes, from [icons] sizes in the rules. */
+.dos-icon-12{--dos-icon-size:var(--dos-icon-12);--dos-icon-thicken:var(--dos-icon-12-thicken)}
+.dos-icon-16{--dos-icon-size:var(--dos-icon-16);--dos-icon-thicken:var(--dos-icon-16-thicken)}
+.dos-icon-24{--dos-icon-size:var(--dos-icon-24);--dos-icon-thicken:var(--dos-icon-24-thicken)}
+.dos-icon-32{--dos-icon-size:var(--dos-icon-32);--dos-icon-thicken:var(--dos-icon-32-thicken)}
+.dos-icon-48{--dos-icon-size:var(--dos-icon-48);--dos-icon-thicken:var(--dos-icon-48-thicken)}

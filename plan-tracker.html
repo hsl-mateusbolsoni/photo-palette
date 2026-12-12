@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slices 1 and 2 done and approved. Slice 3 built: both modes export DTCG 2025.10 JSON and CSS, with copy and download. npm test passes 23 of 23, including a build through Style Dictionary 5. Waiting on Mateus to try an export in the tool he&#x27;d use.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">All four slices built. Slices 1 and 2 approved; 3 (export) and 4 (DOS theme) waiting on Mateus. The page now uses the DOS design system copied into vendor/dos/ (Mono and Paper themes). npm test passes 23 of 23.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-12</td></tr>
     </table>
@@ -57,7 +57,7 @@
       <tr role="row"><th role="rowheader">Plan</th><td role="cell">1. Graphic mode + contrast, on five photos</td><td role="cell">Done · Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">2. UI mode: OKLCH ramps</td><td role="cell">Done · Mateus approved 2026-12-12</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">3. Export: DTCG JSON + CSS</td><td role="cell">Waiting on review · Built; names in the decision log</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">4. Swap in the ds-generator DOS theme</td><td role="cell">Not Started · When that theme exists</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">4. Swap in the ds-generator DOS theme</td><td role="cell">Waiting on review · DOS files copied into vendor/dos/; Mono and Paper themes</td></tr>
     </table>
   </section>
 
@@ -77,6 +77,7 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Export format: DTCG 2025.10 colour objects, plus CSS (2026-12-12)</td><td role="cell">2025.10 is the stable format and Style Dictionary 5 uses it as its base.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Token names (2026-12-12)</td><td role="cell">Graphic colours have no roles, and hue names collide (two reds on the anthurium). Lightness order is what the page shows and is stable for a given photo.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Style Dictionary as a test-only check (2026-12-12)</td><td role="cell">&quot;Loads in other tools&quot; needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">The DOS design system, copied into the repo (2026-12-12)</td><td role="cell">A static page served from one place has to carry its own files, and the CSP only allows the page&#x27;s own origin. Copying keeps the page working with no build step.</td></tr>
     </table>
   </section>
 
@@ -89,8 +90,9 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: import an exported JSON into the tool you&#x27;d use (Figma variables, Tokens Studio) and say whether the names work.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Then slice 4 when the ds-generator DOS theme exists.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: look at the page in the DOS theme (private/shots/dos-*.png, or npm start), in Mono and Paper.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Mateus: import an exported JSON into the tool you&#x27;d use (Figma variables, Tokens Studio) and say whether the names work.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Then decide whether to put it online (needs your go-ahead; see go-live).</td></tr>
     </table>
   </section>
 
@@ -103,7 +105,7 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">5</td><td role="cell">A plain static page with no build step, so it runs from any static host.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">6</td><td role="cell">Colours should look right together, not just be the most common ones. Mateus judges that by eye.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">7</td><td role="cell">Don&#x27;t copy OKpalette. Same goal for Graphic mode, written from scratch without reading its code. The difference is the contrast check, the UI mode and the export.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">8</td><td role="cell">Uses the design system from ds-generator once its DOS theme exists. Until then, plain styles that are easy to replace.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">8</td><td role="cell">Uses the DOS design system from ds-generator, copied into vendor/dos/. Page styles use only its tokens; the photo&#x27;s colours are the only colour on the page.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">9</td><td role="cell">Check the license before using anyone&#x27;s code or fonts, and list what&#x27;s used in the README.</td></tr>
     </table>
   </section>

@@ -1,76 +1,67 @@
-/* Plain placeholder styles, to be replaced by the ds-generator DOS theme.
-   Everything themeable is a variable here. */
-:root {
-  --bg: #fafafa;
-  --fg: #1a1a1a;
-  --muted: #5c5c5c;
-  --line: #d4d4d4;
-  --accent: #1f5fd1;
-  --radius: 6px;
-  --space: 16px;
-  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, monospace;
-}
+/* Page layout on the DOS design system (vendor/dos). Only DOS tokens here:
+   the photo's colours are the only colour on the page, and they come from the script. */
 
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--font); }
-header, main { max-width: 1080px; margin: 0 auto; padding: var(--space); }
-h1 { margin: 0 0 4px; font-size: 24px; }
-h2 { margin: calc(var(--space) * 2) 0 8px; font-size: 18px; }
-header p, .hint { margin: 0; color: var(--muted); }
-
-.drop {
-  display: grid; place-items: center; min-height: 120px; padding: var(--space);
-  border: 2px dashed var(--line); border-radius: var(--radius); cursor: pointer; text-align: center;
-}
-.drop:hover, .drop.over, .drop:focus-within { border-color: var(--accent); }
-.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.drop span { color: var(--accent); font-weight: 600; }
-
-.source { display: flex; gap: var(--space); align-items: flex-start; margin-top: var(--space); }
-.source img { max-height: 240px; max-width: 50%; border-radius: var(--radius); }
-.controls { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.controls input[type=number] { width: 64px; padding: 4px 6px; font: inherit; border: 1px solid var(--line); border-radius: var(--radius); }
-
-.palette { display: flex; flex-wrap: wrap; gap: 0; margin: 0; padding: 0; list-style: none; border-radius: var(--radius); overflow: hidden; }
-.palette li { flex: 1 1 120px; min-height: 120px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 12px; }
-.palette b { font: 600 15px var(--mono); }
-
-.grid-wrap { overflow-x: auto; }
-.grid { border-collapse: collapse; font-size: 12px; }
-.grid th { padding: 4px 8px; font: 500 11px var(--mono); white-space: nowrap; text-align: left; }
-.grid th i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
-.grid td { width: 96px; height: 64px; padding: 6px; vertical-align: top; border: 1px solid var(--bg); }
-.grid td.same { background: repeating-linear-gradient(45deg, transparent 0 6px, var(--line) 6px 7px); }
-.grid .aa { display: block; font-size: 22px; font-weight: 600; line-height: 1.1; }
-.grid .badge { display: inline-block; margin-top: 4px; padding: 1px 5px; border-radius: 3px; background: #fff; color: #000; font: 500 10px var(--mono); }
-.grid td[data-level="Fail"] .badge { background: #000; color: #fff; }
-
-.mode { display: flex; gap: 12px; margin: 0; padding: 0; border: 0; }
-.mode legend { float: left; margin-right: 8px; font-weight: 600; }
-.count { display: flex; gap: 8px; align-items: center; }
+main { max-width: 132ch; margin: 0 auto; padding: var(--dos-space-1) var(--dos-inset-2) var(--dos-space-3); }
+main > * + * { margin-top: var(--dos-space-1); }
+h2 { font-size: inherit; }
 [hidden] { display: none !important; }
+.dos-bar { padding-right: 0; }
 
-.ramps-wrap { overflow-x: auto; }
-.ramps { border-collapse: collapse; font-size: 11px; }
-.ramps th { padding: 4px 8px; font: 500 11px var(--mono); text-align: left; white-space: nowrap; }
-.ramps td { width: 84px; min-width: 84px; height: 76px; padding: 6px; vertical-align: top; }
-.ramps td b { display: block; margin-bottom: 4px; font: 600 11px var(--mono); }
-.ramps td.key { outline: 3px solid var(--fg); outline-offset: -3px; }
-.ramps .badge { display: inline-block; margin: 2px 2px 0 0; padding: 1px 4px; border-radius: 3px; background: #fff; color: #000; font: 500 10px var(--mono); }
-.ramps .badge[data-level="Fail"], .ramps .badge[data-level="AA Large"] { background: transparent; color: inherit; text-decoration: line-through; opacity: .7; }
+/* Drop: a whole row you can click or drop a photo onto. Not a box: a dashed line means disabled in DOS. */
+.drop { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--dos-inset-2); cursor: pointer; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.drop:focus-within .dos-button { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
+.drop:hover .dos-button { text-decoration: underline; }
+.drop.over { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-inset-1); }
 
-.error { margin-top: var(--space); color: #b00020; }
+.error::before { content: "Error: "; font-weight: 700; }
+
+.source { display: flex; gap: var(--dos-inset-2); align-items: flex-start; margin-bottom: var(--dos-space-2); }
+.source img { display: block; max-height: calc(var(--dos-line-height) * 10); max-width: 50%; }
+.controls { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dos-space-1); }
+.count { display: flex; gap: var(--dos-inset-1); align-items: center; }
+.count input {
+  width: 6ch; min-height: var(--dos-target); padding: 0 var(--dos-inset-1);
+  background: var(--dos-page); color: var(--dos-text); font: inherit;
+  border: var(--dos-line-width) solid var(--dos-line); border-radius: var(--dos-radius);
+}
+.count input:focus-visible { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
+
+.dos-panel { margin-top: var(--dos-space-2); }
+.dos-panel > p { margin-bottom: var(--dos-space-1); }
+
+/* Swatches and tables show the photo's colours; badges are plain black and white chips on them. */
+.palette { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.palette li { flex: 1 1 16ch; min-height: calc(var(--dos-line-height) * 5); padding: var(--dos-inset-1); display: flex; flex-direction: column; justify-content: flex-end; }
+.palette b { font-weight: 700; }
+
+.grid, .ramps { border-collapse: collapse; }
+.grid th, .ramps th { padding: 0 var(--dos-inset-1) 0 0; font-weight: 400; color: var(--dos-muted); white-space: nowrap; text-align: left; }
+.grid th i { display: inline-block; width: 1ch; height: 1ch; margin-right: var(--dos-inset-1); outline: var(--dos-line-width) solid var(--dos-line); }
+.grid td { width: 12ch; height: calc(var(--dos-line-height) * 3); padding: 0 var(--dos-inset-1); vertical-align: top; }
+.grid td.same { background: repeating-conic-gradient(var(--dos-line) 0 25%, transparent 0 50%) 0 0 / calc(var(--dos-line-width) * 2) calc(var(--dos-line-width) * 2); }
+.grid .aa { display: block; font-weight: 700; }
+.badge { display: inline-block; padding: 0 0.5ch; background: var(--dos-grey-10); color: var(--dos-grey-0); white-space: nowrap; }
+.grid td[data-level="Fail"] .badge { background: var(--dos-grey-0); color: var(--dos-grey-10); }
+
+.ramps td { min-width: 9ch; height: calc(var(--dos-line-height) * 3); padding: 0 0.5ch; vertical-align: top; }
+.ramps td b { display: block; }
+.ramps td.key { outline: calc(var(--dos-line-width) * 3) solid var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
+.ramps .badge { margin-right: 0.5ch; }
+.ramps .badge[data-level="Fail"], .ramps .badge[data-level="AA Large"] { background: transparent; color: inherit; text-decoration: line-through; }
+
+/* Export: two blocks of code under a rule each, not boxes (a box never sits inside a box). */
+.export { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 44ch), 1fr)); gap: var(--dos-space-1) var(--dos-inset-2); }
+.export figure { margin: 0; min-width: 0; }
+.export figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--dos-inset-1); }
+.export figcaption span { flex: 1 0 100%; font-weight: 700; }
+.export pre {
+  height: calc(var(--dos-line-height) * 12); margin: var(--dos-space-1) 0 0; padding-top: var(--dos-space-1); overflow: auto;
+  font: inherit; color: var(--dos-muted); border-top: var(--dos-line-width) solid var(--dos-line);
+}
+.export pre:focus-visible { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
 
 @media (max-width: 600px) {
   .source { flex-direction: column; }
   .source img { max-width: 100%; }
 }
-
-.export { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space); margin-top: 8px; }
-.export figure { margin: 0; min-width: 0; }
-.export figcaption { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-weight: 600; }
-.export figcaption span { flex: 1; }
-.export button { padding: 4px 10px; font: inherit; font-size: 13px; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
-.export button:hover, .export button:focus-visible { border-color: var(--accent); }
-.export pre { height: 280px; margin: 0; padding: 12px; overflow: auto; font: 12px/1.5 var(--mono); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
