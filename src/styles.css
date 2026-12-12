@@ -66,3 +66,11 @@ header p, .hint { margin: 0; color: var(--muted); }
   .source { flex-direction: column; }
   .source img { max-width: 100%; }
 }
+
+.export { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space); margin-top: 8px; }
+.export figure { margin: 0; min-width: 0; }
+.export figcaption { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-weight: 600; }
+.export figcaption span { flex: 1; }
+.export button { padding: 4px 10px; font: inherit; font-size: 13px; color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.export button:hover, .export button:focus-visible { border-color: var(--accent); }
+.export pre { height: 280px; margin: 0; padding: 12px; overflow: auto; font: 12px/1.5 var(--mono); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }

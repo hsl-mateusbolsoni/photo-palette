@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slices 1 and 2 built. Graphic mode gives a palette and a contrast grid; UI mode gives OKLCH ramps (50–950) with white and black text contrast per step. npm test passes 15 of 15. Waiting on Mateus to judge the ramps by eye (private/shots/ui-*.png). Export (slice 3) not started.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slices 1 and 2 done and approved. Slice 3 built: both modes export DTCG 2025.10 JSON and CSS, with copy and download. npm test passes 21 of 21. The export is checked against the spec&#x27;s shape, not yet loaded in a real tool (Style Dictionary install was blocked by a permission check).</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-12</td></tr>
     </table>
@@ -47,16 +47,16 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Graphic palettes feel like the photo</td><td role="cell">user (passed 2026-12-12): Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he&#x27;d remove</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Contrast numbers are right</td><td role="cell">auto (passing): a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The same photo gives the same palette</td><td role="cell">auto (passing): extracting twice from a test image gives identical hex values</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">UI ramps give usable text pairs</td><td role="cell">auto (passing): every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Exported tokens load in other tools</td><td role="cell">auto: the DTCG JSON parses, every token has $type: color and a $value, and every CSS variable matches its JSON value</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">UI ramps give usable text pairs</td><td role="cell">auto (passing), user (passed 2026-12-12): every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Exported tokens load in other tools</td><td role="cell">auto (passing): the DTCG JSON parses, every token has $type: color and a 2025.10 sRGB $value whose components match its hex, and every CSS variable matches its JSON value. Not yet: a build through Style Dictionary 5</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
       <tr role="row"><th role="rowheader">Plan</th><td role="cell">1. Graphic mode + contrast, on five photos</td><td role="cell">Done · Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2. UI mode: OKLCH ramps</td><td role="cell">Waiting on review · Built from the same key colours, once slice 1 passes</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">3. Export: DTCG JSON + CSS</td><td role="cell">Not Started · Token names per mode decided here</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2. UI mode: OKLCH ramps</td><td role="cell">Done · Mateus approved 2026-12-12</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">3. Export: DTCG JSON + CSS</td><td role="cell">Waiting on review · Built; names in the decision log</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">4. Swap in the ds-generator DOS theme</td><td role="cell">Not Started · When that theme exists</td></tr>
     </table>
   </section>
@@ -73,6 +73,9 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">WCAG 2.2 for contrast (2026-12-12)</td><td role="cell">It&#x27;s what audits and clients ask for, and it&#x27;s easy to explain. APCA is still a draft.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Export as DTCG JSON plus CSS (2026-12-12)</td><td role="cell">Tokens Studio, Style Dictionary and Figma variable importers read DTCG. CSS can be pasted straight into code. ds-generator can read DTCG too.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">A plain static page, no build step (2026-12-12)</td><td role="cell">It&#x27;s the plainest thing that works. It runs from any static host, it&#x27;s easy to restyle when the ds-generator theme arrives, and with no server, the photo staying on the device is easy to show.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Slice 2 passes as built (2026-12-12)</td><td role="cell">Both followed from the photo, which is what the ramps are meant to show. Neither got in the way.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Export format: DTCG 2025.10 colour objects, plus CSS (2026-12-12)</td><td role="cell">2025.10 is the stable format and Style Dictionary 5 uses it as its base.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Token names (2026-12-12)</td><td role="cell">Graphic colours have no roles, and hue names collide (two reds on the anthurium). Lightness order is what the page shows and is stable for a given photo.</td></tr>
     </table>
   </section>
 
@@ -80,14 +83,14 @@
     <table role="table">
       <tr role="row"><th role="rowheader">Open</th><td role="cell">1</td><td role="cell">How many colours Graphic mode gives. It&#x27;s adjustable from 3 to 10 (default 6) for now; keep that unless it gets in the way.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Anthurium gives two near-identical reds. A minimum-distance rule didn&#x27;t fix it; revisit if it shows up on other photos.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Token names in Graphic mode, where colours have no roles. Settle in slice 3.</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: look at the UI ramps for the five photos. Do the right colours get ramps, and do the light and dark ends look usable?</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Then slice 3: export DTCG JSON + CSS, and settle token names.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: allow adding Style Dictionary (Apache-2.0) as a test-only dependency, so the export test builds the tokens through a real tool.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Mateus: import an exported JSON into the tool you&#x27;d use (Figma variables, Tokens Studio) and say whether the names work.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Then slice 4 when the ds-generator DOS theme exists.</td></tr>
     </table>
   </section>
 

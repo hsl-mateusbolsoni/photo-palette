@@ -52,6 +52,27 @@
         <p class="hint">Built in OKLCH from the photo's key colours. The outlined step is the photo's own colour. Each step shows its contrast with white text (W) and black text (B); <b>AA</b> needs 4.5:1.</p>
         <div class="ramps-wrap"><table class="ramps" id="ramps"></table></div>
       </div>
+
+      <h2>Export</h2>
+      <p class="hint" id="export-hint"></p>
+      <div class="export">
+        <figure>
+          <figcaption>
+            <span>Design tokens (DTCG JSON)</span>
+            <button type="button" data-copy="export-json">Copy</button>
+            <button type="button" data-download="export-json">Download</button>
+          </figcaption>
+          <pre id="export-json" tabindex="0"></pre>
+        </figure>
+        <figure>
+          <figcaption>
+            <span>CSS custom properties</span>
+            <button type="button" data-copy="export-css">Copy</button>
+            <button type="button" data-download="export-css">Download</button>
+          </figcaption>
+          <pre id="export-css" tabindex="0"></pre>
+        </figure>
+      </div>
     </section>
 
     <p class="error" id="error" role="alert" hidden></p>

@@ -153,3 +153,39 @@
 **Affects:** Slice 1. A test tool may come in as a dev dependency, with its licence checked.
 
 **Status:** Active
+
+## 2026-12-12 — Slice 2 passes as built
+
+**Decision:** Mateus looked at the UI ramps for his five photos and approved them ("they look honest"). The ramps stay as built, including the cliff's blue-tinted neutral and the dusk photo's dark olive ramp.
+
+**Alternatives considered:** Tinting the neutral from something other than the largest colour; dropping low-chroma accent ramps.
+
+**Why:** Both followed from the photo, which is what the ramps are meant to show. Neither got in the way.
+
+**Affects:** Slice 3 (export) starts.
+
+**Status:** Active
+
+## 2026-12-12 — Export format: DTCG 2025.10 colour objects, plus CSS
+
+**Decision:** The JSON follows the first stable DTCG spec (2025.10): each colour is `{ "colorSpace": "srgb", "components": [r, g, b] (0–1), "hex": "#rrggbb" }`, with `$type: "color"` on every token and the OKLCH value in `$description`. CSS is `:root` custom properties with the hex value. Both are built from one token list, and a test checks they match one for one.
+
+**Alternatives considered:** Hex strings as `$value` (older drafts, still read by some tools); exporting in OKLCH colour space.
+
+**Why:** 2025.10 is the stable format and Style Dictionary 5 uses it as its base. sRGB with a hex fallback is what every tool can show; OKLCH would need gamut mapping in tools that don't support it, and our colours are all in sRGB anyway.
+
+**Affects:** A tool that only reads hex-string values won't read this file. If Mateus's tool turns out to be one, add a "legacy hex" option rather than switch.
+
+**Status:** Active
+
+## 2026-12-12 — Token names
+
+**Decision:** Graphic mode: `color.palette.1` … `color.palette.N`, light to dark, as shown on the page. UI mode: `color.<ramp>.<step>`, for example `color.primary.500` and `color.neutral.50`. CSS joins the path with dashes: `--color-primary-500`.
+
+**Alternatives considered:** Graphic colours named by hue ("blue", "red"); named by share ("dominant"); role names (background, text) in UI mode.
+
+**Why:** Graphic colours have no roles, and hue names collide (two reds on the anthurium). Lightness order is what the page shows and is stable for a given photo. UI ramp names and 50–950 steps match the usual convention (Tailwind, Radix), so they drop into existing systems; roles belong in the design system that uses them, not here.
+
+**Affects:** Renaming later breaks anyone using the exported files.
+
+**Status:** Active

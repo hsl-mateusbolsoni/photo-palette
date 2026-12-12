@@ -2,7 +2,7 @@
 
 A colour palette from a photo, ready to use as design tokens.
 
-**Status:** early. Graphic mode, UI mode ramps and the contrast check work; export is next.
+**Status:** early. Graphic mode, UI mode ramps, the contrast check and the export (DTCG JSON + CSS) work.
 
 ## How it works
 

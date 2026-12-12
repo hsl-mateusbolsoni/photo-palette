@@ -1,7 +1,8 @@
-// Page logic for Graphic mode. Everything happens on this device: the photo
+// Page logic for both modes and the export. Everything happens on this device: the photo
 // is read from the file the user picks, drawn to a canvas and never sent anywhere.
 import { extractPalette, contrastRatio, wcagLevel } from './color.js';
 import { buildRamps, STEPS } from './ramps.js';
+import { graphicTokens, uiTokens, toDtcg, toCss } from './tokens.js';
 
 const MAX_SIDE = 256; // Enough pixels for colour; keeps extraction fast.
 
@@ -52,8 +53,11 @@ function render() {
     const palette = extractPalette(pixels, { count });
     renderPalette(palette);
     renderGrid(palette);
+    renderExport(graphicTokens(palette), 'graphic');
   } else {
-    renderRamps(buildRamps(pixels));
+    const ramps = buildRamps(pixels);
+    renderRamps(ramps);
+    renderExport(uiTokens(ramps), 'ui');
   }
   $('result').hidden = false;
   document.body.dataset.ready = 'true';
@@ -151,6 +155,48 @@ function renderRamps(ramps) {
   });
   table.replaceChildren(head, ...rows);
 }
+
+const EXPORT_HINT = {
+  graphic: 'The palette above, named color.palette.1 to color.palette.N from light to dark.',
+  ui: 'Every ramp step above, named color.<ramp>.<step>, for example color.primary.500.',
+};
+let exportMode = 'graphic';
+
+function renderExport(tokens, mode) {
+  exportMode = mode;
+  $('export-hint').textContent = EXPORT_HINT[mode];
+  $('export-json').textContent = toDtcg(tokens);
+  $('export-css').textContent = toCss(tokens);
+}
+
+const FILES = {
+  'export-json': { ext: 'tokens.json', type: 'application/json' },
+  'export-css': { ext: 'css', type: 'text/css' },
+};
+
+// Saved straight from memory: nothing is sent anywhere.
+function download(id) {
+  const blob = new Blob([$(id).textContent], { type: FILES[id].type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `palette-${exportMode}.${FILES[id].ext}`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+async function copy(button) {
+  const text = $(button.dataset.copy).textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    button.textContent = 'Copied';
+  } catch {
+    button.textContent = 'Couldn’t copy';
+  }
+  setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+}
+
+for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => copy(b));
+for (const b of document.querySelectorAll('[data-download]')) b.addEventListener('click', () => download(b.dataset.download));
 
 for (const radio of document.querySelectorAll('input[name="mode"]')) radio.addEventListener('change', render);
 

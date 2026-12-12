@@ -11,7 +11,7 @@ import { chromium } from 'playwright-core';
 import { fixtureBmp } from './fixture.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/styles.css']);
+const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/styles.css']);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 
 function serve() {
@@ -58,6 +58,16 @@ test('the page sends nothing anywhere while making a palette', async () => {
     const rampRows = await page.locator('#ramps tr').count();
     console.log(`ramps: ${rampRows - 1} rows`);
     assert.ok(rampRows >= 3, 'UI ramps did not render');
+
+    // The export shows the UI tokens, and saving it makes a local file, not a request.
+    const json = JSON.parse(await page.locator('#export-json').textContent());
+    assert.ok(json.color.primary['500'].$value.hex, 'UI export is missing color.primary.500');
+    assert.match(await page.locator('#export-css').textContent(), /--color-primary-500: #[0-9a-f]{6};/);
+    const [saved] = await Promise.all([
+      page.waitForEvent('download'),
+      page.click('[data-download="export-json"]'),
+    ]);
+    assert.equal(saved.suggestedFilename(), 'palette-ui.tokens.json');
 
     const foreign = requests.filter((u) => {
       if (u.startsWith('blob:') || u.startsWith('data:')) return false; // the photo, read locally
