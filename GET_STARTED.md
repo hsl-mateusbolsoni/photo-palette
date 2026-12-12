@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** All four slices built and approved. Mateus checked the exported names as Figma variables and they work. `npm test` passes 23 of 23. Next decision: whether to put the page online.
+**Current Status:** All four slices built and approved. Mateus checked the exported names as Figma variables and they work. `npm test` passes 23 of 23. A design critique (`reviews/2026-12-12-design-critique.md`) found one blocking issue: a near-miss drop replaces the page. Going online is on hold.
 
 ---
 
@@ -56,6 +56,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 - Reference: [OKpalette](https://okpalette.color.pizza/) by David Aerne.
 - Preview (private artifact): https://claude.ai/artifact/KRsRokiJD2hqfCce6a5qnG
+- Reviews: `reviews/` (design critiques).
 - Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
 
 ## Plan of Execution
@@ -82,4 +83,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Decide whether to put it online (needs your go-ahead; see `go-live`).
+1. Mateus: choose which critique fixes to make (the drop target is the recommended first).
+2. Later: decide whether to put it online (needs your go-ahead; see `go-live`).
