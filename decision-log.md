@@ -225,3 +225,15 @@
 **Affects:** Replaces the "two modes" layout; the two outputs (palette, ramps) and their token names stay. Uses DOS's disclosure component. The browser test checks that contrast and ramps aren't built until opened.
 
 **Status:** Active
+
+## 2026-12-12 — Preview link as a private Claude artifact
+
+**Decision:** Mateus asked for a link to try the page. It's published as a private artifact (only he can open it): https://claude.ai/artifact/KRsRokiJD2hqfCce6a5qnG. Not a public deploy.
+
+**Alternatives considered:** A public host (Cloudflare Pages); a local server only.
+
+**Why:** He asked for a link to look at, not a launch. A private artifact needs no hosting decision and can be replaced later.
+
+**Affects:** Download buttons don't work there (the viewer blocks downloads); Copy does. Republish after changes. A public deploy still needs his go-ahead (`go-live`).
+
+**Status:** Active

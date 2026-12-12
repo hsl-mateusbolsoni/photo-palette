@@ -55,6 +55,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 *Files, links, repos, the live address. For a Figma file, note whether the Figma connector can reach it or there are only exports.*
 
 - Reference: [OKpalette](https://okpalette.color.pizza/) by David Aerne.
+- Preview (private artifact): https://claude.ai/artifact/KRsRokiJD2hqfCce6a5qnG
 - Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
 
 ## Plan of Execution
