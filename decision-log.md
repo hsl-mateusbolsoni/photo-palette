@@ -268,6 +268,6 @@
 
 **Why:** Mateus asked to fix all of them after reading the critique.
 
-**Affects:** The browser test now drops a photo on the bottom disclosure and checks it loads without leaving the page; it fails if the drop listens only on the choose row. It also checks the count snaps from 20 to 10, and that the grid has 6 cells for 4 colours. The preview artifact is republished.
+**Affects:** The browser test now drops a photo on the bottom disclosure and checks it loads without leaving the page; it fails if the drop listens only on the choose row. It also checks the count snaps from 20 to 10, and that the grid has 6 cells for 4 colours. The preview artifact is republished, and Mateus approved the fixes there.
 
 **Status:** Active

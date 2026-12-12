@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** All four slices approved. Every item from the 2026-12-12 design critique is fixed, including the blocker: a photo can now be dropped anywhere on the page. `npm test` passes 23 of 23, and the preview link is updated. Waiting on Mateus to try the fixes.
+**Current Status:** All four slices approved. The fixes from the 2026-12-12 design critique are in and Mateus approved them on the preview link. `npm test` passes 23 of 23. Next decision: whether to put the page online.
 
 ---
 
@@ -83,5 +83,4 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: try the fixes on the preview link (drop a photo anywhere; read the swatches and the half grid).
-2. Later: decide whether to put it online (needs your go-ahead; see `go-live`).
+1. Decide whether to put it online (needs your go-ahead; see `go-live`).
