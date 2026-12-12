@@ -234,6 +234,6 @@
 
 **Why:** He asked for a link to look at, not a launch. A private artifact needs no hosting decision and can be replaced later.
 
-**Affects:** Download buttons don't work there (the viewer blocks downloads); Copy does. Republish after changes. A public deploy still needs his go-ahead (`go-live`).
+**Affects:** Mateus confirmed it loads and works (2026-12-12). Download buttons don’t work there (the viewer blocks downloads); Copy does. Republish after changes. A public deploy still needs his go-ahead (`go-live`).
 
 **Status:** Active
