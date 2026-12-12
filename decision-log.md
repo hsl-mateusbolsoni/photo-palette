@@ -237,3 +237,15 @@
 **Affects:** Mateus confirmed it loads and works (2026-12-12). Download buttons don’t work there (the viewer blocks downloads); Copy does. Republish after changes. A public deploy still needs his go-ahead (`go-live`).
 
 **Status:** Active
+
+## 2026-12-12 — Export imported into Figma variables
+
+**Decision:** The opera-house exports (6 palette colours, 44 ramp steps) were brought into a new Figma file, "Photo Palette — token import" (Mateus's Personal team, drafts): https://www.figma.com/design/bjxmSsKmO7az9KRHlshb1O. That makes one collection, "Photo Palette", with one mode. Token paths become Figma groups (`color/primary/500`). Values come from the DTCG sRGB components, `$description` becomes the variable description, and WEB code syntax is `var(--color-primary-500)`. Scopes are fills and strokes.
+
+**Alternatives considered:** Figma's own "Import variables" from the JSON file, which only Mateus can run in the Figma app.
+
+**Why:** He asked for the import to be done for him. All 50 values read back from Figma match the file's hex exactly.
+
+**Affects:** This went through the Plugin API, not Figma's built-in JSON import, so it proves the values and names map cleanly but not that Figma's importer reads the file. Whether the names work in practice is still his call.
+
+**Status:** Active

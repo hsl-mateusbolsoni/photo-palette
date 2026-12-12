@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** All four slices built. Mateus approved the swatches-first flow in the DOS theme (2026-12-12); private preview link works. `npm test` passes 23 of 23. Only open check: an export imported into his design tool.
+**Current Status:** All four slices built; 1, 2 and 4 approved. The opera-house export is imported into a Figma file as 50 colour variables, all values matching. `npm test` passes 23 of 23. Waiting on Mateus to judge the names in Figma.
 
 ---
 
@@ -82,5 +82,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: import an exported JSON into the tool you'd use (Figma variables, Tokens Studio) and say whether the names work.
+1. Mateus: look at the variables in the Figma file (https://www.figma.com/design/bjxmSsKmO7az9KRHlshb1O) and say whether the names work.
 2. Then decide whether to put it online (needs your go-ahead; see `go-live`).
