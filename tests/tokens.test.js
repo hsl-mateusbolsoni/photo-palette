@@ -1,6 +1,7 @@
 // Exported tokens load in other tools: the DTCG JSON follows the 2025.10
 // format, and the CSS says exactly what the JSON says.
 import { test } from 'node:test';
+import StyleDictionary from 'style-dictionary';
 import assert from 'node:assert/strict';
 import { extractPalette } from '../src/color.js';
 import { buildRamps, STEPS } from '../src/ramps.js';
@@ -70,3 +71,29 @@ test('the export is the same for the same photo', () => {
   assert.equal(toDtcg(again), toDtcg(exports.ui));
   assert.equal(toCss(again), toCss(exports.ui));
 });
+
+// A real tool: Style Dictionary 5 (built on DTCG 2025.10) reads the JSON and
+// writes CSS. Its variables must match ours exactly, with no warnings.
+const cssVars = (css) => new Map([...css.matchAll(/^\s*(--[\w-]+):\s*(#[0-9a-f]{6});/gm)].map((m) => [m[1], m[2]]));
+
+for (const [mode, tokens] of Object.entries(exports)) {
+  test(`${mode}: Style Dictionary builds the export into the same CSS`, async () => {
+    const warnings = [];
+    const sd = new StyleDictionary({
+      tokens: JSON.parse(toDtcg(tokens)),
+      log: { verbosity: 'silent', warnings: 'warn' },
+      platforms: { css: { transformGroup: 'css', files: [{ destination: 'tokens.css', format: 'css/variables' }] } },
+    });
+    const originalWarn = console.warn;
+    console.warn = (...a) => warnings.push(a.join(' '));
+    try {
+      const [file] = await sd.formatPlatform('css');
+      const theirs = cssVars(file.output);
+      assert.equal(theirs.size, tokens.length, 'Style Dictionary dropped or added tokens');
+      assert.deepEqual(theirs, cssVars(toCss(tokens)));
+    } finally {
+      console.warn = originalWarn;
+    }
+    assert.deepEqual(warnings, [], 'Style Dictionary warned');
+  });
+}

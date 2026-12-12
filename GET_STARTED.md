@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** Slices 1 and 2 done and approved. Slice 3 built: both modes export DTCG 2025.10 JSON and CSS, with copy and download. `npm test` passes 21 of 21. The export is checked against the spec's shape, not yet loaded in a real tool (Style Dictionary install was blocked by a permission check).
+**Current Status:** Slices 1 and 2 done and approved. Slice 3 built: both modes export DTCG 2025.10 JSON and CSS, with copy and download. `npm test` passes 23 of 23, including a build through Style Dictionary 5. Waiting on Mateus to try an export in the tool he'd use.
 
 ---
 
@@ -48,7 +48,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 | Contrast numbers are right | **auto (passing):** a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds |
 | The same photo gives the same palette | **auto (passing):** extracting twice from a test image gives identical hex values |
 | UI ramps give usable text pairs | **auto (passing), user (passed 2026-12-12):** every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1 |
-| Exported tokens load in other tools | **auto (passing):** the DTCG JSON parses, every token has `$type: color` and a 2025.10 sRGB `$value` whose components match its hex, and every CSS variable matches its JSON value. **Not yet:** a build through Style Dictionary 5 |
+| Exported tokens load in other tools | **auto (passing):** the DTCG JSON parses, every token has `$type: color` and a 2025.10 sRGB `$value` whose components match its hex, and every CSS variable matches its JSON value. Style Dictionary 5 builds the JSON into the same CSS with no warnings |
 
 ## Where Things Live
 
@@ -81,6 +81,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: allow adding Style Dictionary (Apache-2.0) as a test-only dependency, so the export test builds the tokens through a real tool.
-2. Mateus: import an exported JSON into the tool you'd use (Figma variables, Tokens Studio) and say whether the names work.
-3. Then slice 4 when the ds-generator DOS theme exists.
+1. Mateus: import an exported JSON into the tool you'd use (Figma variables, Tokens Studio) and say whether the names work.
+2. Then slice 4 when the ds-generator DOS theme exists.

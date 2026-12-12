@@ -189,3 +189,15 @@
 **Affects:** Renaming later breaks anyone using the exported files.
 
 **Status:** Active
+
+## 2026-12-12 — Style Dictionary as a test-only check
+
+**Decision:** Style Dictionary 5.8 (Apache-2.0) is a dev dependency. A test builds both exports through it and requires the same CSS variables as ours, with no warnings. Mateus approved adding it.
+
+**Alternatives considered:** Checking only against the spec's shape.
+
+**Why:** "Loads in other tools" needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.
+
+**Affects:** `npm audit` reports 4 moderate issues in its file-matching dependencies (minimatch/glob). They only matter to the test run, never to the page, so they're accepted. It doesn't catch every spec mistake (it ignored a malformed `$extensions`), so the shape test stays.
+
+**Status:** Active

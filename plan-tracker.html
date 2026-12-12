@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slices 1 and 2 done and approved. Slice 3 built: both modes export DTCG 2025.10 JSON and CSS, with copy and download. npm test passes 21 of 21. The export is checked against the spec&#x27;s shape, not yet loaded in a real tool (Style Dictionary install was blocked by a permission check).</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slices 1 and 2 done and approved. Slice 3 built: both modes export DTCG 2025.10 JSON and CSS, with copy and download. npm test passes 23 of 23, including a build through Style Dictionary 5. Waiting on Mateus to try an export in the tool he&#x27;d use.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-12</td></tr>
     </table>
@@ -48,7 +48,7 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Contrast numbers are right</td><td role="cell">auto (passing): a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The same photo gives the same palette</td><td role="cell">auto (passing): extracting twice from a test image gives identical hex values</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">UI ramps give usable text pairs</td><td role="cell">auto (passing), user (passed 2026-12-12): every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Exported tokens load in other tools</td><td role="cell">auto (passing): the DTCG JSON parses, every token has $type: color and a 2025.10 sRGB $value whose components match its hex, and every CSS variable matches its JSON value. Not yet: a build through Style Dictionary 5</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Exported tokens load in other tools</td><td role="cell">auto (passing): the DTCG JSON parses, every token has $type: color and a 2025.10 sRGB $value whose components match its hex, and every CSS variable matches its JSON value. Style Dictionary 5 builds the JSON into the same CSS with no warnings</td></tr>
     </table>
   </section>
 
@@ -76,6 +76,7 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Slice 2 passes as built (2026-12-12)</td><td role="cell">Both followed from the photo, which is what the ramps are meant to show. Neither got in the way.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Export format: DTCG 2025.10 colour objects, plus CSS (2026-12-12)</td><td role="cell">2025.10 is the stable format and Style Dictionary 5 uses it as its base.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Token names (2026-12-12)</td><td role="cell">Graphic colours have no roles, and hue names collide (two reds on the anthurium). Lightness order is what the page shows and is stable for a given photo.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Style Dictionary as a test-only check (2026-12-12)</td><td role="cell">&quot;Loads in other tools&quot; needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.</td></tr>
     </table>
   </section>
 
@@ -88,9 +89,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: allow adding Style Dictionary (Apache-2.0) as a test-only dependency, so the export test builds the tokens through a real tool.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Mateus: import an exported JSON into the tool you&#x27;d use (Figma variables, Tokens Studio) and say whether the names work.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Then slice 4 when the ds-generator DOS theme exists.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: import an exported JSON into the tool you&#x27;d use (Figma variables, Tokens Studio) and say whether the names work.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Then slice 4 when the ds-generator DOS theme exists.</td></tr>
     </table>
   </section>
 

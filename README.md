@@ -21,6 +21,7 @@ Then open http://localhost:8417. `npm test` runs the checks (needs Google Chrome
 
 - OKLab conversion: the matrices from Björn Ottosson's [published definition of OKLab](https://bottosson.github.io/posts/oklab/).
 - [playwright-core](https://github.com/microsoft/playwright) (Apache-2.0), used only by the tests and not shipped with the page.
+- [style-dictionary](https://github.com/style-dictionary/style-dictionary) (Apache-2.0), used only by the tests to check the export loads in a real token tool.
 
 No code from OKpalette is used.
 
