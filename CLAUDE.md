@@ -21,6 +21,6 @@ The brief, constraints and where things live are in `GET_STARTED.md`, not here. 
 
 *How to run, test and build this project. Fill these in as soon as they exist; every session checks its work with them.*
 
-- **Run:**
-- **Test:**
-- **Build or deploy:**
+- **Run:** `npm start`, then open http://localhost:8417 (or start `photo-palette` from `.claude/launch.json`).
+- **Test:** `npm test`. Colour maths, determinism, and a headless Chrome check that the page sends nothing. Needs Google Chrome installed and `npm install` once.
+- **Build or deploy:** no build. The page is static files (`index.html`, `src/`). Deploying needs Mateus's go-ahead.

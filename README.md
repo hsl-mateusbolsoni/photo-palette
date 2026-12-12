@@ -2,11 +2,27 @@
 
 A colour palette from a photo, ready to use as design tokens.
 
-**Status:** planned, nothing to use yet. The section below describes the goal.
+**Status:** early. Graphic mode and the contrast check work; UI mode and export are next.
 
 ## How it works
 
 Drop in a photo and pick a mode: **Graphic** for a few colours that feel like the photo, or **UI** for tonal ramps built from its key colours. The page shows which colour pairs are readable together, and exports the colours as design tokens. The photo stays on your device.
+
+## Run it
+
+```bash
+npm install
+npm start
+```
+
+Then open http://localhost:8417. `npm test` runs the checks (needs Google Chrome).
+
+## Credits and licences
+
+- OKLab conversion: the matrices from Björn Ottosson's [published definition of OKLab](https://bottosson.github.io/posts/oklab/).
+- [playwright-core](https://github.com/microsoft/playwright) (Apache-2.0), used only by the tests and not shipped with the page.
+
+No code from OKpalette is used.
 
 ## License
 

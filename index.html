@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The photo never leaves the device: this page may not send anything anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Photo Palette</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Photo Palette</h1>
+    <p>Drop in a photo to get its colours and see which pairs are readable together. The photo stays on your device.</p>
+  </header>
+
+  <main>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*">
+      <span>Choose a photo, or drop one here</span>
+    </label>
+
+    <section id="result" hidden>
+      <div class="source">
+        <img id="photo" alt="The photo the palette comes from">
+        <div class="controls">
+          <label for="count">Colours</label>
+          <input type="number" id="count" min="3" max="10" value="6">
+        </div>
+      </div>
+
+      <h2>Palette</h2>
+      <ol class="palette" id="palette"></ol>
+
+      <h2>Contrast</h2>
+      <p class="hint">Text colour down the side, background across the top. WCAG 2.2: <b>AA</b> is 4.5:1 for body text, <b>AA Large</b> is 3:1 for large text and UI parts, <b>AAA</b> is 7:1.</p>
+      <div class="grid-wrap"><table class="grid" id="grid"></table></div>
+    </section>
+
+    <p class="error" id="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>

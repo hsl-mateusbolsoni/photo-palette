@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** Kickoff done: two modes (Graphic, UI), WCAG 2.2 contrast, DTCG JSON + CSS export. Done Means set. Slice 1 (Graphic mode + contrast on five photos) agreed, not started. Waiting on five photos in `private/photos/`.
+**Current Status:** Slice 1 built: Graphic palette plus a WCAG contrast grid, as a static page. `npm test` passes 8 of 8, including the no-network check. Waiting on Mateus to rate the five palettes (screenshots in `private/shots/`). UI mode and export not started.
 
 ---
 
@@ -43,10 +43,10 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 | Result | Check |
 |---|---|
-| The photo never leaves the device | **auto:** a headless test loads the page, extracts a palette from a test image, and fails on any network request after the page's own files |
+| The photo never leaves the device | **auto (passing):** a headless test loads the page, extracts a palette from a test image, and fails on any network request after the page's own files |
 | Graphic palettes feel like the photo | **user:** Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he'd remove |
-| Contrast numbers are right | **auto:** a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds |
-| The same photo gives the same palette | **auto:** extracting twice from a test image gives identical hex values |
+| Contrast numbers are right | **auto (passing):** a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds |
+| The same photo gives the same palette | **auto (passing):** extracting twice from a test image gives identical hex values |
 | UI ramps give usable text pairs | **auto:** every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1 |
 | Exported tokens load in other tools | **auto:** the DTCG JSON parses, every token has `$type: color` and a `$value`, and every CSS variable matches its JSON value |
 
@@ -63,7 +63,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 | Milestone | Status | Notes |
 |---|---|---|
-| 1. Graphic mode + contrast, on five photos | Not Started | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
+| 1. Graphic mode + contrast, on five photos | Waiting on review | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
 | 2. UI mode: OKLCH ramps | Not Started | Built from the same key colours, once slice 1 passes |
 | 3. Export: DTCG JSON + CSS | Not Started | Token names per mode decided here |
 | 4. Swap in the ds-generator DOS theme | Not Started | When that theme exists |
@@ -75,12 +75,12 @@ A page that takes a photo and returns a colour palette a designer can use: check
 *Once answered, move the answer to `decision-log.md`.*
 
 - How many colours Graphic mode gives: fixed, or adjustable by the user? Settle in slice 1 after seeing results.
-- Test image: a generated one, or one of Mateus's photos he's happy to commit?
 - Token names in Graphic mode, where colours have no roles. Settle in slice 3.
 
 ## Next Steps
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: put five photos in `private/photos/` (never committed). Mix them: one muted, one high-saturation, one mostly one hue, one with a small bright accent, one dark.
-2. Build slice 1 (Graphic mode + contrast). Fill in the Commands section of `CLAUDE.md` once it runs.
+1. Mateus: rate each of the five palettes (does it feel like the photo, and is there a colour you'd remove?). Passes at 4 of 5.
+2. Tune extraction on what he says, then settle the colour count (now adjustable from 3 to 10, default 6).
+3. Once slice 1 passes, start slice 2: UI mode ramps.

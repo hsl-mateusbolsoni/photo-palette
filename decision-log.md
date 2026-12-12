@@ -34,6 +34,30 @@
 
 -->
 
+## 2026-12-12 — Graphic mode extraction: grouping, then distinct picks
+
+**Decision:** Graphic mode groups the photo's pixels with k-means in OKLab (32 groups, seeded so the same photo always gives the same result). Vivid pixels (chroma ≥ 0.12) are grouped again on their own so small accents get a chance. The palette is then picked one at a time: the largest group first, then whichever group best combines coverage, vividness and difference from the picks so far. Hue and chroma differences count twice as much as lightness, both when grouping and when picking.
+
+**Alternatives considered:** The most common colours (median cut); plain OKLab k-means without weighting.
+
+**Why:** On Mateus's photos, plain OKLab merged the cliff's shadowed foliage into the browns, picked two near-identical blues, and missed the opera house's red cubes. Weighting hue fixed the merging, and the accent pass found the red cubes, the green umbrellas and the dusk's orange horizon. The cliff's foliage is still missing: its pixels are a grey olive (around #6d6046), which reads as green only next to the rest of the photo.
+
+**Affects:** UI mode ramps will start from these key colours. Tuning waits for Mateus's ratings.
+
+**Status:** Active
+
+## 2026-12-12 — Two layers keep the photo on the device
+
+**Decision:** The page's Content-Security-Policy forbids network requests (`connect-src 'none'`, `form-action 'none'`). A headless Chrome test also loads the page, makes a palette and fails on any request beyond the page's own files. Tests use a generated image, not a personal photo.
+
+**Alternatives considered:** The test alone; a code search for `fetch`.
+
+**Why:** The policy blocks a request even if code that sends one is added by mistake, and the test catches it if the policy is ever removed. Both were broken on purpose to confirm: with the policy in place a planted upload never left the page, and with it removed the test failed on `/upload`. A generated image keeps personal photos out of git.
+
+**Affects:** Any future feature that needs the network (none is planned) would have to change the policy on purpose. playwright-core (Apache-2.0) is a dev dependency only.
+
+**Status:** Active
+
 ## 2026-12-12 — First slice: Graphic mode and contrast, UI mode second
 
 **Decision:** Slice 1 is the key colours from the photo, the Graphic mode palette and the WCAG check on its pairs, tried on five of Mateus's photos. UI mode (OKLCH ramps) is slice 2 and export is slice 3.
