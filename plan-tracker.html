@@ -29,50 +29,82 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Set up, with a first brief from the Coach session. Kickoff and the definition of done come next.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Kickoff done: two modes (Graphic, UI), WCAG 2.2 contrast, DTCG JSON + CSS export. Done Means set. Slice 1 (Graphic mode + contrast on five photos) agreed, not started. Waiting on five photos in private/photos/.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-11</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-12</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Brief</th><td role="cell"></td><td role="cell">A page that takes a photo and returns a colour palette a designer can use: checked for contrast and exported as design tokens. It&#x27;s for Mateus&#x27;s own design work first.</td></tr>
+      <tr role="row"><th role="rowheader">Brief</th><td role="cell"></td><td role="cell">A page that takes a photo and returns a colour palette a designer can use: checked for contrast and exported as design tokens. It has two modes. Graphic picks a few distinct colours that feel like the photo. UI turns the photo&#x27;s key colours into OKLCH tonal ramps for an interface. It&#x27;s for Mateus&#x27;s own design work first.</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Done means</th><td role="cell">[Result]</td><td role="cell"></td></tr>
+      <tr role="row"><th role="rowheader">Done means</th><td role="cell">The photo never leaves the device</td><td role="cell">auto: a headless test loads the page, extracts a palette from a test image, and fails on any network request after the page&#x27;s own files</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Graphic palettes feel like the photo</td><td role="cell">user: Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he&#x27;d remove</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Contrast numbers are right</td><td role="cell">auto: a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">The same photo gives the same palette</td><td role="cell">auto: extracting twice from a test image gives identical hex values</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">UI ramps give usable text pairs</td><td role="cell">auto: every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Exported tokens load in other tools</td><td role="cell">auto: the DTCG JSON parses, every token has $type: color and a $value, and every CSS variable matches its JSON value</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Plan</th><td role="cell">Five photos, five palettes</td><td role="cell">Not Started · Mateus judges whether the colours feel like the photo</td></tr>
+      <tr role="row"><th role="rowheader">Plan</th><td role="cell">1. Graphic mode + contrast, on five photos</td><td role="cell">Not Started · Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2. UI mode: OKLCH ramps</td><td role="cell">Not Started · Built from the same key colours, once slice 1 passes</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">3. Export: DTCG JSON + CSS</td><td role="cell">Not Started · Token names per mode decided here</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">4. Swap in the ds-generator DOS theme</td><td role="cell">Not Started · When that theme exists</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Run project-kickoff. Suggested first slice: palettes from five of Mateus&#x27;s photos, judged by eye, before any export.</td></tr>
+      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">First slice: Graphic mode and contrast, UI mode second (2026-12-12)</td><td role="cell">Both modes start from the same key colours, so those are the riskiest part. If they don&#x27;t feel like the photo, the ramps built from them are wrong too.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Two modes: Graphic and UI (2026-12-12)</td><td role="cell">Mateus&#x27;s call. A graphic designer and a UI designer need different output from the same photo, and one palette shape would serve one of them badly.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Graphic mode: OKpalette&#x27;s goal, our own method (2026-12-12)</td><td role="cell">It keeps the project clearly its own. A quick GitHub search found no repository for it under David Aerne&#x27;s name, so its licence isn&#x27;t known.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">WCAG 2.2 for contrast (2026-12-12)</td><td role="cell">It&#x27;s what audits and clients ask for, and it&#x27;s easy to explain. APCA is still a draft.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Export as DTCG JSON plus CSS (2026-12-12)</td><td role="cell">Tokens Studio, Style Dictionary and Figma variable importers read DTCG. CSS can be pasted straight into code. ds-generator can read DTCG too.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">A plain static page, no build step (2026-12-12)</td><td role="cell">It&#x27;s the plainest thing that works. It runs from any static host, it&#x27;s easy to restyle when the ds-generator theme arrives, and with no server, the photo staying on the device is easy to show.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <table role="table">
+      <tr role="row"><th role="rowheader">Open</th><td role="cell">1</td><td role="cell">How many colours Graphic mode gives: fixed, or adjustable by the user? Settle in slice 1 after seeing results.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Test image: a generated one, or one of Mateus&#x27;s photos he&#x27;s happy to commit?</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Token names in Graphic mode, where colours have no roles. Settle in slice 3.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <table role="table">
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: put five photos in private/photos/ (never committed). Mix them: one muted, one high-saturation, one mostly one hue, one with a small bright accent, one dark.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Build slice 1 (Graphic mode + contrast). Fill in the Commands section of CLAUDE.md once it runs.</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
       <tr role="row"><th role="rowheader">Constraints</th><td role="cell">1</td><td role="cell">The photo is processed in the browser and never uploaded.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Colours should look right together, not just be the most common ones. Mateus judges that by eye.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Don&#x27;t copy OKpalette. The difference here is the contrast check and the export.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">4</td><td role="cell">Uses the design system from ds-generator once its DOS theme exists. Until then, plain styles that are easy to replace.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">5</td><td role="cell">Check the license before using anyone&#x27;s code or fonts, and list what&#x27;s used in the README.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Both modes start from the same key colours, found in a perceptual space (OKLab). UI ramps are built in OKLCH.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">3</td><td role="cell">Contrast uses WCAG 2.2: AA is 4.5:1 for body text, 3:1 for large text and UI parts.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">4</td><td role="cell">Export is W3C DTCG JSON plus CSS custom properties.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">5</td><td role="cell">A plain static page with no build step, so it runs from any static host.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">6</td><td role="cell">Colours should look right together, not just be the most common ones. Mateus judges that by eye.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">7</td><td role="cell">Don&#x27;t copy OKpalette. Same goal for Graphic mode, written from scratch without reading its code. The difference is the contrast check, the UI mode and the export.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">8</td><td role="cell">Uses the design system from ds-generator once its DOS theme exists. Until then, plain styles that are easy to replace.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">9</td><td role="cell">Check the license before using anyone&#x27;s code or fonts, and list what&#x27;s used in the README.</td></tr>
     </table>
   </section>
 
   <section>
     <table role="table">
       <tr role="row"><th role="rowheader">Generated</th><td role="cell">Source</td><td role="cell">GET_STARTED.md + decision-log.md</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Date</td><td role="cell">2026-12-11</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Date</td><td role="cell">2026-12-12</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Toolkit by</td><td role="cell">Mateus Bolsoni · <a href="https://bolsoni.work/">bolsoni.work</a></td></tr>
     </table>
   </section>

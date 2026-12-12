@@ -3,8 +3,8 @@
 *The living plan: what we're building, where it stands, what's next. Not a transcript.*
 
 **Started:** 2026-12-11
-**Last Updated:** 2026-12-11
-**Current Status:** Set up, with a first brief from the Coach session. Kickoff and the definition of done come next.
+**Last Updated:** 2026-12-12
+**Current Status:** Kickoff done: two modes (Graphic, UI), WCAG 2.2 contrast, DTCG JSON + CSS export. Done Means set. Slice 1 (Graphic mode + contrast on five photos) agreed, not started. Waiting on five photos in `private/photos/`.
 
 ---
 
@@ -21,15 +21,19 @@
 
 *What it is, who it's for, and why. Two or three sentences.*
 
-A page that takes a photo and returns a colour palette a designer can use: checked for contrast and exported as design tokens. It's for Mateus's own design work first.
+A page that takes a photo and returns a colour palette a designer can use: checked for contrast and exported as design tokens. It has two modes. **Graphic** picks a few distinct colours that feel like the photo. **UI** turns the photo's key colours into OKLCH tonal ramps for an interface. It's for Mateus's own design work first.
 
 ## Constraints
 
 *What a fresh session couldn't guess: platform, privacy, budget, brand, deadlines.*
 
 - The photo is processed in the browser and never uploaded.
+- Both modes start from the same key colours, found in a perceptual space (OKLab). UI ramps are built in OKLCH.
+- Contrast uses WCAG 2.2: AA is 4.5:1 for body text, 3:1 for large text and UI parts.
+- Export is W3C DTCG JSON plus CSS custom properties.
+- A plain static page with no build step, so it runs from any static host.
 - Colours should look right together, not just be the most common ones. Mateus judges that by eye.
-- Don't copy OKpalette. The difference here is the contrast check and the export.
+- Don't copy OKpalette. Same goal for Graphic mode, written from scratch without reading its code. The difference is the contrast check, the UI mode and the export.
 - Uses the design system from `ds-generator` once its DOS theme exists. Until then, plain styles that are easy to replace.
 - Check the license before using anyone's code or fonts, and list what's used in the README.
 
@@ -39,7 +43,12 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 | Result | Check |
 |---|---|
-| [Result] | |
+| The photo never leaves the device | **auto:** a headless test loads the page, extracts a palette from a test image, and fails on any network request after the page's own files |
+| Graphic palettes feel like the photo | **user:** Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he'd remove |
+| Contrast numbers are right | **auto:** a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds |
+| The same photo gives the same palette | **auto:** extracting twice from a test image gives identical hex values |
+| UI ramps give usable text pairs | **auto:** every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1 |
+| Exported tokens load in other tools | **auto:** the DTCG JSON parses, every token has `$type: color` and a `$value`, and every CSS variable matches its JSON value |
 
 ## Where Things Live
 
@@ -54,7 +63,10 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 | Milestone | Status | Notes |
 |---|---|---|
-| Five photos, five palettes | Not Started | Mateus judges whether the colours feel like the photo |
+| 1. Graphic mode + contrast, on five photos | Not Started | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
+| 2. UI mode: OKLCH ramps | Not Started | Built from the same key colours, once slice 1 passes |
+| 3. Export: DTCG JSON + CSS | Not Started | Token names per mode decided here |
+| 4. Swap in the ds-generator DOS theme | Not Started | When that theme exists |
 
 <!-- The portfolio-coach skill adds its own "Portfolio Plan" section here when needed. -->
 
@@ -62,10 +74,13 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Once answered, move the answer to `decision-log.md`.*
 
--
+- How many colours Graphic mode gives: fixed, or adjustable by the user? Settle in slice 1 after seeing results.
+- Test image: a generated one, or one of Mateus's photos he's happy to commit?
+- Token names in Graphic mode, where colours have no roles. Settle in slice 3.
 
 ## Next Steps
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Run `project-kickoff`. Suggested first slice: palettes from five of Mateus's photos, judged by eye, before any export.
+1. Mateus: put five photos in `private/photos/` (never committed). Mix them: one muted, one high-saturation, one mostly one hue, one with a small bright accent, one dark.
+2. Build slice 1 (Graphic mode + contrast). Fill in the Commands section of `CLAUDE.md` once it runs.
