@@ -34,6 +34,18 @@
 
 -->
 
+## 2026-12-12 — UI mode ramps: shape and key colours
+
+**Decision:** UI mode builds a neutral ramp and up to three hued ramps (primary, accent-1, accent-2), each with steps 50, 100–900 and 950. Every ramp uses the same OKLCH lightness per step (0.97 down to 0.22), so a pair like 100 on 800 gives similar contrast in any ramp. Each step keeps the key's hue and the same share of the chroma sRGB allows at that lightness. That is capped at the key's chroma and tapered to 35% at the far ends, so 50 is a pale tint and 950 a deep shade. The step closest to the key's lightness is the photo's exact colour, outlined on the page. Keys come from an 8-colour Graphic extraction: the neutral takes the hue of the largest colour at chroma 0.012. Hued keys need chroma ≥ 0.04 and at least 45° of hue between them, the most prominent first. A dull colour near the neutral's hue is skipped, since the neutral already covers it.
+
+**Alternatives considered:** Lightness spaced from each key's own lightness (contrast would then differ between ramps); a fixed chroma per step (vivid colours clip and pale ones go grey); placing the key without its exact value (the photo's colour would be lost); 10 steps without 950.
+
+**Why:** Equal lightness per step makes the contrast of step pairs predictable across ramps, which is what makes ramps usable in an interface. 50–950 is the scale designers already know from Tailwind and others. The taper stopped vivid hues, like the drink's lime, from turning into neon tints at 50. Skipping dull near-neutral keys let the opera house's red cubes get a ramp instead of a second olive.
+
+**Affects:** Slice 3 token names (`neutral-50` … `accent-2-950` is the obvious shape). Contrast is shown per step against white and black text. Pairs within a ramp are predictable from the fixed lightness.
+
+**Status:** Active
+
 ## 2026-12-12 — Slice 1 passes: Graphic mode method kept
 
 **Decision:** Slice 1 is done. Mateus judged the five palettes "pretty nice", and the extraction method stays as it is.

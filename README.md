@@ -2,7 +2,7 @@
 
 A colour palette from a photo, ready to use as design tokens.
 
-**Status:** early. Graphic mode and the contrast check work; UI mode and export are next.
+**Status:** early. Graphic mode, UI mode ramps and the contrast check work; export is next.
 
 ## How it works
 

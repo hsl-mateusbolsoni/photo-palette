@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-12
-**Current Status:** Slice 1 done: Graphic palette plus a WCAG contrast grid, as a static page. `npm test` passes 8 of 8. Mateus approved the palettes, and a comparison against plain k-means and most-common-colour palettes backed the method (`private/compare.html`). Next: slice 2, UI mode ramps.
+**Current Status:** Slices 1 and 2 built. Graphic mode gives a palette and a contrast grid; UI mode gives OKLCH ramps (50–950) with white and black text contrast per step. `npm test` passes 15 of 15. Waiting on Mateus to judge the ramps by eye (`private/shots/ui-*.png`). Export (slice 3) not started.
 
 ---
 
@@ -47,7 +47,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 | Graphic palettes feel like the photo | **user (passed 2026-12-12):** Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he'd remove |
 | Contrast numbers are right | **auto (passing):** a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds |
 | The same photo gives the same palette | **auto (passing):** extracting twice from a test image gives identical hex values |
-| UI ramps give usable text pairs | **auto:** every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1 |
+| UI ramps give usable text pairs | **auto (passing):** every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1 |
 | Exported tokens load in other tools | **auto:** the DTCG JSON parses, every token has `$type: color` and a `$value`, and every CSS variable matches its JSON value |
 
 ## Where Things Live
@@ -64,7 +64,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 | Milestone | Status | Notes |
 |---|---|---|
 | 1. Graphic mode + contrast, on five photos | Done | Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye |
-| 2. UI mode: OKLCH ramps | Not Started | Built from the same key colours, once slice 1 passes |
+| 2. UI mode: OKLCH ramps | Waiting on review | Built from the same key colours, once slice 1 passes |
 | 3. Export: DTCG JSON + CSS | Not Started | Token names per mode decided here |
 | 4. Swap in the ds-generator DOS theme | Not Started | When that theme exists |
 
@@ -82,4 +82,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Slice 2: UI mode. Build OKLCH ramps from the same key colours, and check them against the "UI ramps give usable text pairs" row of Done Means.
+1. Mateus: look at the UI ramps for the five photos. Do the right colours get ramps, and do the light and dark ends look usable?
+2. Then slice 3: export DTCG JSON + CSS, and settle token names.

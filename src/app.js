@@ -1,6 +1,7 @@
 // Page logic for Graphic mode. Everything happens on this device: the photo
 // is read from the file the user picks, drawn to a canvas and never sent anywhere.
 import { extractPalette, contrastRatio, wcagLevel } from './color.js';
+import { buildRamps, STEPS } from './ramps.js';
 
 const MAX_SIDE = 256; // Enough pixels for colour; keeps extraction fast.
 
@@ -39,10 +40,21 @@ async function loadFile(file) {
 
 function render() {
   if (!pixels) return;
-  const count = Math.min(10, Math.max(3, Number($('count').value) || 6));
-  const palette = extractPalette(pixels, { count });
-  renderPalette(palette);
-  renderGrid(palette);
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  $('graphic').hidden = mode !== 'graphic';
+  $('count-control').hidden = mode !== 'graphic';
+  $('ui').hidden = mode !== 'ui';
+  $('mode-hint').textContent = mode === 'graphic'
+    ? 'A few distinct colours that feel like the photo.'
+    : 'Tonal ramps for an interface, built from the photo’s key colours.';
+  if (mode === 'graphic') {
+    const count = Math.min(10, Math.max(3, Number($('count').value) || 6));
+    const palette = extractPalette(pixels, { count });
+    renderPalette(palette);
+    renderGrid(palette);
+  } else {
+    renderRamps(buildRamps(pixels));
+  }
   $('result').hidden = false;
   document.body.dataset.ready = 'true';
 }
@@ -93,8 +105,7 @@ function renderGrid(palette) {
         td.style.background = bg.hex;
         td.style.color = fg.hex;
         td.dataset.level = level;
-        // Floor to one decimal so a ratio never looks like it passes when it doesn't.
-        td.innerHTML = `<span class="aa">Aa</span><span class="badge">${(Math.floor(ratio * 10) / 10).toFixed(1)} ${level}</span>`;
+        td.innerHTML = `<span class="aa">Aa</span><span class="badge">${ratioText(ratio)} ${level}</span>`;
         td.title = `${fg.hex} on ${bg.hex}: ${ratio.toFixed(2)}:1, ${level}`;
       }
       tr.append(td);
@@ -103,6 +114,45 @@ function renderGrid(palette) {
   });
   table.replaceChildren(head, ...rows);
 }
+
+// Floor to one decimal so a ratio never looks like it passes when it doesn't.
+const ratioText = (r) => (Math.floor(r * 10) / 10).toFixed(1);
+
+function renderRamps(ramps) {
+  const table = $('ramps');
+  const head = document.createElement('tr');
+  head.append(document.createElement('th'));
+  for (const step of STEPS) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = step;
+    head.append(th);
+  }
+  const rows = ramps.map((ramp) => {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = ramp.name;
+    tr.append(th);
+    for (const s of ramp.steps) {
+      const td = document.createElement('td');
+      td.style.background = s.hex;
+      td.style.color = inkFor(s.rgb);
+      if (s.isKey) td.className = 'key';
+      const onWhite = contrastRatio(s.rgb, [255, 255, 255]);
+      const onBlack = contrastRatio(s.rgb, [0, 0, 0]);
+      td.innerHTML = `<b>${s.hex}</b>`
+        + `<span class="badge" data-level="${wcagLevel(onWhite)}">W ${ratioText(onWhite)}</span>`
+        + `<span class="badge" data-level="${wcagLevel(onBlack)}">B ${ratioText(onBlack)}</span>`;
+      td.title = `${ramp.name} ${s.step}: ${s.hex}. White text ${onWhite.toFixed(2)}:1 (${wcagLevel(onWhite)}), black text ${onBlack.toFixed(2)}:1 (${wcagLevel(onBlack)})`;
+      tr.append(td);
+    }
+    return tr;
+  });
+  table.replaceChildren(head, ...rows);
+}
+
+for (const radio of document.querySelectorAll('input[name="mode"]')) radio.addEventListener('change', render);
 
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
 $('count').addEventListener('input', render);

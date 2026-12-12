@@ -24,15 +24,23 @@ export function rgbToOklab([r, g, b]) {
   ];
 }
 
-export function oklabToRgb([L, a, b]) {
+// Linear sRGB, unclamped: a channel outside 0..1 means the colour can't be shown.
+export function oklabToLinearRgb([L, a, b]) {
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
   return [
-    fromLinear(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
-    fromLinear(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
-    fromLinear(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ];
+}
+
+export const oklabToRgb = (lab) => oklabToLinearRgb(lab).map(fromLinear);
+
+export function oklchToOklab([L, C, h]) {
+  const r = (h * Math.PI) / 180;
+  return [L, C * Math.cos(r), C * Math.sin(r)];
 }
 
 export function oklabToOklch([L, a, b]) {

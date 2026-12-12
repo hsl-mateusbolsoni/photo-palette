@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slice 1 done: Graphic palette plus a WCAG contrast grid, as a static page. npm test passes 8 of 8. Mateus approved the palettes, and a comparison against plain k-means and most-common-colour palettes backed the method (private/compare.html). Next: slice 2, UI mode ramps.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Slices 1 and 2 built. Graphic mode gives a palette and a contrast grid; UI mode gives OKLCH ramps (50–950) with white and black text contrast per step. npm test passes 15 of 15. Waiting on Mateus to judge the ramps by eye (private/shots/ui-*.png). Export (slice 3) not started.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-12</td></tr>
     </table>
@@ -47,7 +47,7 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Graphic palettes feel like the photo</td><td role="cell">user (passed 2026-12-12): Mateus rates the palette for each of his five photos; passes at 4 of 5 with no colour he&#x27;d remove</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Contrast numbers are right</td><td role="cell">auto (passing): a test checks the ratio against known pairs (#000/#fff = 21:1, #767676/#fff = 4.54:1, #777/#fff = 4.48:1) and that AA/AAA labels flip at the thresholds</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The same photo gives the same palette</td><td role="cell">auto (passing): extracting twice from a test image gives identical hex values</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">UI ramps give usable text pairs</td><td role="cell">auto: every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">UI ramps give usable text pairs</td><td role="cell">auto (passing): every ramp has the same steps, lightness falls step by step, and the lightest and darkest steps of each ramp reach at least 4.5:1</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Exported tokens load in other tools</td><td role="cell">auto: the DTCG JSON parses, every token has $type: color and a $value, and every CSS variable matches its JSON value</td></tr>
     </table>
   </section>
@@ -55,7 +55,7 @@
   <section>
     <table role="table">
       <tr role="row"><th role="rowheader">Plan</th><td role="cell">1. Graphic mode + contrast, on five photos</td><td role="cell">Done · Key colours, Graphic palette, WCAG grid of its pairs. Mateus judges by eye</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2. UI mode: OKLCH ramps</td><td role="cell">Not Started · Built from the same key colours, once slice 1 passes</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2. UI mode: OKLCH ramps</td><td role="cell">Waiting on review · Built from the same key colours, once slice 1 passes</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">3. Export: DTCG JSON + CSS</td><td role="cell">Not Started · Token names per mode decided here</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">4. Swap in the ds-generator DOS theme</td><td role="cell">Not Started · When that theme exists</td></tr>
     </table>
@@ -63,7 +63,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">Slice 1 passes: Graphic mode method kept (2026-12-12)</td><td role="cell">Plain k-means matches the photo&#x27;s pixels most closely on average. That is what it optimises, but it gives muddy palettes: four dark greys for the opera house, and no vivid orange for the dusk.</td></tr>
+      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">UI mode ramps: shape and key colours (2026-12-12)</td><td role="cell">Equal lightness per step makes the contrast of step pairs predictable across ramps, which is what makes ramps usable in an interface. 50–950 is the scale designers already know from Tailwind and others.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Slice 1 passes: Graphic mode method kept (2026-12-12)</td><td role="cell">Plain k-means matches the photo&#x27;s pixels most closely on average. That is what it optimises, but it gives muddy palettes: four dark greys for the opera house, and no vivid orange for the dusk.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Graphic mode extraction: grouping, then distinct picks (2026-12-12)</td><td role="cell">On Mateus&#x27;s photos, plain OKLab merged the cliff&#x27;s shadowed foliage into the browns, picked two near-identical blues, and missed the opera house&#x27;s red cubes.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Two layers keep the photo on the device (2026-12-12)</td><td role="cell">The policy blocks a request even if code that sends one is added by mistake, and the test catches it if the policy is ever removed.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">First slice: Graphic mode and contrast, UI mode second (2026-12-12)</td><td role="cell">Both modes start from the same key colours, so those are the riskiest part. If they don&#x27;t feel like the photo, the ramps built from them are wrong too.</td></tr>
@@ -85,7 +86,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Slice 2: UI mode. Build OKLCH ramps from the same key colours, and check them against the &quot;UI ramps give usable text pairs&quot; row of Done Means.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: look at the UI ramps for the five photos. Do the right colours get ramps, and do the light and dark ends look usable?</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Then slice 3: export DTCG JSON + CSS, and settle token names.</td></tr>
     </table>
   </section>
 

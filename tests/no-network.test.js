@@ -11,7 +11,7 @@ import { chromium } from 'playwright-core';
 import { fixtureBmp } from './fixture.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/styles.css']);
+const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/styles.css']);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 
 function serve() {
@@ -52,6 +52,12 @@ test('the page sends nothing anywhere while making a palette', async () => {
     console.log(`palette: ${swatches} colours, contrast grid: ${cells} pairs, requests: ${requests.length}`);
     assert.equal(swatches, 4, 'palette did not render');
     assert.equal(cells, 12, 'contrast grid did not render');
+
+    await page.check('input[name="mode"][value="ui"]');
+    await page.waitForSelector('#ramps td');
+    const rampRows = await page.locator('#ramps tr').count();
+    console.log(`ramps: ${rampRows - 1} rows`);
+    assert.ok(rampRows >= 3, 'UI ramps did not render');
 
     const foreign = requests.filter((u) => {
       if (u.startsWith('blob:') || u.startsWith('data:')) return false; // the photo, read locally
