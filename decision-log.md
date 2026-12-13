@@ -40,7 +40,7 @@
 **Alternatives:** 9x (144px, 80%), still close to the corners; 7x (112px), small beside other home-screen icons. Non-whole scales would blur the pixels.
 **Why:** iOS rounds the icon's corners, and Apple's icon grid keeps the artwork inside them. At 11x the frame's corners were cut off. At 8x the whole mark sits clear of the curve and stays crisp. Seen against an iOS-style rounded mask at full and home-screen size.
 **Affects:** `brand/make-mark.mjs`, `apple-touch-icon.png`.
-**Status:** Done, pushed, on the preview link; not deployed.
+**Status:** Done and live (fourth deploy, 2026-12-13, version 121f20e4).
 
 
 ## 2026-12-13 — Status ramps tuned to the photo, without losing their job

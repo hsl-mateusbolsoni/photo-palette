@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (third deploy 2026-12-13, version d77c60b3): theme follows the device, footer with credit and licence, a random 6 of 30 sample photos, and status ramps tuned to the photo. `npm test` passes 30 of 30. Newer, pushed but not deployed: a smaller mark in the iPhone home-screen icon. Not yet seen on Mateus's phone.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (fourth deploy 2026-12-13, version 121f20e4): device theme, footer, a random 6 of 30 samples, status ramps, and a smaller mark in the iPhone home-screen icon. `npm test` passes 30 of 30. Not yet seen on Mateus's phone.
 
 ---
 
@@ -86,5 +86,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: approve deploying the smaller home-screen icon; then open the live site on your phone and add it to the home screen.
+1. Mateus: open the live site on your phone and add it to the home screen (remove an old one first, or iOS keeps the old icon).
 2. After site changes: push, then `npm run deploy`.
