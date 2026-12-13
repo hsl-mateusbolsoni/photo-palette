@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** All four slices, the critique fixes and the mark are approved. The page now opens on one of six free Unsplash sample photos, with a row to switch between them; on the preview link too. `npm test` passes 23 of 23. Waiting on Mateus to try the samples; then decide on going online.
+**Current Status:** All four slices, the critique fixes and the mark are approved. The page opens on one of six Unsplash samples. Ramp steps now each name their text colour (black 50–500, white 600–950) and are guaranteed AA with it. `npm test` passes 24 of 24. Waiting on Mateus to try both on the preview link; then decide on going online.
 
 ---
 
@@ -85,5 +85,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: try the sample photos on the preview link.
-2. Decide whether to put it online (needs your go-ahead; see `go-live`).
+1. Mateus: try the sample photos and the relabelled ramps on the preview link.
+2. Decide whether to put it online (needs your go-ahead; see `go-live`). Before then, make returning browsers fetch new scripts together: a cached old `ramps.js` with a new `app.js` left the ramps blank in testing.

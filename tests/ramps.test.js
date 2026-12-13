@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { contrastRatio, oklabToLinearRgb, oklchToOklab } from '../src/color.js';
-import { buildRamps, buildRamp, STEPS, maxChroma } from '../src/ramps.js';
+import { buildRamps, buildRamp, STEPS, maxChroma, INK, inkOf, AA } from '../src/ramps.js';
 import { fixturePixels } from './fixture.js';
 
 const ramps = buildRamps(fixturePixels());
@@ -60,4 +60,26 @@ test('maxChroma stays inside sRGB', () => {
 test('the same image gives the same ramps', () => {
   const again = buildRamps(fixturePixels());
   assert.deepEqual(again.map((r) => r.steps.map((s) => s.hex)), ramps.map((r) => r.steps.map((s) => s.hex)));
+});
+
+// The promise on the page: every step reaches AA with its own text colour, black on 50–500 and white on 600–950,
+// across hues, chromas and key lightnesses, and moving a step never breaks the order.
+test('every step passes AA with its text colour, for any key', () => {
+  let moved = 0, total = 0;
+  for (let h = 0; h < 360; h += 15) {
+    for (const C of [0.03, 0.1, 0.2, 0.3]) {
+      for (const L of [0.25, 0.45, 0.6, 0.75, 0.9]) {
+        const r = buildRamp({ name: 'sweep', oklch: [L, Math.min(C, maxChroma(L, h)), h] });
+        r.steps.forEach((s, i) => {
+          total += 1;
+          if (s.moved) moved += 1;
+          assert.equal(s.ink, inkOf(s.step));
+          const ratio = contrastRatio(s.rgb, INK[s.ink]);
+          assert.ok(ratio >= AA, `h ${h} C ${C} L ${L}: step ${s.step} ${s.hex} is ${ratio.toFixed(2)}:1 with ${s.ink}`);
+          if (i) assert.ok(s.oklch[0] < r.steps[i - 1].oklch[0], `h ${h} C ${C} L ${L}: step ${s.step} out of order`);
+        });
+      }
+    }
+  }
+  console.log(`steps moved to reach AA: ${moved} of ${total}`);
 });

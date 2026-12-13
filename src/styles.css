@@ -69,7 +69,6 @@ body.dropping::after {
 .ramps td.key { outline: calc(var(--dos-line-width) * 3) solid var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
 .ramps .badge { margin-right: 0.5ch; }
 /* A miss has no chip and ends in ×; the number itself stays plain and readable. */
-.ramps .badge[data-level="Fail"], .ramps .badge[data-level="AA Large"] { background: transparent; color: inherit; }
 
 @media (max-width: 600px) {
   .source { flex-direction: column; }

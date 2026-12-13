@@ -1,10 +1,17 @@
 // UI mode: tonal ramps built in OKLCH from the photo's key colours.
-import { extractPalette, oklchToOklab, oklabToLinearRgb, oklabToRgb, oklabToOklch, rgbToOklab, toHex } from './color.js';
+import { contrastRatio, extractPalette, oklchToOklab, oklabToLinearRgb, oklabToRgb, oklabToOklch, rgbToOklab, toHex } from './color.js';
 
 // Steps and their OKLCH lightness. Every ramp uses the same lightness per step,
 // so the same step pair (say 100 and 800) gives similar contrast in every ramp.
 export const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 export const LIGHTNESS = [0.97, 0.93, 0.87, 0.79, 0.7, 0.61, 0.53, 0.45, 0.37, 0.29, 0.22];
+
+// Each step is made for one text colour: black on 50–500, white on 600–950, and must reach AA (4.5:1) with it.
+// The fixed lightness above already does this for almost every hue; a step that misses moves to the
+// nearest lightness that passes, keeping its hue.
+export const AA = 4.5;
+export const INK = { black: [0, 0, 0], white: [255, 255, 255] };
+export const inkOf = (step) => (step <= 500 ? 'black' : 'white');
 
 const NEUTRAL_CHROMA = 0.012; // a light tint of the photo's main hue
 const MIN_KEY_CHROMA = 0.04; // below this a colour reads as grey, not a hue
@@ -78,10 +85,28 @@ export function buildRamp(key) {
         : Math.min(kC * taper, relative * maxChroma(L, kh));
       lch = [L, C, kh];
     }
+    const ink = inkOf(step);
+    const passes = (c) => contrastRatio(oklabToRgb(oklchToOklab(c)), INK[ink]) >= AA;
+    let moved = false;
+    if (!passes(lch)) { lch = nearestPassing(lch, ink, passes); moved = true; }
     const rgb = oklabToRgb(oklchToOklab(lch));
-    return { step, rgb, hex: toHex(rgb), oklch: oklabToOklch(rgbToOklab(rgb)), isKey: i === keyStep };
+    // A key that had to move is no longer the photo's exact colour.
+    return { step, rgb, hex: toHex(rgb), oklch: oklabToOklch(rgbToOklab(rgb)), isKey: i === keyStep && !moved, moved, ink,
+      contrast: contrastRatio(rgb, INK[ink]) };
   });
   return { name: key.name, keyHex: key.hex ?? null, steps };
+}
+
+// Lighter for black text, darker for white, in small steps until the step passes. Chroma is clipped to what sRGB
+// shows at the new lightness, so the hue holds.
+function nearestPassing([L, C, h], ink, passes) {
+  const dir = ink === 'black' ? 1 : -1;
+  for (let k = 1; k <= 400; k++) {
+    const L2 = Math.min(1, Math.max(0, L + dir * k * 0.0025));
+    const lch = [L2, Math.min(C, maxChroma(L2, h)), h];
+    if (passes(lch)) return lch;
+  }
+  return [dir > 0 ? 1 : 0, 0, h]; // white or black always pass
 }
 
 export function buildRamps(pixels) {

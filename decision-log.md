@@ -298,3 +298,15 @@
 **Why:** Mateus said the empty first view gave people nothing to try. Licence: all six are "Free to use under the Unsplash License", checked on each photo's page, and none is Unsplash+. The licence allows using them in an app without asking, and credit is appreciated, not required; we credit anyway.
 
 **Affects:** The no-network test now also checks that the page opens on a sample, that the credit shows, and that clicking another sample changes the palette. A newer choice wins over one still loading, so picking a file while a sample decodes can't show an error or the wrong photo.
+
+## 2026-12-13 — Each ramp step has one text colour, and passes AA with it
+
+**Decision:** Each step is made for one text colour: black on 50–500, white on 600–950. The table shows each step in that colour with its ratio ("B 7.8", "W 5.3"); the second ratio and the × marks are gone. Every step passes AA (4.5:1) with its text colour. If a step misses, it moves to the nearest lightness that passes, keeping its hue. A moved key step loses its outline, since it is no longer the photo's exact colour. Each exported token's description now says which text it passes with ("AA with white text").
+
+**Alternatives considered:**
+- A "Fix contrast" toggle, as Mateus first suggested. Checked first: on all six samples every step already passed with its text colour, so a toggle would change nothing visible.
+- Making text steps (600–950) also pass on the tinted 50 and 100 backgrounds. Stricter, but it moves the dark steps for a rarer case.
+
+**Why:** The × marks were on the ink nobody would use with that step, so the ramps looked broken when they weren't. Mateus chose clearer labels over the toggle. The fixed lightness per step already does almost all of the work: across 5,280 test steps (24 hues × 4 chromas × 5 lightnesses), one had to move.
+
+**Affects:** A new test sweeps hues, chromas and lightnesses and checks every step against its text colour and the step order. Replaces the "× instead of strikethrough" rule from the critique fixes for ramps; the contrast grid is unchanged.

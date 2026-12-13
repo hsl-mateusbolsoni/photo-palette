@@ -169,24 +169,17 @@ function renderRamps(ramps) {
     for (const s of ramp.steps) {
       const td = document.createElement('td');
       td.style.background = s.hex;
-      td.style.color = inkFor(s.rgb);
+      td.style.color = s.ink;
       if (s.isKey) td.className = 'key';
-      const onWhite = contrastRatio(s.rgb, [255, 255, 255]);
-      const onBlack = contrastRatio(s.rgb, [0, 0, 0]);
-      td.innerHTML = `<b>${s.hex}</b>${rampBadge('W', onWhite)}${rampBadge('B', onBlack)}`;
-      td.title = `${ramp.name} ${s.step}: ${s.hex}. White text ${onWhite.toFixed(2)}:1 (${wcagLevel(onWhite)}), black text ${onBlack.toFixed(2)}:1 (${wcagLevel(onBlack)})`;
+      const letter = s.ink === 'black' ? 'B' : 'W';
+      td.innerHTML = `<b>${s.hex}</b><span class="badge">${letter} ${ratioText(s.contrast)}</span>`;
+      td.title = `${ramp.name} ${s.step}: ${s.hex}. ${s.ink === 'black' ? 'Black' : 'White'} text ${s.contrast.toFixed(2)}:1 (${wcagLevel(s.contrast)})`
+        + (s.moved ? '. Moved from the even lightness step to reach AA.' : '');
       tr.append(td);
     }
     return tr;
   });
   table.replaceChildren(head, ...rows);
-}
-
-// Body text needs AA; anything less is marked × rather than struck through, so the number stays readable.
-function rampBadge(ink, ratio) {
-  const level = wcagLevel(ratio);
-  const miss = level === 'Fail' || level === 'AA Large';
-  return `<span class="badge" data-level="${level}">${ink} ${ratioText(ratio)}${miss ? ' ×' : ''}</span>`;
 }
 
 // Export: the swatches, or the ramps. Built from what's on screen, saved from memory.
