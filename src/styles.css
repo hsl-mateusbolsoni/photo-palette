@@ -28,18 +28,9 @@ body.dropping::after {
 /* Phones and tablets can't drag a file in, so don't offer it. */
 @media (pointer: coarse) { .drop-hint { display: none; } }
 
-.error::before { content: "Error: "; font-weight: 700; }
-
 .source { display: flex; gap: var(--dos-inset-2); align-items: flex-start; margin-bottom: var(--dos-space-1); }
 .source img { display: block; max-height: calc(var(--dos-line-height) * 10); max-width: 50%; }
 .controls { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dos-space-1); }
-.count { display: flex; gap: var(--dos-inset-1); align-items: center; }
-.count input {
-  width: 6ch; min-height: var(--dos-target); padding: 0 var(--dos-inset-1);
-  background: var(--dos-page); color: var(--dos-text); font: inherit;
-  border: var(--dos-line-width) solid var(--dos-line); border-radius: var(--dos-radius);
-}
-.count input:focus-visible { outline: var(--dos-focus-width) solid var(--dos-text); outline-offset: var(--dos-focus-offset); }
 
 
 /* Swatches and tables show the photo's colours; badges are plain black and white chips on them. */
@@ -89,7 +80,8 @@ body.dropping::after {
 body { display: flex; flex-direction: column; min-height: 100svh; }
 main { flex: 1; width: 100%; }
 body:not([data-ready]) main { display: flex; flex-direction: column; justify-content: center; }
-body:not([data-ready]) .start { width: min(100%, calc(6 * (7.5rem + 2 * var(--dos-line-width)) + 5 * var(--dos-inset-1) + 2 * var(--dos-inset-2) + 2 * var(--dos-line-width))); margin: 0 auto; }
+body:not([data-ready]) :is(.start, #error) { width: min(100%, calc(6 * (7.5rem + 2 * var(--dos-line-width)) + 5 * var(--dos-inset-1) + 2 * var(--dos-inset-2) + 2 * var(--dos-line-width))); margin-inline: auto; }
+body:not([data-ready]) .start { margin-block: 0; }
 .intro { margin-bottom: var(--dos-space-1); }
 .intro .dos-facts { margin-top: var(--dos-space-1); }
 .intro .dos-facts dt { flex: none; width: 12ch; }

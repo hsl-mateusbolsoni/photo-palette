@@ -15,7 +15,7 @@ import { SAMPLES } from '../src/samples.js';
 const root = fileURLToPath(new URL(process.env.SITE_ROOT ? `../${process.env.SITE_ROOT}/` : '..', import.meta.url));
 const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/samples.js', '/src/styles.css',
   // The DOS design system, copied into this repo and served from the same place.
-  '/vendor/dos/tokens.css', '/vendor/dos/components.css', '/vendor/dos/fonts/Hashdot.woff2', '/vendor/dos/fonts/Hashdot-Bold.woff2',
+  '/vendor/dos/tokens.css', '/vendor/dos/components.css', '/vendor/dos/fonts/Hashdot.woff2', '/vendor/dos/fonts/Hashdot-Bold.woff2', '/vendor/dos/icons.svg',
   // The mark and icons (brand/make-mark.mjs).
   '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png',
   // Sample photos saved with the page (samples/CREDITS.md).
@@ -79,6 +79,12 @@ test('the page sends nothing anywhere while making a palette', async () => {
     await page.waitForSelector('.samples', { state: 'hidden', timeout: 2000 }); // samples go once their own photo is in
     await page.fill('#count', '4'); // re-run with another count
     await page.waitForTimeout(300);
+    // The stepper's plus and minus change the count by one and re-run it.
+    await page.click('[data-step="1"]');
+    await page.waitForFunction(() => document.querySelectorAll('#palette li').length === 5);
+    assert.equal(await page.inputValue('#count'), '5', 'plus did not add a colour');
+    await page.click('[data-step="-1"]');
+    await page.waitForFunction(() => document.querySelectorAll('#palette li').length === 4);
 
     // First view: swatches only. Contrast and ramps wait until they're opened.
     const swatches = await page.locator('#palette li').count();

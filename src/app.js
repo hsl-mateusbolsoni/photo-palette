@@ -11,7 +11,7 @@ const $ = (id) => document.getElementById(id);
 let pixels = null;
 
 function showError(message) {
-  $('error').textContent = message;
+  $('error-text').textContent = message;
   $('error').hidden = !message;
 }
 
@@ -291,6 +291,15 @@ $('ui').addEventListener('toggle', showRamps);
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
 for (const b of sampleButtons) b.addEventListener('click', () => loadImage(b.dataset.sample, b));
 $('count').addEventListener('input', render);
+// The stepper's minus and plus (a DOS stepper; this page doesn't load DOS's components.js for just this).
+for (const b of document.querySelectorAll('.dos-stepper [data-step]')) {
+  b.addEventListener('click', () => {
+    const input = $('count');
+    if (b.dataset.step === '1') input.stepUp(); else input.stepDown();
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+}
 // Once the field is left, show the count actually used (typing 20 gives 10).
 $('count').addEventListener('change', () => { $('count').value = clampCount(); });
 

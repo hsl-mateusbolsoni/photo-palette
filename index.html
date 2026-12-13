@@ -58,7 +58,7 @@
       <p class="dos-panel-foot">Your photo stays on your device. Nothing is uploaded.</p>
     </section>
 
-    <p class="error" id="error" role="alert" hidden></p>
+    <div class="dos-notice" id="error" role="alert" hidden><svg class="dos-icon" aria-hidden="true"><use href="vendor/dos/icons.svg#x-circle"/></svg><p><strong>Error:</strong> <span id="error-text"></span></p></div>
     <p class="dos-hidden" id="announce" role="status"></p>
 
     <section id="result" aria-labelledby="result-title" hidden>
@@ -66,9 +66,14 @@
       <div class="source">
         <img id="photo" alt="The photo the palette comes from">
         <div class="controls">
-          <div class="count">
-            <label for="count">Colours</label>
-            <input type="number" id="count" min="3" max="10" value="6">
+          <div class="dos-field">
+            <label for="count"><span class="dos-field-label">Colours</span></label>
+            <div class="dos-stepper">
+              <button type="button" class="dos-button dos-button-icon" data-step="-1" aria-label="One colour fewer"><svg class="dos-icon dos-icon-16" aria-hidden="true"><use href="vendor/dos/icons.svg#minus"/></svg></button>
+              <input class="dos-input" type="number" id="count" min="3" max="10" value="6" inputmode="numeric" aria-describedby="count-help">
+              <button type="button" class="dos-button dos-button-icon" data-step="1" aria-label="One colour more"><svg class="dos-icon dos-icon-16" aria-hidden="true"><use href="vendor/dos/icons.svg#plus"/></svg></button>
+            </div>
+            <p class="dos-field-help" id="count-help">3 to 10.</p>
           </div>
           <p class="dos-muted credit" id="credit" hidden>Photo: <a id="credit-link" href="https://unsplash.com/" rel="noreferrer" target="_blank"></a><span class="dos-hidden"> (opens in a new tab)</span> on Unsplash</p>
         </div>
