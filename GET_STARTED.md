@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 1.2.1, deployed 2026-12-13 (decision log): six parts swapped for DOS ones, every screen pixel-compared in both themes at 1280 and 375 px. `npm test` passes 31 of 31. Not yet checked: a real phone.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 1.2.1, deployed 2026-12-13 (decision log). Live checks passed at 375 and 1280 px, and Mateus checked it on his phone. `npm test` passes 31 of 31. Nothing waiting.
 
 ---
 
@@ -88,6 +88,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: look at the live DOS 1.2.1 changes on a phone (stepper, error notice, accordion, caps panel title).
-2. Apply the five toolkit lessons in `reviews/2026-12-13-retro.md` in a session opened in the Coach repo (not from here).
-3. After site changes: push, then `npm run deploy`.
+1. Apply the five toolkit lessons in `reviews/2026-12-13-retro.md` in a session opened in the Coach repo (not from here).
+2. After site changes: push, then `npm run deploy`.
