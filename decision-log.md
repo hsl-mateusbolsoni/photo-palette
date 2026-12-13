@@ -4,7 +4,7 @@
 
 **Project:** Photo Palette
 **Started:** 2026-12-11
-**Last Updated:** 2026-12-12
+**Last Updated:** 2026-12-13
 
 ---
 
@@ -34,219 +34,99 @@
 
 -->
 
-## 2026-12-12 — UI mode ramps: shape and key colours
+## 2026-12-13 — Going online: public, on Cloudflare, repo stays private
 
-**Decision:** UI mode builds a neutral ramp and up to three hued ramps (primary, accent-1, accent-2), each with steps 50, 100–900 and 950. Every ramp uses the same OKLCH lightness per step (0.97 down to 0.22), so a pair like 100 on 800 gives similar contrast in any ramp. Each step keeps the key's hue and the same share of the chroma sRGB allows at that lightness. That is capped at the key's chroma and tapered to 35% at the far ends, so 50 is a pale tint and 950 a deep shade. The step closest to the key's lightness is the photo's exact colour, outlined on the page. Keys come from an 8-colour Graphic extraction: the neutral takes the hue of the largest colour at chroma 0.012. Hued keys need chroma ≥ 0.04 and at least 45° of hue between them, the most prominent first. A dull colour near the neutral's hue is skipped, since the neutral already covers it.
+**Decision:** The site goes public on Cloudflare at its free address. The GitHub repo stays private. The cf CLI uploads it as an assets-only Worker, so the address is `photo-palette.<account subdomain>.workers.dev` rather than `pages.dev`; it's the same free static hosting. `npm run site` copies only the 28 files the page needs into `dist/`, adds a `_headers` file and runs the no-network browser test against that folder. `npm run deploy` does that, then `cf deploy ./dist`. Updates ride on the end-of-session push: run `npm run deploy` after pushing. The `_headers` file:
+- makes browsers revalidate the page and its scripts on every visit;
+- repeats the CSP as a header, adding `frame-ancestors 'none'`;
+- turns off the referrer and camera, microphone and location access.
 
-**Alternatives considered:** Lightness spaced from each key's own lightness (contrast would then differ between ramps); a fixed chroma per step (vivid colours clip and pale ones go grey); placing the key without its exact value (the photo's colour would be lost); 10 steps without 950.
+**Alternatives considered:**
+- Only Mateus can open it, behind Cloudflare Access.
+- Staying on the Claude preview.
+- GitHub Pages, which needs a paid plan for a private repo.
+- A custom domain, which can be added later.
+- Making the repo public.
 
-**Why:** Equal lightness per step makes the contrast of step pairs predictable across ramps, which is what makes ramps usable in an interface. 50–950 is the scale designers already know from Tailwind and others. The taper stopped vivid hues, like the drink's lime, from turning into neon tints at 50. Skipping dull near-neutral keys let the opera house's red cubes get a ramp instead of a second olive.
+**Why:** Mateus chose all four recommended options. Nothing personal is in the site:
+- The files and the git history were checked: no keys or personal documents; the only emails are noreply and commit addresses.
+- Photos never leave the visitor's device.
+- The licences allow it: Unsplash for the samples, MIT for DOS, OFL for Hashdot.
 
-**Affects:** Slice 3 token names (`neutral-50` … `accent-2-950` is the obvious shape). Contrast is shown per step against white and black text. Pairs within a ramp are predictable from the fixed lightness.
-
-**Status:** Active
-
-## 2026-12-12 — Slice 1 passes: Graphic mode method kept
-
-**Decision:** Slice 1 is done. Mateus judged the five palettes "pretty nice", and the extraction method stays as it is.
-
-**Alternatives considered:** Compared on the same five photos (`private/compare.html`): plain OKLab k-means with 6 groups, the approach okolors and Elixir's Image.Palette describe; and the 6 most common colours, the Color Thief style. Also checked against how Material Color Utilities (quantize, then score for chroma, proportion and hue variety) and Vibrant/Android Palette (swatches by saturation and lightness targets) describe their approach.
-
-**Why:** Plain k-means matches the photo's pixels most closely on average. That is what it optimises, but it gives muddy palettes: four dark greys for the opera house, and no vivid orange for the dusk. The most-common approach repeats one colour (five blues for the cliff, five darks for the dusk). Ours keeps the most distinct colours in four of five photos and is the only one to find the accents: the red cubes and green umbrellas, the lime and the dusk orange. The cost is a slightly looser overall fit, which suits a palette. Its weak spot is the anthurium's two near-identical reds. A rule penalising picks closer than 0.1 was tried and didn't fix it, so it wasn't added.
-
-**Affects:** UI mode ramps build on these key colours.
-
-**Status:** Active
-
-## 2026-12-12 — Graphic mode extraction: grouping, then distinct picks
-
-**Decision:** Graphic mode groups the photo's pixels with k-means in OKLab (32 groups, seeded so the same photo always gives the same result). Vivid pixels (chroma ≥ 0.12) are grouped again on their own so small accents get a chance. The palette is then picked one at a time: the largest group first, then whichever group best combines coverage, vividness and difference from the picks so far. Hue and chroma differences count twice as much as lightness, both when grouping and when picking.
-
-**Alternatives considered:** The most common colours (median cut); plain OKLab k-means without weighting.
-
-**Why:** On Mateus's photos, plain OKLab merged the cliff's shadowed foliage into the browns, picked two near-identical blues, and missed the opera house's red cubes. Weighting hue fixed the merging, and the accent pass found the red cubes, the green umbrellas and the dusk's orange horizon. The cliff's foliage is still missing: its pixels are a grey olive (around #6d6046), which reads as green only next to the rest of the photo.
-
-**Affects:** UI mode ramps will start from these key colours. Tuning waits for Mateus's ratings.
+**Affects:** The no-network test can now run against `dist/` (`SITE_ROOT=dist`). The cache headers fix the stale-script problem found while testing the ramps. To take the site offline, delete the `photo-palette` Worker in the Cloudflare dashboard. Deployed 2026-12-13 to https://photo-palette.mateusbolsoni.workers.dev. The global cf (v0.15) couldn't upload a folder and updating it needs admin rights, so `npm run deploy` runs cf 1.1.0 through npx.
 
 **Status:** Active
 
-## 2026-12-12 — Two layers keep the photo on the device
+## 2026-12-13 — Rules between the collapsibles
 
-**Decision:** The page's Content-Security-Policy forbids network requests (`connect-src 'none'`, `form-action 'none'`). A headless Chrome test also loads the page, makes a palette and fails on any request beyond the page's own files. Tests use a generated image, not a personal photo.
+**Decision:** A DOS rule (`--dos-line`, one line-width) runs above each collapsible. That puts one between the swatches and Check contrast, and one between Check contrast and Make UI ramps. It's drawn as a background, the way DOS draws its table rules, so it adds no height and the text stays on the character grid.
 
-**Alternatives considered:** The test alone; a code search for `fetch`.
+**Alternatives considered:** `<hr>` elements, which add height and sit off the grid; a rule below the last section too (not asked for, and the page ends there).
 
-**Why:** The policy blocks a request even if code that sends one is added by mistake, and the test catches it if the policy is ever removed. Both were broken on purpose to confirm: with the policy in place a planted upload never left the page, and with it removed the test failed on `/upload`. A generated image keeps personal photos out of git.
+**Why:** Mateus asked for dividers so the sections read as separate.
 
-**Affects:** Any future feature that needs the network (none is planned) would have to change the policy on purpose. playwright-core (Apache-2.0) is a dev dependency only.
-
-**Status:** Active
-
-## 2026-12-12 — First slice: Graphic mode and contrast, UI mode second
-
-**Decision:** Slice 1 is the key colours from the photo, the Graphic mode palette and the WCAG check on its pairs, tried on five of Mateus's photos. UI mode (OKLCH ramps) is slice 2 and export is slice 3.
-
-**Alternatives considered:** Graphic and UI modes with no contrast check; both modes plus contrast in one slice.
-
-**Why:** Both modes start from the same key colours, so those are the riskiest part. If they don't feel like the photo, the ramps built from them are wrong too. Mateus wanted contrast in the first slice, and dropping UI mode from it keeps it small.
-
-**Affects:** Nothing about ramps or token names is built until slice 1 passes its by-eye check.
+**Affects:** Only `src/styles.css`. Mateus approved the dividers and the label cleanup ("Great", 2026-12-13).
 
 **Status:** Active
 
-## 2026-12-12 — Two modes: Graphic and UI
+## 2026-12-13 — Fewer labels on the page
 
-**Decision:** The user picks a mode. Graphic gives a few distinct colours that feel like the photo. UI turns the photo's key colours into OKLCH tonal ramps.
+**Decision:** Mateus asked to clean up the page and remove the labels it doesn't need.
+- **Intro:** cut to "Your photo stays on your device." The privacy promise is the one thing a visitor can't see for themselves.
+- **Drop hint:** "or drop one anywhere".
+- **Removed:** "Or try one of these:" (now an aria-label on the sample row), "Click a colour to copy its hex" (now a "Copy hex" tooltip on each swatch), the "3–10" range note (the field still clamps), and the "What's in the files" section.
+- **Swatch share:** "16%" instead of "16% of photo".
+- **Captions:** the contrast and ramp captions are one line each.
+- **Kept:** the swatches' OKLCH line and the photo credit.
 
-**Alternatives considered:** One role-based palette (background, surface, text, accent); flat swatches; ramps only.
+**Alternatives considered:** Dropping the privacy line too, or the contrast legend. Both kept: without the legend, "AA Large" means nothing to someone new to WCAG.
 
-**Why:** Mateus's call. A graphic designer and a UI designer need different output from the same photo, and one palette shape would serve one of them badly.
+**Why:** Mateus approved the samples and ramps and asked for a cleaner page. Each label that went is either self-evident from the control or moved into a tooltip or the screen-reader name.
 
-**Affects:** Contrast checking differs by mode: a grid of every pair in Graphic, ramp steps in UI. Token names differ too (settled in slice 3).
-
-**Status:** Partly superseded by "Swatches first, the rest on request": both outputs remain, but there is no mode switch.
-
-## 2026-12-12 — Graphic mode: OKpalette's goal, our own method
-
-**Decision:** Graphic mode aims for what OKpalette does well, distinct colours that feel like the photo, found in OKLab. It is written from scratch without reading OKpalette's code.
-
-**Alternatives considered:** Studying OKpalette's source after a licence check.
-
-**Why:** It keeps the project clearly its own. A quick GitHub search found no repository for it under David Aerne's name, so its licence isn't known. What sets this tool apart is the contrast check, the UI mode and the export, not the extraction.
-
-**Affects:** Extraction quality depends on our own work. Any library used still needs its licence checked and listed in the README.
+**Affects:** Replaces the critique fix that showed the count range ("3–10") on the page. Token names are no longer listed on the page, only in the exported files.
 
 **Status:** Active
 
-## 2026-12-12 — WCAG 2.2 for contrast
+## 2026-12-13 — Each ramp step has one text colour, and passes AA with it
 
-**Decision:** Contrast uses WCAG 2.2 ratios: AA is 4.5:1 for body text and 3:1 for large text and UI parts. AAA is shown as well.
+**Decision:** Each step is made for one text colour: black on 50–500, white on 600–950. The table shows each step in that colour with its ratio ("B 7.8", "W 5.3"); the second ratio and the × marks are gone. Every step passes AA (4.5:1) with its text colour. If a step misses, it moves to the nearest lightness that passes, keeping its hue. A moved key step loses its outline, since it is no longer the photo's exact colour. Each exported token's description now says which text it passes with ("AA with white text").
 
-**Alternatives considered:** APCA (WCAG 3 draft); both together.
+**Alternatives considered:**
+- A "Fix contrast" toggle, as Mateus first suggested. Checked first: on all six samples every step already passed with its text colour, so a toggle would change nothing visible.
+- Making text steps (600–950) also pass on the tinted 50 and 100 backgrounds. Stricter, but it moves the dark steps for a rarer case.
 
-**Why:** It's what audits and clients ask for, and it's easy to explain. APCA is still a draft.
+**Why:** The × marks were on the ink nobody would use with that step, so the ramps looked broken when they weren't. Mateus chose clearer labels over the toggle. The fixed lightness per step already does almost all of the work: across 5,280 test steps (24 hues × 4 chromas × 5 lightnesses), one had to move.
 
-**Affects:** The contrast tests use known WCAG pairs. APCA could be added later as extra information.
-
-**Status:** Active
-
-## 2026-12-12 — Export as DTCG JSON plus CSS
-
-**Decision:** Tokens export as W3C Design Tokens (DTCG) JSON and as CSS custom properties.
-
-**Alternatives considered:** CSS only; waiting for ds-generator's format.
-
-**Why:** Tokens Studio, Style Dictionary and Figma variable importers read DTCG. CSS can be pasted straight into code. ds-generator can read DTCG too.
-
-**Affects:** Slice 3. Check this against ds-generator's format once that's decided.
+**Affects:** A new test sweeps hues, chromas and lightnesses and checks every step against its text colour and the step order. Replaces the "× instead of strikethrough" rule from the critique fixes for ramps; the contrast grid is unchanged.
 
 **Status:** Active
 
-## 2026-12-12 — A plain static page, no build step
+## 2026-12-13 — Sample photos, and the page opens on one
 
-**Decision:** One static HTML page with plain JavaScript modules and no framework or build. Tests run on the pure colour functions, and a headless browser checks that nothing is sent over the network.
+**Decision:** The page opens with a palette already showing, from one of six sample photos: pastel houses, a market, a neon street, an autumn forest, a beach from above and desert dunes. They were picked so their palettes differ (soft, busy, dark, warm, cool, near-monochrome). A row of thumbnails under "Choose a photo" swaps between them, and the chosen one is outlined. Under the photo a line credits the photographer, with a link to the photo on Unsplash; it hides for your own photo. The photos are saved in `samples/` at 1200px wide, with 240×160 thumbnails, 1.3 MB in all. Credits are in `samples/CREDITS.md`. On a phone the thumbnails become one row that scrolls sideways.
 
-**Alternatives considered:** Vite with TypeScript; a framework.
+**Alternatives considered:**
+- Loading them from Unsplash's servers: that would break "the page sends nothing anywhere" and the CSP, so they're saved with the page.
+- An empty page with only a picker: Mateus asked for something to play with on arrival.
 
-**Why:** It's the plainest thing that works. It runs from any static host, it's easy to restyle when the ds-generator theme arrives, and with no server, the photo staying on the device is easy to show.
+**Why:** Mateus said the empty first view gave people nothing to try. Licence: all six are "Free to use under the Unsplash License", checked on each photo's page, and none is Unsplash+. The licence allows using them in an app without asking, and credit is appreciated, not required; we credit anyway.
 
-**Affects:** Slice 1. A test tool may come in as a dev dependency, with its licence checked.
-
-**Status:** Active
-
-## 2026-12-12 — Slice 2 passes as built
-
-**Decision:** Mateus looked at the UI ramps for his five photos and approved them ("they look honest"). The ramps stay as built, including the cliff's blue-tinted neutral and the dusk photo's dark olive ramp.
-
-**Alternatives considered:** Tinting the neutral from something other than the largest colour; dropping low-chroma accent ramps.
-
-**Why:** Both followed from the photo, which is what the ramps are meant to show. Neither got in the way.
-
-**Affects:** Slice 3 (export) starts.
+**Affects:** The no-network test now also checks that the page opens on a sample, that the credit shows, and that clicking another sample changes the palette. A newer choice wins over one still loading, so picking a file while a sample decodes can't show an error or the wrong photo.
 
 **Status:** Active
 
-## 2026-12-12 — Export format: DTCG 2025.10 colour objects, plus CSS
+## 2026-12-13 — The mark: a picture above its swatches
 
-**Decision:** The JSON follows the first stable DTCG spec (2025.10): each colour is `{ "colorSpace": "srgb", "components": [r, g, b] (0–1), "hex": "#rrggbb" }`, with `$type: "color"` on every token and the OKLCH value in `$description`. CSS is `:root` custom properties with the hex value. Both are built from one token list, and a test checks they match one for one.
+**Decision:** The logo and favicon are one 16×16 pixel mark on a black tile, in DOS greys. It shows a framed picture (a hill and a sun), with three swatches below it: dark grey, mid grey and white. In the header it sits at 24px, one DOS line, before "Photo Palette" in Hashdot Bold. `brand/make-mark.mjs` is the source and writes `favicon.svg`, `favicon-32.png` (2×) and `apple-touch-icon.png` (11× on a 2px margin); run it with `npm run mark`. Only whole-pixel scales are used, so the pixels stay sharp.
 
-**Alternatives considered:** Hex strings as `$value` (older drafts, still read by some tools); exporting in OKLCH colour space.
+**Alternatives considered:**
+- A, a grey ramp. The cleanest, but it says "palette", not "photo".
+- C, a sampled pixel. It turned to a blob at 16px and vanished on dark tab bars.
+- B with live colours, where the favicon swatches turn into the loaded photo's colours. Recommended, but Mateus chose plain B; it can be added later without changing the mark.
 
-**Why:** 2025.10 is the stable format and Style Dictionary 5 uses it as its base. sRGB with a hex fallback is what every tool can show; OKLCH would need gamut mapping in tools that don't support it, and our colours are all in sRGB anyway.
+**Why:** Mateus picked B. It reads clearest in the header and still holds at 16px. It keeps the page black and white, so the photo's colours stay the only colour.
 
-**Affects:** A tool that only reads hex-string values won't read this file. If Mateus's tool turns out to be one, add a "legacy hex" option rather than switch.
-
-**Status:** Active
-
-## 2026-12-12 — Token names
-
-**Decision:** Graphic mode: `color.palette.1` … `color.palette.N`, dark to light, as shown on the page. (First written as "light to dark" by mistake; corrected the same day.) UI mode: `color.<ramp>.<step>`, for example `color.primary.500` and `color.neutral.50`. CSS joins the path with dashes: `--color-primary-500`.
-
-**Alternatives considered:** Graphic colours named by hue ("blue", "red"); named by share ("dominant"); role names (background, text) in UI mode.
-
-**Why:** Graphic colours have no roles, and hue names collide (two reds on the anthurium). Lightness order is what the page shows and is stable for a given photo. UI ramp names and 50–950 steps match the usual convention (Tailwind, Radix), so they drop into existing systems; roles belong in the design system that uses them, not here.
-
-**Affects:** Renaming later breaks anyone using the exported files.
-
-**Status:** Active
-
-## 2026-12-12 — Style Dictionary as a test-only check
-
-**Decision:** Style Dictionary 5.8 (Apache-2.0) is a dev dependency. A test builds both exports through it and requires the same CSS variables as ours, with no warnings. Mateus approved adding it.
-
-**Alternatives considered:** Checking only against the spec's shape.
-
-**Why:** "Loads in other tools" needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.
-
-**Affects:** `npm audit` reports 4 moderate issues in its file-matching dependencies (minimatch/glob). They only matter to the test run, never to the page, so they're accepted. It doesn't catch every spec mistake (it ignored a malformed `$extensions`), so the shape test stays.
-
-**Status:** Active
-
-## 2026-12-12 — The DOS design system, copied into the repo
-
-**Decision:** The page uses ds-generator's DOS build. `tokens.css`, `components.css` and the Hashdot fonts are copied into `vendor/dos/`, with the source commit in `vendor/dos/README.md`. The page uses its bar, tabs, buttons and panels. `src/styles.css` holds only layout and uses only DOS tokens. A Mono/Paper switch lets the colours be judged on a dark and a light page.
-
-**Alternatives considered:** Linking to ds-generator's files by path (breaks once the page is hosted alone); a git submodule (more setup for three files).
-
-**Why:** A static page served from one place has to carry its own files, and the CSP only allows the page's own origin. Copying keeps the page working with no build step. The photo's colours stay the only colour on the page, which suits a colour tool.
-
-**Affects:** Updating the theme means rebuilding in ds-generator and copying the files again. The no-network test lists the copied files as the page's own. Swatches and contrast tables keep their own layout, since no DOS component shows colour. The drop area isn't a dashed box, because a dashed line means disabled in DOS.
-
-**Status:** Active
-
-## 2026-12-12 — Swatches first, the rest on request
-
-**Decision:** The page no longer asks for a mode. A photo gives simple swatches (colour and hex; click copies the hex) with Copy CSS and Download tokens under them. Three closed sections open on request: Check contrast, Make UI ramps (built only when opened, with its own Copy and Download), and What's in the files. OKLCH and share moved to each swatch's tooltip; the code previews are gone.
-
-**Alternatives considered:** Keeping the Graphic/UI switch; one combined export with palette and ramps together.
-
-**Why:** Mateus asked for the complexity to be disclosed step by step. Most visits want the colours; the mode switch made you choose before seeing anything. Each section exporting itself keeps it clear what a file holds.
-
-**Affects:** Mateus approved it, DOS look included (2026-12-12). Replaces the "two modes" layout; the two outputs (palette, ramps) and their token names stay. Uses DOS's disclosure component. The browser test checks that contrast and ramps aren't built until opened.
-
-**Status:** Active
-
-## 2026-12-12 — Preview link as a private Claude artifact
-
-**Decision:** Mateus asked for a link to try the page. It's published as a private artifact (only he can open it): https://claude.ai/artifact/KRsRokiJD2hqfCce6a5qnG. Not a public deploy.
-
-**Alternatives considered:** A public host (Cloudflare Pages); a local server only.
-
-**Why:** He asked for a link to look at, not a launch. A private artifact needs no hosting decision and can be replaced later.
-
-**Affects:** Mateus confirmed it loads and works (2026-12-12). Download buttons don’t work there (the viewer blocks downloads); Copy does. Republish after changes. A public deploy still needs his go-ahead (`go-live`).
-
-**Status:** Active
-
-## 2026-12-12 — Export imported into Figma variables
-
-**Decision:** The opera-house exports (6 palette colours, 44 ramp steps) were brought into a new Figma file, "Photo Palette — token import" (Mateus's Personal team, drafts): https://www.figma.com/design/bjxmSsKmO7az9KRHlshb1O. That makes one collection, "Photo Palette", with one mode. Token paths become Figma groups (`color/primary/500`). Values come from the DTCG sRGB components, `$description` becomes the variable description, and WEB code syntax is `var(--color-primary-500)`. Scopes are fills and strokes.
-
-**Alternatives considered:** Figma's own "Import variables" from the JSON file, which only Mateus can run in the Figma app.
-
-**Why:** He asked for the import to be done for him. All 50 values read back from Figma match the file's hex exactly.
-
-**Affects:** This went through the Plugin API, not Figma's built-in JSON import, so it proves the values and names map cleanly but not that Figma's importer reads the file. Mateus looked at them in Figma and said the names work, which closes slice 3.
+**Affects:** The no-network test allows the three icon files. Comparison image: `private/logo/compare.png` (not in git). In the Mono header the black tile merges into the black bar, so only the white parts show. Mateus saw it in place on the preview link and approved it ("Great", 2026-12-13).
 
 **Status:** Active
 
@@ -270,90 +150,220 @@
 
 **Affects:** The browser test now drops a photo on the bottom disclosure and checks it loads without leaving the page; it fails if the drop listens only on the choose row. It also checks the count snaps from 20 to 10, and that the grid has 6 cells for 4 colours. The preview artifact is republished, and Mateus approved the fixes there.
 
-**Status:** Active
+**Status:** Active; its "3–10" range note and ramp "×" marks were replaced on 2026-12-13 (Fewer labels; Each ramp step has one text colour).
 
-## 2026-12-13 — The mark: a picture above its swatches
+## 2026-12-12 — Export imported into Figma variables
 
-**Decision:** The logo and favicon are one 16×16 pixel mark on a black tile, in DOS greys. It shows a framed picture (a hill and a sun), with three swatches below it: dark grey, mid grey and white. In the header it sits at 24px, one DOS line, before "Photo Palette" in Hashdot Bold. `brand/make-mark.mjs` is the source and writes `favicon.svg`, `favicon-32.png` (2×) and `apple-touch-icon.png` (11× on a 2px margin); run it with `npm run mark`. Only whole-pixel scales are used, so the pixels stay sharp.
+**Decision:** The opera-house exports (6 palette colours, 44 ramp steps) were brought into a new Figma file, "Photo Palette — token import" (Mateus's Personal team, drafts): https://www.figma.com/design/bjxmSsKmO7az9KRHlshb1O. That makes one collection, "Photo Palette", with one mode. Token paths become Figma groups (`color/primary/500`). Values come from the DTCG sRGB components, `$description` becomes the variable description, and WEB code syntax is `var(--color-primary-500)`. Scopes are fills and strokes.
 
-**Alternatives considered:**
-- A, a grey ramp. The cleanest, but it says "palette", not "photo".
-- C, a sampled pixel. It turned to a blob at 16px and vanished on dark tab bars.
-- B with live colours, where the favicon swatches turn into the loaded photo's colours. Recommended, but Mateus chose plain B; it can be added later without changing the mark.
+**Alternatives considered:** Figma's own "Import variables" from the JSON file, which only Mateus can run in the Figma app.
 
-**Why:** Mateus picked B. It reads clearest in the header and still holds at 16px. It keeps the page black and white, so the photo's colours stay the only colour.
+**Why:** He asked for the import to be done for him. All 50 values read back from Figma match the file's hex exactly.
 
-**Affects:** The no-network test allows the three icon files. Comparison image: `private/logo/compare.png` (not in git). In the Mono header the black tile merges into the black bar, so only the white parts show. Mateus saw it in place on the preview link and approved it ("Great", 2026-12-13).
+**Affects:** This went through the Plugin API, not Figma's built-in JSON import, so it proves the values and names map cleanly but not that Figma's importer reads the file. Mateus looked at them in Figma and said the names work, which closes slice 3.
 
 **Status:** Active
 
-## 2026-12-13 — Sample photos, and the page opens on one
+## 2026-12-12 — Preview link as a private Claude artifact
 
-**Decision:** The page opens with a palette already showing, from one of six sample photos: pastel houses, a market, a neon street, an autumn forest, a beach from above and desert dunes. They were picked so their palettes differ (soft, busy, dark, warm, cool, near-monochrome). A row of thumbnails under "Choose a photo" swaps between them, and the chosen one is outlined. Under the photo a line credits the photographer, with a link to the photo on Unsplash; it hides for your own photo. The photos are saved in `samples/` at 1200px wide, with 240×160 thumbnails, 1.3 MB in all. Credits are in `samples/CREDITS.md`. On a phone the thumbnails become one row that scrolls sideways.
+**Decision:** Mateus asked for a link to try the page. It's published as a private artifact (only he can open it): https://claude.ai/artifact/KRsRokiJD2hqfCce6a5qnG. Not a public deploy.
 
-**Alternatives considered:**
-- Loading them from Unsplash's servers: that would break "the page sends nothing anywhere" and the CSP, so they're saved with the page.
-- An empty page with only a picker: Mateus asked for something to play with on arrival.
+**Alternatives considered:** A public host (Cloudflare Pages); a local server only.
 
-**Why:** Mateus said the empty first view gave people nothing to try. Licence: all six are "Free to use under the Unsplash License", checked on each photo's page, and none is Unsplash+. The licence allows using them in an app without asking, and credit is appreciated, not required; we credit anyway.
+**Why:** He asked for a link to look at, not a launch. A private artifact needs no hosting decision and can be replaced later.
 
-**Affects:** The no-network test now also checks that the page opens on a sample, that the credit shows, and that clicking another sample changes the palette. A newer choice wins over one still loading, so picking a file while a sample decodes can't show an error or the wrong photo.
+**Affects:** Mateus confirmed it loads and works (2026-12-12). Download buttons don’t work there (the viewer blocks downloads); Copy does. Republish after changes. A public deploy still needs his go-ahead (`go-live`).
 
-## 2026-12-13 — Each ramp step has one text colour, and passes AA with it
+**Status:** Active
 
-**Decision:** Each step is made for one text colour: black on 50–500, white on 600–950. The table shows each step in that colour with its ratio ("B 7.8", "W 5.3"); the second ratio and the × marks are gone. Every step passes AA (4.5:1) with its text colour. If a step misses, it moves to the nearest lightness that passes, keeping its hue. A moved key step loses its outline, since it is no longer the photo's exact colour. Each exported token's description now says which text it passes with ("AA with white text").
+## 2026-12-12 — Swatches first, the rest on request
 
-**Alternatives considered:**
-- A "Fix contrast" toggle, as Mateus first suggested. Checked first: on all six samples every step already passed with its text colour, so a toggle would change nothing visible.
-- Making text steps (600–950) also pass on the tinted 50 and 100 backgrounds. Stricter, but it moves the dark steps for a rarer case.
+**Decision:** The page no longer asks for a mode. A photo gives simple swatches (colour and hex; click copies the hex) with Copy CSS and Download tokens under them. Three closed sections open on request: Check contrast, Make UI ramps (built only when opened, with its own Copy and Download), and What's in the files. OKLCH and share moved to each swatch's tooltip; the code previews are gone.
 
-**Why:** The × marks were on the ink nobody would use with that step, so the ramps looked broken when they weren't. Mateus chose clearer labels over the toggle. The fixed lightness per step already does almost all of the work: across 5,280 test steps (24 hues × 4 chromas × 5 lightnesses), one had to move.
+**Alternatives considered:** Keeping the Graphic/UI switch; one combined export with palette and ramps together.
 
-**Affects:** A new test sweeps hues, chromas and lightnesses and checks every step against its text colour and the step order. Replaces the "× instead of strikethrough" rule from the critique fixes for ramps; the contrast grid is unchanged.
+**Why:** Mateus asked for the complexity to be disclosed step by step. Most visits want the colours; the mode switch made you choose before seeing anything. Each section exporting itself keeps it clear what a file holds.
 
-## 2026-12-13 — Fewer labels on the page
+**Affects:** Mateus approved it, DOS look included (2026-12-12). Replaces the "two modes" layout; the two outputs (palette, ramps) and their token names stay. Uses DOS's disclosure component. The browser test checks that contrast and ramps aren't built until opened.
 
-**Decision:** Mateus asked to clean up the page and remove the labels it doesn't need.
-- **Intro:** cut to "Your photo stays on your device." The privacy promise is the one thing a visitor can't see for themselves.
-- **Drop hint:** "or drop one anywhere".
-- **Removed:** "Or try one of these:" (now an aria-label on the sample row), "Click a colour to copy its hex" (now a "Copy hex" tooltip on each swatch), the "3–10" range note (the field still clamps), and the "What's in the files" section.
-- **Swatch share:** "16%" instead of "16% of photo".
-- **Captions:** the contrast and ramp captions are one line each.
-- **Kept:** the swatches' OKLCH line and the photo credit.
+**Status:** Active
 
-**Alternatives considered:** Dropping the privacy line too, or the contrast legend. Both kept: without the legend, "AA Large" means nothing to someone new to WCAG.
+## 2026-12-12 — The DOS design system, copied into the repo
 
-**Why:** Mateus approved the samples and ramps and asked for a cleaner page. Each label that went is either self-evident from the control or moved into a tooltip or the screen-reader name.
+**Decision:** The page uses ds-generator's DOS build. `tokens.css`, `components.css` and the Hashdot fonts are copied into `vendor/dos/`, with the source commit in `vendor/dos/README.md`. The page uses its bar, tabs, buttons and panels. `src/styles.css` holds only layout and uses only DOS tokens. A Mono/Paper switch lets the colours be judged on a dark and a light page.
 
-**Affects:** Replaces the critique fix that showed the count range ("3–10") on the page. Token names are no longer listed on the page, only in the exported files.
+**Alternatives considered:** Linking to ds-generator's files by path (breaks once the page is hosted alone); a git submodule (more setup for three files).
 
-## 2026-12-13 — Rules between the collapsibles
+**Why:** A static page served from one place has to carry its own files, and the CSP only allows the page's own origin. Copying keeps the page working with no build step. The photo's colours stay the only colour on the page, which suits a colour tool.
 
-**Decision:** A DOS rule (`--dos-line`, one line-width) runs above each collapsible. That puts one between the swatches and Check contrast, and one between Check contrast and Make UI ramps. It's drawn as a background, the way DOS draws its table rules, so it adds no height and the text stays on the character grid.
+**Affects:** Updating the theme means rebuilding in ds-generator and copying the files again. The no-network test lists the copied files as the page's own. Swatches and contrast tables keep their own layout, since no DOS component shows colour. The drop area isn't a dashed box, because a dashed line means disabled in DOS.
 
-**Alternatives considered:** `<hr>` elements, which add height and sit off the grid; a rule below the last section too (not asked for, and the page ends there).
+**Status:** Active
 
-**Why:** Mateus asked for dividers so the sections read as separate.
+## 2026-12-12 — Style Dictionary as a test-only check
 
-**Affects:** Only `src/styles.css`. Mateus approved the dividers and the label cleanup ("Great", 2026-12-13).
+**Decision:** Style Dictionary 5.8 (Apache-2.0) is a dev dependency. A test builds both exports through it and requires the same CSS variables as ours, with no warnings. Mateus approved adding it.
 
-## 2026-12-13 — Going online: public, on Cloudflare, repo stays private
+**Alternatives considered:** Checking only against the spec's shape.
 
-**Decision:** The site goes public on Cloudflare at its free address. The GitHub repo stays private. The cf CLI uploads it as an assets-only Worker, so the address is `photo-palette.<account subdomain>.workers.dev` rather than `pages.dev`; it's the same free static hosting. `npm run site` copies only the 28 files the page needs into `dist/`, adds a `_headers` file and runs the no-network browser test against that folder. `npm run deploy` does that, then `cf deploy ./dist`. Updates ride on the end-of-session push: run `npm run deploy` after pushing. The `_headers` file:
-- makes browsers revalidate the page and its scripts on every visit;
-- repeats the CSP as a header, adding `frame-ancestors 'none'`;
-- turns off the referrer and camera, microphone and location access.
+**Why:** "Loads in other tools" needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.
 
-**Alternatives considered:**
-- Only Mateus can open it, behind Cloudflare Access.
-- Staying on the Claude preview.
-- GitHub Pages, which needs a paid plan for a private repo.
-- A custom domain, which can be added later.
-- Making the repo public.
+**Affects:** `npm audit` reports 4 moderate issues in its file-matching dependencies (minimatch/glob). They only matter to the test run, never to the page, so they're accepted. It doesn't catch every spec mistake (it ignored a malformed `$extensions`), so the shape test stays.
 
-**Why:** Mateus chose all four recommended options. Nothing personal is in the site:
-- The files and the git history were checked: no keys or personal documents; the only emails are noreply and commit addresses.
-- Photos never leave the visitor's device.
-- The licences allow it: Unsplash for the samples, MIT for DOS, OFL for Hashdot.
+**Status:** Active
 
-**Affects:** The no-network test can now run against `dist/` (`SITE_ROOT=dist`). The cache headers fix the stale-script problem found while testing the ramps. To take the site offline, delete the `photo-palette` Worker in the Cloudflare dashboard. Deployed 2026-12-13 to https://photo-palette.mateusbolsoni.workers.dev. The global cf (v0.15) couldn't upload a folder and updating it needs admin rights, so `npm run deploy` runs cf 1.1.0 through npx.
+## 2026-12-12 — Token names
+
+**Decision:** Graphic mode: `color.palette.1` … `color.palette.N`, dark to light, as shown on the page. (First written as "light to dark" by mistake; corrected the same day.) UI mode: `color.<ramp>.<step>`, for example `color.primary.500` and `color.neutral.50`. CSS joins the path with dashes: `--color-primary-500`.
+
+**Alternatives considered:** Graphic colours named by hue ("blue", "red"); named by share ("dominant"); role names (background, text) in UI mode.
+
+**Why:** Graphic colours have no roles, and hue names collide (two reds on the anthurium). Lightness order is what the page shows and is stable for a given photo. UI ramp names and 50–950 steps match the usual convention (Tailwind, Radix), so they drop into existing systems; roles belong in the design system that uses them, not here.
+
+**Affects:** Renaming later breaks anyone using the exported files.
+
+**Status:** Active
+
+## 2026-12-12 — Export format: DTCG 2025.10 colour objects, plus CSS
+
+**Decision:** The JSON follows the first stable DTCG spec (2025.10): each colour is `{ "colorSpace": "srgb", "components": [r, g, b] (0–1), "hex": "#rrggbb" }`, with `$type: "color"` on every token and the OKLCH value in `$description`. CSS is `:root` custom properties with the hex value. Both are built from one token list, and a test checks they match one for one.
+
+**Alternatives considered:** Hex strings as `$value` (older drafts, still read by some tools); exporting in OKLCH colour space.
+
+**Why:** 2025.10 is the stable format and Style Dictionary 5 uses it as its base. sRGB with a hex fallback is what every tool can show; OKLCH would need gamut mapping in tools that don't support it, and our colours are all in sRGB anyway.
+
+**Affects:** A tool that only reads hex-string values won't read this file. If Mateus's tool turns out to be one, add a "legacy hex" option rather than switch.
+
+**Status:** Active
+
+## 2026-12-12 — Slice 2 passes as built
+
+**Decision:** Mateus looked at the UI ramps for his five photos and approved them ("they look honest"). The ramps stay as built, including the cliff's blue-tinted neutral and the dusk photo's dark olive ramp.
+
+**Alternatives considered:** Tinting the neutral from something other than the largest colour; dropping low-chroma accent ramps.
+
+**Why:** Both followed from the photo, which is what the ramps are meant to show. Neither got in the way.
+
+**Affects:** Slice 3 (export) starts.
+
+**Status:** Active
+
+## 2026-12-12 — A plain static page, no build step
+
+**Decision:** One static HTML page with plain JavaScript modules and no framework or build. Tests run on the pure colour functions, and a headless browser checks that nothing is sent over the network.
+
+**Alternatives considered:** Vite with TypeScript; a framework.
+
+**Why:** It's the plainest thing that works. It runs from any static host, it's easy to restyle when the ds-generator theme arrives, and with no server, the photo staying on the device is easy to show.
+
+**Affects:** Slice 1. A test tool may come in as a dev dependency, with its licence checked.
+
+**Status:** Active
+
+## 2026-12-12 — Export as DTCG JSON plus CSS
+
+**Decision:** Tokens export as W3C Design Tokens (DTCG) JSON and as CSS custom properties.
+
+**Alternatives considered:** CSS only; waiting for ds-generator's format.
+
+**Why:** Tokens Studio, Style Dictionary and Figma variable importers read DTCG. CSS can be pasted straight into code. ds-generator can read DTCG too.
+
+**Affects:** Slice 3. Check this against ds-generator's format once that's decided.
+
+**Status:** Active
+
+## 2026-12-12 — WCAG 2.2 for contrast
+
+**Decision:** Contrast uses WCAG 2.2 ratios: AA is 4.5:1 for body text and 3:1 for large text and UI parts. AAA is shown as well.
+
+**Alternatives considered:** APCA (WCAG 3 draft); both together.
+
+**Why:** It's what audits and clients ask for, and it's easy to explain. APCA is still a draft.
+
+**Affects:** The contrast tests use known WCAG pairs. APCA could be added later as extra information.
+
+**Status:** Active
+
+## 2026-12-12 — Graphic mode: OKpalette's goal, our own method
+
+**Decision:** Graphic mode aims for what OKpalette does well, distinct colours that feel like the photo, found in OKLab. It is written from scratch without reading OKpalette's code.
+
+**Alternatives considered:** Studying OKpalette's source after a licence check.
+
+**Why:** It keeps the project clearly its own. A quick GitHub search found no repository for it under David Aerne's name, so its licence isn't known. What sets this tool apart is the contrast check, the UI mode and the export, not the extraction.
+
+**Affects:** Extraction quality depends on our own work. Any library used still needs its licence checked and listed in the README.
+
+**Status:** Active
+
+## 2026-12-12 — Two modes: Graphic and UI
+
+**Decision:** The user picks a mode. Graphic gives a few distinct colours that feel like the photo. UI turns the photo's key colours into OKLCH tonal ramps.
+
+**Alternatives considered:** One role-based palette (background, surface, text, accent); flat swatches; ramps only.
+
+**Why:** Mateus's call. A graphic designer and a UI designer need different output from the same photo, and one palette shape would serve one of them badly.
+
+**Affects:** Contrast checking differs by mode: a grid of every pair in Graphic, ramp steps in UI. Token names differ too (settled in slice 3).
+
+**Status:** Partly superseded by "Swatches first, the rest on request": both outputs remain, but there is no mode switch.
+
+## 2026-12-12 — First slice: Graphic mode and contrast, UI mode second
+
+**Decision:** Slice 1 is the key colours from the photo, the Graphic mode palette and the WCAG check on its pairs, tried on five of Mateus's photos. UI mode (OKLCH ramps) is slice 2 and export is slice 3.
+
+**Alternatives considered:** Graphic and UI modes with no contrast check; both modes plus contrast in one slice.
+
+**Why:** Both modes start from the same key colours, so those are the riskiest part. If they don't feel like the photo, the ramps built from them are wrong too. Mateus wanted contrast in the first slice, and dropping UI mode from it keeps it small.
+
+**Affects:** Nothing about ramps or token names is built until slice 1 passes its by-eye check.
+
+**Status:** Active
+
+## 2026-12-12 — Two layers keep the photo on the device
+
+**Decision:** The page's Content-Security-Policy forbids network requests (`connect-src 'none'`, `form-action 'none'`). A headless Chrome test also loads the page, makes a palette and fails on any request beyond the page's own files. Tests use a generated image, not a personal photo.
+
+**Alternatives considered:** The test alone; a code search for `fetch`.
+
+**Why:** The policy blocks a request even if code that sends one is added by mistake, and the test catches it if the policy is ever removed. Both were broken on purpose to confirm: with the policy in place a planted upload never left the page, and with it removed the test failed on `/upload`. A generated image keeps personal photos out of git.
+
+**Affects:** Any future feature that needs the network (none is planned) would have to change the policy on purpose. playwright-core (Apache-2.0) is a dev dependency only.
+
+**Status:** Active
+
+## 2026-12-12 — Graphic mode extraction: grouping, then distinct picks
+
+**Decision:** Graphic mode groups the photo's pixels with k-means in OKLab (32 groups, seeded so the same photo always gives the same result). Vivid pixels (chroma ≥ 0.12) are grouped again on their own so small accents get a chance. The palette is then picked one at a time: the largest group first, then whichever group best combines coverage, vividness and difference from the picks so far. Hue and chroma differences count twice as much as lightness, both when grouping and when picking.
+
+**Alternatives considered:** The most common colours (median cut); plain OKLab k-means without weighting.
+
+**Why:** On Mateus's photos, plain OKLab merged the cliff's shadowed foliage into the browns, picked two near-identical blues, and missed the opera house's red cubes. Weighting hue fixed the merging, and the accent pass found the red cubes, the green umbrellas and the dusk's orange horizon. The cliff's foliage is still missing: its pixels are a grey olive (around #6d6046), which reads as green only next to the rest of the photo.
+
+**Affects:** UI mode ramps will start from these key colours. Tuning waits for Mateus's ratings.
+
+**Status:** Active
+
+## 2026-12-12 — Slice 1 passes: Graphic mode method kept
+
+**Decision:** Slice 1 is done. Mateus judged the five palettes "pretty nice", and the extraction method stays as it is.
+
+**Alternatives considered:** Compared on the same five photos (`private/compare.html`): plain OKLab k-means with 6 groups, the approach okolors and Elixir's Image.Palette describe; and the 6 most common colours, the Color Thief style. Also checked against how Material Color Utilities (quantize, then score for chroma, proportion and hue variety) and Vibrant/Android Palette (swatches by saturation and lightness targets) describe their approach.
+
+**Why:** Plain k-means matches the photo's pixels most closely on average. That is what it optimises, but it gives muddy palettes: four dark greys for the opera house, and no vivid orange for the dusk. The most-common approach repeats one colour (five blues for the cliff, five darks for the dusk). Ours keeps the most distinct colours in four of five photos and is the only one to find the accents: the red cubes and green umbrellas, the lime and the dusk orange. The cost is a slightly looser overall fit, which suits a palette. Its weak spot is the anthurium's two near-identical reds. A rule penalising picks closer than 0.1 was tried and didn't fix it, so it wasn't added.
+
+**Affects:** UI mode ramps build on these key colours.
+
+**Status:** Active
+
+## 2026-12-12 — UI mode ramps: shape and key colours
+
+**Decision:** UI mode builds a neutral ramp and up to three hued ramps (primary, accent-1, accent-2), each with steps 50, 100–900 and 950. Every ramp uses the same OKLCH lightness per step (0.97 down to 0.22), so a pair like 100 on 800 gives similar contrast in any ramp. Each step keeps the key's hue and the same share of the chroma sRGB allows at that lightness. That is capped at the key's chroma and tapered to 35% at the far ends, so 50 is a pale tint and 950 a deep shade. The step closest to the key's lightness is the photo's exact colour, outlined on the page. Keys come from an 8-colour Graphic extraction: the neutral takes the hue of the largest colour at chroma 0.012. Hued keys need chroma ≥ 0.04 and at least 45° of hue between them, the most prominent first. A dull colour near the neutral's hue is skipped, since the neutral already covers it.
+
+**Alternatives considered:** Lightness spaced from each key's own lightness (contrast would then differ between ramps); a fixed chroma per step (vivid colours clip and pale ones go grey); placing the key without its exact value (the photo's colour would be lost); 10 steps without 950.
+
+**Why:** Equal lightness per step makes the contrast of step pairs predictable across ramps, which is what makes ramps usable in an interface. 50–950 is the scale designers already know from Tailwind and others. The taper stopped vivid hues, like the drink's lime, from turning into neon tints at 50. Skipping dull near-neutral keys let the opera house's red cubes get a ramp instead of a second olive.
+
+**Affects:** Slice 3 token names (`neutral-50` … `accent-2-950` is the obvious shape). Contrast is shown per step against white and black text. Pairs within a ramp are predictable from the fixed lightness.
+
+**Status:** Active
