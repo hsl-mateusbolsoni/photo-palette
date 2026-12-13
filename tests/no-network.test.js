@@ -74,6 +74,7 @@ test('the page sends nothing anywhere while making a palette', async () => {
     await page.setInputFiles('#file', { name: 'test.bmp', mimeType: 'image/bmp', buffer: fixtureBmp() });
     await page.waitForSelector('body[data-ready="true"]', { timeout: 10000 });
     await page.waitForFunction(() => document.getElementById('credit').hidden); // own photo: no credit
+    await page.waitForSelector('.samples', { state: 'hidden', timeout: 2000 }); // samples go once their own photo is in
     await page.fill('#count', '4'); // re-run with another count
     await page.waitForTimeout(300);
 

@@ -73,6 +73,8 @@ async function loadImage(src, sample) {
     return;
   }
   if (mine !== loads) return;
+  // Once a photo of their own is in, the samples have done their job: they go and don't come back this visit.
+  if (!sample) document.querySelector('.samples').hidden = true;
   setStage(1);
   await nextPaint(); // let the stage show before the colour maths holds the thread
   if (mine !== loads) return;

@@ -34,6 +34,20 @@
 
 -->
 
+## 2026-12-13 — Samples go once a photo of your own is added
+
+**Decision:** When someone adds their own photo (chosen or dropped) and it reads correctly, the sample row and its "Or try one:" label are hidden for the rest of the visit. Picking a sample keeps the row, so people can still compare samples. A file that isn't an image leaves the samples in place.
+
+**Alternatives considered:**
+- Hiding the samples after any choice: that would stop people trying a second sample.
+- Remembering it across visits: it would hide the samples from someone coming back to try again.
+
+**Why:** Mateus asked for the placeholder photos to go once a picture is added. They are there to try the tool, not to sit beside real work.
+
+**Affects:** The no-network test checks that the samples are hidden after a photo is added.
+
+**Status:** Active
+
 ## 2026-12-13 — A loading bar while a photo is read
 
 **Decision:** While a photo loads, a DOS progress bar (`.dos-progress`) appears under the samples with its stage: "Loading the photo 1/2", then "Finding its colours 2/2". It only appears if the wait passes 150 ms, so a cached photo doesn't flash it. The bar moves by stage, not by a made-up percentage. The page is marked `aria-busy` while loading, and the stage line is a status region, so screen readers hear it. Between the stages the page waits one paint before the colour maths runs, so the second stage can show.
