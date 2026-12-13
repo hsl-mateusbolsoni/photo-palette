@@ -283,6 +283,6 @@
 
 **Why:** Mateus picked B. It reads clearest in the header and still holds at 16px. It keeps the page black and white, so the photo's colours stay the only colour.
 
-**Affects:** The no-network test allows the three icon files. Comparison image: `private/logo/compare.png` (not in git). In the Mono header the black tile merges into the black bar, so only the white parts show.
+**Affects:** The no-network test allows the three icon files. Comparison image: `private/logo/compare.png` (not in git). In the Mono header the black tile merges into the black bar, so only the white parts show. Mateus saw it in place on the preview link and approved it ("Great", 2026-12-13).
 
 **Status:** Active

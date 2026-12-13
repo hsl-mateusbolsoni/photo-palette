@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** All four slices and the critique fixes approved. The site now has a logo and favicon (mark B: a picture above its swatches), on the preview link too. `npm test` passes 23 of 23. Waiting on Mateus to see the mark in place; then decide on going online.
+**Current Status:** All four slices, the critique fixes and the logo and favicon (mark B) are approved. `npm test` passes 23 of 23. Next: Mateus decides whether to put it online.
 
 ---
 
@@ -84,5 +84,4 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: look at the mark in the tab and header on the preview link.
-2. Decide whether to put it online (needs your go-ahead; see `go-live`).
+1. Decide whether to put it online (needs your go-ahead; see `go-live`).
