@@ -1,5 +1,5 @@
 // Page logic: swatches first, then contrast, ramps and export when asked for. Everything happens on this device: the photo
-// is read from the file the user picks, drawn to a canvas and never sent anywhere.
+// is read from the file the user picks (or a sample saved with the page), drawn to a canvas and never sent anywhere.
 import { extractPalette, contrastRatio, wcagLevel } from './color.js';
 import { buildRamps, STEPS } from './ramps.js';
 import { graphicTokens, uiTokens, toDtcg, toCss } from './tokens.js';
@@ -20,15 +20,34 @@ async function loadFile(file) {
     showError('That file isn’t an image. Try a JPEG, PNG or WebP photo.');
     return;
   }
-  const url = URL.createObjectURL(file);
+  await loadImage(URL.createObjectURL(file), null);
+}
+
+// Samples: a few photos saved with the page (samples/CREDITS.md), so there's a palette to play with on arrival.
+// They're the page's own files, so loading one sends nothing anywhere either.
+const sampleButtons = [...document.querySelectorAll('[data-sample]')];
+let loads = 0;
+
+async function loadImage(src, sample) {
+  showError('');
+  for (const b of sampleButtons) b.setAttribute('aria-pressed', String(b === sample));
+  $('credit').hidden = !sample;
+  if (sample) {
+    $('credit-link').textContent = sample.dataset.by;
+    $('credit-link').href = sample.dataset.page;
+  }
   const img = $('photo');
-  img.src = url;
+  img.alt = sample ? sample.querySelector('img').alt : 'The photo the palette comes from';
+  img.src = src;
+  const mine = ++loads; // a newer choice wins over one still decoding
   try {
     await img.decode();
   } catch {
+    if (mine !== loads) return;
     showError('This photo couldn’t be read. Try saving it as a JPEG first.');
     return;
   }
+  if (mine !== loads) return;
   const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
   const w = Math.max(1, Math.round(img.naturalWidth * scale));
   const h = Math.max(1, Math.round(img.naturalHeight * scale));
@@ -211,6 +230,7 @@ for (const radio of document.querySelectorAll('input[name="theme"]')) {
 }
 
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
+for (const b of sampleButtons) b.addEventListener('click', () => loadImage(b.dataset.sample, b));
 $('count').addEventListener('input', render);
 // Once the field is left, show the count actually used (typing 20 gives 10).
 $('count').addEventListener('change', () => { $('count').value = clampCount(); });
@@ -230,3 +250,6 @@ document.addEventListener('drop', (e) => {
   setDropping(false);
   loadFile(e.dataTransfer.files[0]);
 });
+
+// Open on the first sample, unless a photo was already chosen while it loaded.
+if (!pixels && sampleButtons.length) loadImage(sampleButtons[0].dataset.sample, sampleButtons[0]);

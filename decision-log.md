@@ -286,3 +286,15 @@
 **Affects:** The no-network test allows the three icon files. Comparison image: `private/logo/compare.png` (not in git). In the Mono header the black tile merges into the black bar, so only the white parts show. Mateus saw it in place on the preview link and approved it ("Great", 2026-12-13).
 
 **Status:** Active
+
+## 2026-12-13 — Sample photos, and the page opens on one
+
+**Decision:** The page opens with a palette already showing, from one of six sample photos: pastel houses, a market, a neon street, an autumn forest, a beach from above and desert dunes. They were picked so their palettes differ (soft, busy, dark, warm, cool, near-monochrome). A row of thumbnails under "Choose a photo" swaps between them, and the chosen one is outlined. Under the photo a line credits the photographer, with a link to the photo on Unsplash; it hides for your own photo. The photos are saved in `samples/` at 1200px wide, with 240×160 thumbnails, 1.3 MB in all. Credits are in `samples/CREDITS.md`. On a phone the thumbnails become one row that scrolls sideways.
+
+**Alternatives considered:**
+- Loading them from Unsplash's servers: that would break "the page sends nothing anywhere" and the CSP, so they're saved with the page.
+- An empty page with only a picker: Mateus asked for something to play with on arrival.
+
+**Why:** Mateus said the empty first view gave people nothing to try. Licence: all six are "Free to use under the Unsplash License", checked on each photo's page, and none is Unsplash+. The licence allows using them in an app without asking, and credit is appreciated, not required; we credit anyway.
+
+**Affects:** The no-network test now also checks that the page opens on a sample, that the credit shows, and that clicking another sample changes the palette. A newer choice wins over one still loading, so picking a file while a sample decodes can't show an error or the wrong photo.

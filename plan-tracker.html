@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">All four slices, the critique fixes and the logo and favicon (mark B) are approved. npm test passes 23 of 23. Next: Mateus decides whether to put it online.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">All four slices, the critique fixes and the mark are approved. The page now opens on one of six free Unsplash sample photos, with a row to switch between them; on the preview link too. npm test passes 23 of 23. Waiting on Mateus to try the samples; then decide on going online.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-13</td></tr>
     </table>
@@ -64,6 +64,7 @@
   <section>
     <table role="table">
       <tr role="row"><th role="rowheader">Decisions</th><td role="cell">The mark: a picture above its swatches (2026-12-13)</td><td role="cell">Mateus picked B. It reads clearest in the header and still holds at 16px. It keeps the page black and white, so the photo&#x27;s colours stay the only colour.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Sample photos, and the page opens on one (2026-12-13)</td><td role="cell">Mateus said the empty first view gave people nothing to try. Licence: all six are &quot;Free to use under the Unsplash License&quot;, checked on each photo&#x27;s page, and none is Unsplash+.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">UI mode ramps: shape and key colours (2026-12-12)</td><td role="cell">Equal lightness per step makes the contrast of step pairs predictable across ramps, which is what makes ramps usable in an interface. 50–950 is the scale designers already know from Tailwind and others.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Slice 1 passes: Graphic mode method kept (2026-12-12)</td><td role="cell">Plain k-means matches the photo&#x27;s pixels most closely on average. That is what it optimises, but it gives muddy palettes: four dark greys for the opera house, and no vivid orange for the dusk.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Graphic mode extraction: grouping, then distinct picks (2026-12-12)</td><td role="cell">On Mateus&#x27;s photos, plain OKLab merged the cliff&#x27;s shadowed foliage into the browns, picked two near-identical blues, and missed the opera house&#x27;s red cubes.</td></tr>
@@ -77,10 +78,10 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Slice 2 passes as built (2026-12-12)</td><td role="cell">Both followed from the photo, which is what the ramps are meant to show. Neither got in the way.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Export format: DTCG 2025.10 colour objects, plus CSS (2026-12-12)</td><td role="cell">2025.10 is the stable format and Style Dictionary 5 uses it as its base.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Token names (2026-12-12)</td><td role="cell">Graphic colours have no roles, and hue names collide (two reds on the anthurium). Lightness order is what the page shows and is stable for a given photo.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Style Dictionary as a test-only check (2026-12-12)</td><td role="cell">&quot;Loads in other tools&quot; needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.</td></tr>
     </table>
-    <details><summary>5 older</summary>
+    <details><summary>6 older</summary>
     <table role="table">
+      <tr role="row"><th role="rowheader"></th><td role="cell">Style Dictionary as a test-only check (2026-12-12)</td><td role="cell">&quot;Loads in other tools&quot; needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The DOS design system, copied into the repo (2026-12-12)</td><td role="cell">A static page served from one place has to carry its own files, and the CSP only allows the page&#x27;s own origin. Copying keeps the page working with no build step.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Swatches first, the rest on request (2026-12-12)</td><td role="cell">Mateus asked for the complexity to be disclosed step by step. Most visits want the colours; the mode switch made you choose before seeing anything. Each section exporting itself keeps it clear what a file holds.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Preview link as a private Claude artifact (2026-12-12)</td><td role="cell">He asked for a link to look at, not a launch. A private artifact needs no hosting decision and can be replaced later.</td></tr>
@@ -99,7 +100,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Decide whether to put it online (needs your go-ahead; see go-live).</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: try the sample photos on the preview link.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">Decide whether to put it online (needs your go-ahead; see go-live).</td></tr>
     </table>
   </section>
 

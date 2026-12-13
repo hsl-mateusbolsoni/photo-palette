@@ -75,3 +75,19 @@ body.dropping::after {
   .source { flex-direction: column; }
   .source img { max-width: 100%; }
 }
+
+/* Samples: small photos to try before choosing one's own. */
+.samples { margin-top: var(--dos-space-1); }
+.samples p { margin: 0; }
+.samples ul { display: flex; flex-wrap: wrap; gap: var(--dos-inset-1); list-style: none; margin: 0; padding: 0; }
+.samples button { display: block; padding: 0; border: var(--dos-line-width) solid transparent; background: none; cursor: pointer; }
+.samples img { display: block; width: 7.5rem; height: 5rem; object-fit: cover; }
+.samples button:hover, .samples button:focus-visible { border-color: var(--dos-muted, currentColor); outline: none; }
+.samples button[aria-pressed="true"] { border-color: var(--dos-text); }
+.credit a { color: inherit; }
+/* On a phone the six thumbnails would take three rows; keep them in one row that scrolls sideways. */
+@media (max-width: 600px) {
+  .samples ul { flex-wrap: nowrap; overflow-x: auto; }
+  .samples li { flex: none; }
+  .samples img { width: 6rem; height: 4rem; }
+}

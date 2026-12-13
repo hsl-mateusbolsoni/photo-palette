@@ -15,8 +15,10 @@ const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '
   // The DOS design system, copied into this repo and served from the same place.
   '/vendor/dos/tokens.css', '/vendor/dos/components.css', '/vendor/dos/fonts/Hashdot.woff2', '/vendor/dos/fonts/Hashdot-Bold.woff2',
   // The mark and icons (brand/make-mark.mjs).
-  '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png']);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
+  '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png',
+  // Sample photos saved with the page (samples/CREDITS.md).
+  ...['houses', 'market', 'neon', 'forest', 'sea', 'dunes'].flatMap((n) => [`/samples/${n}.jpg`, `/samples/${n}-thumb.jpg`])]);
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
 
 function serve() {
   const server = http.createServer(async (req, res) => {
@@ -45,8 +47,19 @@ test('the page sends nothing anywhere while making a palette', async () => {
     page.on('websocket', (w) => requests.push(w.url()));
 
     await page.goto(origin + '/');
+    // The page opens on the first sample, so there's a palette before anything is chosen.
+    await page.waitForSelector('body[data-ready="true"]', { timeout: 10000 });
+    assert.equal(await page.locator('#palette li').count(), 6, 'no palette from the opening sample');
+    assert.equal(await page.getAttribute('[data-sample] >> nth=0', 'aria-pressed'), 'true');
+    assert.equal(await page.isVisible('#credit'), true, 'sample photographer not credited');
+    const firstHex = await page.textContent('#palette li b');
+    await page.click('[data-sample] >> nth=2');
+    await page.waitForFunction((hex) => document.querySelector('#palette li b').textContent !== hex, firstHex);
+    assert.equal(await page.getAttribute('[data-sample] >> nth=2', 'aria-pressed'), 'true');
+
     await page.setInputFiles('#file', { name: 'test.bmp', mimeType: 'image/bmp', buffer: fixtureBmp() });
     await page.waitForSelector('body[data-ready="true"]', { timeout: 10000 });
+    await page.waitForFunction(() => document.getElementById('credit').hidden); // own photo: no credit
     await page.fill('#count', '4'); // re-run with another count
     await page.waitForTimeout(300);
 

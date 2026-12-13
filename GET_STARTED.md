@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** All four slices, the critique fixes and the logo and favicon (mark B) are approved. `npm test` passes 23 of 23. Next: Mateus decides whether to put it online.
+**Current Status:** All four slices, the critique fixes and the mark are approved. The page now opens on one of six free Unsplash sample photos, with a row to switch between them; on the preview link too. `npm test` passes 23 of 23. Waiting on Mateus to try the samples; then decide on going online.
 
 ---
 
@@ -58,6 +58,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - Preview (private artifact): https://claude.ai/artifact/KRsRokiJD2hqfCce6a5qnG
 - Reviews: `reviews/` (design critiques).
 - Mark: `brand/make-mark.mjs` writes `favicon.svg` and the PNG icons (`npm run mark`).
+- Samples: `samples/` (six Unsplash photos and thumbnails; credits in `samples/CREDITS.md`).
 - Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
 
 ## Plan of Execution
@@ -84,4 +85,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Decide whether to put it online (needs your go-ahead; see `go-live`).
+1. Mateus: try the sample photos on the preview link.
+2. Decide whether to put it online (needs your go-ahead; see `go-live`).
