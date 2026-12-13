@@ -47,10 +47,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-r
 writeFileSync(root + 'favicon.svg', svg);
 
 // PNGs for browsers and home screens that don't take SVG icons. Whole-pixel scales only, so no pixel blurs:
-// 32 = 2x, and the 180 home-screen icon is 11x (176) on a 2px black margin.
+// 32 = 2x, filling the tab icon. The 180 home-screen icon is 8x (128) on a 26px black margin, about 71% of the
+// icon: iOS rounds the corners off and Apple's icon grid keeps the artwork well inside them, so the frame's
+// corners no longer touch the curve and the mark sits like other home-screen icons.
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage();
-for (const [file, size, scale] of [['favicon-32.png', 32, 2], ['apple-touch-icon.png', 180, 11]]) {
+for (const [file, size, scale] of [['favicon-32.png', 32, 2], ['apple-touch-icon.png', 180, 8]]) {
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(`<body style="margin:0;background:#000;display:grid;place-items:center;height:${size}px">`
     + `<img style="image-rendering:pixelated;width:${16 * scale}px" src="data:image/svg+xml,${encodeURIComponent(svg)}">`);

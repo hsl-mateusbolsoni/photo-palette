@@ -34,6 +34,15 @@
 
 -->
 
+## 2026-12-13 — A smaller mark in the iPhone home-screen icon
+
+**Decision:** The 180px home-screen icon (`apple-touch-icon.png`) draws the 16-pixel mark at 8x (128px, about 71% of the icon) on a 26px black margin, instead of 11x (176px) edge to edge. The browser favicons stay full size.
+**Alternatives:** 9x (144px, 80%), still close to the corners; 7x (112px), small beside other home-screen icons. Non-whole scales would blur the pixels.
+**Why:** iOS rounds the icon's corners, and Apple's icon grid keeps the artwork inside them. At 11x the frame's corners were cut off. At 8x the whole mark sits clear of the curve and stays crisp. Seen against an iOS-style rounded mask at full and home-screen size.
+**Affects:** `brand/make-mark.mjs`, `apple-touch-icon.png`.
+**Status:** Done, pushed, on the preview link; not deployed.
+
+
 ## 2026-12-13 — Status ramps tuned to the photo, without losing their job
 
 **Decision:** UI ramps now end with a Status group: danger, warning, success and info, each 50–950 with every step passing AA like the others. Each keeps to the hue range people read as that status (danger 15–33°, warning 65–90°, success 130–165°, info 225–265° in OKLCH). A photo colour within 45° pulls the hue halfway towards it, and the photo's overall vividness sets their strength between 0.13 and 0.19 chroma. Each has a main step, outlined dashed: danger 600 (white text), warning 400, success 500 (black text), info 600. Exported with the other ramps (`--color-danger-600`).
