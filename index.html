@@ -27,13 +27,15 @@
   <main>
     <p class="dos-muted">Your photo stays on your device.</p>
 
+    <section class="start" aria-label="Choose a photo">
     <label class="drop" id="drop">
       <input type="file" id="file" accept="image/*">
       <span class="dos-button dos-button-primary" aria-hidden="true">Choose a photo</span>
       <span class="dos-muted drop-hint">or drop one anywhere</span>
     </label>
 
-    <section class="samples" aria-label="Sample photos">
+    <div class="samples" role="group" aria-labelledby="samples-label">
+      <p class="dos-muted" id="samples-label">Or try one:</p>
       <ul>
       <li><button type="button" data-sample="samples/houses.jpg" data-by="Sara Groblechner" data-page="https://unsplash.com/photos/architectural-photography-of-concrete-houses-_xat41k_pl0" aria-pressed="false"><img src="samples/houses-thumb.jpg" alt="Pastel houses on a hillside" width="120" height="80"></button></li>
       <li><button type="button" data-sample="samples/market.jpg" data-by="Roberto Carlos Román Don" data-page="https://unsplash.com/photos/people-in-market-during-daytime-wt3disORDAg" aria-pressed="false"><img src="samples/market-thumb.jpg" alt="A market of flowers, fruit and baskets" width="120" height="80"></button></li>
@@ -42,6 +44,7 @@
       <li><button type="button" data-sample="samples/sea.jpg" data-by="Reinis Birznieks" data-page="https://unsplash.com/photos/aerial-shot-of-seawaves-lu5uhEAy2lI" aria-pressed="false"><img src="samples/sea-thumb.jpg" alt="Waves on a sandy beach from above" width="120" height="80"></button></li>
       <li><button type="button" data-sample="samples/dunes.jpg" data-by="Wolfgang Hasselmann" data-page="https://unsplash.com/photos/rolling-sand-dunes-in-desert-landscape-pVr6wvUneMk" aria-pressed="false"><img src="samples/dunes-thumb.jpg" alt="Red sand dunes under a pale sky" width="120" height="80"></button></li>
       </ul>
+    </div>
     </section>
 
     <p class="error" id="error" role="alert" hidden></p>

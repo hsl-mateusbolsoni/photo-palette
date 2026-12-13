@@ -34,6 +34,20 @@
 
 -->
 
+## 2026-12-13 — The page opens on the picker alone
+
+**Decision:** Nothing but the picker shows until a photo is chosen. That's "Choose a photo", "or drop one anywhere", then "Or try one:" with the six sample thumbnails, all in a frame drawn with the DOS line colour. Picking a sample or a photo shows the photo, swatches and sections, and the frame goes. The picker stays above them so another photo can be chosen. Full-size samples load only when picked; the thumbnails are all the page fetches on arrival.
+
+**Alternatives considered:**
+- Keep opening on the first sample: it showed everything at once, which Mateus didn't want.
+- No label over the thumbnails: on an otherwise empty page they could read as decoration, so the short "Or try one:" came back.
+
+**Why:** Mateus asked for progressive disclosure: an empty state to choose from, swatches only after a choice. Starting empty also saves loading a 200 KB photo nobody asked for.
+
+**Affects:** Supersedes "the page opens on one" in the sample photos entry. The no-network test now checks that the page opens without swatches or a full-size photo, then picks a sample.
+
+**Status:** Active
+
 ## 2026-12-13 — Going online: public, on Cloudflare, repo stays private
 
 **Decision:** The site goes public on Cloudflare at its free address. The GitHub repo stays private. The cf CLI uploads it as an assets-only Worker, so the address is `photo-palette.<account subdomain>.workers.dev` rather than `pages.dev`; it's the same free static hosting. `npm run site` copies only the 28 files the page needs into `dist/`, adds a `_headers` file and runs the no-network browser test against that folder. `npm run deploy` does that, then `cf deploy ./dist`. Updates ride on the end-of-session push: run `npm run deploy` after pushing. The `_headers` file:
@@ -101,7 +115,7 @@
 
 **Status:** Active
 
-## 2026-12-13 — Sample photos, and the page opens on one
+## 2026-12-13 — Sample photos, and the page opens on one (opening part superseded)
 
 **Decision:** The page opens with a palette already showing, from one of six sample photos: pastel houses, a market, a neon street, an autumn forest, a beach from above and desert dunes. They were picked so their palettes differ (soft, busy, dark, warm, cool, near-monochrome). A row of thumbnails under "Choose a photo" swaps between them, and the chosen one is outlined. Under the photo a line credits the photographer, with a link to the photo on Unsplash; it hides for your own photo. The photos are saved in `samples/` at 1200px wide, with 240×160 thumbnails, 1.3 MB in all. Credits are in `samples/CREDITS.md`. On a phone the thumbnails become one row that scrolls sideways.
 

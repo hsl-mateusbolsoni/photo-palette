@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live and public at https://photo-palette.mateusbolsoni.workers.dev (Cloudflare, free), deployed 2026-12-13. Only the page's 28 files are served, with cache and security headers; it was checked at desktop and phone size and requests nothing beyond its own files. `npm test` passes 24 of 24. Waiting on Mateus to open it on his own phone.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (deployed 2026-12-13). A newer version, which opens on the picker alone and shows swatches only after a photo is chosen, is pushed and on the preview link, but not yet deployed. `npm test` passes 24 of 24.
 
 ---
 
@@ -86,5 +86,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: open the live site on your phone.
+1. Mateus: approve deploying the empty-state version, then open the live site on your phone.
 2. After site changes: push, then `npm run deploy`.

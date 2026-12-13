@@ -48,9 +48,16 @@ test('the page sends nothing anywhere while making a palette', async () => {
     page.on('websocket', (w) => requests.push(w.url()));
 
     await page.goto(origin + '/');
-    // The page opens on the first sample, so there's a palette before anything is chosen.
+    // The page opens on the picker alone: no swatches, and no full-size photo fetched, until one is chosen.
+    await page.waitForLoadState('networkidle');
+    assert.equal(await page.isVisible('#result'), false, 'swatches shown before a photo was chosen');
+    assert.equal(requests.some((u) => /samples\/[a-z]+\.jpg$/.test(u)), false, 'a full-size sample loaded on its own');
+    assert.equal(await page.locator('[data-sample]').count(), 6, 'samples not offered');
+
+    // Choosing a sample shows its palette and credits the photographer; another sample changes it.
+    await page.click('[data-sample] >> nth=0');
     await page.waitForSelector('body[data-ready="true"]', { timeout: 10000 });
-    assert.equal(await page.locator('#palette li').count(), 6, 'no palette from the opening sample');
+    assert.equal(await page.locator('#palette li').count(), 6, 'no palette from the chosen sample');
     assert.equal(await page.getAttribute('[data-sample] >> nth=0', 'aria-pressed'), 'true');
     assert.equal(await page.isVisible('#credit'), true, 'sample photographer not credited');
     const firstHex = await page.textContent('#palette li b');

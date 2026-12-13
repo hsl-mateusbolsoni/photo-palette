@@ -79,6 +79,10 @@ body.dropping::after {
   .source img { max-width: 100%; }
 }
 
+/* Empty state: until a photo is chosen, the picker is all there is, framed by a DOS rule so it reads as the place
+   to start. Once there's a palette the frame goes and the picker stays above it, to switch photos. */
+body:not([data-ready]) .start { border: var(--dos-line-width) solid var(--dos-line); padding: var(--dos-space-1) var(--dos-inset-2); margin-top: var(--dos-space-1); }
+
 /* Samples: small photos to try before choosing one's own. */
 .samples { margin-top: var(--dos-space-1); }
 .samples p { margin: 0; }

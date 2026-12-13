@@ -23,7 +23,8 @@ async function loadFile(file) {
   await loadImage(URL.createObjectURL(file), null);
 }
 
-// Samples: a few photos saved with the page (samples/CREDITS.md), so there's a palette to play with on arrival.
+// Samples: a few photos saved with the page (samples/CREDITS.md), to try before choosing one's own. Nothing loads
+// until one is picked: the page opens on the picker alone.
 // They're the page's own files, so loading one sends nothing anywhere either.
 const sampleButtons = [...document.querySelectorAll('[data-sample]')];
 let loads = 0;
@@ -245,5 +246,3 @@ document.addEventListener('drop', (e) => {
   loadFile(e.dataTransfer.files[0]);
 });
 
-// Open on the first sample, unless a photo was already chosen while it loaded.
-if (!pixels && sampleButtons.length) loadImage(sampleButtons[0].dataset.sample, sampleButtons[0]);
