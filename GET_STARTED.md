@@ -88,5 +88,4 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Apply the five toolkit lessons in `reviews/2026-12-13-retro.md` in a session opened in the Coach repo (not from here).
-2. After site changes: push, then `npm run deploy`.
+1. After site changes: push, then `npm run deploy`.
