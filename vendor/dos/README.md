@@ -1,6 +1,7 @@
 # DOS design system (copied)
 
-Copied from `ds-generator` at commit `856b3cc` (`build/dos/`): `tokens.css`, `components.css` and the Hashdot fonts.
+Copied from `ds-generator` (`build/dos/`): `tokens.css`, `components.css`, `LICENSE` and the Hashdot fonts.
+The version is in `VERSION` (and the first line of `tokens.css`).
 Don't edit these files here. To update, rebuild in ds-generator and copy them again.
 
 - ds-generator: MIT (`LICENSE`).
