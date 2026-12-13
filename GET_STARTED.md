@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev, and the repo is public at https://github.com/hsl-mateusbolsoni/photo-palette. Latest (2026-12-13): an accessibility pass, status colours checked with colour blindness, and a link preview card. `npm test` passes 31 of 31. Not yet seen on Mateus's phone or with VoiceOver.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev; repo public at https://github.com/hsl-mateusbolsoni/photo-palette. Everything from 2026-12-13 is deployed, and Mateus reported his own checks (phone, and the open items) all passed. `npm test` passes 31 of 31. Nothing waiting.
 
 ---
 
@@ -88,5 +88,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: open the live site on your phone and add it to the home screen (remove an old one first, or iOS keeps the old icon). Try it with VoiceOver if you can.
+1. Nothing pending. Next ideas come from Mateus.
 2. After site changes: push, then `npm run deploy`.

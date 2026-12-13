@@ -59,7 +59,7 @@
 - The result has a heading ("Your palette", for screen readers) (SC 2.4.6); the photographer link says it opens a new tab.
 - Loading no longer waits for a paint that a background tab never does, so a palette finishes while the tab is hidden.
 **Checked:** keyboard order (picker, samples, swatches, buttons, disclosures, footer links), focus visible everywhere, muted text 6.7:1 (dark) and 6.4:1 (light), targets at least 24px, no animation.
-**Not checked:** a real screen reader (VoiceOver), and reflow at exactly 320px (375px is checked).
+**Not checked by me:** a real screen reader (VoiceOver), and reflow at exactly 320px (375px is checked). Mateus reported his checks passed (2026-12-13).
 **Status:** Done and live.
 
 
