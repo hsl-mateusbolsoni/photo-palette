@@ -91,6 +91,9 @@ body:not([data-ready]) .start { width: min(100%, calc(6 * (7.5rem + 2 * var(--do
 body[data-ready] .start { border: 0; padding: 0; margin-top: 0; }
 body[data-ready] .start > .dos-panel-title, body[data-ready] .intro { display: none; }
 
+/* Loading: the DOS progress bar and its stage, under the samples. */
+.status { margin-top: var(--dos-space-1); }
+
 /* Samples: small photos to try before choosing one's own. */
 .samples { margin-top: var(--dos-space-1); }
 .samples p { margin: 0; }

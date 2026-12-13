@@ -34,6 +34,21 @@
 
 -->
 
+## 2026-12-13 — A loading bar while a photo is read
+
+**Decision:** While a photo loads, a DOS progress bar (`.dos-progress`) appears under the samples with its stage: "Loading the photo 1/2", then "Finding its colours 2/2". It only appears if the wait passes 150 ms, so a cached photo doesn't flash it. The bar moves by stage, not by a made-up percentage. The page is marked `aria-busy` while loading, and the stage line is a status region, so screen readers hear it. Between the stages the page waits one paint before the colour maths runs, so the second stage can show.
+
+**Alternatives considered:**
+- A spinner or blinking cursor: says nothing about where it is.
+- A fake smooth percentage.
+- Moving the colour maths to a Web Worker so the page never pauses: worth it only if big photos stall; it runs on a 256px copy.
+
+**Why:** Mateus asked for loading feedback when choosing a picture. Everything runs in the visitor's browser: the photo is decoded there, drawn to a 256px canvas, and k-means in `src/color.js` finds the colours. No server is involved.
+
+**Affects:** The no-network test delays one sample by 800 ms. It checks that the bar shows "Loading the photo 1/2" and hides once the palette is ready.
+
+**Status:** Active
+
 ## 2026-12-13 — The empty state is a centred DOS panel that explains the app
 
 **Decision:** Before a photo is chosen, the page is one DOS panel (`.dos-panel`, titled "New palette"), centred on the screen. It holds:

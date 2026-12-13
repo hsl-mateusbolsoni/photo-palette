@@ -29,8 +29,31 @@ async function loadFile(file) {
 const sampleButtons = [...document.querySelectorAll('[data-sample]')];
 let loads = 0;
 
+// Loading: a DOS progress bar with its stage, shown only if reading takes longer than a blink (a cached sample is
+// instant, and a flash of "Loading" would be noise). Two honest stages: fetching and decoding the photo, then
+// finding its colours, which runs here on the page's own thread.
+const STAGES = ['Loading the photo', 'Finding its colours'];
+let showStatus = 0;
+function setStage(i) {
+  $('status-bar').style.setProperty('--dos-value', String((i + 1) / (STAGES.length + 1)));
+  $('status-text').textContent = `${STAGES[i]} ${i + 1}/${STAGES.length}`;
+}
+function startLoading() {
+  clearTimeout(showStatus);
+  setStage(0);
+  document.querySelector('main').setAttribute('aria-busy', 'true');
+  showStatus = setTimeout(() => { $('status').hidden = false; }, 150);
+}
+function stopLoading() {
+  clearTimeout(showStatus);
+  $('status').hidden = true;
+  document.querySelector('main').removeAttribute('aria-busy');
+}
+const nextPaint = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+
 async function loadImage(src, sample) {
   showError('');
+  startLoading();
   for (const b of sampleButtons) b.setAttribute('aria-pressed', String(b === sample));
   $('credit').hidden = !sample;
   if (sample) {
@@ -45,9 +68,13 @@ async function loadImage(src, sample) {
     await img.decode();
   } catch {
     if (mine !== loads) return;
+    stopLoading();
     showError('This photo couldn’t be read. Try saving it as a JPEG first.');
     return;
   }
+  if (mine !== loads) return;
+  setStage(1);
+  await nextPaint(); // let the stage show before the colour maths holds the thread
   if (mine !== loads) return;
   const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
   const w = Math.max(1, Math.round(img.naturalWidth * scale));
@@ -59,6 +86,7 @@ async function loadImage(src, sample) {
   ramps = null;
   render();
   showRamps();
+  stopLoading();
 }
 
 // What's on screen now. Swatches first; contrast and ramps only when opened.

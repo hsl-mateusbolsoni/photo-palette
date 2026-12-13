@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (deployed 2026-12-13). A newer version, which opens on a centred panel explaining the app with the picker and samples, and shows swatches only after a choice, is pushed and on the preview link, but not yet deployed. `npm test` passes 24 of 24.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (deployed 2026-12-13). A newer version, which opens on a centred panel explaining the app with the picker and samples, shows swatches only after a choice, and shows a loading bar while reading, is pushed and on the preview link, but not yet deployed. `npm test` passes 24 of 24.
 
 ---
 

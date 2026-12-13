@@ -61,8 +61,14 @@ test('the page sends nothing anywhere while making a palette', async () => {
     assert.equal(await page.getAttribute('[data-sample] >> nth=0', 'aria-pressed'), 'true');
     assert.equal(await page.isVisible('#credit'), true, 'sample photographer not credited');
     const firstHex = await page.textContent('#palette li b');
+    assert.equal(await page.isVisible('#status'), false, 'loading shown after the palette was ready');
+    // A slow photo shows the loading bar and its stage until the palette is ready.
+    await page.route('**/samples/neon.jpg', async (route) => { await new Promise((ok) => setTimeout(ok, 800)); await route.continue(); });
     await page.click('[data-sample] >> nth=2');
+    await page.waitForSelector('#status:not([hidden])', { timeout: 2000 });
+    assert.match(await page.textContent('#status'), /Loading the photo 1\/2/);
     await page.waitForFunction((hex) => document.querySelector('#palette li b').textContent !== hex, firstHex);
+    assert.equal(await page.isVisible('#status'), false, 'loading still shown after the palette was ready');
     assert.equal(await page.getAttribute('[data-sample] >> nth=2', 'aria-pressed'), 'true');
 
     await page.setInputFiles('#file', { name: 'test.bmp', mimeType: 'image/bmp', buffer: fixtureBmp() });
