@@ -3,6 +3,7 @@
 import { extractPalette, contrastRatio, wcagLevel } from './color.js';
 import { buildRamps, STEPS } from './ramps.js';
 import { graphicTokens, uiTokens, toDtcg, toCss } from './tokens.js';
+import { pickSamples } from './samples.js';
 
 const MAX_SIDE = 256; // Enough pixels for colour; keeps extraction fast.
 
@@ -23,10 +24,25 @@ async function loadFile(file) {
   await loadImage(URL.createObjectURL(file), null);
 }
 
-// Samples: a few photos saved with the page (samples/CREDITS.md), to try before choosing one's own. Nothing loads
-// until one is picked: the page opens on the picker alone.
+// Samples: a random 6 of the 30 photos saved with the page (src/samples.js), to try before choosing one's own.
+// Only their thumbnails load until one is picked: the page opens on the picker alone.
 // They're the page's own files, so loading one sends nothing anywhere either.
-const sampleButtons = [...document.querySelectorAll('[data-sample]')];
+const sampleButtons = pickSamples().map((s) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.sample = `samples/${s.name}.jpg`;
+  b.dataset.by = s.by;
+  b.dataset.page = s.page;
+  b.setAttribute('aria-pressed', 'false');
+  const thumb = new Image(120, 80);
+  thumb.src = `samples/${s.name}-thumb.jpg`;
+  thumb.alt = s.alt;
+  b.append(thumb);
+  const li = document.createElement('li');
+  li.append(b);
+  $('samples').append(li);
+  return b;
+});
 let loads = 0;
 
 // Loading: a DOS progress bar with its stage, shown only if reading takes longer than a blink (a cached sample is

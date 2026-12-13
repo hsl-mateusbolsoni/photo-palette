@@ -3,17 +3,17 @@
 import { cp, mkdir, rm, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { SAMPLES } from '../src/samples.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = join(root, 'dist');
 
-const SAMPLES = ['houses', 'market', 'neon', 'forest', 'sea', 'dunes'];
 const FILES = [
   'index.html', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
-  'src/app.js', 'src/color.js', 'src/ramps.js', 'src/tokens.js', 'src/styles.css',
+  'src/app.js', 'src/color.js', 'src/ramps.js', 'src/tokens.js', 'src/samples.js', 'src/styles.css',
   'vendor/dos/tokens.css', 'vendor/dos/components.css', 'vendor/dos/LICENSE',
   'vendor/dos/fonts/Hashdot.woff2', 'vendor/dos/fonts/Hashdot-Bold.woff2', 'vendor/dos/fonts/OFL.txt',
-  'samples/CREDITS.md', ...SAMPLES.flatMap((n) => [`samples/${n}.jpg`, `samples/${n}-thumb.jpg`]),
+  'samples/CREDITS.md', ...SAMPLES.map((s) => s.name).flatMap((n) => [`samples/${n}.jpg`, `samples/${n}-thumb.jpg`]),
 ];
 
 // The page and its scripts are revalidated on every visit, so a browser never runs a new app.js with an old

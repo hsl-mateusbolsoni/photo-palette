@@ -9,16 +9,17 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { fixtureBmp } from './fixture.js';
+import { SAMPLES } from '../src/samples.js';
 
 // SITE_ROOT=dist runs the same check against the folder that gets uploaded (npm run site).
 const root = fileURLToPath(new URL(process.env.SITE_ROOT ? `../${process.env.SITE_ROOT}/` : '..', import.meta.url));
-const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/styles.css',
+const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/samples.js', '/src/styles.css',
   // The DOS design system, copied into this repo and served from the same place.
   '/vendor/dos/tokens.css', '/vendor/dos/components.css', '/vendor/dos/fonts/Hashdot.woff2', '/vendor/dos/fonts/Hashdot-Bold.woff2',
   // The mark and icons (brand/make-mark.mjs).
   '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png',
   // Sample photos saved with the page (samples/CREDITS.md).
-  ...['houses', 'market', 'neon', 'forest', 'sea', 'dunes'].flatMap((n) => [`/samples/${n}.jpg`, `/samples/${n}-thumb.jpg`])]);
+  ...SAMPLES.map((s) => s.name).flatMap((n) => [`/samples/${n}.jpg`, `/samples/${n}-thumb.jpg`])]);
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
 
 function serve() {
@@ -51,7 +52,7 @@ test('the page sends nothing anywhere while making a palette', async () => {
     // The page opens on the picker alone: no swatches, and no full-size photo fetched, until one is chosen.
     await page.waitForLoadState('networkidle');
     assert.equal(await page.isVisible('#result'), false, 'swatches shown before a photo was chosen');
-    assert.equal(requests.some((u) => /samples\/[a-z]+\.jpg$/.test(u)), false, 'a full-size sample loaded on its own');
+    assert.equal(requests.some((u) => /samples\/[a-z-]+(?<!-thumb)\.jpg$/.test(u)), false, 'a full-size sample loaded on its own');
     assert.equal(await page.locator('[data-sample]').count(), 6, 'samples not offered');
 
     // Choosing a sample shows its palette and credits the photographer; another sample changes it.
@@ -63,7 +64,8 @@ test('the page sends nothing anywhere while making a palette', async () => {
     const firstHex = await page.textContent('#palette li b');
     assert.equal(await page.isVisible('#status'), false, 'loading shown after the palette was ready');
     // A slow photo shows the loading bar and its stage until the palette is ready.
-    await page.route('**/samples/neon.jpg', async (route) => { await new Promise((ok) => setTimeout(ok, 800)); await route.continue(); });
+    const third = await page.getAttribute('[data-sample] >> nth=2', 'data-sample');
+    await page.route(`**/${third}`, async (route) => { await new Promise((ok) => setTimeout(ok, 800)); await route.continue(); });
     await page.click('[data-sample] >> nth=2');
     await page.waitForSelector('#status:not([hidden])', { timeout: 2000 });
     assert.match(await page.textContent('#status'), /Loading the photo 1\/2/);

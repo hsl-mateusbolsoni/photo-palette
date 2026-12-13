@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (second deploy 2026-12-13). Newer, pushed and on the preview link but not deployed: the theme follows the device's light or dark setting (no Mono/Paper buttons), and a footer gives credit and the free-to-use licence. `npm test` passes 24 of 24.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (second deploy 2026-12-13). Newer, pushed and on the preview link but not deployed: the theme follows the device, a footer gives credit and the licence, and the samples are now a random 6 of 30 people-free photos. `npm test` passes 26 of 26.
 
 ---
 
@@ -59,7 +59,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - Reviews: `reviews/` (design critiques).
 - Mark: `brand/make-mark.mjs` writes `favicon.svg` and the PNG icons (`npm run mark`).
 - Live site: https://photo-palette.mateusbolsoni.workers.dev, an assets-only Cloudflare Worker named `photo-palette`. `npm run deploy` builds `dist/`, tests it and uploads it. Offline: delete the Worker in the Cloudflare dashboard.
-- Samples: `samples/` (six Unsplash photos and thumbnails; credits in `samples/CREDITS.md`).
+- Samples: `samples/` (30 Unsplash photos and thumbnails, a random 6 shown per visit; list in `src/samples.js`, credits in `samples/CREDITS.md`).
 - Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
 
 ## Plan of Execution
@@ -86,5 +86,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: approve deploying the theme and footer change; open the live site on your phone.
+1. Mateus: approve deploying the theme, footer and sample changes; open the live site on your phone.
 2. After site changes: push, then `npm run deploy`.

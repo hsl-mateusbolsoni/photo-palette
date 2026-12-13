@@ -34,6 +34,15 @@
 
 -->
 
+## 2026-12-13 — Thirty sample photos, a random six per visit
+
+**Decision:** Save 30 free Unsplash photos with the site, none with people in them, and offer a random 6 on each visit. The list, alt text and credits live in `src/samples.js`; `samples/CREDITS.md` lists them all. The market and neon-street photos went because they have people in them; four of the first six stayed.
+**Alternatives:** The live Unsplash API through a Worker (fresh photos every time, but it needs a key, sends every visitor's browser to Unsplash, breaks the "sends nothing" rule, and has rate limits). Keeping the six (no variety).
+**Why:** It feels fresh without a server or a key, and the page still only loads its own files. Each photo was checked as free (not Unsplash+) on its Unsplash page and looked at full size for people. The site grows to about 7 MB, but a visit only loads six 240px thumbnails until a photo is chosen.
+**Affects:** `src/samples.js`, `src/app.js` (builds the buttons), `index.html`, `samples/`, the site build and the tests (26 now).
+**Status:** Done, pushed, on the preview link; not deployed.
+
+
 ## 2026-12-13 — Theme follows the device; a footer with credit and licence
 
 **Decision:** The Mono/Paper buttons are gone. The page uses DOS Mono (dark) by default and DOS Paper (light) when the device asks for light (`prefers-color-scheme`). This is set in CSS, not a script, so there's no flash of the wrong theme. A DOS foot bar ends every page:
