@@ -25,16 +25,15 @@
   </header>
 
   <main>
-    <p class="dos-muted">Drop in a photo, or try a sample, to get its colours and see which pairs are readable together. The photo stays on your device.</p>
+    <p class="dos-muted">Your photo stays on your device.</p>
 
     <label class="drop" id="drop">
       <input type="file" id="file" accept="image/*">
       <span class="dos-button dos-button-primary" aria-hidden="true">Choose a photo</span>
-      <span class="dos-muted drop-hint">or drop one anywhere on the page</span>
+      <span class="dos-muted drop-hint">or drop one anywhere</span>
     </label>
 
-    <section class="samples" aria-labelledby="samples-label">
-      <p class="dos-muted" id="samples-label">Or try one of these:</p>
+    <section class="samples" aria-label="Sample photos">
       <ul>
       <li><button type="button" data-sample="samples/houses.jpg" data-by="Sara Groblechner" data-page="https://unsplash.com/photos/architectural-photography-of-concrete-houses-_xat41k_pl0" aria-pressed="false"><img src="samples/houses-thumb.jpg" alt="Pastel houses on a hillside" width="120" height="80"></button></li>
       <li><button type="button" data-sample="samples/market.jpg" data-by="Roberto Carlos Román Don" data-page="https://unsplash.com/photos/people-in-market-during-daytime-wt3disORDAg" aria-pressed="false"><img src="samples/market-thumb.jpg" alt="A market of flowers, fruit and baskets" width="120" height="80"></button></li>
@@ -53,10 +52,8 @@
         <div class="controls">
           <div class="count">
             <label for="count">Colours</label>
-            <input type="number" id="count" min="3" max="10" value="6" aria-describedby="count-range">
-            <span class="dos-muted" id="count-range">3–10</span>
+            <input type="number" id="count" min="3" max="10" value="6">
           </div>
-          <p class="dos-muted">Click a colour to copy its hex.</p>
           <p class="dos-muted credit" id="credit" hidden>Photo: <a id="credit-link" href="https://unsplash.com/" rel="noreferrer" target="_blank"></a> on Unsplash</p>
         </div>
       </div>
@@ -69,13 +66,13 @@
 
       <details class="dos-disclosure" id="contrast">
         <summary>Check contrast</summary>
-        <p class="dos-muted">Each pair shows once: text colour down the side, background across the top. Swapping them gives the same ratio. WCAG 2.2: <b>AA</b> is 4.5:1 for body text, <b>AA Large</b> is 3:1 for large text and UI parts, <b>AAA</b> is 7:1.</p>
+        <p class="dos-muted">Text down the side, background across the top. <b>AA</b> 4.5:1, <b>AA Large</b> 3:1, <b>AAA</b> 7:1.</p>
         <div class="dos-table-wrap"><table class="grid" id="grid"></table></div>
       </details>
 
       <details class="dos-disclosure" id="ui">
         <summary>Make UI ramps</summary>
-        <p class="dos-muted">Tonal ramps for an interface, built in OKLCH from the photo's key colours. The outlined step is the photo's own colour. Each step is made for one text colour: black (B) on 50–500, white (W) on 600–950, shown in it with its ratio. Every step passes <b>AA</b> (4.5:1) with its text colour.</p>
+        <p class="dos-muted">Outlined: the photo's own colour. Each step passes <b>AA</b> with black (B) or white (W) text.</p>
         <div class="dos-table-wrap"><table class="ramps" id="ramps"></table></div>
         <div class="actions">
           <button type="button" class="dos-button" data-copy="ramps">Copy ramp CSS</button>
@@ -83,15 +80,6 @@
         </div>
       </details>
 
-      <details class="dos-disclosure">
-        <summary>What's in the files</summary>
-        <dl class="dos-facts">
-          <div><dt>Tokens</dt><dd>W3C Design Tokens (DTCG 2025.10) JSON</dd></div>
-          <div><dt>Colours</dt><dd>color.palette.1 … N, dark to light</dd></div>
-          <div><dt>Ramps</dt><dd>color.primary.500, color.neutral.50 …</dd></div>
-          <div><dt>CSS</dt><dd>--color-primary-500 on :root</dd></div>
-        </dl>
-      </details>
     </section>
   </main>
 </body>

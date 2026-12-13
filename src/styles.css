@@ -53,8 +53,6 @@ body.dropping::after {
 .actions { display: flex; flex-wrap: wrap; gap: var(--dos-inset-1); margin-top: var(--dos-space-1); }
 .dos-disclosure { margin-top: var(--dos-space-1); }
 .dos-disclosure > p { margin-bottom: var(--dos-space-1); }
-.dos-disclosure .dos-facts { max-width: 72ch; }
-.dos-disclosure .dos-facts dd { white-space: normal; }
 
 .grid, .ramps { border-collapse: collapse; }
 .grid th, .ramps th { padding: 0 var(--dos-inset-1) 0 0; font-weight: 400; color: var(--dos-muted); white-space: nowrap; text-align: left; }

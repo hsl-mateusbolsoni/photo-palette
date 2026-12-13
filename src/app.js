@@ -100,8 +100,9 @@ function renderPalette(colours) {
       const value = document.createElement('span');
       value.textContent = oklchText(c.oklch);
       const share = document.createElement('span');
-      share.textContent = `${pct(c.share)} of photo`;
+      share.textContent = pct(c.share);
       button.append(hex, value, share);
+      button.title = 'Copy hex';
       button.setAttribute('aria-label', `${c.hex}, ${oklchText(c.oklch)}, ${pct(c.share)} of the photo. Copy hex`);
       button.addEventListener('click', () => flash(hex, c.hex, c.hex));
       li.append(button);

@@ -310,3 +310,19 @@
 **Why:** The × marks were on the ink nobody would use with that step, so the ramps looked broken when they weren't. Mateus chose clearer labels over the toggle. The fixed lightness per step already does almost all of the work: across 5,280 test steps (24 hues × 4 chromas × 5 lightnesses), one had to move.
 
 **Affects:** A new test sweeps hues, chromas and lightnesses and checks every step against its text colour and the step order. Replaces the "× instead of strikethrough" rule from the critique fixes for ramps; the contrast grid is unchanged.
+
+## 2026-12-13 — Fewer labels on the page
+
+**Decision:** Mateus asked to clean up the page and remove the labels it doesn't need.
+- **Intro:** cut to "Your photo stays on your device." The privacy promise is the one thing a visitor can't see for themselves.
+- **Drop hint:** "or drop one anywhere".
+- **Removed:** "Or try one of these:" (now an aria-label on the sample row), "Click a colour to copy its hex" (now a "Copy hex" tooltip on each swatch), the "3–10" range note (the field still clamps), and the "What's in the files" section.
+- **Swatch share:** "16%" instead of "16% of photo".
+- **Captions:** the contrast and ramp captions are one line each.
+- **Kept:** the swatches' OKLCH line and the photo credit.
+
+**Alternatives considered:** Dropping the privacy line too, or the contrast legend. Both kept: without the legend, "AA Large" means nothing to someone new to WCAG.
+
+**Why:** Mateus approved the samples and ramps and asked for a cleaner page. Each label that went is either self-evident from the control or moved into a tooltip or the screen-reader name.
+
+**Affects:** Replaces the critique fix that showed the count range ("3–10") on the page. Token names are no longer listed on the page, only in the exported files.
