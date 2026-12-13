@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,10 +59,10 @@
     </section>
 
     <p class="error" id="error" role="alert" hidden></p>
-    <p class="sr" id="announce" role="status"></p>
+    <p class="dos-hidden" id="announce" role="status"></p>
 
     <section id="result" aria-labelledby="result-title" hidden>
-      <h2 class="sr" id="result-title">Your palette</h2>
+      <h2 class="dos-hidden" id="result-title">Your palette</h2>
       <div class="source">
         <img id="photo" alt="The photo the palette comes from">
         <div class="controls">
@@ -70,7 +70,7 @@
             <label for="count">Colours</label>
             <input type="number" id="count" min="3" max="10" value="6">
           </div>
-          <p class="dos-muted credit" id="credit" hidden>Photo: <a id="credit-link" href="https://unsplash.com/" rel="noreferrer" target="_blank"></a><span class="sr"> (opens in a new tab)</span> on Unsplash</p>
+          <p class="dos-muted credit" id="credit" hidden>Photo: <a id="credit-link" href="https://unsplash.com/" rel="noreferrer" target="_blank"></a><span class="dos-hidden"> (opens in a new tab)</span> on Unsplash</p>
         </div>
       </div>
 

@@ -240,7 +240,7 @@ function renderRamps(ramps) {
       const letter = s.ink === 'black' ? 'B' : 'W';
       // Sighted: "B 19.2". Read aloud: which text colour, the ratio, and whether it's the photo's or the main step.
       const said = `, ${s.ink} text ${ratioText(s.contrast)} to 1` + (s.isKey ? ', the photo’s own colour' : '') + (s.isMain ? ', main step' : '');
-      td.innerHTML = `<b>${s.hex}</b><span class="badge" aria-hidden="true">${letter} ${ratioText(s.contrast)}</span><span class="sr">${said}</span>`;
+      td.innerHTML = `<b>${s.hex}</b><span class="badge" aria-hidden="true">${letter} ${ratioText(s.contrast)}</span><span class="dos-hidden">${said}</span>`;
       td.title = `${ramp.name} ${s.step}: ${s.hex}. ${s.ink === 'black' ? 'Black' : 'White'} text ${s.contrast.toFixed(2)}:1 (${wcagLevel(s.contrast)})`
         + (s.moved ? '. Moved from the even lightness step to reach AA.' : '')
         + (s.isMain ? '. The main step: use it for badges and buttons.' : '');
