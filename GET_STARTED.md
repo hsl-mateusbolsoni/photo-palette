@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** All work so far is approved, including the samples and the ramp labels. The page has been cleaned of unneeded labels and has rules between its sections; both are on the preview link. `npm test` passes 24 of 24. Waiting on Mateus to look at the cleaned page; then decide on going online.
+**Current Status:** All work so far is approved, including the samples and the ramp labels. The page has been cleaned of unneeded labels and has rules between its sections; both are on the preview link. `npm test` passes 24 of 24. Mateus approved the cleanup and dividers (2026-12-13). Next: plan going online.
 
 ---
 
@@ -85,5 +85,4 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: look at the cleaned-up page on the preview link.
-2. Decide whether to put it online (needs your go-ahead; see `go-live`). Before then, make returning browsers fetch new scripts together: a cached old `ramps.js` with a new `app.js` left the ramps blank in testing.
+1. Decide whether to put it online (needs your go-ahead; see `go-live`). Before then, make returning browsers fetch new scripts together: a cached old `ramps.js` with a new `app.js` left the ramps blank in testing.

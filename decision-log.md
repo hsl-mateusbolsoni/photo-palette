@@ -335,4 +335,25 @@
 
 **Why:** Mateus asked for dividers so the sections read as separate.
 
-**Affects:** Only `src/styles.css`.
+**Affects:** Only `src/styles.css`. Mateus approved the dividers and the label cleanup ("Great", 2026-12-13).
+
+## 2026-12-13 — Going online: public, on Cloudflare, repo stays private
+
+**Decision:** The site goes public on Cloudflare at its free address. The GitHub repo stays private. The cf CLI uploads it as an assets-only Worker, so the address is `photo-palette.<account subdomain>.workers.dev` rather than `pages.dev`; it's the same free static hosting. `npm run site` copies only the 28 files the page needs into `dist/`, adds a `_headers` file and runs the no-network browser test against that folder. `npm run deploy` does that, then `cf deploy ./dist`. Updates ride on the end-of-session push: run `npm run deploy` after pushing. The `_headers` file:
+- makes browsers revalidate the page and its scripts on every visit;
+- repeats the CSP as a header, adding `frame-ancestors 'none'`;
+- turns off the referrer and camera, microphone and location access.
+
+**Alternatives considered:**
+- Only Mateus can open it, behind Cloudflare Access.
+- Staying on the Claude preview.
+- GitHub Pages, which needs a paid plan for a private repo.
+- A custom domain, which can be added later.
+- Making the repo public.
+
+**Why:** Mateus chose all four recommended options. Nothing personal is in the site:
+- The files and the git history were checked: no keys or personal documents; the only emails are noreply and commit addresses.
+- Photos never leave the visitor's device.
+- The licences allow it: Unsplash for the samples, MIT for DOS, OFL for Hashdot.
+
+**Affects:** The no-network test can now run against `dist/` (`SITE_ROOT=dist`). The cache headers fix the stale-script problem found while testing the ramps. To take the site offline, delete the `photo-palette` Worker in the Cloudflare dashboard.

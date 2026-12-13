@@ -1,0 +1,43 @@
+// Copies only the files the live site needs into dist/, the folder that gets uploaded. Everything else in the
+// repo (decision log, reviews, tests, brand sources, private/) stays out. Run with `npm run site`.
+import { cp, mkdir, rm, writeFile, access } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const out = join(root, 'dist');
+
+const SAMPLES = ['houses', 'market', 'neon', 'forest', 'sea', 'dunes'];
+const FILES = [
+  'index.html', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
+  'src/app.js', 'src/color.js', 'src/ramps.js', 'src/tokens.js', 'src/styles.css',
+  'vendor/dos/tokens.css', 'vendor/dos/components.css', 'vendor/dos/LICENSE',
+  'vendor/dos/fonts/Hashdot.woff2', 'vendor/dos/fonts/Hashdot-Bold.woff2', 'vendor/dos/fonts/OFL.txt',
+  'samples/CREDITS.md', ...SAMPLES.flatMap((n) => [`samples/${n}.jpg`, `samples/${n}-thumb.jpg`]),
+];
+
+// The page and its scripts are revalidated on every visit, so a browser never runs a new app.js with an old
+// ramps.js (that left the ramps blank in testing). The CSP repeats the page's own, plus frame-ancestors, which
+// only works as a header.
+const HEADERS = `/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/src/*
+  Cache-Control: no-cache
+`;
+
+await rm(out, { recursive: true, force: true });
+for (const f of FILES) {
+  await access(join(root, f)); // fail loudly if a listed file is missing
+  await mkdir(join(out, f, '..'), { recursive: true });
+  await cp(join(root, f), join(out, f));
+}
+await writeFile(join(out, '_headers'), HEADERS);
+await writeFile(join(out, '.assetsignore'), '_headers\n.assetsignore\n'); // upload exactly these files
+console.log(`dist/: ${FILES.length} files, plus _headers`);

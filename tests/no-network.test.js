@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { fixtureBmp } from './fixture.js';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
+// SITE_ROOT=dist runs the same check against the folder that gets uploaded (npm run site).
+const root = fileURLToPath(new URL(process.env.SITE_ROOT ? `../${process.env.SITE_ROOT}/` : '..', import.meta.url));
 const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/styles.css',
   // The DOS design system, copied into this repo and served from the same place.
   '/vendor/dos/tokens.css', '/vendor/dos/components.css', '/vendor/dos/fonts/Hashdot.woff2', '/vendor/dos/fonts/Hashdot-Bold.woff2',
