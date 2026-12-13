@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** All work so far is approved, including the samples and the ramp labels. The page has now been cleaned of unneeded labels; it's on the preview link. `npm test` passes 24 of 24. Waiting on Mateus to look at the cleaned page; then decide on going online.
+**Current Status:** All work so far is approved, including the samples and the ramp labels. The page has been cleaned of unneeded labels and has rules between its sections; both are on the preview link. `npm test` passes 24 of 24. Waiting on Mateus to look at the cleaned page; then decide on going online.
 
 ---
 

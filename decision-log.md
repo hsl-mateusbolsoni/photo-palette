@@ -326,3 +326,13 @@
 **Why:** Mateus approved the samples and ramps and asked for a cleaner page. Each label that went is either self-evident from the control or moved into a tooltip or the screen-reader name.
 
 **Affects:** Replaces the critique fix that showed the count range ("3–10") on the page. Token names are no longer listed on the page, only in the exported files.
+
+## 2026-12-13 — Rules between the collapsibles
+
+**Decision:** A DOS rule (`--dos-line`, one line-width) runs above each collapsible. That puts one between the swatches and Check contrast, and one between Check contrast and Make UI ramps. It's drawn as a background, the way DOS draws its table rules, so it adds no height and the text stays on the character grid.
+
+**Alternatives considered:** `<hr>` elements, which add height and sit off the grid; a rule below the last section too (not asked for, and the page ends there).
+
+**Why:** Mateus asked for dividers so the sections read as separate.
+
+**Affects:** Only `src/styles.css`.
