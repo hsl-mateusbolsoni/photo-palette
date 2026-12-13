@@ -34,6 +34,35 @@
 
 -->
 
+## 2026-12-13 — The repo goes public, with a link preview and a current README
+
+**Decision:** Make `hsl-mateusbolsoni/photo-palette` public and link it from the footer ("on GitHub under the MIT licence"). Add a 1200×630 link preview card (`og.png`, from `brand/make-card.mjs`, `npm run card`) with Open Graph and Twitter tags and a page description. The README now describes the tool as it is.
+**Alternatives:** Keep the repo private (the footer offered copying but there was nothing to copy beyond the served files).
+**Why:** Mateus asked to resolve everything that was missing, including the public repo. Before going public, the whole history was scanned: no keys, tokens, personal emails or local paths, and every commit uses the GitHub noreply address. Making it public is reversible in settings, but anything copied while public stays copied.
+**Affects:** `index.html` (meta tags, footer), `og.png`, `brand/make-card.mjs`, `README.md`, the site build.
+**Status:** Done and live.
+
+## 2026-12-13 — Status colours checked with colour blindness; warning's main step moves to 300
+
+**Decision:** Warning's main step moves from 400 to 300 (reverses that part of "Status ramps tuned to the photo"). A test now simulates protanopia, deuteranopia and tritanopia (Machado et al. 2009, full severity) for photos of every hue and strength, and fails if any two main status colours come closer than 0.05 in OKLab.
+**Why:** Simulated on all 30 samples, warning (400) and success (500) on the sunset photo were almost identical with protanopia (0.024). At 300 the closest pair anywhere is 0.065 (danger and success, deuteranopia), still clearly apart.
+**Affects:** `src/ramps.js` (`STATUS`), `tests/ramps.test.js` (31 tests).
+**Status:** Done and live.
+
+## 2026-12-13 — Accessibility pass on the page itself
+
+**Decision:** Fixes from a WCAG 2.2 pass, checked in the browser with the keyboard:
+- The photo picker's accessible name was only "or drop one anywhere" (the button text was hidden from screen readers); it now reads "Choose a photo or drop one anywhere" (SC 4.1.2).
+- A chosen sample hid its keyboard focus (the pressed border overrode it); focus now uses the DOS outline outside the border (SC 2.4.7).
+- Copying a swatch changed only visible text under an aria-label, so screen readers heard nothing; a hidden status line now says "Copied #hex" (SC 4.1.3).
+- Ramp cells read "B 19.2"; screen readers now hear "black text 19.2 to 1" and whether it's the photo's colour or the main step. The "Aa" samples in the contrast grid are hidden from them (SC 1.1.1).
+- The result has a heading ("Your palette", for screen readers) (SC 2.4.6); the photographer link says it opens a new tab.
+- Loading no longer waits for a paint that a background tab never does, so a palette finishes while the tab is hidden.
+**Checked:** keyboard order (picker, samples, swatches, buttons, disclosures, footer links), focus visible everywhere, muted text 6.7:1 (dark) and 6.4:1 (light), targets at least 24px, no animation.
+**Not checked:** a real screen reader (VoiceOver), and reflow at exactly 320px (375px is checked).
+**Status:** Done and live.
+
+
 ## 2026-12-13 — A smaller mark in the iPhone home-screen icon
 
 **Decision:** The 180px home-screen icon (`apple-touch-icon.png`) draws the 16-pixel mark at 8x (128px, about 71% of the icon) on a 26px black margin, instead of 11x (176px) edge to edge. The browser favicons stay full size.

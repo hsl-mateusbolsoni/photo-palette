@@ -65,7 +65,12 @@ function stopLoading() {
   $('status').hidden = true;
   document.querySelector('main').removeAttribute('aria-busy');
 }
-const nextPaint = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+// Wait for the stage to paint. A background tab doesn't paint, so a short timer stands in and the palette still
+// arrives while the tab is hidden.
+const nextPaint = () => new Promise((ok) => {
+  requestAnimationFrame(() => requestAnimationFrame(ok));
+  setTimeout(ok, 100);
+});
 
 async function loadImage(src, sample) {
   showError('');
@@ -185,7 +190,7 @@ function renderGrid(palette) {
         td.style.background = bg.hex;
         td.style.color = fg.hex;
         td.dataset.level = level;
-        td.innerHTML = `<span class="aa">Aa</span><span class="badge">${ratioText(ratio)} ${level}</span>`;
+        td.innerHTML = `<span class="aa" aria-hidden="true">Aa</span><span class="badge">${ratioText(ratio)} ${level}</span>`;
         td.title = `${fg.hex} on ${bg.hex}: ${ratio.toFixed(2)}:1, ${level}`;
       }
       tr.append(td);
@@ -233,7 +238,9 @@ function renderRamps(ramps) {
       if (s.isKey) td.className = 'key';
       if (s.isMain) td.className = 'main';
       const letter = s.ink === 'black' ? 'B' : 'W';
-      td.innerHTML = `<b>${s.hex}</b><span class="badge">${letter} ${ratioText(s.contrast)}</span>`;
+      // Sighted: "B 19.2". Read aloud: which text colour, the ratio, and whether it's the photo's or the main step.
+      const said = `, ${s.ink} text ${ratioText(s.contrast)} to 1` + (s.isKey ? ', the photo’s own colour' : '') + (s.isMain ? ', main step' : '');
+      td.innerHTML = `<b>${s.hex}</b><span class="badge" aria-hidden="true">${letter} ${ratioText(s.contrast)}</span><span class="sr">${said}</span>`;
       td.title = `${ramp.name} ${s.step}: ${s.hex}. ${s.ink === 'black' ? 'Black' : 'White'} text ${s.contrast.toFixed(2)}:1 (${wcagLevel(s.contrast)})`
         + (s.moved ? '. Moved from the even lightness step to reach AA.' : '')
         + (s.isMain ? '. The main step: use it for badges and buttons.' : '');
@@ -267,6 +274,8 @@ async function flash(button, text, label) {
   } catch {
     button.textContent = 'Couldn’t copy';
   }
+  // Screen readers don't hear a label change on a swatch (its aria-label stays), so say it in a status line too.
+  $('announce').textContent = button.textContent === 'Copied' ? `Copied ${label}` : 'Couldn’t copy';
   setTimeout(() => { button.textContent = label; }, 1500);
 }
 

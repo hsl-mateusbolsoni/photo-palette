@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const out = join(root, 'dist');
 
 const FILES = [
-  'index.html', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
+  'index.html', 'og.png', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
   'src/app.js', 'src/color.js', 'src/ramps.js', 'src/tokens.js', 'src/samples.js', 'src/styles.css',
   'vendor/dos/tokens.css', 'vendor/dos/components.css', 'vendor/dos/LICENSE',
   'vendor/dos/fonts/Hashdot.woff2', 'vendor/dos/fonts/Hashdot-Bold.woff2', 'vendor/dos/fonts/OFL.txt',

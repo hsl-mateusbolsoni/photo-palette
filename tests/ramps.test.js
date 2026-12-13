@@ -125,3 +125,34 @@ test('a status hue moves towards a nearby photo colour but never leaves its rang
   const vivid = statusKeys([swatch(0.6, 0.2, 200, 1)])[0].oklch[1];
   assert.ok(vivid > muted, 'a vivid photo should give stronger status colours than a muted one');
 });
+
+// Colour blindness: the four main status colours stay apart under protanopia, deuteranopia and tritanopia
+// (Machado et al. 2009, full severity), for photos of any hue and strength. 0.05 in OKLab is a clearly visible gap.
+import { rgbToOklab } from '../src/color.js';
+const CVD = {
+  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+};
+const toLin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+const toGam = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+const simulate = (rgb, m) => { const l = rgb.map(toLin); return m.map((r) => Math.min(255, Math.max(0, toGam(r[0] * l[0] + r[1] * l[1] + r[2] * l[2])))); };
+const gap = (a, b) => { const x = rgbToOklab(a), y = rgbToOklab(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+
+test('status colours stay apart with colour blindness, whatever the photo', () => {
+  let worst = { d: Infinity };
+  for (let h = 0; h < 360; h += 10) {
+    for (const C of [0.02, 0.08, 0.16, 0.25]) {
+      const mains = statusKeys([{ oklch: [0.6, C, h], share: 0.8 }, { oklch: [0.3, 0.01, 0], share: 0.2 }])
+        .map((k) => ({ name: k.name, rgb: buildRamp(k).steps.find((s) => s.isMain).rgb }));
+      for (const [kind, m] of Object.entries(CVD)) {
+        for (let i = 0; i < mains.length; i++) for (let j = i + 1; j < mains.length; j++) {
+          const d = gap(simulate(mains[i].rgb, m), simulate(mains[j].rgb, m));
+          if (d < worst.d) worst = { d, kind, pair: `${mains[i].name}/${mains[j].name}`, h, C };
+        }
+      }
+    }
+  }
+  console.log(`closest status pair with colour blindness: ${worst.pair}, ${worst.kind}, ${worst.d.toFixed(3)} (photo hue ${worst.h}, chroma ${worst.C})`);
+  assert.ok(worst.d >= 0.05, `${worst.pair} too close for ${worst.kind}: ${worst.d.toFixed(3)}`);
+});

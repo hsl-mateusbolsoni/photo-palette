@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (fourth deploy 2026-12-13, version 121f20e4): device theme, footer, a random 6 of 30 samples, status ramps, and a smaller mark in the iPhone home-screen icon. `npm test` passes 30 of 30. Not yet seen on Mateus's phone.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev, and the repo is public at https://github.com/hsl-mateusbolsoni/photo-palette. Latest (2026-12-13): an accessibility pass, status colours checked with colour blindness, and a link preview card. `npm test` passes 31 of 31. Not yet seen on Mateus's phone or with VoiceOver.
 
 ---
 
@@ -59,6 +59,8 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - Reviews: `reviews/` (design critiques).
 - Mark: `brand/make-mark.mjs` writes `favicon.svg` and the PNG icons (`npm run mark`).
 - Live site: https://photo-palette.mateusbolsoni.workers.dev, an assets-only Cloudflare Worker named `photo-palette`. `npm run deploy` builds `dist/`, tests it and uploads it. Offline: delete the Worker in the Cloudflare dashboard.
+- Link preview: `og.png`, made by `brand/make-card.mjs` (`npm run card`).
+- Source: https://github.com/hsl-mateusbolsoni/photo-palette (public, MIT).
 - Samples: `samples/` (30 Unsplash photos and thumbnails, a random 6 shown per visit; list in `src/samples.js`, credits in `samples/CREDITS.md`).
 - Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
 
@@ -86,5 +88,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: open the live site on your phone and add it to the home screen (remove an old one first, or iOS keeps the old icon).
+1. Mateus: open the live site on your phone and add it to the home screen (remove an old one first, or iOS keeps the old icon). Try it with VoiceOver if you can.
 2. After site changes: push, then `npm run deploy`.

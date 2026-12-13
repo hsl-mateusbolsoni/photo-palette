@@ -114,11 +114,12 @@ function nearestPassing([L, C, h], ink, passes) {
 // people read as that status; the photo tunes them within it. A photo colour near a status's hue pulls the hue
 // halfway towards it, and the photo's overall vividness sets how strong all four are, between a floor that still
 // reads as the status and a ceiling that doesn't shout.
-// Each has a main step, the one to use for a badge or button. Danger's (600, white text) and success's
+// Each has a main step, the one to use for a badge or button. Warning's sits lightest (300), so it stays apart
+// from success even with protanopia. Danger's (600, white text) and success's
 // (500, black text) differ in lightness and text colour, so the two can be told apart without seeing red and green.
 export const STATUS = [
   { name: 'danger', hue: 27, range: [15, 33], main: 600 },
-  { name: 'warning', hue: 75, range: [65, 90], main: 400 },
+  { name: 'warning', hue: 75, range: [65, 90], main: 300 },
   { name: 'success', hue: 148, range: [130, 165], main: 500 },
   { name: 'info', hue: 245, range: [225, 265], main: 600 },
 ];

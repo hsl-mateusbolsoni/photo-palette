@@ -8,6 +8,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Photo Palette</title>
   <meta name="claude:search" content="A colour palette tool: choose a photo and get a few distinct swatches from it, with hex codes to copy. On request it checks WCAG contrast between the colours and builds OKLCH tonal ramps for an interface, exported as design tokens or CSS. Black-and-white DOS-style interface in a monospace font; the photo stays in the browser.">
+  <meta name="description" content="Turn a photo into colours you can design with: hex, OKLCH, contrast checks and UI ramps. Free, and your photo never leaves your device.">
+  <!-- The link preview: what chat apps and social sites show when the link is shared. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://photo-palette.mateusbolsoni.workers.dev/">
+  <meta property="og:title" content="Photo Palette">
+  <meta property="og:description" content="Turn a photo into colours you can design with: hex, OKLCH, contrast checks and UI ramps. Free, and your photo never leaves your device.">
+  <meta property="og:image" content="https://photo-palette.mateusbolsoni.workers.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Photo Palette: a pixel picture frame above three grey swatches, and a row of six sunset colours">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,7 +46,7 @@
       </div>
     <label class="drop" id="drop">
       <input type="file" id="file" accept="image/*">
-      <span class="dos-button dos-button-primary" aria-hidden="true">Choose a photo</span>
+      <span class="dos-button dos-button-primary">Choose a photo</span>
       <span class="dos-muted drop-hint">or drop one anywhere</span>
     </label>
 
@@ -48,8 +59,10 @@
     </section>
 
     <p class="error" id="error" role="alert" hidden></p>
+    <p class="sr" id="announce" role="status"></p>
 
-    <section id="result" hidden>
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 class="sr" id="result-title">Your palette</h2>
       <div class="source">
         <img id="photo" alt="The photo the palette comes from">
         <div class="controls">
@@ -57,7 +70,7 @@
             <label for="count">Colours</label>
             <input type="number" id="count" min="3" max="10" value="6">
           </div>
-          <p class="dos-muted credit" id="credit" hidden>Photo: <a id="credit-link" href="https://unsplash.com/" rel="noreferrer" target="_blank"></a> on Unsplash</p>
+          <p class="dos-muted credit" id="credit" hidden>Photo: <a id="credit-link" href="https://unsplash.com/" rel="noreferrer" target="_blank"></a><span class="sr"> (opens in a new tab)</span> on Unsplash</p>
         </div>
       </div>
 
@@ -88,7 +101,7 @@
 
   <footer class="dos-bar dos-bar-foot">
     <p>Made by <a href="https://bolsoni.work/">Mateus Bolsoni</a></p>
-    <p class="dos-muted">Free to use. The code is <a href="LICENSE.txt">MIT-licensed</a>: copy it, change it, build on it. Sample photos are under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
+    <p class="dos-muted">Free to use. The code is <a href="https://github.com/hsl-mateusbolsoni/photo-palette">on GitHub</a> under the <a href="LICENSE.txt">MIT licence</a>: copy it, change it, build on it. Sample photos are under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
   </footer>
 </body>
 </html>

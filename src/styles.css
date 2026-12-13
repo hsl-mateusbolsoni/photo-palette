@@ -119,8 +119,10 @@ body[data-ready] .start > .dos-panel-title, body[data-ready] .intro { display: n
 .samples ul { display: flex; flex-wrap: wrap; gap: var(--dos-inset-1); list-style: none; margin: 0; padding: 0; }
 .samples button { display: block; padding: 0; border: var(--dos-line-width) solid transparent; background: none; cursor: pointer; }
 .samples img { display: block; width: 7.5rem; height: 5rem; object-fit: cover; }
-.samples button:hover, .samples button:focus-visible { border-color: var(--dos-muted, currentColor); outline: none; }
+.samples button:hover { border-color: var(--dos-muted, currentColor); }
 .samples button[aria-pressed="true"] { border-color: var(--dos-text); }
+/* Keyboard focus: the usual DOS outline, outside the border, so it shows on the chosen sample too. */
+.samples button:focus-visible { outline: var(--dos-line-width) solid var(--dos-text); outline-offset: var(--dos-line-width); }
 .credit a { color: inherit; }
 /* On a phone the six thumbnails would take three rows; keep them in one row that scrolls sideways. */
 @media (max-width: 600px) {
@@ -128,3 +130,6 @@ body[data-ready] .start > .dos-panel-title, body[data-ready] .intro { display: n
   .samples li { flex: none; }
   .samples img { width: 6rem; height: 4rem; }
 }
+
+/* Read by screen readers, not shown. */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
