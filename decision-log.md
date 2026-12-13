@@ -34,6 +34,15 @@
 
 -->
 
+## 2026-12-13 — Status ramps tuned to the photo, without losing their job
+
+**Decision:** UI ramps now end with a Status group: danger, warning, success and info, each 50–950 with every step passing AA like the others. Each keeps to the hue range people read as that status (danger 15–33°, warning 65–90°, success 130–165°, info 225–265° in OKLCH). A photo colour within 45° pulls the hue halfway towards it, and the photo's overall vividness sets their strength between 0.13 and 0.19 chroma. Each has a main step, outlined dashed: danger 600 (white text), warning 400, success 500 (black text), info 600. Exported with the other ramps (`--color-danger-600`).
+**Alternatives:** Fixed status colours (the same for every photo, so they don't belong to the palette). Taking status hues straight from the photo (a teal photo would give a teal "danger").
+**Why:** Mateus: status colours are there to be accessible, so the photo influences them but they mustn't lose their job. Checked on all 30 samples: the first ranges let danger drift to rust orange (40°) and warning to orange (60°) on warm photos, so both were narrowed. Danger and success differ in lightness and text colour at their main steps, so they can be told apart without telling red from green.
+**Affects:** `src/ramps.js` (`STATUS`, `statusKeys`), the ramps table, the export, 4 new tests (30 now).
+**Status:** Done, pushed, on the preview link; not deployed.
+
+
 ## 2026-12-13 — Thirty sample photos, a random six per visit
 
 **Decision:** Save 30 free Unsplash photos with the site, none with people in them, and offer a random 6 on each visit. The list, alt text and credits live in `src/samples.js`; `samples/CREDITS.md` lists them all. The market and neon-street photos went because they have people in them; four of the first six stayed.

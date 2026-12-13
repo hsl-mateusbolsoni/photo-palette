@@ -208,8 +208,20 @@ function renderRamps(ramps) {
     th.textContent = step;
     head.append(th);
   }
-  const rows = ramps.map((ramp) => {
+  const rows = ramps.flatMap((ramp, r) => {
     const tr = document.createElement('tr');
+    // The status ramps get their own group, so nobody takes them for the photo's colours.
+    const group = [];
+    if (ramp.status && !ramps[r - 1]?.status) {
+      const label = document.createElement('tr');
+      label.className = 'group';
+      const th = document.createElement('th');
+      th.scope = 'rowgroup';
+      th.colSpan = STEPS.length + 1;
+      th.textContent = 'Status';
+      label.append(th);
+      group.push(label);
+    }
     const th = document.createElement('th');
     th.scope = 'row';
     th.textContent = ramp.name;
@@ -219,13 +231,15 @@ function renderRamps(ramps) {
       td.style.background = s.hex;
       td.style.color = s.ink;
       if (s.isKey) td.className = 'key';
+      if (s.isMain) td.className = 'main';
       const letter = s.ink === 'black' ? 'B' : 'W';
       td.innerHTML = `<b>${s.hex}</b><span class="badge">${letter} ${ratioText(s.contrast)}</span>`;
       td.title = `${ramp.name} ${s.step}: ${s.hex}. ${s.ink === 'black' ? 'Black' : 'White'} text ${s.contrast.toFixed(2)}:1 (${wcagLevel(s.contrast)})`
-        + (s.moved ? '. Moved from the even lightness step to reach AA.' : '');
+        + (s.moved ? '. Moved from the even lightness step to reach AA.' : '')
+        + (s.isMain ? '. The main step: use it for badges and buttons.' : '');
       tr.append(td);
     }
-    return tr;
+    return [...group, tr];
   });
   table.replaceChildren(head, ...rows);
 }

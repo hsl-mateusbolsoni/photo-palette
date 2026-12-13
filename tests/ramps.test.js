@@ -83,3 +83,45 @@ test('every step passes AA with its text colour, for any key', () => {
   }
   console.log(`steps moved to reach AA: ${moved} of ${total}`);
 });
+
+// Status ramps: the photo tunes them, but each keeps its job.
+import { STATUS, statusKeys } from '../src/ramps.js';
+
+test('every photo gets danger, warning, success and info ramps, after its own', () => {
+  const status = ramps.filter((r) => r.status).map((r) => r.name);
+  assert.deepEqual(status, STATUS.map((s) => s.name));
+  assert.ok(ramps.findIndex((r) => r.status) > ramps.findLastIndex((r) => !r.status), 'status ramps mixed in with the photo’s');
+});
+
+test('each status ramp has one main step, at its set step, and no photo colour', () => {
+  for (const r of ramps.filter((r) => r.status)) {
+    const main = r.steps.filter((s) => s.isMain);
+    assert.equal(main.length, 1, `${r.name} has ${main.length} main steps`);
+    assert.equal(main[0].step, STATUS.find((s) => s.name === r.name).main);
+    assert.equal(r.steps.some((s) => s.isKey), false);
+  }
+});
+
+test('danger and success main steps differ in lightness and text colour', () => {
+  const main = (n) => ramps.find((r) => r.name === n).steps.find((s) => s.isMain);
+  assert.notEqual(main('danger').ink, main('success').ink);
+  assert.ok(main('success').oklch[0] - main('danger').oklch[0] > 0.05);
+});
+
+test('a status hue moves towards a nearby photo colour but never leaves its range', () => {
+  const swatch = (L, C, h, share) => ({ oklch: [L, C, h], share });
+  for (const h of [0, 20, 60, 100, 140, 200, 250, 300]) {
+    for (const C of [0.02, 0.1, 0.25]) {
+      for (const k of statusKeys([swatch(0.6, C, h, 0.7), swatch(0.3, 0.01, 0, 0.3)])) {
+        const { range } = STATUS.find((s) => s.name === k.name);
+        assert.ok(k.oklch[2] >= range[0] && k.oklch[2] <= range[1], `${k.name} hue ${k.oklch[2]} from photo hue ${h}`);
+        assert.ok(k.oklch[1] >= 0.1 || k.oklch[1] >= maxChroma(k.oklch[0], k.oklch[2]) - 1e-6, `${k.name} too grey`);
+      }
+    }
+  }
+  const pulled = statusKeys([swatch(0.6, 0.15, 40, 1)]).find((k) => k.name === 'danger');
+  assert.ok(pulled.oklch[2] > 27, 'a nearby orange-red did not pull danger towards it');
+  const muted = statusKeys([swatch(0.6, 0.02, 200, 1)])[0].oklch[1];
+  const vivid = statusKeys([swatch(0.6, 0.2, 200, 1)])[0].oklch[1];
+  assert.ok(vivid > muted, 'a vivid photo should give stronger status colours than a muted one');
+});

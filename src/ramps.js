@@ -91,10 +91,11 @@ export function buildRamp(key) {
     if (!passes(lch)) { lch = nearestPassing(lch, ink, passes); moved = true; }
     const rgb = oklabToRgb(oklchToOklab(lch));
     // A key that had to move is no longer the photo's exact colour.
-    return { step, rgb, hex: toHex(rgb), oklch: oklabToOklch(rgbToOklab(rgb)), isKey: i === keyStep && !moved, moved, ink,
-      contrast: contrastRatio(rgb, INK[ink]) };
+    // A status ramp's key is its main step, not a colour from the photo.
+    return { step, rgb, hex: toHex(rgb), oklch: oklabToOklch(rgbToOklab(rgb)), isKey: i === keyStep && !moved && !key.status,
+      isMain: !!key.status && i === keyStep, moved, ink, contrast: contrastRatio(rgb, INK[ink]) };
   });
-  return { name: key.name, keyHex: key.hex ?? null, steps };
+  return { name: key.name, keyHex: key.hex ?? null, status: !!key.status, steps };
 }
 
 // Lighter for black text, darker for white, in small steps until the step passes. Chroma is clipped to what sRGB
@@ -109,8 +110,41 @@ function nearestPassing([L, C, h], ink, passes) {
   return [dir > 0 ? 1 : 0, 0, h]; // white or black always pass
 }
 
+// Status ramps: danger, warning, success and info. Their job comes first, so each hue stays inside the range
+// people read as that status; the photo tunes them within it. A photo colour near a status's hue pulls the hue
+// halfway towards it, and the photo's overall vividness sets how strong all four are, between a floor that still
+// reads as the status and a ceiling that doesn't shout.
+// Each has a main step, the one to use for a badge or button. Danger's (600, white text) and success's
+// (500, black text) differ in lightness and text colour, so the two can be told apart without seeing red and green.
+export const STATUS = [
+  { name: 'danger', hue: 27, range: [15, 33], main: 600 },
+  { name: 'warning', hue: 75, range: [65, 90], main: 400 },
+  { name: 'success', hue: 148, range: [130, 165], main: 500 },
+  { name: 'info', hue: 245, range: [225, 265], main: 600 },
+];
+const STATUS_PULL = 0.5; // how far towards a nearby photo hue
+const STATUS_REACH = 45; // degrees: photo colours farther than this from a status's hue don't move it
+const STATUS_CHROMA = { floor: 0.13, ceiling: 0.19, base: 0.06, scale: 0.8 };
+
+const signedGap = (from, to) => ((to - from + 540) % 360) - 180;
+
+export function statusKeys(palette) {
+  const total = palette.reduce((n, c) => n + c.share, 0) || 1;
+  const vividness = palette.reduce((n, c) => n + c.oklch[1] * c.share, 0) / total;
+  const C = Math.min(STATUS_CHROMA.ceiling, Math.max(STATUS_CHROMA.floor, STATUS_CHROMA.base + STATUS_CHROMA.scale * vividness));
+  return STATUS.map(({ name, hue, range, main }) => {
+    const near = palette
+      .filter((c) => c.oklch[1] >= MIN_KEY_CHROMA && hueGap(c.oklch[2], hue) <= STATUS_REACH)
+      .sort((a, b) => b.share * b.oklch[1] - a.share * a.oklch[1])[0];
+    let h = near ? hue + STATUS_PULL * signedGap(hue, near.oklch[2]) : hue;
+    h = Math.min(range[1], Math.max(range[0], h));
+    const L = LIGHTNESS[STEPS.indexOf(main)];
+    return { name, status: true, oklch: [L, Math.min(C, maxChroma(L, h)), h] };
+  });
+}
+
 export function buildRamps(pixels) {
   const palette = extractPalette(pixels, { count: 8 });
   if (!palette.length) return [];
-  return pickKeys(palette).map(buildRamp);
+  return [...pickKeys(palette), ...statusKeys(palette)].map(buildRamp);
 }

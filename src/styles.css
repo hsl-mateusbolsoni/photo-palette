@@ -86,6 +86,9 @@ body.dropping::after {
 .ramps td b { display: block; }
 .ramps td.key { outline: calc(var(--dos-line-width) * 3) solid var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
 .ramps .badge { margin-right: 0.5ch; }
+/* A status ramp's main step: dashed, so it isn't taken for the photo's own colour (solid). */
+.ramps td.main { outline: calc(var(--dos-line-width) * 3) dashed var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
+.ramps tr.group th { padding-top: var(--dos-space-1); color: var(--dos-text); }
 /* A miss has no chip and ends in ×; the number itself stays plain and readable. */
 
 @media (max-width: 600px) {

@@ -25,7 +25,7 @@ export function uiTokens(ramps) {
     path: ['color', ramp.name, String(s.step)],
     hex: s.hex,
     rgb: s.rgb,
-    description: oklchText(s.oklch) + (s.isKey ? ', the photo’s own colour' : '') + (s.ink ? `, AA with ${s.ink} text` : ''),
+    description: oklchText(s.oklch) + (s.isKey ? ', the photo’s own colour' : '') + (s.isMain ? ', the main step' : '') + (s.ink ? `, AA with ${s.ink} text` : ''),
   })));
 }
 
