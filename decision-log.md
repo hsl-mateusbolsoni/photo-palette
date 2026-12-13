@@ -356,4 +356,4 @@
 - Photos never leave the visitor's device.
 - The licences allow it: Unsplash for the samples, MIT for DOS, OFL for Hashdot.
 
-**Affects:** The no-network test can now run against `dist/` (`SITE_ROOT=dist`). The cache headers fix the stale-script problem found while testing the ramps. To take the site offline, delete the `photo-palette` Worker in the Cloudflare dashboard.
+**Affects:** The no-network test can now run against `dist/` (`SITE_ROOT=dist`). The cache headers fix the stale-script problem found while testing the ramps. To take the site offline, delete the `photo-palette` Worker in the Cloudflare dashboard. Deployed 2026-12-13 to https://photo-palette.mateusbolsoni.workers.dev. The global cf (v0.15) couldn't upload a folder and updating it needs admin rights, so `npm run deploy` runs cf 1.1.0 through npx.

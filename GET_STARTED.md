@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** All work so far is approved, including the samples and the ramp labels. The page has been cleaned of unneeded labels and has rules between its sections; both are on the preview link. `npm test` passes 24 of 24. Mateus approved the cleanup and dividers (2026-12-13). Next: plan going online.
+**Current Status:** Live and public at https://photo-palette.mateusbolsoni.workers.dev (Cloudflare, free), deployed 2026-12-13. Only the page's 28 files are served, with cache and security headers; it was checked at desktop and phone size and requests nothing beyond its own files. `npm test` passes 24 of 24. Waiting on Mateus to open it on his own phone.
 
 ---
 
@@ -58,6 +58,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - Preview (private artifact): https://claude.ai/artifact/KRsRokiJD2hqfCce6a5qnG
 - Reviews: `reviews/` (design critiques).
 - Mark: `brand/make-mark.mjs` writes `favicon.svg` and the PNG icons (`npm run mark`).
+- Live site: https://photo-palette.mateusbolsoni.workers.dev, an assets-only Cloudflare Worker named `photo-palette`. `npm run deploy` builds `dist/`, tests it and uploads it. Offline: delete the Worker in the Cloudflare dashboard.
 - Samples: `samples/` (six Unsplash photos and thumbnails; credits in `samples/CREDITS.md`).
 - Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
 
@@ -85,4 +86,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Decide whether to put it online (needs your go-ahead; see `go-live`). Before then, make returning browsers fetch new scripts together: a cached old `ramps.js` with a new `app.js` left the ramps blank in testing.
+1. Mateus: open the live site on your phone.
+2. After site changes: push, then `npm run deploy`.

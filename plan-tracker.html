@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">All work so far is approved, including the samples and the ramp labels. The page has been cleaned of unneeded labels and has rules between its sections; both are on the preview link. npm test passes 24 of 24. Mateus approved the cleanup and dividers (2026-12-13). Next: plan going online.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Live and public at https://photo-palette.mateusbolsoni.workers.dev (Cloudflare, free), deployed 2026-12-13. Only the page&#x27;s 28 files are served, with cache and security headers; it was checked at desktop and phone size and requests nothing beyond its own files. npm test passes 24 of 24. Waiting on Mateus to open it on his own phone.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-13</td></tr>
     </table>
@@ -104,7 +104,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Decide whether to put it online (needs your go-ahead; see go-live). Before then, make returning browsers fetch new scripts together: a cached old ramps.js with a new app.js left the ramps blank in testing.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: open the live site on your phone.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">After site changes: push, then npm run deploy.</td></tr>
     </table>
   </section>
 
