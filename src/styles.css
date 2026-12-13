@@ -57,13 +57,8 @@ body.dropping::after {
 .palette button:focus-visible { outline: var(--dos-focus-width) solid var(--dos-text); outline-offset: var(--dos-focus-offset); position: relative; }
 
 .actions { display: flex; flex-wrap: wrap; gap: var(--dos-inset-1); margin-top: var(--dos-space-1); }
-/* A DOS rule above each collapsible: between the swatches and Check contrast, and between it and the ramps.
-   Drawn as a background, like DOS table rules, so it adds no height and the text stays on the grid. */
-.dos-disclosure {
-  margin-top: var(--dos-space-1);
-  padding-top: var(--dos-space-1);
-  background: linear-gradient(var(--dos-line), var(--dos-line)) top / 100% var(--dos-line-width) no-repeat;
-}
+/* Check contrast and Make UI ramps: a DOS accordion, one line below the export buttons. */
+.actions + .dos-accordion { margin-top: var(--dos-space-1); }
 .dos-disclosure > p { margin-bottom: var(--dos-space-1); }
 
 .grid, .ramps { border-collapse: collapse; }

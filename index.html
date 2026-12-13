@@ -80,22 +80,23 @@
         <button type="button" class="dos-button" data-download="palette">Download palette tokens</button>
       </div>
 
-      <details class="dos-disclosure" id="contrast">
-        <summary>Check contrast</summary>
-        <p class="dos-muted">Text down the side, background across the top. <b>AA</b> 4.5:1, <b>AA Large</b> 3:1, <b>AAA</b> 7:1.</p>
-        <div class="dos-table-wrap"><table class="grid" id="grid"></table></div>
-      </details>
+      <div class="dos-accordion">
+        <details class="dos-disclosure" id="contrast">
+          <summary>Check contrast</summary>
+          <p class="dos-muted">Text down the side, background across the top. <b>AA</b> 4.5:1, <b>AA Large</b> 3:1, <b>AAA</b> 7:1.</p>
+          <div class="dos-table-wrap"><table class="grid" id="grid"></table></div>
+        </details>
 
-      <details class="dos-disclosure" id="ui">
-        <summary>Make UI ramps</summary>
-        <p class="dos-muted">Outlined: the photo's own colour. Dashed: the status colour to use first. Each step passes <b>AA</b> with black (B) or white (W) text.</p>
-        <div class="dos-table-wrap"><table class="ramps" id="ramps"></table></div>
-        <div class="actions">
-          <button type="button" class="dos-button" data-copy="ramps">Copy ramp CSS</button>
-          <button type="button" class="dos-button" data-download="ramps">Download ramp tokens</button>
-        </div>
-      </details>
-
+        <details class="dos-disclosure" id="ui">
+          <summary>Make UI ramps</summary>
+          <p class="dos-muted">Outlined: the photo's own colour. Dashed: the status colour to use first. Each step passes <b>AA</b> with black (B) or white (W) text.</p>
+          <div class="dos-table-wrap"><table class="ramps" id="ramps"></table></div>
+          <div class="actions">
+            <button type="button" class="dos-button" data-copy="ramps">Copy ramp CSS</button>
+            <button type="button" class="dos-button" data-download="ramps">Download ramp tokens</button>
+          </div>
+        </details>
+      </div>
     </section>
   </main>
 
