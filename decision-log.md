@@ -40,7 +40,7 @@
 **Alternatives:** Fixed status colours (the same for every photo, so they don't belong to the palette). Taking status hues straight from the photo (a teal photo would give a teal "danger").
 **Why:** Mateus: status colours are there to be accessible, so the photo influences them but they mustn't lose their job. Checked on all 30 samples: the first ranges let danger drift to rust orange (40°) and warning to orange (60°) on warm photos, so both were narrowed. Danger and success differ in lightness and text colour at their main steps, so they can be told apart without telling red from green.
 **Affects:** `src/ramps.js` (`STATUS`, `statusKeys`), the ramps table, the export, 4 new tests (30 now).
-**Status:** Done, pushed, on the preview link; not deployed.
+**Status:** Done and live (third deploy, 2026-12-13, version d77c60b3).
 
 
 ## 2026-12-13 — Thirty sample photos, a random six per visit
@@ -49,7 +49,7 @@
 **Alternatives:** The live Unsplash API through a Worker (fresh photos every time, but it needs a key, sends every visitor's browser to Unsplash, breaks the "sends nothing" rule, and has rate limits). Keeping the six (no variety).
 **Why:** It feels fresh without a server or a key, and the page still only loads its own files. Each photo was checked as free (not Unsplash+) on its Unsplash page and looked at full size for people. The site grows to about 7 MB, but a visit only loads six 240px thumbnails until a photo is chosen.
 **Affects:** `src/samples.js`, `src/app.js` (builds the buttons), `index.html`, `samples/`, the site build and the tests (26 now).
-**Status:** Done, pushed, on the preview link; not deployed.
+**Status:** Done and live (third deploy, 2026-12-13, version d77c60b3).
 
 
 ## 2026-12-13 — Theme follows the device; a footer with credit and licence
@@ -69,7 +69,7 @@ The page is a column, so the footer sits at the bottom of the screen even in the
 
 **Affects:** Supersedes the Mono/Paper switch from the DOS decision. Judging colours on both backgrounds now needs the device setting changed. `dist/` gains `LICENSE.txt`.
 
-**Status:** Active
+**Status:** Done and live (third deploy, 2026-12-13, version d77c60b3).
 
 ## 2026-12-13 — Samples go once a photo of your own is added
 

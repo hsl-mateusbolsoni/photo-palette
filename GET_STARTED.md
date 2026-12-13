@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (second deploy 2026-12-13). Newer, pushed and on the preview link but not deployed: theme follows the device, footer with credit and licence, a random 6 of 30 sample photos, and status ramps (danger, warning, success, info) tuned to the photo. `npm test` passes 30 of 30.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (third deploy 2026-12-13, version d77c60b3): theme follows the device, footer with credit and licence, a random 6 of 30 sample photos, and status ramps tuned to the photo. `npm test` passes 30 of 30. Not yet seen on Mateus's phone.
 
 ---
 
@@ -86,5 +86,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: approve deploying the theme, footer, sample and status-ramp changes; open the live site on your phone.
+1. Mateus: open the live site on your phone.
 2. After site changes: push, then `npm run deploy`.
