@@ -34,6 +34,25 @@
 
 -->
 
+## 2026-12-13 — Theme follows the device; a footer with credit and licence
+
+**Decision:** The Mono/Paper buttons are gone. The page uses DOS Mono (dark) by default and DOS Paper (light) when the device asks for light (`prefers-color-scheme`). This is set in CSS, not a script, so there's no flash of the wrong theme. A DOS foot bar ends every page:
+- "Made by Mateus Bolsoni", linking to bolsoni.work.
+- "Free to use. The code is MIT-licensed: copy it, change it, build on it", linking to the licence, which the build copies as `LICENSE.txt`.
+- "Sample photos are under the Unsplash License", linking to it.
+
+The page is a column, so the footer sits at the bottom of the screen even in the empty state.
+
+**Alternatives considered:**
+- Keeping a manual switch beside the device setting: one more control for little gain.
+- A footer link to the source code: the repo stays private, so the link points to the licence. The page's own files are the code anyone can copy.
+
+**Why:** Mateus asked for both. The licence line says plainly that the tool is free to use and copy, and that the photos have their own terms.
+
+**Affects:** Supersedes the Mono/Paper switch from the DOS decision. Judging colours on both backgrounds now needs the device setting changed. `dist/` gains `LICENSE.txt`.
+
+**Status:** Active
+
 ## 2026-12-13 — Samples go once a photo of your own is added
 
 **Decision:** When someone adds their own photo (chosen or dropped) and it reads correctly, the sample row and its "Or try one:" label are hidden for the rest of the visit. Picking a sample keeps the row, so people can still compare samples. A file that isn't an image leaves the samples in place.

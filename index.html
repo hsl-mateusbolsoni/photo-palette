@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="mono">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <!-- The photo never leaves the device: this page may not send anything anywhere. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Photo Palette</title>
@@ -18,10 +19,6 @@
 <body>
   <header class="dos-bar">
     <h1 class="dos-bar-title"><img class="mark" src="favicon.svg" alt="" width="24" height="24">Photo Palette</h1>
-    <fieldset class="dos-tabs" aria-label="Theme">
-      <label><input type="radio" name="theme" value="mono" checked> Mono</label>
-      <label><input type="radio" name="theme" value="paper"> Paper</label>
-    </fieldset>
   </header>
 
   <main>
@@ -95,5 +92,10 @@
 
     </section>
   </main>
+
+  <footer class="dos-bar dos-bar-foot">
+    <p>Made by <a href="https://bolsoni.work/">Mateus Bolsoni</a></p>
+    <p class="dos-muted">Free to use. The code is <a href="LICENSE.txt">MIT-licensed</a>: copy it, change it, build on it. Sample photos are under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
+  </footer>
 </body>
 </html>

@@ -38,6 +38,7 @@ for (const f of FILES) {
   await mkdir(join(out, f, '..'), { recursive: true });
   await cp(join(root, f), join(out, f));
 }
+await cp(join(root, 'LICENSE'), join(out, 'LICENSE.txt')); // linked from the footer
 await writeFile(join(out, '_headers'), HEADERS);
 await writeFile(join(out, '.assetsignore'), '_headers\n.assetsignore\n'); // upload exactly these files
 console.log(`dist/: ${FILES.length} files, plus _headers`);

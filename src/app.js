@@ -249,11 +249,6 @@ for (const b of document.querySelectorAll('[data-download]')) b.addEventListener
 $('contrast').addEventListener('toggle', () => { if ($('contrast').open) renderGrid(palette); });
 $('ui').addEventListener('toggle', showRamps);
 
-// DOS theme: Mono (dark) or Paper (light), so the colours can be judged on both.
-for (const radio of document.querySelectorAll('input[name="theme"]')) {
-  radio.addEventListener('change', () => { document.documentElement.dataset.theme = radio.value; });
-}
-
 $('file').addEventListener('change', (e) => loadFile(e.target.files[0]));
 for (const b of sampleButtons) b.addEventListener('click', () => loadImage(b.dataset.sample, b));
 $('count').addEventListener('input', render);

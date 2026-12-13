@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev, updated 2026-12-13 (second deploy, version 821933f2). It opens on a centred panel that explains the app, with the picker and samples, and shows a loading bar while reading. It shows swatches only after a choice and drops the samples once your own photo is in. `npm test` passes 24 of 24.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (second deploy 2026-12-13). Newer, pushed and on the preview link but not deployed: the theme follows the device's light or dark setting (no Mono/Paper buttons), and a footer gives credit and the free-to-use licence. `npm test` passes 24 of 24.
 
 ---
 
@@ -86,5 +86,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: open the live site on your phone.
+1. Mateus: approve deploying the theme and footer change; open the live site on your phone.
 2. After site changes: push, then `npm run deploy`.
