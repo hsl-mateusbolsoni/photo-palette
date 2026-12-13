@@ -34,6 +34,14 @@
 
 -->
 
+## 2026-12-13 — DOS 1.2.1, and which parts swap for DOS ones
+
+**Decision:** Copy DOS 1.2.1 into `vendor/dos/` (with `VERSION`, `icons.svg` and its licence). Swap in DOS parts where they keep the behaviour: `dos-hidden`, the focus tokens, `data-theme="auto"`, `dos-accordion` for Check contrast and Make UI ramps, `dos-notice` for errors, and `dos-stepper` in a `dos-field` for the colour count. Keep the drop row, start panel, swatches, ramp table, contrast badges and sample picker local.
+**Alternatives:** 1.2.0, as Coach's brief named; 1.2.1 was released meanwhile with fixes from the other projects' upgrades. Loading DOS's `components.js` for the stepper; `app.js` steps it in a few lines instead. `dos-colours` and `dos-colour-matrix` for the swatches and ramps.
+**Why:** Each swap was checked by pixel diff of 12 screens in both themes at 1280 and 375 px. The parts kept local do something the DOS part doesn't: DOS colour tiles and the matrix forbid text on the colour, but here the hex and the B/W contrast badge on the colour are the content. `dos-thumbs` is a radio group with captions, while a sample loads the moment it's pressed. `dos-upload` lists files, while a photo is read at once and can be dropped anywhere. `dos-empty` is one sentence and one action, while the start panel explains the tool and opens out into the picker. `dos-badge` is a count. The two visible changes from the copy itself, panel titles in caps and a darker border on button hover, are DOS's own rules.
+**Affects:** `index.html`, `src/styles.css`, `src/app.js`, the site build and the network test (`icons.svg`). Fixed on the way: hidden text in ramp cells had made the page scroll sideways on phones.
+**Status:** Done locally; not deployed.
+
 ## 2026-12-13 — The repo goes public, with a link preview and a current README
 
 **Decision:** Make `hsl-mateusbolsoni/photo-palette` public and link it from the footer ("on GitHub under the MIT licence"). Add a 1200×630 link preview card (`og.png`, from `brand/make-card.mjs`, `npm run card`) with Open Graph and Twitter tags and a page description. The README now describes the tool as it is.

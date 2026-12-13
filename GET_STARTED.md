@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev; repo public at https://github.com/hsl-mateusbolsoni/photo-palette. Everything from 2026-12-13 is deployed, and Mateus reported his own checks (phone, and the open items) all passed. `npm test` passes 31 of 31. Nothing waiting.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev; repo public. Locally upgraded to DOS 1.2.1 (decision log 2026-12-13): six parts swapped for DOS ones, every screen pixel-compared in both themes at 1280 and 375 px, `npm test` passes 31 of 31. Not deployed: waiting for Mateus's go-ahead.
 
 ---
 
@@ -62,7 +62,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - Link preview: `og.png`, made by `brand/make-card.mjs` (`npm run card`).
 - Source: https://github.com/hsl-mateusbolsoni/photo-palette (public, MIT).
 - Samples: `samples/` (30 Unsplash photos and thumbnails, a random 6 shown per visit; list in `src/samples.js`, credits in `samples/CREDITS.md`).
-- Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, source commit in its README).
+- Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, version in `vendor/dos/VERSION`).
 
 ## Plan of Execution
 
@@ -88,5 +88,6 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Apply the five toolkit lessons in `reviews/2026-12-13-retro.md` in a session opened in the Coach repo (not from here).
-2. After site changes: push, then `npm run deploy`.
+1. Mateus: look at the DOS 1.2.1 upgrade (stepper, notice, accordion, caps panel title), then `npm run deploy` if it's good.
+2. Apply the five toolkit lessons in `reviews/2026-12-13-retro.md` in a session opened in the Coach repo (not from here).
+3. After site changes: push, then `npm run deploy`.
