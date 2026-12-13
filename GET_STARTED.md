@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (deployed 2026-12-13). A newer version, which opens on the picker alone and shows swatches only after a photo is chosen, is pushed and on the preview link, but not yet deployed. `npm test` passes 24 of 24.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev (deployed 2026-12-13). A newer version, which opens on a centred panel explaining the app with the picker and samples, and shows swatches only after a choice, is pushed and on the preview link, but not yet deployed. `npm test` passes 24 of 24.
 
 ---
 
@@ -86,5 +86,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Mateus: approve deploying the empty-state version, then open the live site on your phone.
+1. Mateus: approve deploying the new empty state, then open the live site on your phone.
 2. After site changes: push, then `npm run deploy`.

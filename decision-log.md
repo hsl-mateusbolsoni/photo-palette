@@ -34,6 +34,27 @@
 
 -->
 
+## 2026-12-13 — The empty state is a centred DOS panel that explains the app
+
+**Decision:** Before a photo is chosen, the page is one DOS panel (`.dos-panel`, titled "New palette"), centred on the screen. It holds:
+- One sentence: "Turn a photo into colours you can design with."
+- A DOS facts list of what you get: colours (hex and OKLCH), contrast, 50–950 ramps, export as tokens or CSS.
+- "Choose a photo", the drop hint and the six samples.
+- The privacy line in the panel foot: "Your photo stays on your device. Nothing is uploaded."
+
+Once a photo is chosen, the panel's frame, title and explanation go, leaving the picker and the privacy line above the results. The panel is as wide as the six thumbnails; on a phone the thumbnails scroll sideways.
+
+**Alternatives considered:**
+- A longer paragraph: harder to scan than the facts list.
+- A separate hero heading above the panel: the bar already names the app.
+- Keeping the explanation after a photo is chosen: it would push the results down for someone already using the tool.
+
+**Why:** Mateus asked for the empty state to use the DOS components, centred, with more explanation of what the app does.
+
+**Affects:** Builds on "The page opens on the picker alone". The privacy line moved from the top of the page into the panel foot.
+
+**Status:** Active
+
 ## 2026-12-13 — The page opens on the picker alone
 
 **Decision:** Nothing but the picker shows until a photo is chosen. That's "Choose a photo", "or drop one anywhere", then "Or try one:" with the six sample thumbnails, all in a frame drawn with the DOS line colour. Picking a sample or a photo shows the photo, swatches and sections, and the frame goes. The picker stays above them so another photo can be chosen. Full-size samples load only when picked; the thumbnails are all the page fetches on arrival.

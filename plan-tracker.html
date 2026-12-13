@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Live at https://photo-palette.mateusbolsoni.workers.dev (deployed 2026-12-13). A newer version, which opens on the picker alone and shows swatches only after a photo is chosen, is pushed and on the preview link, but not yet deployed. npm test passes 24 of 24.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Live at https://photo-palette.mateusbolsoni.workers.dev (deployed 2026-12-13). A newer version, which opens on a centred panel explaining the app with the picker and samples, and shows swatches only after a choice, is pushed and on the preview link, but not yet deployed. npm test passes 24 of 24.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-13</td></tr>
     </table>
@@ -63,7 +63,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">The page opens on the picker alone (2026-12-13)</td><td role="cell">Mateus asked for progressive disclosure: an empty state to choose from, swatches only after a choice. Starting empty also saves loading a 200 KB photo nobody asked for.</td></tr>
+      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">The empty state is a centred DOS panel that explains the app (2026-12-13)</td><td role="cell">Mateus asked for the empty state to use the DOS components, centred, with more explanation of what the app does.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">The page opens on the picker alone (2026-12-13)</td><td role="cell">Mateus asked for progressive disclosure: an empty state to choose from, swatches only after a choice. Starting empty also saves loading a 200 KB photo nobody asked for.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Going online: public, on Cloudflare, repo stays private (2026-12-13)</td><td role="cell">Mateus chose all four recommended options. Nothing personal is in the site:</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Rules between the collapsibles (2026-12-13)</td><td role="cell">Mateus asked for dividers so the sections read as separate.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Fewer labels on the page (2026-12-13)</td><td role="cell">Mateus approved the samples and ramps and asked for a cleaner page. Each label that went is either self-evident from the control or moved into a tooltip or the screen-reader name.</td></tr>
@@ -77,10 +78,10 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">The DOS design system, copied into the repo (2026-12-12)</td><td role="cell">A static page served from one place has to carry its own files, and the CSP only allows the page&#x27;s own origin. Copying keeps the page working with no build step.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Style Dictionary as a test-only check (2026-12-12)</td><td role="cell">&quot;Loads in other tools&quot; needs a real tool. Style Dictionary 5 is built on DTCG 2025.10 and is what most token pipelines use.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Token names (2026-12-12)</td><td role="cell">Graphic colours have no roles, and hue names collide (two reds on the anthurium). Lightness order is what the page shows and is stable for a given photo.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Export format: DTCG 2025.10 colour objects, plus CSS (2026-12-12)</td><td role="cell">2025.10 is the stable format and Style Dictionary 5 uses it as its base.</td></tr>
     </table>
-    <details><summary>11 older</summary>
+    <details><summary>12 older</summary>
     <table role="table">
+      <tr role="row"><th role="rowheader"></th><td role="cell">Export format: DTCG 2025.10 colour objects, plus CSS (2026-12-12)</td><td role="cell">2025.10 is the stable format and Style Dictionary 5 uses it as its base.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Slice 2 passes as built (2026-12-12)</td><td role="cell">Both followed from the photo, which is what the ramps are meant to show. Neither got in the way.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">A plain static page, no build step (2026-12-12)</td><td role="cell">It&#x27;s the plainest thing that works. It runs from any static host, it&#x27;s easy to restyle when the ds-generator theme arrives, and with no server, the photo staying on the device is easy to show.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Export as DTCG JSON plus CSS (2026-12-12)</td><td role="cell">Tokens Studio, Style Dictionary and Figma variable importers read DTCG. CSS can be pasted straight into code. ds-generator can read DTCG too.</td></tr>
@@ -105,7 +106,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: approve deploying the empty-state version, then open the live site on your phone.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Mateus: approve deploying the new empty state, then open the live site on your phone.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">After site changes: push, then npm run deploy.</td></tr>
     </table>
   </section>

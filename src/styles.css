@@ -79,9 +79,17 @@ body.dropping::after {
   .source img { max-width: 100%; }
 }
 
-/* Empty state: until a photo is chosen, the picker is all there is, framed by a DOS rule so it reads as the place
-   to start. Once there's a palette the frame goes and the picker stays above it, to switch photos. */
-body:not([data-ready]) .start { border: var(--dos-line-width) solid var(--dos-line); padding: var(--dos-space-1) var(--dos-inset-2); margin-top: var(--dos-space-1); }
+/* Empty state: before a photo is chosen, the page is one DOS panel centred on the screen: what the app does, the
+   picker and the samples. Once there's a palette the panel opens out: its frame, title and explanation go, and the
+   picker stays above the results to switch photos. */
+body:not([data-ready]) main { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--dos-target)); }
+body:not([data-ready]) .start { width: min(100%, calc(6 * (7.5rem + 2 * var(--dos-line-width)) + 5 * var(--dos-inset-1) + 2 * var(--dos-inset-2) + 2 * var(--dos-line-width))); margin: 0 auto; }
+.intro { margin-bottom: var(--dos-space-1); }
+.intro .dos-facts { margin-top: var(--dos-space-1); }
+.intro .dos-facts dt { flex: none; width: 12ch; }
+.intro .dos-facts dd { flex: 1; white-space: normal; text-align: left; }
+body[data-ready] .start { border: 0; padding: 0; margin-top: 0; }
+body[data-ready] .start > .dos-panel-title, body[data-ready] .intro { display: none; }
 
 /* Samples: small photos to try before choosing one's own. */
 .samples { margin-top: var(--dos-space-1); }

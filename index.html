@@ -25,9 +25,17 @@
   </header>
 
   <main>
-    <p class="dos-muted">Your photo stays on your device.</p>
-
-    <section class="start" aria-label="Choose a photo">
+    <section class="start dos-panel" aria-labelledby="start-title">
+      <h2 class="dos-panel-title" id="start-title">New palette</h2>
+      <div class="intro">
+        <p>Turn a photo into colours you can design with.</p>
+        <dl class="dos-facts">
+          <div><dt>Colours</dt><dd>the few that define it, as hex and OKLCH</dd></div>
+          <div><dt>Contrast</dt><dd>which pairs are readable together</dd></div>
+          <div><dt>Ramps</dt><dd>50–950 tones for an interface</dd></div>
+          <div><dt>Export</dt><dd>design tokens or CSS</dd></div>
+        </dl>
+      </div>
     <label class="drop" id="drop">
       <input type="file" id="file" accept="image/*">
       <span class="dos-button dos-button-primary" aria-hidden="true">Choose a photo</span>
@@ -45,6 +53,7 @@
       <li><button type="button" data-sample="samples/dunes.jpg" data-by="Wolfgang Hasselmann" data-page="https://unsplash.com/photos/rolling-sand-dunes-in-desert-landscape-pVr6wvUneMk" aria-pressed="false"><img src="samples/dunes-thumb.jpg" alt="Red sand dunes under a pale sky" width="120" height="80"></button></li>
       </ul>
     </div>
+      <p class="dos-panel-foot">Your photo stays on your device. Nothing is uploaded.</p>
     </section>
 
     <p class="error" id="error" role="alert" hidden></p>
