@@ -34,6 +34,38 @@
 
 -->
 
+## 2026-12-14 — Fixes from the second design critique
+
+**Decision:** All twelve issues in `reviews/2026-12-14-design-critique-2.md` are acted on:
+- **Flat images:** a palette never repeats a hex. When an image holds fewer colours than asked, the count's help line says "This image has 2 colours." and + is disabled.
+- **Swatch layout:** swatches sit in balanced rows of equal tiles. `app.js` picks the fewest rows that fit, then the fewest columns that fill them: 4 on a phone is 2+2, and 10 on a desktop is 5+5. A short last row ends early rather than stretching one tile.
+- **OKLCH on swatches:** shown as three short lines (L, C, H), so a value never breaks in the middle. The full `oklch()` form stays in the screen-reader name, the copy and the export.
+- **Sample errors:** a sample that fails to load says so and points to the connection; your own photo still works offline.
+- **The picker after a palette:** "Choose a photo" becomes an outlined "Choose another photo". On a phone the photo is 6 lines tall, so the first row of swatches is on the first screen.
+- **Ramp steps:** each step copies its hex when pressed, like a swatch.
+- **Contrast grid:**
+  - a failing pair shows its ratio alone, grey on black (screen readers still hear "Fail");
+  - every column has the same width;
+  - every colour cell has a one-line edge.
+- **Swatch edges:** each swatch has the same one-line edge, so a colour close to the page's own keeps its shape.
+- **Stepper:** − is disabled at 3, and + at 10.
+- **Wide tables:** the ramp and grid row names stay put while the table scrolls sideways.
+- **Loading line:** the stage reads "1/2 Loading the photo" and stays on one line.
+- **Tiny images:** an image under 120 px previews larger, as sharp pixels.
+
+**Alternatives considered:**
+- For OKLCH, one line without the `oklch(` wrapper. It fits on a desktop but not in three phone columns.
+- A CSS `auto-fill` grid. It would leave empty cells after 6 colours on a desktop.
+- A rule round the whole swatch strip. It outlined the empty cells of a short last row.
+
+**Why:** Mateus asked to fix all of them ("fix all") after the second critique. The duplicate swatch was the one blocking issue: a flat graphic showed #c0392b twice.
+
+**Affects:** `src/color.js` (an exact-duplicate guard; palettes without duplicates are unchanged), `src/app.js`, `src/styles.css`, and 4 new tests (35 now). The sticky row names are a local rule, and a note asks ds-generator to add them to `dos-table-wrap`, after which the local rule can go.
+
+The swatches' L/C/H lines replace the one-line OKLCH from the 2026-12-12 critique fixes. The picker's weight change keeps "The page opens on the picker alone".
+
+**Status:** Done, not deployed. Deploying waits for Mateus's go-ahead.
+
 ## 2026-12-13 — DOS 1.2.1, and which parts swap for DOS ones
 
 **Decision:** Copy DOS 1.2.1 into `vendor/dos/` (with `VERSION`, `icons.svg` and its licence). Swap in DOS parts where they keep the behaviour: `dos-hidden`, the focus tokens, `data-theme="auto"`, `dos-accordion` for Check contrast and Make UI ramps, `dos-notice` for errors, and `dos-stepper` in a `dos-field` for the colour count. Keep the drop row, start panel, swatches, ramp table, contrast badges and sample picker local.

@@ -3,8 +3,8 @@
 *The living plan: what we're building, where it stands, what's next. Not a transcript.*
 
 **Started:** 2026-12-11
-**Last Updated:** 2026-12-13
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 1.2.1, deployed 2026-12-13 (decision log). Live checks passed at 375 and 1280 px, and Mateus checked it on his phone. `npm test` passes 31 of 31. Nothing waiting.
+**Last Updated:** 2026-12-14
+**Current Status:** Live on DOS 1.2.1. Fixes from the second design critique (`reviews/2026-12-14-design-critique-2.md`) are done and committed locally, not yet deployed or pushed: no duplicate swatches, balanced swatch rows, copyable ramp steps and nine smaller fixes. `npm test` passes 35 of 35.
 
 ---
 
@@ -88,4 +88,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. After site changes: push, then `npm run deploy`.
+1. Deploy the critique fixes with Mateus's go-ahead: push, then `npm run deploy`.
+2. After site changes: push, then `npm run deploy`.

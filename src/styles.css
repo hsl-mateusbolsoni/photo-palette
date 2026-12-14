@@ -30,13 +30,19 @@ body.dropping::after {
 
 .source { display: flex; gap: var(--dos-inset-2); align-items: flex-start; margin-bottom: var(--dos-space-1); }
 .source img { display: block; max-height: calc(var(--dos-line-height) * 10); max-width: 50%; }
+/* A tiny image (under 120px) is shown larger, as sharp pixels, instead of as a sliver. */
+.source img.small { width: calc(var(--dos-line-height) * 6); height: auto; image-rendering: pixelated; }
 .controls { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dos-space-1); }
 
 
 /* Swatches and tables show the photo's colours; badges are plain black and white chips on them. */
 /* Swatches: the colour, its hex, then its OKLCH value and share of the photo. Each one is a button that copies its hex. */
-.palette { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
-.palette li { flex: 1 1 14ch; }
+/* Equal tiles in balanced rows: app.js sets --cols from how many 14ch tiles fit (see layoutPalette). Each tile has a
+   one-line edge, as the contrast cells do, so a near-black swatch on Mono (or near-white on Paper) keeps its shape. */
+.palette { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.palette li { outline: var(--dos-line-width) solid var(--dos-line); outline-offset: calc(var(--dos-line-width) * -1); }
+.tile-probe { position: absolute; visibility: hidden; width: 14ch; height: 0; }
+.palette .lch { white-space: pre; }
 .palette button {
   display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; width: 100%;
   min-height: calc(var(--dos-line-height) * 6);
@@ -55,23 +61,39 @@ body.dropping::after {
 .grid, .ramps { border-collapse: collapse; }
 .grid th, .ramps th { padding: 0 var(--dos-inset-1) 0 0; font-weight: 400; color: var(--dos-muted); white-space: nowrap; text-align: left; }
 .grid th i { display: inline-block; width: 1ch; height: 1ch; margin-right: var(--dos-inset-1); outline: var(--dos-line-width) solid var(--dos-line); }
-.grid td { width: 12ch; height: calc(var(--dos-line-height) * 3); padding: 0 var(--dos-inset-1); vertical-align: top; }
+/* Each colour cell gets a one-line edge, so a column the colour of the page still shows where it is. */
+.grid td[data-level] { outline: var(--dos-line-width) solid var(--dos-line); outline-offset: calc(var(--dos-line-width) * -1); }
+/* position: relative keeps the hidden "Fail" inside the cell, so it can't widen the page on a phone. */
+.grid td { position: relative; width: 12ch; height: calc(var(--dos-line-height) * 3); padding: 0 var(--dos-inset-1); vertical-align: top; }
 .grid .aa { display: block; font-weight: 700; }
 .badge { display: inline-block; padding: 0 0.5ch; background: var(--dos-grey-10); color: var(--dos-grey-0); white-space: nowrap; }
-.grid td[data-level="Fail"] .badge { background: var(--dos-grey-0); color: var(--dos-grey-10); }
+/* One width for every column, header included, so the triangle steps evenly. */
+.grid td, .grid th[scope="col"] { width: 15ch; min-width: 15ch; }
+/* A miss recedes: the ratio alone, grey on black (6.6:1), so the passing white chips are what the eye finds. */
+.grid td[data-level="Fail"] .badge { background: var(--dos-grey-0); color: var(--dos-grey-6); }
+/* Wide tables scroll sideways on a phone; the row names stay put so each row stays named. Sticky holds inside the
+   scroller's padding, so the disclosure's indent moves to a margin and the names stick to the visible edge. */
+.dos-disclosure > .dos-table-wrap { padding-left: 0; margin-left: calc(var(--dos-inset-2) * 2); }
+.grid th:first-child, .ramps th:first-child { position: sticky; left: 0; z-index: 1; background: var(--dos-page); }
 
-.ramps td { position: relative; min-width: 9ch; height: calc(var(--dos-line-height) * 3); padding: 0 0.5ch; vertical-align: top; }
+.ramps td { min-width: 9ch; height: calc(var(--dos-line-height) * 3); padding: 0; vertical-align: top; }
+/* Each step is a button that copies its hex, like a swatch. */
+.ramps td button { position: relative; display: block; width: 100%; height: 100%; padding: 0 0.5ch; border: 0; border-radius: 0;
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-underline-offset: calc(var(--dos-line-width) * 3); }
+.ramps td button:hover b { text-decoration: underline; }
+.ramps td button:focus-visible { outline: var(--dos-focus-width) solid var(--dos-text); outline-offset: var(--dos-focus-offset); z-index: 2; }
 .ramps td b { display: block; }
 .ramps td.key { outline: calc(var(--dos-line-width) * 3) solid var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
 .ramps .badge { margin-right: 0.5ch; }
 /* A status ramp's main step: dashed, so it isn't taken for the photo's own colour (solid). */
 .ramps td.main { outline: calc(var(--dos-line-width) * 3) dashed var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
-.ramps tr.group th { padding-top: var(--dos-space-1); color: var(--dos-text); }
+.ramps tr.group th { padding-top: var(--dos-space-1); color: var(--dos-text); position: static; background: none; }
 /* A miss has no chip and ends in ×; the number itself stays plain and readable. */
 
 @media (max-width: 600px) {
   .source { flex-direction: column; }
-  .source img { max-width: 100%; }
+  /* Smaller on a phone, so the first row of swatches shows on the first screen. */
+  .source img { max-width: 100%; max-height: calc(var(--dos-line-height) * 6); }
 }
 
 /* Empty state: before a photo is chosen, the page is one DOS panel centred on the screen: what the app does, the
@@ -91,6 +113,8 @@ body[data-ready] .start > .dos-panel-title, body[data-ready] .intro { display: n
 
 /* Loading: the DOS progress bar and its stage, under the samples. */
 .status { margin-top: var(--dos-space-1); }
+/* The stage stays on one line: beside the bar where it fits, under it on a phone. */
+#status-text { white-space: nowrap; }
 
 /* Samples: small photos to try before choosing one's own. */
 .samples { margin-top: var(--dos-space-1); }

@@ -68,7 +68,7 @@ test('the page sends nothing anywhere while making a palette', async () => {
     await page.route(`**/${third}`, async (route) => { await new Promise((ok) => setTimeout(ok, 800)); await route.continue(); });
     await page.click('[data-sample] >> nth=2');
     await page.waitForSelector('#status:not([hidden])', { timeout: 2000 });
-    assert.match(await page.textContent('#status'), /Loading the photo 1\/2/);
+    assert.match(await page.textContent('#status'), /1\/2 Loading the photo/);
     await page.waitForFunction((hex) => document.querySelector('#palette li b').textContent !== hex, firstHex);
     assert.equal(await page.isVisible('#status'), false, 'loading still shown after the palette was ready');
     assert.equal(await page.getAttribute('[data-sample] >> nth=2', 'aria-pressed'), 'true');
@@ -150,4 +150,60 @@ test('the page forbids network requests in its Content-Security-Policy', async (
   const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1] ?? '';
   assert.match(csp, /connect-src 'none'/, `CSP is: "${csp}"`);
   assert.match(csp, /form-action 'none'/, `CSP is: "${csp}"`);
+});
+
+test('flat images, the count limits, copying a ramp step and a failed sample', async () => {
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ channel: 'chrome' });
+  try {
+    const page = await (await browser.newContext({ viewport: { width: 375, height: 812 } })).newPage();
+    await page.goto(origin + '/');
+    // A sample that can't be fetched is the connection's fault, not the photo's.
+    await page.route('**/samples/*.jpg', (r) => (r.request().url().includes('-thumb') ? r.continue() : r.fulfill({ status: 404 })));
+    await page.click('[data-sample] >> nth=0');
+    await page.waitForSelector('#error:not([hidden])');
+    assert.match(await page.textContent('#error-text'), /sample didn’t load/);
+    await page.unroute('**/samples/*.jpg');
+
+    // A two-colour graphic: two swatches, each hex once, and the count says why there are fewer.
+    await page.evaluate(async () => {
+      const c = new OffscreenCanvas(200, 100), x = c.getContext('2d');
+      x.fillStyle = '#c0392b'; x.fillRect(0, 0, 100, 100); x.fillStyle = '#2980b9'; x.fillRect(100, 0, 100, 100);
+      const dt = new DataTransfer();
+      dt.items.add(new File([await c.convertToBlob()], 'flat.png', { type: 'image/png' }));
+      document.body.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
+    });
+    await page.waitForSelector('body[data-ready="true"]');
+    const hexes = await page.locator('#palette li b').allTextContents();
+    assert.deepEqual([...hexes].sort(), ['#2980b9', '#c0392b'], `flat image gave ${hexes}`);
+    assert.equal(await page.textContent('#count-help'), 'This image has 2 colours.');
+    assert.equal(await page.isDisabled('[data-step="1"]'), true, 'plus offered more colours than the image has');
+    assert.equal(await page.textContent('.drop .dos-button'), 'Choose another photo');
+
+    // A real photo at 10 colours: plus stops at 10, and the tiles sit in equal rows (no stretched last tile).
+    await page.setInputFiles('#file', { name: 'test.bmp', mimeType: 'image/bmp', buffer: fixtureBmp() });
+    await page.waitForFunction(() => document.getElementById('count-help').textContent === '3 to 10.');
+    for (const n of [4, 5, 7, 10]) {
+      await page.fill('#count', String(n));
+      await page.waitForFunction((n) => document.querySelectorAll('#palette li').length === n, n);
+      const widths = await page.$$eval('#palette li', (li) => li.map((l) => Math.round(l.getBoundingClientRect().width)));
+      assert.equal(new Set(widths).size, 1, `${n} colours: tiles of different widths ${widths}`);
+    }
+    assert.equal(await page.isDisabled('[data-step="1"]'), true, 'plus still enabled at 10');
+    await page.fill('#count', '3');
+    await page.waitForFunction(() => document.querySelector('[data-step="-1"]').disabled);
+
+    // A ramp step copies its hex, the same as a swatch.
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+    await page.click('#ui > summary');
+    const step = page.locator('#ramps td button').first();
+    const hex = await step.locator('b').textContent();
+    await step.click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), hex);
+    assert.equal(await step.locator('b').textContent(), 'Copied');
+  } finally {
+    await browser.close();
+    server.close();
+  }
 });

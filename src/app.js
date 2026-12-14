@@ -52,7 +52,7 @@ const STAGES = ['Loading the photo', 'Finding its colours'];
 let showStatus = 0;
 function setStage(i) {
   $('status-bar').style.setProperty('--dos-value', String((i + 1) / (STAGES.length + 1)));
-  $('status-text').textContent = `${STAGES[i]} ${i + 1}/${STAGES.length}`;
+  $('status-text').textContent = `${i + 1}/${STAGES.length} ${STAGES[i]}`; // count first: it never wraps off alone
 }
 function startLoading() {
   clearTimeout(showStatus);
@@ -90,10 +90,15 @@ async function loadImage(src, sample) {
   } catch {
     if (mine !== loads) return;
     stopLoading();
-    showError('This photo couldn’t be read. Try saving it as a JPEG first.');
+    // A sample is the page's own file, so a failure there is the connection, not the photo.
+    showError(sample
+      ? 'That sample didn’t load. Check your connection, or choose a photo of your own: those work offline.'
+      : 'This photo couldn’t be read. Try saving it as a JPEG first.');
     return;
   }
   if (mine !== loads) return;
+  // A very small image (an icon, a pixel test) would preview as a sliver: show it larger, as sharp pixels.
+  img.classList.toggle('small', Math.max(img.naturalWidth, img.naturalHeight) < 120);
   // Once a photo of their own is in, the samples have done their job: they go and don't come back this visit.
   if (!sample) document.querySelector('.samples').hidden = true;
   setStage(1);
@@ -122,9 +127,33 @@ function render() {
   palette = extractPalette(pixels, { count });
   renderPalette(palette);
   if ($('contrast').open) renderGrid(palette);
+  // A flat graphic can hold fewer colours than asked for: say so beside the count, and don't offer more.
+  const fewer = palette.length < count;
+  $('count-help').textContent = fewer ? `This image has ${palette.length === 1 ? 'one colour' : `${palette.length} colours`}.` : '3 to 10.';
+  document.querySelector('[data-step="-1"]').disabled = count <= 3;
+  document.querySelector('[data-step="1"]').disabled = count >= 10 || fewer;
+  // With a palette on screen, the result is the point: choosing again becomes the secondary action.
+  const choose = document.querySelector('.drop .dos-button');
+  choose.classList.remove('dos-button-primary');
+  choose.textContent = 'Choose another photo';
   $('result').hidden = false;
   document.body.dataset.ready = 'true';
+  layoutPalette();
 }
+
+// Swatches sit in balanced rows of equal tiles: as few rows as fit, then as few columns as fill them, so the
+// last row is never one stretched tile (size would read as importance). 4 on a phone is 2+2; 10 on a desktop 5+5.
+const tileProbe = Object.assign(document.createElement('div'), { className: 'tile-probe' });
+document.body.append(tileProbe);
+function layoutPalette() {
+  const list = $('palette');
+  const n = list.children.length;
+  if (!n) return;
+  const fit = Math.max(1, Math.floor(list.clientWidth / tileProbe.offsetWidth));
+  const rows = Math.ceil(n / fit);
+  list.style.setProperty('--cols', String(Math.ceil(n / rows)));
+}
+new ResizeObserver(layoutPalette).observe($('palette'));
 
 const clampCount = () => Math.min(10, Math.max(3, Math.round(Number($('count').value)) || 6));
 
@@ -149,8 +178,11 @@ function renderPalette(colours) {
       button.style.color = inkFor(c.rgb);
       const hex = document.createElement('b');
       hex.textContent = c.hex;
+      // OKLCH as three short lines (L, C, H), so a value never breaks in the middle on a narrow tile.
+      const [L, C, h] = c.oklch;
       const value = document.createElement('span');
-      value.textContent = oklchText(c.oklch);
+      value.className = 'lch';
+      value.textContent = `L ${(L * 100).toFixed(1)}%\nC ${C.toFixed(3)}\nH ${h.toFixed(0)}`;
       const share = document.createElement('span');
       share.textContent = pct(c.share);
       button.append(hex, value, share);
@@ -190,7 +222,9 @@ function renderGrid(palette) {
         td.style.background = bg.hex;
         td.style.color = fg.hex;
         td.dataset.level = level;
-        td.innerHTML = `<span class="aa" aria-hidden="true">Aa</span><span class="badge">${ratioText(ratio)} ${level}</span>`;
+        // A miss recedes (the ratio alone, in grey) so the passes can be scanned; "Fail" is still said aloud.
+        td.innerHTML = `<span class="aa" aria-hidden="true">Aa</span><span class="badge">${ratioText(ratio)}`
+          + (level === 'Fail' ? '<span class="dos-hidden"> Fail</span>' : ` ${level}`) + '</span>';
         td.title = `${fg.hex} on ${bg.hex}: ${ratio.toFixed(2)}:1, ${level}`;
       }
       tr.append(td);
@@ -240,10 +274,16 @@ function renderRamps(ramps) {
       const letter = s.ink === 'black' ? 'B' : 'W';
       // Sighted: "B 19.2". Read aloud: which text colour, the ratio, and whether it's the photo's or the main step.
       const said = `, ${s.ink} text ${ratioText(s.contrast)} to 1` + (s.isKey ? ', the photo’s own colour' : '') + (s.isMain ? ', main step' : '');
-      td.innerHTML = `<b>${s.hex}</b><span class="badge" aria-hidden="true">${letter} ${ratioText(s.contrast)}</span><span class="dos-hidden">${said}</span>`;
-      td.title = `${ramp.name} ${s.step}: ${s.hex}. ${s.ink === 'black' ? 'Black' : 'White'} text ${s.contrast.toFixed(2)}:1 (${wcagLevel(s.contrast)})`
+      // Each step copies its hex when pressed, the same as a swatch.
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.innerHTML = `<b>${s.hex}</b><span class="badge" aria-hidden="true">${letter} ${ratioText(s.contrast)}</span><span class="dos-hidden">${said}. Copy hex</span>`;
+      button.title = `${ramp.name} ${s.step}: ${s.hex}. ${s.ink === 'black' ? 'Black' : 'White'} text ${s.contrast.toFixed(2)}:1 (${wcagLevel(s.contrast)})`
         + (s.moved ? '. Moved from the even lightness step to reach AA.' : '')
-        + (s.isMain ? '. The main step: use it for badges and buttons.' : '');
+        + (s.isMain ? '. The main step: use it for badges and buttons.' : '') + '. Copy hex';
+      const hex = button.querySelector('b');
+      button.addEventListener('click', () => flash(hex, s.hex, s.hex));
+      td.append(button);
       tr.append(td);
     }
     return [...group, tr];

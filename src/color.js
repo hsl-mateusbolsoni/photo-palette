@@ -191,6 +191,9 @@ export function extractPalette(pixels, { count = 6, clusters = 32, maxPoints = 4
     return g.share ** 0.35 * (0.4 + chroma * 5);
   };
 
+  // Two groups can land on the same hex (a flat graphic gives many identical groups). A palette never repeats a
+  // colour: a candidate whose hex is already picked is skipped, and its share goes to that pick below.
+  const hexOf = (g) => (g.hex ??= toHex(oklabToRgb(unweight(g.lab))));
   const picked = [];
   const left = [...groups];
   // First pick: the colour covering the most of the photo.
@@ -199,10 +202,12 @@ export function extractPalette(pixels, { count = 6, clusters = 32, maxPoints = 4
   while (picked.length < count && left.length) {
     let best = -1, bestScore = -Infinity;
     for (let i = 0; i < left.length; i++) {
+      if (picked.some((p) => hexOf(p) === hexOf(left[i]))) continue;
       const nearest = Math.min(...picked.map((p) => pickDistance(p.lab, left[i].lab)));
       const score = salience(left[i]) * nearest;
       if (score > bestScore) { bestScore = score; best = i; }
     }
+    if (best < 0) break; // fewer distinct colours in the photo than asked for
     picked.push(left.splice(best, 1)[0]);
   }
 

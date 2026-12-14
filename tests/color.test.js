@@ -64,3 +64,30 @@ test('an empty or fully transparent image gives an empty palette', () => {
   assert.deepEqual(extractPalette(new Uint8ClampedArray(0)), []);
   assert.deepEqual(extractPalette(new Uint8ClampedArray(400)), []);
 });
+
+// A flat graphic has fewer colours than asked for. The palette gives what's there, never the same hex twice.
+const flat = (colours, n = 4000) => {
+  const px = new Uint8ClampedArray(n * 4);
+  for (let i = 0; i < n; i++) {
+    const [r, g, b] = colours[Math.floor((i / n) * colours.length)];
+    px.set([r, g, b, 255], i * 4);
+  }
+  return px;
+};
+
+test('a flat two-colour image gives two colours, each once', () => {
+  const palette = extractPalette(flat([[192, 57, 43], [41, 128, 185]]), { count: 6 });
+  assert.deepEqual(palette.map((c) => c.hex).sort(), ['#2980b9', '#c0392b']);
+  assert.ok(Math.abs(palette.reduce((a, c) => a + c.share, 0) - 1) < 1e-9);
+});
+
+test('a solid image gives one colour', () => {
+  assert.deepEqual(extractPalette(flat([[58, 125, 92]]), { count: 6 }).map((c) => c.hex), ['#3a7d5c']);
+});
+
+test('no palette repeats a hex, at any count', () => {
+  for (let count = 3; count <= 10; count++) {
+    const hexes = extractPalette(fixturePixels(), { count }).map((c) => c.hex);
+    assert.equal(new Set(hexes).size, hexes.length, `count ${count}`);
+  }
+});
