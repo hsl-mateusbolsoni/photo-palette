@@ -231,8 +231,11 @@ function renderGrid(palette) {
     });
     return tr;
   });
-  table.replaceChildren(head, ...rows);
+  table.replaceChildren(section('thead', [head]), section('tbody', rows));
 }
+
+// A head and a body, so DOS's sticky row names also keep the corner above them.
+const section = (tag, rows) => { const el = document.createElement(tag); el.append(...rows); return el; };
 
 // Floor to one decimal so a ratio never looks like it passes when it doesn't.
 const ratioText = (r) => (Math.floor(r * 10) / 10).toFixed(1);
@@ -288,7 +291,7 @@ function renderRamps(ramps) {
     }
     return [...group, tr];
   });
-  table.replaceChildren(head, ...rows);
+  table.replaceChildren(section('thead', [head]), section('tbody', rows));
 }
 
 // Export: the swatches, or the ramps. Built from what's on screen, saved from memory.

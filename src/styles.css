@@ -71,10 +71,10 @@ body.dropping::after {
 .grid td, .grid th[scope="col"] { width: 15ch; min-width: 15ch; }
 /* A miss recedes: the ratio alone, grey on black (6.6:1), so the passing white chips are what the eye finds. */
 .grid td[data-level="Fail"] .badge { background: var(--dos-grey-0); color: var(--dos-grey-6); }
-/* Wide tables scroll sideways on a phone; the row names stay put so each row stays named. Sticky holds inside the
-   scroller's padding, so the disclosure's indent moves to a margin and the names stick to the visible edge. */
+/* Wide tables: DOS 1.3.0 keeps the row names (th scope="row") put and marks the edge that runs on. Inside a DOS
+   disclosure the wrap gets the disclosure's left padding, and sticky holds inside padding, so cells would show to the
+   left of the names. The indent moves to a margin. (Noted for ds-generator; drop this once DOS handles it.) */
 .dos-disclosure > .dos-table-wrap { padding-left: 0; margin-left: calc(var(--dos-inset-2) * 2); }
-.grid th:first-child, .ramps th:first-child { position: sticky; left: 0; z-index: 1; background: var(--dos-page); }
 
 .ramps td { min-width: 9ch; height: calc(var(--dos-line-height) * 3); padding: 0; vertical-align: top; }
 /* Each step is a button that copies its hex, like a swatch. */
@@ -87,7 +87,7 @@ body.dropping::after {
 .ramps .badge { margin-right: 0.5ch; }
 /* A status ramp's main step: dashed, so it isn't taken for the photo's own colour (solid). */
 .ramps td.main { outline: calc(var(--dos-line-width) * 3) dashed var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
-.ramps tr.group th { padding-top: var(--dos-space-1); color: var(--dos-text); position: static; background: none; }
+.ramps tr.group th { padding-top: var(--dos-space-1); color: var(--dos-text); }
 /* A miss has no chip and ends in ×; the number itself stays plain and readable. */
 
 @media (max-width: 600px) {

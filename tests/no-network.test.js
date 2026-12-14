@@ -194,9 +194,20 @@ test('flat images, the count limits, copying a ramp step and a failed sample', a
     await page.fill('#count', '3');
     await page.waitForFunction(() => document.querySelector('[data-step="-1"]').disabled);
 
+    // On a phone the ramps table scrolls sideways and its row names stay at the visible edge (DOS sticky column).
+    await page.click('#ui > summary');
+    await page.waitForSelector('#ramps td');
+    const stuck = await page.evaluate(() => {
+      const wrap = document.querySelector('#ui .dos-table-wrap');
+      wrap.scrollLeft = 300;
+      const name = document.querySelector('#ramps th[scope="row"]').getBoundingClientRect().left;
+      return { scrolled: wrap.scrollLeft > 0, offset: Math.round(name - wrap.getBoundingClientRect().left) };
+    });
+    assert.ok(stuck.scrolled, 'the ramps table should scroll sideways at 375 px');
+    assert.equal(stuck.offset, 0, 'the ramp names should stay at the visible edge of the table');
+
     // A ramp step copies its hex, the same as a swatch.
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
-    await page.click('#ui > summary');
     const step = page.locator('#ramps td button').first();
     const hex = await step.locator('b').textContent();
     await step.click();
