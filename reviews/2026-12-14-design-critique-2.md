@@ -181,3 +181,29 @@ To pass to ds-generator, in the shared notes folder (not in this repo): `dos-tab
   - the contrast grid's loud Fail badges, from should fix to consider, under the new rule that a misleading mark beside the correct number is usually should fix for an expert tool, and lower when it's opened on request;
   - the uneven rows stay should fix, now with how often they happen.
 - **Dropped as noise:** none of the first run's issues. The revision's "skip what the system settles" removed checks I'd have raised (corners, icon weight and accent colour, all settled by DOS), and tabular figures, which I'd already marked as passing.
+
+## Fixes
+
+*Added 2026-12-14, after Mateus asked to "fix all" and Coach's fixes brief.*
+
+**Fixed:** all twelve issues, in commit f8df66a, in the report's order.
+- The duplicate swatch and "fewer colours than asked" first (issue 1).
+- Then the should-fix issues: the sample error (3), the swatch rows (2), the picker weight (4), copyable ramp steps (5) and OKLCH as L/C/H lines (6).
+- Then the consider issues: quiet Fail chips with even columns (7), stepper limits (8), edges on near-page colours (10), the loading line (11) and tiny images (12).
+- Issue 9, sticky row names, was a local rule in f8df66a. Since 903baee it comes from DOS 1.3.0 (copied in 85fea24).
+
+**Re-checked the way each issue was found:**
+- a two-colour and a one-colour image;
+- 3 to 10 colours at 375 and 1280 px;
+- a sample returning 404;
+- + at 10 and − at 3;
+- the ramps table scrolled at 375 px;
+- a 2×2 image;
+- the loading stage at 375 px;
+- the refused clipboard.
+
+Each repeat has a test except the refused clipboard, the loading line and the tiny image, which were checked by screenshot. No sample's palette or ramps changed (270 sets compared with the live version).
+
+**Left:** none. One local rule stays for a DOS gap: inside a disclosure, the table's indent is a margin so the sticky names sit at the visible edge. This is noted for ds-generator.
+
+**Waiting on Mateus:** pushing to the public repo and deploying the live site.

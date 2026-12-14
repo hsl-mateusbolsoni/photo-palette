@@ -34,6 +34,25 @@
 
 -->
 
+## 2026-12-14 — DOS 1.3.0, and its sticky row names replace the local rule
+
+**Decision:** Copy DOS 1.3.0 into `vendor/dos/` from the tag `dos-1.3.0` (commit fcd1c46, VERSION `1.3.0+dbd61c427f`), not from `main`. The contrast grid and ramps tables now have a head and a body, so DOS's sticky row names (`th scope="row"`) also keep the corner above them. The local sticky rule is gone.
+
+One local rule stays: a DOS disclosure pads its content on the left, and inside that padding cells show to the left of the stuck names. The table's indent moves from padding to a margin. A note for ds-generator asks DOS to handle a table wrap inside a disclosure.
+
+**Alternatives considered:**
+- Keeping the local sticky rule: it duplicates DOS, and drops DOS's edge cue and its rule on the names' edge.
+- Copying from `main`: untagged builds read `-dev`.
+
+**Why:** Coach's brief, at Mateus's request, says to take the DOS fix instead of patching locally. Each step was pixel-diffed in both themes at 1280 and 375 px, over 48 screens.
+- **The copy alone** changes only what the release lists: the bar is 1 px taller (the centred start panel moves by half a pixel with it), and tables that overflow on a phone show a 2 px edge rule.
+- **The swap from the local rule to DOS's** changes nothing beyond the capture noise seen between two shots of the same build.
+- **No figures change:** every sample at 3 to 10 colours, and its ramps, matches the live version (270 sets).
+
+**Affects:** `vendor/dos/`, `src/app.js` (thead and tbody), `src/styles.css`. A new test, which fails on 1.2.1, checks that the ramp names stay at the table's edge when it scrolls.
+
+**Status:** Done, not deployed. Deploying waits for Mateus's go-ahead.
+
 ## 2026-12-14 — Fixes from the second design critique
 
 **Decision:** All twelve issues in `reviews/2026-12-14-design-critique-2.md` are acted on:
@@ -60,7 +79,7 @@
 
 **Why:** Mateus asked to fix all of them ("fix all") after the second critique. The duplicate swatch was the one blocking issue: a flat graphic showed #c0392b twice.
 
-**Affects:** `src/color.js` (an exact-duplicate guard; palettes without duplicates are unchanged), `src/app.js`, `src/styles.css`, and 4 new tests (35 now). The sticky row names are a local rule, and a note asks ds-generator to add them to `dos-table-wrap`, after which the local rule can go.
+**Affects:** `src/color.js` (an exact-duplicate guard; palettes without duplicates are unchanged), `src/app.js`, `src/styles.css`, and 4 new tests (35 now). The sticky row names came from a local rule at first. Since DOS 1.3.0 they come from DOS (see the next entry).
 
 The swatches' L/C/H lines replace the one-line OKLCH from the 2026-12-12 critique fixes. The picker's weight change keeps "The page opens on the picker alone".
 

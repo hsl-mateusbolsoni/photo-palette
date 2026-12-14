@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-14
-**Current Status:** Live on DOS 1.2.1. Fixes from the second design critique (`reviews/2026-12-14-design-critique-2.md`) are done and committed locally, not yet deployed or pushed: no duplicate swatches, balanced swatch rows, copyable ramp steps and nine smaller fixes. `npm test` passes 35 of 35.
+**Current Status:** Live on DOS 1.2.1. Committed locally, not yet pushed or deployed: DOS 1.3.0 (from its tag) and every fix from the second design critique (`reviews/2026-12-14-design-critique-2.md`). That means no duplicate swatches, balanced swatch rows, copyable ramp steps and sticky table names. `npm test` passes 35 of 35. Waiting on Mateus's go-ahead to push and deploy.
 
 ---
 
@@ -88,5 +88,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Deploy the critique fixes with Mateus's go-ahead: push, then `npm run deploy`.
+1. Deploy DOS 1.3.0 and the critique fixes with Mateus's go-ahead: push, then `npm run deploy`.
 2. After site changes: push, then `npm run deploy`.
