@@ -47,7 +47,7 @@
 
 **Affects:** `vendor/dos/` and `src/styles.css`. No local DOS workarounds remain.
 
-**Status:** Done, not deployed. Deploying waits for Mateus's go-ahead.
+**Status:** Done and live (deployed 2026-12-14 on Mateus's go-ahead, version 3e633056). Right after the deploy the edge served the old `VERSION` for a few seconds; it then read 1.4.0.
 
 ## 2026-12-14 — DOS 1.3.0, and its sticky row names replace the local rule
 
