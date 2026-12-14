@@ -18,6 +18,14 @@
 [hidden] { display: none !important; }
 /* Read by screen readers, not shown: words a sighted reader gets from an icon or the layout. */
 .dos-hidden { position: absolute; width: var(--dos-line-width); height: var(--dos-line-width); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Print. Paper takes the first light theme (tokens.css). Browsers leave background colours out by default, and much of
+   the system is drawn with them: a tick on its filled box, the main button, the cursor row, chart fills. Left out, a
+   ticked box prints empty and the main button's words vanish, so every colour prints as shown. On a light theme the
+   page itself is white, so this costs no ink. A link can't be followed on paper, so an outside link prints its address. */
+@media print {
+  *, *::before, *::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  a[href^="http"]:not([class*="button"])::after { content: " (" attr(href) ")"; color: var(--dos-muted); overflow-wrap: anywhere; }
+}
 
 /* Accordion: a group of sections that fold. Each is a native <details> with the disclosure look (class dos-disclosure),
    split by single rules, with a rule above and below the group. No box, so it can sit in a panel.
@@ -183,8 +191,9 @@
   border-bottom: var(--dos-line-width) solid var(--dos-line);
 }
 .dos-bar-foot { border-bottom: 0; border-top: var(--dos-line-width) solid var(--dos-line); }
-.dos-bar-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
-.dos-bar-actions { display: flex; }
+/* A long title wraps rather than being cut; the padding keeps one line a target high, as before. */
+.dos-bar-title { font-weight: 700; min-width: 0; flex: 1; padding: calc((var(--dos-target) - var(--dos-line-height)) / 2) 0; overflow-wrap: anywhere; }
+.dos-bar-actions { display: flex; align-self: stretch; }
 .dos-bar-actions .dos-button { border-top: 0; border-bottom: 0; border-right: 0; }
 
 /* Bar chart: amounts compared as bars, built as a real table so screen readers read the labels and numbers.
@@ -588,7 +597,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
 }
 .dos-code-lang { min-width: 0; color: var(--dos-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* The Copy button is a cell at the end of the head row, split off by a rule, not a box in the box. */
-.dos-code-copy { flex: none; align-self: stretch; border-top: 0; border-right: 0; border-bottom: 0; border-radius: 0 var(--dos-radius) 0 0; }
+.dos-code-copy { flex: none; margin-left: auto; align-self: stretch; border-top: 0; border-right: 0; border-bottom: 0; border-radius: 0 var(--dos-radius) 0 0; }
 .dos-code-copy[hidden] { display: none; }
 .dos-code-copy:focus-visible, .dos-code-copy.dos-is-focus { outline-offset: calc(var(--dos-focus-width) * -1); }
 .dos-code pre {
@@ -659,6 +668,13 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   background-clip: padding-box;
   box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-quiet);
 }
+/* A period still running, such as this month (.dos-columnchart-open on the column): its parts are outlines with no
+   fill, as the day strip draws today, so it reads as neither short nor done. Its key entry is .dos-columnchart-open. */
+.dos-columnchart-col.dos-columnchart-open > span {
+  background: none;
+  box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-ink);
+}
+.dos-columnchart > .dos-stackbar-parts > li.dos-columnchart-open::before { background: none; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-ink); }
 /* The trend line, set off from the columns by a band of page above and below it, so it reads over solid ink too. */
 .dos-columnchart-trend {
   position: absolute;
@@ -901,7 +917,8 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
 }
 .dos-daystrip-plot > .dos-daystrip-none { height: 100%; }
 .dos-daystrip-plot > .dos-daystrip-none, .dos-daystrip-key > .dos-daystrip-none::before { background: var(--dos-chart-shade); }
-/* The picked day: a short solid mark under its column, in the room above the dates. */
+/* The picked day: a small caret under its column, pointing up at it, in the room above the dates. A pointer, not a
+   block, so it never reads as a bar below the zero line. */
 .dos-daystrip-plot > .dos-is-picked::after {
   content: "";
   position: absolute;
@@ -911,6 +928,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   height: calc(var(--dos-line-height) / 4);
   transform: translateX(-50%);
   background: var(--dos-text);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 .dos-daystrip-x {
   grid-column: 2;
@@ -1089,6 +1107,64 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
 .dos-field-help { margin: var(--dos-space-0) 0 0; color: var(--dos-muted); }
 .dos-field-error { margin: var(--dos-space-0) 0 0; color: var(--dos-text); }
 .dos-field-error .dos-icon { margin-right: var(--dos-inset-1); }
+
+/* Action footer: the bar at the bottom of a screen that holds what people do last, such as Save. It sticks to the
+   bottom while the page scrolls, keeps clear of a phone's home indicator, and with footbar.js rises above the
+   on-screen keyboard. A status on the left and at most three actions on the right; a toolbar may sit on its own row
+   above them. It is a rule across the screen, not a box. */
+.dos-footbar {
+  --dos-keyboard: var(--dos-space-0);
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--dos-inset-2);
+  min-height: var(--dos-target);
+  margin-top: var(--dos-space-2);
+  padding: 0 0 env(safe-area-inset-bottom) var(--dos-inset-2);
+  background: var(--dos-page);
+  border-top: var(--dos-line-width) solid var(--dos-line);
+  transform: translateY(calc(var(--dos-keyboard) * -1));
+}
+.dos-footbar-status {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--dos-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dos-footbar-actions { display: flex; align-self: stretch; margin-left: auto; }
+.dos-footbar-actions .dos-button { border-top: 0; border-bottom: 0; border-right: 0; border-radius: 0; }
+/* A toolbar takes the whole first row, the status and actions sit under it. */
+.dos-footbar > .dos-toolbar {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: var(--dos-space-1) var(--dos-inset-2) var(--dos-space-1) 0;
+  border-bottom: var(--dos-line-width) solid var(--dos-line);
+}
+
+/* Page footer: the end of a page. Who made it, small print, a few links and the version, in muted text under a rule.
+   Links stay in the text colour so they read as links; the rows wrap on a narrow screen. Not a box. */
+.dos-footer {
+  margin-top: var(--dos-space-3);
+  padding: var(--dos-space-1) 0 calc(var(--dos-space-2) + env(safe-area-inset-bottom));
+  border-top: var(--dos-line-width) solid var(--dos-line);
+  color: var(--dos-muted);
+}
+.dos-footer > * { margin: 0; max-width: none; }
+.dos-footer > * + * { margin-top: var(--dos-space-1); }
+.dos-footer a { color: var(--dos-text); }
+.dos-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--dos-inset-2);
+  padding: 0;
+  list-style: none;
+}
 
 /* Editable grid: a table whose cells are text boxes, like a small spreadsheet. Cells are split by single lines, one
    grid of them, so it is its own box: never put it inside a panel. Each cell's box fills it with no border of its own.
@@ -1302,7 +1378,10 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
 }
 .dos-list > li + li { border-top: var(--dos-line-width) solid var(--dos-line); }
 .dos-list-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.dos-list-main, .dos-list-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dos-list-main, .dos-list-sub { overflow-wrap: anywhere; }
+/* A long name wraps, so the end that tells two rows apart (a number, an extension, who gets paid) is never cut.
+   .dos-list-clip keeps each line to one row, cut with an ellipsis, for dense lists where every name is short. */
+.dos-list-clip :is(.dos-list-main, .dos-list-sub) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
 .dos-list-sub { color: var(--dos-muted); }
 .dos-list > li[aria-current="true"] { background: var(--dos-selected); color: var(--dos-on-selected); border-radius: var(--dos-radius); }
 .dos-list > li[aria-current="true"] .dos-list-sub { color: var(--dos-on-selected); }
@@ -1609,7 +1688,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
    the box's own focus. Rules for the password go in the field's help text under it.
    The button starts hidden; the script shows it and swaps the box between password and text. Without scripts the
    box is a plain password box. Forced-state classes (.dos-is-*) are for the docs' States grid. */
-.dos-password { position: relative; display: flex; width: 100%; min-width: 0; }
+.dos-password { isolation: isolate; position: relative; display: flex; width: 100%; min-width: 0; }
 .dos-password input { flex: 1; }
 .dos-password input::-ms-reveal { display: none; }
 .dos-password:has(.dos-password-toggle:not([hidden])) input { padding-right: var(--dos-target); }
@@ -1903,7 +1982,8 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
    of the box and ignores the pointer. Clear is a reset button joined to the end of the box, one box split by a rule,
    shown only once there is text (it reads that from the placeholder, so give the input one).
    Forced-state classes (.dos-is-*) are for the docs' States grid. */
-.dos-search { position: relative; display: flex; width: 100%; min-width: 0; }
+/* isolation keeps the icon's and the parts' layers inside the field, so a sticky footer or table header still covers it. */
+.dos-search { isolation: isolate; position: relative; display: flex; width: 100%; min-width: 0; }
 .dos-search > .dos-icon {
   position: absolute;
   top: 50%;
@@ -2631,7 +2711,39 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
 .dos-table tbody tr:hover .dos-muted, .dos-table tbody tr:focus-within .dos-muted, .dos-table tbody tr[aria-selected="true"] .dos-muted {
   color: var(--dos-on-selected);
 }
-.dos-table-wrap { overflow-x: auto; }
+/* Wrap: a table wider than its room scrolls inside, not the page. A rule at an edge says there's more that way: it
+   sits still at the edge while a cover in the page colour rides with the table's own ends, so the rule shows only
+   while the table runs past that edge. Row headers (th scope="row") stay put while the rest scrolls, so a row is
+   never read without its name. */
+.dos-table-wrap {
+  --dos-cue: calc(var(--dos-line-width) * 2);
+  isolation: isolate;
+  overflow-x: auto;
+  background:
+    linear-gradient(var(--dos-page), var(--dos-page)) left / calc(var(--dos-cue) * 2) 100% no-repeat local,
+    linear-gradient(var(--dos-page), var(--dos-page)) right / calc(var(--dos-cue) * 2) 100% no-repeat local,
+    linear-gradient(var(--dos-edge), var(--dos-edge)) left / var(--dos-cue) 100% no-repeat scroll,
+    linear-gradient(var(--dos-edge), var(--dos-edge)) right / var(--dos-cue) 100% no-repeat scroll;
+}
+.dos-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) thead th:first-child) {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--dos-page);
+}
+/* Once the table has scrolled, a rule on the right of the names shows where the rest slides under. Browsers that
+   can't tie this to the scroll show no rule, rather than one that's always there. */
+@supports (animation-timeline: scroll()) {
+  .dos-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) thead th:first-child) {
+    animation: dos-table-stuck linear both;
+    animation-timeline: scroll(nearest inline);
+  }
+}
+@keyframes dos-table-stuck {
+  from { box-shadow: none; }
+  2%, to { box-shadow: inset calc(var(--dos-line-width) * -1) 0 0 var(--dos-line); }
+}
+.dos-table-wrap .dos-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--dos-selected); }
 /* Sortable header: the header's words are a native button inside <th aria-sort>, so the column says how it's sorted
    without a script; the page (or the app's own script) does the sorting. The button wraps the usual <span>, so the
    heading still sits on its rule. Unsorted columns show the sort icon; the sorted one is "here": bold, in the text
@@ -2662,7 +2774,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
    selectable table's rows are a target high, not one row. */
 .dos-table .dos-table-check { width: 0; }
 .dos-table tr:has(.dos-table-check) > * { vertical-align: middle; }
-.dos-table tbody tr:where(:has(.dos-table-check :checked)) { background: var(--dos-tint); }
+.dos-table tbody tr:where(:has(.dos-table-check :checked)), .dos-table-wrap .dos-table tbody tr:where(:has(.dos-table-check :checked)) > th[scope="row"] { background: var(--dos-tint); }
 /* Muted text isn't checked against the tint (in DOS's dark theme it falls under 4.5:1), so a ticked row's muted cells take the text colour, as inverse rows do. */
 .dos-table tbody tr:where(:has(.dos-table-check :checked)) .dos-muted { color: var(--dos-text); }
 .dos-table thead th.dos-table-check { background: none; }
