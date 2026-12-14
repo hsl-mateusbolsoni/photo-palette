@@ -955,6 +955,9 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   height: calc(var(--dos-line-height) * 2 / 3);
 }
 .dos-daystrip-key > .dos-daystrip-goal::before { width: var(--dos-line-height); height: calc(var(--dos-line-width) * 2); background: var(--dos-chart-goal); }
+/* The picked day's own line, for a panel whose value says something else: put <output class="dos-daystrip-value">
+   first in the strip, and the script writes the day there instead. */
+.dos-daystrip > .dos-daystrip-value { grid-column: 1 / -1; order: -1; margin-bottom: var(--dos-space-1); }
 .dos-daystrip > figcaption, .dos-daystrip > details { grid-column: 1 / -1; }
 .dos-daystrip > figcaption { margin-top: var(--dos-space-1); color: var(--dos-muted); }
 
@@ -1509,7 +1512,92 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   border-radius: var(--dos-radius);
 }
 .dos-notice > p { margin: 0; min-width: 0; }
-.dos-notice + .dos-notice { margin-top: var(--dos-space-1); }
+/* A gap between notices that show; a hidden one between two doesn't add its own. */
+.dos-notice:not([hidden]) + .dos-notice, .dos-notice:not([hidden]) + .dos-notice[hidden] + .dos-notice { margin-top: var(--dos-space-1); }
+
+/* Orbit: one value against a target, drawn as a circle. The dashed ring is the target; the solid orbit is the value,
+   its radius value / target of the ring's, up to 1.75 times. On target, ring and orbit meet.
+   Set --dos-value and --dos-max (the target) on .dos-orbit. The plot is a picture of the caption, so it's hidden from
+   screen readers and the caption says the value and the target in words.
+   .dos-orbit-ceiling: the target is a limit not to pass. Past it, the band between ring and orbit is shaded,
+   so going over never looks like a floor that was beaten. Without it, the target is a floor and past it stays a plain orbit.
+   .dos-orbit-none: nothing recorded; no orbit, and the caption says "–".
+   A small square marks the centre and another rides the orbit. It stays still; .dos-orbit-turn sets it turning slowly,
+   which stops under reduced motion and while hovered. Sizes are in 96ths of the plot, as the ring is 50 of 96. */
+.dos-orbit {
+  --dos-value: 0;
+  --dos-max: 100;
+  --dos-orbit-at: 0deg;
+  --dos-orbit-f: min(1.75, var(--dos-value) / var(--dos-max));
+  --dos-orbit-ring: calc(50% / 96 * 100);
+  margin: 0;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.dos-orbit-plot {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: calc(var(--dos-line-height) * 8);
+  margin-inline: auto;
+  /* the centre square */
+  background: linear-gradient(var(--dos-chart-ink), var(--dos-chart-ink)) center / calc(600% / 96) calc(600% / 96) no-repeat;
+}
+.dos-orbit-plot::before, .dos-orbit-plot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.dos-orbit-plot::before { width: var(--dos-orbit-ring); border: var(--dos-line-width) dashed var(--dos-muted); }
+.dos-orbit-plot::after { width: calc(var(--dos-orbit-f) * var(--dos-orbit-ring)); min-width: var(--dos-line-width); border: var(--dos-line-width) solid var(--dos-chart-ink); }
+/* The layer that turns: the band past a ceiling (round, so turning doesn't change it) and the riding square. */
+.dos-orbit-plot > i {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--dos-orbit-at));
+}
+.dos-orbit-ceiling .dos-orbit-plot > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--dos-chart-shade);
+  mask: radial-gradient(closest-side, transparent calc(var(--dos-orbit-ring)), var(--dos-text) 0 calc(var(--dos-orbit-f) * var(--dos-orbit-ring)), transparent 0);
+}
+.dos-orbit-plot > i::before {
+  content: "";
+  position: absolute;
+  width: calc(700% / 96);
+  aspect-ratio: 1;
+  top: calc(50% - 350% / 96);
+  left: calc(50% + var(--dos-orbit-f) * var(--dos-orbit-ring) / 2 - 350% / 96);
+  background: var(--dos-chart-ink);
+}
+.dos-orbit-none .dos-orbit-plot::after, .dos-orbit-none .dos-orbit-plot > i { display: none; }
+.dos-orbit-turn .dos-orbit-plot > i { animation: dos-orbit-turn 8s linear infinite; }
+.dos-orbit-turn:hover .dos-orbit-plot > i { animation-play-state: paused; }
+@keyframes dos-orbit-turn { from { transform: rotate(var(--dos-orbit-at)); } to { transform: rotate(calc(var(--dos-orbit-at) + 360deg)); } }
+@media (prefers-reduced-motion: reduce) { .dos-orbit-turn .dos-orbit-plot > i { animation: none; } }
+.dos-orbit > figcaption { margin-top: var(--dos-space-1); overflow-wrap: anywhere; text-align: center; }
+.dos-orbit-label { display: block; color: var(--dos-muted); }
+.dos-orbit-value { font-weight: 700; }
+.dos-orbit-target { color: var(--dos-muted); }
+/* Several in a row: four across, two on a narrow screen. Space alone separates them; no rules. */
+.dos-orbits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--dos-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dos-orbits > * { min-width: 0; }
+@media (max-width: 760px) {
+  .dos-orbits { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--dos-space-2); }
+}
 
 /* Page header: the top of a page. Breadcrumbs, then the title and a one-line description on the left with the page's
    actions on the right, then optional tabs. The actions are plain or tertiary buttons and at most one primary;
@@ -2714,7 +2802,8 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
 /* Wrap: a table wider than its room scrolls inside, not the page. A rule at an edge says there's more that way: it
    sits still at the edge while a cover in the page colour rides with the table's own ends, so the rule shows only
    while the table runs past that edge. Row headers (th scope="row") stay put while the rest scrolls, so a row is
-   never read without its name. */
+   never read without its name, and the first column header stays with them, in a thead or not. Inside a
+   disclosure, the wrap is indented by its margin, not its padding, so nothing shows to the left of the stuck names. */
 .dos-table-wrap {
   --dos-cue: calc(var(--dos-line-width) * 2);
   isolation: isolate;
@@ -2725,7 +2814,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
     linear-gradient(var(--dos-edge), var(--dos-edge)) left / var(--dos-cue) 100% no-repeat scroll,
     linear-gradient(var(--dos-edge), var(--dos-edge)) right / var(--dos-cue) 100% no-repeat scroll;
 }
-.dos-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) thead th:first-child) {
+.dos-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) :is(thead th:first-child, tr > th[scope="col"]:first-child)) {
   position: sticky;
   left: 0;
   z-index: 1;
@@ -2734,7 +2823,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
 /* Once the table has scrolled, a rule on the right of the names shows where the rest slides under. Browsers that
    can't tie this to the scroll show no rule, rather than one that's always there. */
 @supports (animation-timeline: scroll()) {
-  .dos-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) thead th:first-child) {
+  .dos-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) :is(thead th:first-child, tr > th[scope="col"]:first-child)) {
     animation: dos-table-stuck linear both;
     animation-timeline: scroll(nearest inline);
   }
@@ -2743,6 +2832,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
   from { box-shadow: none; }
   2%, to { box-shadow: inset calc(var(--dos-line-width) * -1) 0 0 var(--dos-line); }
 }
+.dos-disclosure > .dos-table-wrap { padding-left: 0; margin-left: calc(var(--dos-inset-2) * 2); }
 .dos-table-wrap .dos-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--dos-selected); }
 /* Sortable header: the header's words are a native button inside <th aria-sort>, so the column says how it's sorted
    without a script; the page (or the app's own script) does the sorting. The button wraps the usual <span>, so the
