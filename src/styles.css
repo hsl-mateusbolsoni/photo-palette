@@ -71,10 +71,8 @@ body.dropping::after {
 .grid td, .grid th[scope="col"] { width: 15ch; min-width: 15ch; }
 /* A miss recedes: the ratio alone, grey on black (6.6:1), so the passing white chips are what the eye finds. */
 .grid td[data-level="Fail"] .badge { background: var(--dos-grey-0); color: var(--dos-grey-6); }
-/* Wide tables: DOS 1.3.0 keeps the row names (th scope="row") put and marks the edge that runs on. Inside a DOS
-   disclosure the wrap gets the disclosure's left padding, and sticky holds inside padding, so cells would show to the
-   left of the names. The indent moves to a margin. (Noted for ds-generator; drop this once DOS handles it.) */
-.dos-disclosure > .dos-table-wrap { padding-left: 0; margin-left: calc(var(--dos-inset-2) * 2); }
+/* Wide tables: DOS (1.4.0) keeps the row names (th scope="row") put, marks the edge that runs on, and indents a wrap
+   inside a disclosure by margin, so nothing shows to the left of the stuck names. */
 
 .ramps td { min-width: 9ch; height: calc(var(--dos-line-height) * 3); padding: 0; vertical-align: top; }
 /* Each step is a button that copies its hex, like a swatch. */
