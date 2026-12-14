@@ -34,6 +34,21 @@
 
 -->
 
+## 2026-12-14 — DOS 1.4.0, and the last local table rule goes
+
+**Decision:** Copy DOS 1.4.0 into `vendor/dos/` from the tag `dos-1.4.0` (commit e2294d7, VERSION `1.4.0+8a151dee12`). Drop the local rule that indented a table wrap inside a disclosure by margin: 1.4.0 ships the same rule. The `thead` added for 1.3.0 stays; 1.4.0 no longer needs it, but it's correct markup.
+
+**Why:** It was released for the gap Photo Palette reported. Health Coach found that 1.4.0 moves tables in a project that zeroes the disclosure's padding; Photo Palette doesn't, and its rule matched DOS's exactly.
+
+**Checked:**
+- Pixel diff of 48 screens: the copy alone changes 0, and dropping the rule changes 0.
+- `npm test` 35/35, including the sticky-names test.
+- All 270 sample palettes and ramp sets match.
+
+**Affects:** `vendor/dos/` and `src/styles.css`. No local DOS workarounds remain.
+
+**Status:** Done, not deployed. Deploying waits for Mateus's go-ahead.
+
 ## 2026-12-14 — DOS 1.3.0, and its sticky row names replace the local rule
 
 **Decision:** Copy DOS 1.3.0 into `vendor/dos/` from the tag `dos-1.3.0` (commit fcd1c46, VERSION `1.3.0+dbd61c427f`), not from `main`. The contrast grid and ramps tables now have a head and a body, so DOS's sticky row names (`th scope="row"`) also keep the corner above them. The local sticky rule is gone.

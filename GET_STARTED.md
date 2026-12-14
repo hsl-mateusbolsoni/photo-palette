@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-14
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 1.3.0, deployed 2026-12-14 (version da375457), with every fix from the second design critique. Live checks passed at 375 and 1280 px in both themes: no outside requests, no errors, flat images give each colour once. `npm test` passes 35 of 35. Nothing waiting.
+**Current Status:** Live on DOS 1.3.0 with every fix from the second design critique (version da375457). DOS 1.4.0 is committed locally and not yet pushed or deployed: no visible change, and it lets the last local table rule go. `npm test` passes 35 of 35. Waiting on Mateus's go-ahead to push and deploy.
 
 ---
 
@@ -88,4 +88,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. After site changes: push, then `npm run deploy`.
+1. Push and deploy DOS 1.4.0 with Mateus's go-ahead.
+2. After site changes: push, then `npm run deploy`.
