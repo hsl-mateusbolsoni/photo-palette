@@ -206,4 +206,4 @@ Each repeat has a test except the refused clipboard, the loading line and the ti
 
 **Left:** none. One local rule stays for a DOS gap: inside a disclosure, the table's indent is a margin so the sticky names sit at the visible edge. This is noted for ds-generator.
 
-**Waiting on Mateus:** pushing to the public repo and deploying the live site.
+**Live:** pushed and deployed 2026-12-14 on Mateus's go-ahead (version da375457), and checked on the live site.

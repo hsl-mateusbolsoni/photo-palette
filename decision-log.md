@@ -51,7 +51,7 @@ One local rule stays: a DOS disclosure pads its content on the left, and inside 
 
 **Affects:** `vendor/dos/`, `src/app.js` (thead and tbody), `src/styles.css`. A new test, which fails on 1.2.1, checks that the ramp names stay at the table's edge when it scrolls.
 
-**Status:** Done, not deployed. Deploying waits for Mateus's go-ahead.
+**Status:** Done and live (deployed 2026-12-14 on Mateus's go-ahead, version da375457).
 
 ## 2026-12-14 — Fixes from the second design critique
 
@@ -83,7 +83,7 @@ One local rule stays: a DOS disclosure pads its content on the left, and inside 
 
 The swatches' L/C/H lines replace the one-line OKLCH from the 2026-12-12 critique fixes. The picker's weight change keeps "The page opens on the picker alone".
 
-**Status:** Done, not deployed. Deploying waits for Mateus's go-ahead.
+**Status:** Done and live (deployed 2026-12-14 on Mateus's go-ahead, version da375457).
 
 ## 2026-12-13 — DOS 1.2.1, and which parts swap for DOS ones
 
