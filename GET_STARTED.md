@@ -3,7 +3,7 @@
 *The living plan: what we're building, where it stands, what's next. Not a transcript.*
 
 **Started:** 2026-12-11
-**Last Updated:** 2026-12-14
+**Last Updated:** 2026-12-17
 **Current Status:** Live on DOS 1.4.0 (version 3e633056). DOS 2.7.0 is committed locally, not pushed or deployed: result screens unchanged; on the start screen the leader dots start right after each term and the error icon is filled. `npm test` passes 35 of 35. Waiting on Mateus's go-ahead to push and deploy. The shared palette engine is his call, later.
 
 ---
