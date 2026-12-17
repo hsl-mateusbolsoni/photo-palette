@@ -17,12 +17,12 @@
 :where(th, td) { overflow-wrap: break-word; }
 :where(h1, h2, h3, th, button, input) { font: inherit; color: inherit; }
 :where(b, strong) { font-weight: 700; }
-:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-muted { color: var(--dos-muted); }
 /* hidden means hidden, even on components that set their own display (buttons, tabs). */
 [hidden] { display: none !important; }
 /* Read by screen readers, not shown: words a sighted reader gets from an icon or the layout. */
-.dos-hidden { position: absolute; width: var(--dos-line-width); height: var(--dos-line-width); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dos-hidden { position: absolute; width: var(--dos-line-width); height: var(--dos-line-width); margin: calc(var(--dos-line-width) * -1); padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the negative margin keeps its one line inside the page, so a live region at the end of the body adds no scroll */
 /* Print. Paper takes the first light theme (tokens.css). Browsers leave background colours out by default, and much of
    the system is drawn with them: a tick on its filled box, the main button, the cursor row, chart fills. Left out, a
    ticked box prints empty and the main button's words vanish, so every colour prints as shown. On a light theme the
@@ -91,7 +91,7 @@
   width: 100%;
   min-width: 0;
   height: var(--dos-target);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
@@ -115,7 +115,7 @@
 .dos-input-affix-text:last-child { padding-inline-end: var(--dos-inset-1); }
 .dos-input-affix:hover, .dos-input-affix.dos-is-hover { border-color: var(--dos-hover); }
 .dos-input-affix:has(input:focus-visible), .dos-input-affix:has(.dos-is-focus) {
-  outline: var(--dos-focus-width) solid var(--dos-focus);
+  outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text));
   outline-offset: var(--dos-focus-offset);
 }
 .dos-input-affix:has([aria-invalid="true"]), .dos-input-affix:has(.dos-is-invalid) { box-shadow: inset calc(var(--dos-line-width) * 4) 0 0 var(--dos-text); }
@@ -141,7 +141,7 @@
 .dos-field:has(> .dos-field-warning) .dos-input-affix.dos-amount:not(:has([aria-invalid="true"])), .dos-input-affix.dos-amount.dos-is-unusual {
   background:
     repeating-linear-gradient(var(--dos-text) 0 calc(var(--dos-line-width) * 3), transparent 0 calc(var(--dos-line-width) * 6)) 0 0 / calc(var(--dos-line-width) * 4) 100% no-repeat,
-    var(--dos-surface);
+    var(--dos-surface, var(--dos-page));
   background-clip: padding-box;
 }
 /* After a figure: the icon and the words on a line of their own under it, so figures down a column still line up. */
@@ -194,7 +194,7 @@
 }
 /* Unseen and not pressable, but whole: it keeps its full target size, so it is never a pinhole on a touch screen. */
 .dos-appframe-skip:not(:focus):not(.dos-is-focus) { opacity: 0; pointer-events: none; }
-.dos-appframe-skip.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-appframe-skip.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* The Menu button only shows on a narrow screen; on a wide one the nav shows even while the details is closed. A browser
    without ::details-content keeps the Menu button. */
 .dos-appframe-nav > summary { list-style: none; }
@@ -255,7 +255,7 @@
   overflow: hidden;
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   white-space: nowrap;
   vertical-align: middle;
@@ -265,7 +265,7 @@
 .dos-avatars { display: flex; flex-wrap: wrap; flex-shrink: 0; max-width: 100%; align-items: center; row-gap: var(--dos-gap-tight); margin: 0; padding: 0; list-style: none; }
 .dos-avatars > li { display: flex; }
 .dos-avatars > li + li { margin-inline-start: calc(var(--dos-inset-1) * -1); }
-.dos-avatars .dos-avatar { box-shadow: 0 0 0 calc(var(--dos-line-width) * 2) var(--dos-surface); }
+.dos-avatars .dos-avatar { box-shadow: 0 0 0 calc(var(--dos-line-width) * 2) var(--dos-surface, var(--dos-page)); }
 .dos-avatars > .dos-avatars-more { margin-inline-start: 0; padding-inline-start: var(--dos-inset-1); color: var(--dos-muted); white-space: nowrap; }
 
 /* Badge: a small count or word beside a label, such as the number of files waiting on a side nav item or a button.
@@ -329,7 +329,7 @@
   cursor: pointer;
 }
 .dos-banner-close:hover, .dos-banner-close.dos-is-hover { box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-hover); }
-.dos-banner-close:focus-visible, .dos-banner-close.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); }
+.dos-banner-close:focus-visible, .dos-banner-close.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); }
 
 /* Bar: the strip at the top or bottom of a screen. A title on the left, actions on the right. */
 .dos-bar {
@@ -408,7 +408,7 @@
   padding-block-end: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left); /* physical: the screen's own corners, which don't turn with the text */
   padding-right: env(safe-area-inset-right); /* physical: the screen's own corners, which don't turn with the text */
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border-top: var(--dos-line-width) solid var(--dos-line);
 }
 /* Whatever scrolls the bar (the page or a box) keeps what takes focus clear of it when it scrolls into view, never under it (WCAG 2.4.11). */
@@ -450,7 +450,7 @@
 .dos-bottomnav-links a[aria-current="page"] { background: var(--dos-selected); color: var(--dos-on-selected); font-weight: 700; }
 .dos-bottomnav-links a:hover .dos-bottomnav-name, .dos-bottomnav-links a.dos-is-hover .dos-bottomnav-name { text-decoration: underline; }
 .dos-bottomnav-links a:active, .dos-bottomnav-links a.dos-is-press { background: var(--dos-press-fill); color: var(--dos-on-press); }
-.dos-bottomnav-links a:focus-visible, .dos-bottomnav-links a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -2); }
+.dos-bottomnav-links a:focus-visible, .dos-bottomnav-links a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -2); }
 .dos-bottomnav-links a[aria-current="page"]:focus-visible, .dos-bottomnav-links a[aria-current="page"].dos-is-focus { outline-color: var(--dos-on-selected); }
 /* A count sits at the top corner of its icon; its hidden words say what it counts. */
 .dos-bottomnav-links .dos-badge {
@@ -478,7 +478,7 @@
   text-underline-offset: calc(var(--dos-line-width) * 3);
 }
 .dos-breadcrumbs a:hover, .dos-breadcrumbs a.dos-is-hover { text-decoration: underline; }
-.dos-breadcrumbs a:focus-visible, .dos-breadcrumbs a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-breadcrumbs a:focus-visible, .dos-breadcrumbs a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-breadcrumbs [aria-current="page"] { font-weight: 700; }
 /* The first part starts where the page text starts. */
 .dos-breadcrumbs li:first-child > * { padding-inline-start: 0; }
@@ -555,7 +555,7 @@
   gap: var(--dos-gap-icon);
   min-height: var(--dos-target);
   padding: 0 var(--dos-pad-control);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius);
@@ -565,17 +565,17 @@
   cursor: pointer;
 }
 .dos-button:hover, .dos-button.dos-is-hover { text-decoration: underline; border-color: var(--dos-hover); }
-.dos-button:focus-visible, .dos-button.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
-.dos-button-primary { background: var(--dos-accent); color: var(--dos-on-accent); border-color: var(--dos-accent); }
+.dos-button:focus-visible, .dos-button.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
+.dos-button-primary { background: var(--dos-accent, var(--dos-selected)); color: var(--dos-on-accent, var(--dos-on-selected)); border-color: var(--dos-accent, var(--dos-selected)); }
 /* The main action under the pointer: its own hover step (the accent itself where the system has no hue, so it stays inverse). */
-.dos-button-primary:hover, .dos-button-primary.dos-is-hover { background: var(--dos-accent-hover); color: var(--dos-on-accent-hover); border-color: var(--dos-accent-hover); }
+.dos-button-primary:hover, .dos-button-primary.dos-is-hover { background: var(--dos-accent-hover, var(--dos-accent, var(--dos-selected))); color: var(--dos-on-accent-hover, var(--dos-on-accent, var(--dos-on-selected))); border-color: var(--dos-accent-hover, var(--dos-accent, var(--dos-selected))); }
 .dos-button[aria-pressed] { padding: 0 var(--dos-inset-1); gap: 0; }
 .dos-button[aria-pressed]::before { content: var(--dos-mark-here-before) / ""; color: transparent; display: inline-block; }
 .dos-button[aria-pressed]::after { content: var(--dos-mark-here-after) / ""; color: transparent; display: inline-block; }
 .dos-button[aria-pressed="true"] { font-weight: 700; }
 .dos-button[aria-pressed="true"]::before, .dos-button[aria-pressed="true"]::after { color: inherit; }
 .dos-button:disabled, .dos-button.dos-is-disabled {
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-disabled);
   border: var(--dos-line-width) dashed var(--dos-disabled-line);
   text-decoration: none;
@@ -589,11 +589,11 @@
 .dos-button-tertiary:disabled, .dos-button-tertiary.dos-is-disabled { border-color: transparent; }
 /* Pressed: a key going down. The fill takes the press colour for as long as the pointer or key is down; primary keeps its colour and gains an inner ring. */
 .dos-button:active:not(:disabled), .dos-button.dos-is-press { background: var(--dos-press-fill); color: var(--dos-on-press); text-decoration: none; }
-.dos-button-primary:active:not(:disabled), .dos-button-primary.dos-is-press { background: var(--dos-accent-press); color: var(--dos-on-accent-press); border-color: var(--dos-accent-press); box-shadow: inset 0 0 0 var(--dos-focus-width) var(--dos-on-accent-press); }
+.dos-button-primary:active:not(:disabled), .dos-button-primary.dos-is-press { background: var(--dos-accent-press, var(--dos-accent, var(--dos-selected))); color: var(--dos-on-accent-press, var(--dos-on-accent, var(--dos-on-selected))); border-color: var(--dos-accent-press, var(--dos-accent, var(--dos-selected))); box-shadow: inset 0 0 0 var(--dos-focus-width) var(--dos-on-accent-press, var(--dos-on-accent, var(--dos-on-selected))); }
 /* Danger: the button that does the risky thing, inside a confirm step or a dialog's answers, never at rest on a page.
    Where status is told in words, it is the primary button and its verb ("Remove", "Delete") says the risk. */
-.dos-button-danger { background: var(--dos-accent); color: var(--dos-on-accent); border-color: var(--dos-accent); }
-.dos-button-danger:active:not(:disabled), .dos-button-danger.dos-is-press { background: var(--dos-accent); color: var(--dos-on-accent); box-shadow: inset 0 0 0 var(--dos-focus-width) var(--dos-on-accent); }
+.dos-button-danger { background: var(--dos-accent, var(--dos-selected)); color: var(--dos-on-accent, var(--dos-on-selected)); border-color: var(--dos-accent, var(--dos-selected)); }
+.dos-button-danger:active:not(:disabled), .dos-button-danger.dos-is-press { background: var(--dos-accent, var(--dos-selected)); color: var(--dos-on-accent, var(--dos-on-selected)); box-shadow: inset 0 0 0 var(--dos-focus-width) var(--dos-on-accent, var(--dos-on-selected)); }
 /* Where the system has a danger mark ([marks] danger), it sits before the words, so the risky button differs from the
    main one by a shape as well as its verb. It is drawn, not read: the verb says it. Systems without one draw nothing. */
 .dos-button-danger::before { content: var(--dos-mark-danger) / ""; flex: none; }
@@ -601,7 +601,7 @@
    message, or move to the field that's missing). aria-disabled="true" instead of disabled; the page's own handler
    does nothing else, and the button script stops it sending a form. */
 .dos-button[aria-disabled="true"]:not([aria-busy="true"]), .dos-button.dos-is-inactive {
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-disabled);
   border: var(--dos-line-width) dashed var(--dos-disabled-line);
   box-shadow: none;
@@ -624,7 +624,7 @@
   color: var(--dos-text);
   font-weight: 700;
 }
-.dos-button:is(.dos-button-primary, .dos-button-danger):is([aria-busy="true"], .dos-is-loading) .dos-button-spin { color: var(--dos-on-accent); }
+.dos-button:is(.dos-button-primary, .dos-button-danger):is([aria-busy="true"], .dos-is-loading) .dos-button-spin { color: var(--dos-on-accent, var(--dos-on-selected)); }
 .dos-button-spin::before { content: var(--dos-mark-spin-1); animation: dos-button-spin var(--dos-button-turn) linear infinite; }
 @keyframes dos-button-spin {
   0% { content: var(--dos-mark-spin-1); }
@@ -680,7 +680,7 @@
 .dos-calendar-outside { color: var(--dos-muted); }
 .dos-calendar-day:hover, .dos-calendar-day.dos-is-hover { text-decoration: underline; border-color: var(--dos-hover); }
 .dos-calendar-day[aria-pressed="true"] { background: var(--dos-selected); color: var(--dos-on-selected); border-color: var(--dos-selected); }
-.dos-calendar-day:focus-visible, .dos-calendar-day.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-raise); }
+.dos-calendar-day:focus-visible, .dos-calendar-day.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-raise); }
 .dos-calendar-day:disabled, .dos-calendar-day.dos-is-disabled {
   background: none;
   color: var(--dos-disabled);
@@ -712,7 +712,7 @@
   min-width: 0;
   max-width: calc(var(--dos-inset-2) * 24);
   padding: var(--dos-space-1) var(--dos-inset-2);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -746,7 +746,7 @@
 .dos-card-action { display: flex; margin-top: auto; padding-top: var(--dos-space-1); }
 a.dos-card:hover, a.dos-card.dos-is-hover { border-color: var(--dos-hover); }
 a.dos-card:hover .dos-card-title, a.dos-card.dos-is-hover .dos-card-title { text-decoration: underline; }
-a.dos-card:focus-visible, a.dos-card.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+a.dos-card:focus-visible, a.dos-card.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 a.dos-card:not([href]), .dos-card.dos-is-disabled { color: var(--dos-disabled); border-style: dashed; cursor: not-allowed; }
 a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-image { color: var(--dos-disabled); border-bottom-style: dashed; }
 /* A card with its own link (.dos-card-link on the <a> in its title): the whole card is one target, but the link's name
@@ -760,7 +760,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
 .dos-card-over { position: relative; z-index: var(--dos-layer-focus); }
 .dos-card:has(.dos-card-link:hover), .dos-card.dos-is-hover:has(.dos-card-link) { border-color: var(--dos-hover); }
 .dos-card:has(.dos-card-link:hover) .dos-card-link, .dos-card.dos-is-hover .dos-card-link { text-decoration: underline; }
-.dos-card:has(.dos-card-link:focus-visible), .dos-card.dos-is-focus:has(.dos-card-link) { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-card:has(.dos-card-link:focus-visible), .dos-card.dos-is-focus:has(.dos-card-link) { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* Type role: text-title. */
 .dos-card-title { font-size: var(--dos-text-title); line-height: var(--dos-text-title-line); }
 
@@ -793,7 +793,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
 }
-.dos-carousel-list:focus-visible, .dos-carousel-list.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-carousel-list:focus-visible, .dos-carousel-list.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-carousel-list > li { display: flex; min-width: 0; scroll-snap-align: start; }
 .dos-carousel-list > li > * { flex: 1; min-width: 0; max-width: none; }
 @media (prefers-reduced-motion: reduce) { .dos-carousel-list { scroll-behavior: auto; } }
@@ -828,11 +828,11 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
 .dos-chartkey strong { font-weight: 700; }
 /* Series, by their place among the plain entries. */
 /* In the system's pattern order (--dos-chart-pattern-N), as the stacked bar, columns and donut draw them. */
-.dos-chartkey > :nth-child(1 of :not([class]))::before { background: var(--dos-chart-pattern-1), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1); }
-.dos-chartkey > :nth-child(2 of :not([class]))::before { background: var(--dos-chart-pattern-2), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2); }
-.dos-chartkey > :nth-child(3 of :not([class]))::before { background: var(--dos-chart-pattern-3), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3); }
-.dos-chartkey > :nth-child(4 of :not([class]))::before { background: var(--dos-chart-pattern-4), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-4); }
-.dos-chartkey > :nth-child(5 of :not([class]))::before { background: var(--dos-chart-pattern-5), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-5); }
+.dos-chartkey > :nth-child(1 of :not([class]))::before { background: var(--dos-chart-pattern-1), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1); }
+.dos-chartkey > :nth-child(2 of :not([class]))::before { background: var(--dos-chart-pattern-2), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2); }
+.dos-chartkey > :nth-child(3 of :not([class]))::before { background: var(--dos-chart-pattern-3), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3); }
+.dos-chartkey > :nth-child(4 of :not([class]))::before { background: var(--dos-chart-pattern-4), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-4); }
+.dos-chartkey > :nth-child(5 of :not([class]))::before { background: var(--dos-chart-pattern-5), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-5); }
 /* Marks. */
 .dos-chartkey > .dos-chartkey-line::before { height: calc(var(--dos-line-width) * 2); border-radius: 0; background: var(--dos-chart-ink); }
 .dos-chartkey > .dos-chartkey-goal::before { height: calc(var(--dos-line-width) * 2); border-radius: 0; background: var(--dos-chart-goal); }
@@ -859,7 +859,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   width: var(--dos-line-height);
   height: var(--dos-line-height);
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-text);
   border-radius: var(--dos-radius);
   cursor: inherit;
@@ -877,9 +877,9 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   transform: translate(-50%, -50%) rotate(45deg);
 }
 .dos-checkbox:hover, .dos-checkbox.dos-is-hover { text-decoration: underline; }
-.dos-checkbox input:focus-visible, .dos-checkbox.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-checkbox input:focus-visible, .dos-checkbox.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-checkbox:has(:disabled), .dos-checkbox.dos-is-disabled { color: var(--dos-disabled); text-decoration: none; cursor: not-allowed; }
-.dos-checkbox input:disabled, .dos-checkbox.dos-is-disabled input { background: var(--dos-surface); border: var(--dos-line-width) dashed var(--dos-disabled-line); }
+.dos-checkbox input:disabled, .dos-checkbox.dos-is-disabled input { background: var(--dos-surface, var(--dos-page)); border: var(--dos-line-width) dashed var(--dos-disabled-line); }
 .dos-checkbox input:disabled:checked::before, .dos-checkbox.dos-is-disabled input:checked::before { border-color: var(--dos-disabled); }
 /* Partly ticked: the box stands for a group and only some of it is picked, such as select-all when some rows are
    ticked. HTML has no attribute for it: a script sets input.indeterminate (the checkbox script does it for a box with
@@ -904,7 +904,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   text-align: center;
   text-box: trim-both ex alphabetic; /* centred on the letters' middle, whatever the font's own spacing */
 }
-.dos-checkbox input:disabled:indeterminate, .dos-checkbox.dos-is-disabled.dos-is-mixed input { background: var(--dos-surface); border: var(--dos-line-width) dashed var(--dos-disabled-line); }
+.dos-checkbox input:disabled:indeterminate, .dos-checkbox.dos-is-disabled.dos-is-mixed input { background: var(--dos-surface, var(--dos-page)); border: var(--dos-line-width) dashed var(--dos-disabled-line); }
 .dos-checkbox input:disabled:indeterminate::before, .dos-checkbox.dos-is-disabled.dos-is-mixed input::before { color: var(--dos-disabled); }
 /* The boxes a select-all box stands for sit under it, indented so their boxes line up with its label. */
 .dos-checkbox-sub { padding-inline-start: calc(var(--dos-line-height) + var(--dos-inset-1)); }
@@ -930,7 +930,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
 .dos-checklist > summary::before { content: var(--dos-mark-closed) / ""; color: var(--dos-muted); margin-inline-end: calc(var(--dos-inset-1) - var(--dos-inset-2)); }
 .dos-checklist[open] > summary::before { content: var(--dos-mark-open) / ""; }
 .dos-checklist > summary:hover .dos-checklist-title, .dos-checklist > summary.dos-is-hover .dos-checklist-title { text-decoration: underline; }
-.dos-checklist > summary:focus-visible, .dos-checklist > summary.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-checklist > summary:focus-visible, .dos-checklist > summary.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-checklist-title { margin: 0; font-weight: 700; text-transform: var(--dos-title-case); }
 .dos-checklist-count { display: inline-flex; align-items: center; gap: var(--dos-gap-icon); margin-inline-start: auto; }
 .dos-checklist-items { margin: 0; padding: 0; list-style: none; counter-reset: dos-checklist; }
@@ -984,7 +984,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
   min-height: var(--dos-target);
   max-width: 100%;
   padding-block: 0; padding-inline: var(--dos-inset-1) var(--dos-inset-2);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius);
@@ -1004,7 +1004,7 @@ a.dos-card:not([href]) .dos-card-image, .dos-card.dos-is-disabled .dos-card-imag
 .dos-chip[aria-pressed="true"]::before { background: var(--dos-text); }
 .dos-chip-count { color: var(--dos-muted); }
 .dos-chip:hover, .dos-chip.dos-is-hover { text-decoration: underline; border-color: var(--dos-hover); }
-.dos-chip:focus-visible, .dos-chip.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-chip:focus-visible, .dos-chip.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-chip:disabled, .dos-chip.dos-is-disabled {
   color: var(--dos-disabled);
   border: var(--dos-line-width) dashed var(--dos-disabled-line);
@@ -1041,7 +1041,7 @@ label.dos-choicecard {
   column-gap: var(--dos-inset-1);
   min-height: var(--dos-target);
   padding: var(--dos-space-1) var(--dos-inset-1);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
   text-decoration: none;
@@ -1055,7 +1055,7 @@ label.dos-choicecard:hover .dos-choicecard-title, label.dos-choicecard.dos-is-ho
 label.dos-choicecard:has(:checked) { border-color: var(--dos-text); }
 /* The ring goes round the whole card, the target, not the small mark inside it. */
 label.dos-choicecard input:focus-visible, label.dos-choicecard.dos-is-focus input { outline: 0; }
-label.dos-choicecard:has(:focus-visible), label.dos-choicecard.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+label.dos-choicecard:has(:focus-visible), label.dos-choicecard.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* Invalid: the input's solid bar down the left edge; the error under the group says what is wrong. */
 label.dos-choicecard:has([aria-invalid="true"]), label.dos-choicecard.dos-is-invalid { box-shadow: inset calc(var(--dos-line-width) * 4) 0 0 var(--dos-text); }
 label.dos-choicecard:has(:disabled), label.dos-choicecard.dos-is-disabled { border-style: dashed; border-color: var(--dos-disabled-line); cursor: not-allowed; }
@@ -1071,7 +1071,7 @@ label.dos-choicecard > .dos-choicecard-thumb {
   block-size: calc(var(--dos-target) * 2);
   margin-block-end: var(--dos-space-1);
   color: var(--dos-text);
-  background: var(--dos-sunken);
+  background: var(--dos-sunken, var(--dos-page));
   border-radius: calc(var(--dos-radius) - var(--dos-space-1));
 }
 .dos-choicecard-thumb > svg { block-size: calc(var(--dos-target) * 1.25); inline-size: auto; max-inline-size: 80%; overflow: visible; }
@@ -1099,7 +1099,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
 }
@@ -1128,7 +1128,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   font-variant-numeric: tabular-nums;
   tab-size: 2;
 }
-.dos-code pre:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); }
+.dos-code pre:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); }
 .dos-code code { font: inherit; }
 /* After a line of text, a half-row gap before the box. */
 * + .dos-code { margin-top: var(--dos-space-1); }
@@ -1151,7 +1151,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   height: var(--dos-target);
   margin: 0;
   padding: var(--dos-line-width);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
   cursor: inherit;
@@ -1161,7 +1161,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
 .dos-colourpicker-well input::-webkit-color-swatch { border: 0; border-radius: var(--dos-radius); }
 .dos-colourpicker-well input::-moz-color-swatch { border: 0; border-radius: var(--dos-radius); }
 .dos-colourpicker-well:hover input, .dos-colourpicker-well.dos-is-hover input { border-color: var(--dos-hover); }
-.dos-colourpicker-well input:focus-visible, .dos-colourpicker-well.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-colourpicker-well input:focus-visible, .dos-colourpicker-well.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-colourpicker-well:has(:disabled) { color: var(--dos-disabled); cursor: not-allowed; }
 .dos-colourpicker-well input:disabled { border-style: dashed; border-color: var(--dos-disabled-line); }
 /* The hex field: as wide as "#RRGGBB" and a little room, in the code font, so each character is plain. */
@@ -1207,13 +1207,13 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   background-clip: padding-box;
 }
 /* A thin gap of page between stacked parts, taken out of the upper part so heights stay exact. */
-.dos-columnchart-col > span + span { border-bottom: calc(var(--dos-line-width) * 2) solid var(--dos-surface); }
+.dos-columnchart-col > span + span { border-bottom: calc(var(--dos-line-width) * 2) solid var(--dos-surface, var(--dos-page)); }
 .dos-columnchart-col > :last-child { border-start-start-radius: var(--dos-radius); border-start-end-radius: var(--dos-radius); }
 /* The stacked bar's four fills, in the system's pattern order (--dos-chart-pattern-N). */
-.dos-columnchart-col > :nth-child(1) { background: var(--dos-chart-pattern-1), var(--dos-surface); background-clip: padding-box; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1); }
-.dos-columnchart-col > :nth-child(2) { background: var(--dos-chart-pattern-2), var(--dos-surface); background-clip: padding-box; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2); }
-.dos-columnchart-col > :nth-child(3) { background: var(--dos-chart-pattern-3), var(--dos-surface); background-clip: padding-box; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3); }
-.dos-columnchart-col > :nth-child(4) { background: var(--dos-chart-pattern-4), var(--dos-surface); background-clip: padding-box; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-4); }
+.dos-columnchart-col > :nth-child(1) { background: var(--dos-chart-pattern-1), var(--dos-surface, var(--dos-page)); background-clip: padding-box; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1); }
+.dos-columnchart-col > :nth-child(2) { background: var(--dos-chart-pattern-2), var(--dos-surface, var(--dos-page)); background-clip: padding-box; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2); }
+.dos-columnchart-col > :nth-child(3) { background: var(--dos-chart-pattern-3), var(--dos-surface, var(--dos-page)); background-clip: padding-box; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3); }
+.dos-columnchart-col > :nth-child(4) { background: var(--dos-chart-pattern-4), var(--dos-surface, var(--dos-page)); background-clip: padding-box; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-4); }
 /* A period still running, such as this month (.dos-columnchart-open on the column): its parts are outlines with no
    fill, as the day strip draws today, so it reads as neither short nor done. Its key entry is .dos-columnchart-open. */
 .dos-columnchart-col.dos-columnchart-open > span {
@@ -1230,7 +1230,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 calc(var(--dos-line-width) * 2) 0 var(--dos-surface)) drop-shadow(0 calc(var(--dos-line-width) * -2) 0 var(--dos-surface));
+  filter: drop-shadow(0 calc(var(--dos-line-width) * 2) 0 var(--dos-surface, var(--dos-page))) drop-shadow(0 calc(var(--dos-line-width) * -2) 0 var(--dos-surface, var(--dos-page)));
 }
 /* Right to left, the columns run from the right, so the trend line is mirrored to match. */
 .dos-columnchart-trend:dir(rtl) { scale: -1 1; }
@@ -1265,7 +1265,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
    the markup and write its value in the output yourself; the table still has every column. */
 .dos-columnchart-col { position: relative; }
 .dos-columnchart-pick .dos-columnchart-plot { touch-action: pan-y; }
-.dos-columnchart-plot:focus-visible, .dos-columnchart-plot.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-columnchart-plot:focus-visible, .dos-columnchart-plot.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-columnchart-pick .dos-columnchart-x { padding-top: calc(var(--dos-line-height) / 4 + var(--dos-line-width) * 2); }
 .dos-columnchart-col.dos-is-picked::after {
   content: "";
@@ -1298,9 +1298,9 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   list-style: none;
   overflow-y: auto;
   overscroll-behavior: contain;
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
 }
@@ -1343,7 +1343,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   width: 100%;
   min-height: var(--dos-target);
   padding: 0 var(--dos-inset-1);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: 0;
   border-radius: var(--dos-radius-outer);
@@ -1444,7 +1444,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   align-items: center;
 }
 .dos-contents ul ul a[aria-current="location"]::before { inset-inline-start: calc(var(--dos-inset-1) + var(--dos-inset-2)); }
-.dos-contents a:focus-visible, .dos-contents a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); z-index: var(--dos-layer-raise); }
+.dos-contents a:focus-visible, .dos-contents a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); z-index: var(--dos-layer-raise); }
 /* Type role: text-small for the title. */
 .dos-contents-title { font-size: var(--dos-text-small); line-height: var(--dos-text-small-line); }
 /* Beside the page: a wrapper holding the contents, then the page's text. From the roomy width the contents sit beside
@@ -1568,7 +1568,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
     linear-gradient(var(--dos-chart-grid), var(--dos-chart-grid)) 0 0 / 100% var(--dos-line-width) no-repeat,
     linear-gradient(var(--dos-chart-grid), var(--dos-chart-grid)) 0 100% / 100% var(--dos-line-width) no-repeat;
 }
-.dos-daystrip-plot:focus-visible, .dos-daystrip-plot.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-daystrip-plot:focus-visible, .dos-daystrip-plot.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* The goal or limit, drawn over the days. */
 .dos-daystrip-plot::after {
   content: "";
@@ -1650,7 +1650,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 calc(var(--dos-line-width) * 2) 0 var(--dos-surface)) drop-shadow(0 calc(var(--dos-line-width) * -2) 0 var(--dos-surface));
+  filter: drop-shadow(0 calc(var(--dos-line-width) * 2) 0 var(--dos-surface, var(--dos-page))) drop-shadow(0 calc(var(--dos-line-width) * -2) 0 var(--dos-surface, var(--dos-page)));
 }
 /* Right to left, the days run from the right, so the trend line is mirrored to match. */
 .dos-daystrip-trend:dir(rtl) { scale: -1 1; }
@@ -1682,9 +1682,9 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   width: min(var(--dos-width-dialog), calc(100% - var(--dos-inset-2) * 2));
   max-width: none;
   padding: var(--dos-space-2) var(--dos-inset-2) var(--dos-space-1);
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-high);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -1700,7 +1700,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   inset-inline-start: var(--dos-inset-1);
   margin: 0;
   padding: 0 var(--dos-inset-1);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   max-width: calc(100% - var(--dos-inset-1) * 2);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1758,7 +1758,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
 .dos-disclosure > summary::before { content: var(--dos-mark-closed) / ""; color: var(--dos-muted); white-space: nowrap; }
 .dos-disclosure[open] > summary::before { content: var(--dos-mark-open) / ""; }
 .dos-disclosure > summary:hover, .dos-disclosure > summary.dos-is-hover { text-decoration: underline; }
-.dos-disclosure > summary:focus-visible, .dos-disclosure > summary.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-disclosure > summary:focus-visible, .dos-disclosure > summary.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* The content's indent is one setting, --dos-disclosure-indent, so a page that wants it gone (on a phone, say)
    sets it to 0 once: a table wrap inside takes it as margin, everything else as padding. */
 .dos-disclosure { --dos-disclosure-indent: calc(var(--dos-inset-2) * 2); }
@@ -1942,8 +1942,8 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   overflow-wrap: anywhere;
 }
 [dir="rtl"] .dos-errorsummary, .dos-errorsummary:dir(rtl) { box-shadow: inset calc(var(--dos-line-width) * -4) 0 0 var(--dos-text); }
-.dos-errorsummary:focus-visible, .dos-errorsummary.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
-.dos-errorsummary:focus:not(:focus-visible) { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); } /* focus moved here by the page shows too */
+.dos-errorsummary:focus-visible, .dos-errorsummary.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
+.dos-errorsummary:focus:not(:focus-visible) { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); } /* focus moved here by the page shows too */
 .dos-errorsummary-title {
   display: flex;
   align-items: flex-start;
@@ -2074,7 +2074,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   background: var(--dos-chart-ink);
   background-clip: padding-box;
 }
-.dos-flow-from > li + li::after, .dos-flow-to > li + li::before { border-top: calc(var(--dos-line-width) * 2) solid var(--dos-surface); }
+.dos-flow-from > li + li::after, .dos-flow-to > li + li::before { border-top: calc(var(--dos-line-width) * 2) solid var(--dos-surface, var(--dos-page)); }
 .dos-flow-to > .dos-flow-rest::before { background: none; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-quiet); }
 .dos-flow-links { display: block; width: 100%; height: 100%; }
 /* Right to left, sources sit on the right; the bands are mirrored so they still run from source to destination. */
@@ -2082,7 +2082,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
 .dos-flow-links path {
   fill: var(--dos-chart-ink);
   fill-opacity: 0.5;
-  stroke: var(--dos-surface);
+  stroke: var(--dos-surface, var(--dos-page));
   stroke-width: calc(var(--dos-line-width) * 2);
   vector-effect: non-scaling-stroke;
 }
@@ -2114,7 +2114,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   min-height: var(--dos-target);
   margin-top: var(--dos-space-2);
   padding-block: 0 env(safe-area-inset-bottom); padding-inline: var(--dos-inset-2) 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border-top: var(--dos-line-width) solid var(--dos-line);
   transform: translateY(calc(var(--dos-keyboard) * -1));
 }
@@ -2238,7 +2238,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   height: var(--dos-target);
   margin: 0;
   padding: 0 var(--dos-inset-1);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: 0;
   border-radius: 0;
@@ -2247,7 +2247,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
 .dos-grid .dos-num .dos-grid-cell { text-align: end; font-variant-numeric: tabular-nums; }
 .dos-grid-cell::placeholder { color: var(--dos-muted); opacity: 1; }
 .dos-grid-cell:hover, .dos-grid-cell.dos-is-hover { box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-hover); }
-.dos-grid-cell:focus-visible, .dos-grid-cell:focus, .dos-grid-cell.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc((var(--dos-focus-width) + var(--dos-focus-offset)) * -1); }
+.dos-grid-cell:focus-visible, .dos-grid-cell:focus, .dos-grid-cell.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc((var(--dos-focus-width) + var(--dos-focus-offset)) * -1); }
 /* Moving between cells shows no caret; editing does, on the tint. */
 .dos-grid[role="grid"] .dos-grid-cell:not(.dos-is-editing) { caret-color: transparent; }
 .dos-grid-cell.dos-is-editing { background: var(--dos-tint); caret-color: var(--dos-text); }
@@ -2369,9 +2369,9 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   max-width: var(--dos-width-popover);
   margin-top: calc(var(--dos-line-width) * -1);
   padding: var(--dos-space-1) var(--dos-inset-2);
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -2496,7 +2496,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   border-radius: var(--dos-radius-outer);
   cursor: zoom-in;
 }
-.dos-image-open:focus-visible, .dos-image-open.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-image-open:focus-visible, .dos-image-open.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-image-zoom {
   position: absolute;
   inset-block-end: var(--dos-gap-tight);
@@ -2506,7 +2506,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
   align-items: center;
   justify-content: center;
   padding: var(--dos-gap-tight);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius);
@@ -2544,7 +2544,7 @@ label.dos-choicecard:has(:disabled) > .dos-choicecard-thumb, label.dos-choicecar
 .dos-inlineedit-value[hidden] { display: none; }
 .dos-inlineedit-value .dos-icon { margin-inline-end: var(--dos-gap-icon); color: var(--dos-muted); }
 .dos-inlineedit-value:hover .dos-inlineedit-text, .dos-inlineedit-value.dos-is-hover .dos-inlineedit-text { text-decoration: underline; }
-.dos-inlineedit-value:focus-visible, .dos-inlineedit-value.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-inlineedit-value:focus-visible, .dos-inlineedit-value.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* A value that can't be changed here is plain text: no link, no pencil. */
 .dos-inlineedit-value:not([href], [role="button"]) { cursor: auto; }
 .dos-inlineedit-value:not([href], [role="button"])::before { content: none; }
@@ -2606,14 +2606,14 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
   height: var(--dos-target);
   padding: 0 var(--dos-pad-field);
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
   font: inherit;
 }
 .dos-input::placeholder { color: var(--dos-muted); opacity: 1; }
-.dos-input:focus-visible, .dos-input.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-input:focus-visible, .dos-input.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-input:hover, .dos-input.dos-is-hover { border-color: var(--dos-hover); }
 /* Invalid: a solid bar down the left edge, so it never looks like focus (an outline) or hover (a darker border). */
 .dos-input[aria-invalid="true"], .dos-input.dos-is-invalid { box-shadow: inset calc(var(--dos-line-width) * 4) 0 0 var(--dos-text); }
@@ -2703,7 +2703,7 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
   text-overflow: ellipsis;
   pointer-events: none;
 }
-.dos-linechart-ref::first-line { background: var(--dos-surface); }
+.dos-linechart-ref::first-line { background: var(--dos-surface, var(--dos-page)); }
 .dos-linechart-ref::after {
   content: "";
   position: absolute;
@@ -2738,7 +2738,7 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
   text-decoration-line: none;
 }
 .dos-link:hover, .dos-link.dos-is-hover, .dos-link-go:hover, .dos-link-go.dos-is-hover { text-decoration-line: underline; text-decoration-style: solid; }
-.dos-link:focus-visible, .dos-link.dos-is-focus, .dos-link-go:focus-visible, .dos-link-go.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-link:focus-visible, .dos-link.dos-is-focus, .dos-link-go:focus-visible, .dos-link-go.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-link:not([href]), .dos-link.dos-is-disabled, .dos-link-go:not([href]), .dos-link-go.dos-is-disabled {
   color: var(--dos-disabled);
   text-decoration-line: underline;
@@ -2820,7 +2820,7 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
   margin: var(--dos-gap-tight) 0 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
 }
@@ -2897,9 +2897,9 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
   margin: calc(var(--dos-line-width) * -1) 0 0;
   padding: 0;
   list-style: none;
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-line);
 }
 .dos-menu-end .dos-menu-list { inset-inline-start: auto; inset-inline-end: 0; }
@@ -2913,7 +2913,7 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
   width: 100%;
   min-height: var(--dos-target);
   padding: 0 var(--dos-pad-control);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: 0;
   font: inherit;
@@ -2982,7 +2982,7 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
 .dos-menubar-button:hover, .dos-menubar-button.dos-is-hover { text-decoration: underline; }
 /* The access letter keeps its own underline, so a hovered word underlines the rest without hiding which letter it is. */
 .dos-menubar-button:hover .dos-menu-key, .dos-menubar-button.dos-is-hover .dos-menu-key { text-decoration-thickness: calc(var(--dos-line-width) * 2); }
-.dos-menubar-button:focus-visible, .dos-menubar-button.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); }
+.dos-menubar-button:focus-visible, .dos-menubar-button.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); }
 .dos-menubar > .dos-menu[open] > .dos-menubar-button { text-decoration: none; }
 /* On the inverse word of an open menu the ring takes the inverse text colour, so it still shows. */
 .dos-menubar > .dos-menu[open] > .dos-menubar-button:is(:focus-visible, .dos-is-focus) { outline-color: var(--dos-on-selected); }
@@ -3060,7 +3060,7 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
 .dos-multiselect-input::placeholder { color: var(--dos-muted); opacity: 1; }
 /* The ring goes round the whole box, as on any input, while its text box has the keyboard. */
 .dos-multiselect-input:focus-visible { outline: 0; }
-.dos-multiselect-box:has(.dos-multiselect-input:focus-visible), .dos-multiselect-box.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-multiselect-box:has(.dos-multiselect-input:focus-visible), .dos-multiselect-box.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-multiselect-box.dos-is-disabled { cursor: not-allowed; }
 .dos-multiselect-option {
   display: flex;
@@ -3337,7 +3337,7 @@ table.dos-table tbody tr:has(.dos-inlineedit-form:not([hidden])) { background: n
 .dos-pagination a:not([aria-label])::before { content: var(--dos-mark-here-before) / ""; color: transparent; display: inline-block; }
 .dos-pagination a:not([aria-label])::after { content: var(--dos-mark-here-after) / ""; color: transparent; display: inline-block; }
 .dos-pagination a[aria-current="page"]::before, .dos-pagination a[aria-current="page"]::after { color: inherit; }
-.dos-pagination a:focus-visible, .dos-pagination a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-focus); }
+.dos-pagination a:focus-visible, .dos-pagination a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-focus); }
 .dos-pagination a:not([href]):not([aria-current]), .dos-pagination a.dos-is-disabled { color: var(--dos-disabled); border-style: dashed; text-decoration: none; cursor: not-allowed; }
 .dos-pagination a:active, .dos-pagination a.dos-is-press { background: var(--dos-press-fill); color: var(--dos-on-press); text-decoration: none; }
 /* Figures take one width each, so numbers line up down a column and don't shift as they change. */
@@ -3388,7 +3388,7 @@ button.dos-colour-fill:enabled { cursor: copy; }
 .dos-colour-said:not(:empty) { margin-inline-start: var(--dos-inset-1); }
 .dos-colour:has(button.dos-colour-fill:enabled:hover) .dos-colour-name, .dos-colour.dos-is-hover .dos-colour-name { text-decoration: underline; }
 button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill { border-color: var(--dos-hover); }
-.dos-colour-fill:focus-visible, .dos-colour.dos-is-focus .dos-colour-fill { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-colour-fill:focus-visible, .dos-colour.dos-is-focus .dos-colour-fill { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* Text on the colour (.dos-colour-sample, on a tile or on the matrix): for a tool whose point is how text reads on a
    colour, the value sits on the fill, in the ink the page sets beside the colour, style="--dos-value-ink:#FFFFFF".
    The page picks black or white by contrast and can say which test it passes in a second line on the fill
@@ -3422,7 +3422,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-colour-matrix td .dos-colour-value { display: block; white-space: nowrap; }
 .dos-colour-key .dos-colour-fill {
   border: calc(var(--dos-line-width) * 2) solid var(--dos-text);
-  box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-surface);
+  box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-surface, var(--dos-page));
 }
 .dos-colour-key .dos-colour-value { font-weight: 700; }
 /* Holds the hidden words that say "key", so they scroll with the table instead of widening the page. */
@@ -3442,7 +3442,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   top: calc(var(--dos-line-height) / -2);
   inset-inline-start: var(--dos-inset-1);
   padding: 0 var(--dos-inset-1);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   font-weight: 700;
   text-transform: var(--dos-title-case);
 }
@@ -3454,7 +3454,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   inset-inline-end: var(--dos-inset-1);
   max-width: calc(100% - var(--dos-inset-2) * 10);
   padding: 0 var(--dos-inset-1);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-muted);
   font-style: normal;
   overflow: hidden;
@@ -3519,7 +3519,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-password:has(.dos-password-toggle:hover:not(:disabled)) input,
 .dos-password:has(.dos-password-toggle.dos-is-hover) input { border-color: var(--dos-hover); }
 .dos-password-toggle:focus-visible, .dos-password-toggle.dos-is-focus {
-  outline: var(--dos-focus-width) solid var(--dos-focus);
+  outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text));
   outline-offset: calc((var(--dos-line-width) + var(--dos-focus-width) * 2) * -1);
 }
 .dos-password-toggle:disabled { color: var(--dos-disabled); cursor: not-allowed; }
@@ -3537,9 +3537,9 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   width: max-content;
   max-width: min(var(--dos-width-popover), calc(100% - var(--dos-inset-2) * 2));
   padding: var(--dos-space-1) var(--dos-inset-2) var(--dos-space-2);
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -3658,11 +3658,11 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   font-family: var(--dos-font-mono);
   font-variant-numeric: tabular-nums;
   tab-size: 2;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius);
 }
-.dos-prose pre:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); }
+.dos-prose pre:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); }
 
 /* Divider: one rule, a row above and a row below it (less its own width). */
 .dos-prose hr {
@@ -3681,7 +3681,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   text-underline-offset: calc(var(--dos-line-width) * 3);
 }
 .dos-prose a:not([class]):hover { text-decoration-style: solid; }
-.dos-prose a:not([class]):focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-prose a:not([class]):focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* Type roles: h1 text-heading, h2 text-title; h3 stays the body size. Where the roles are the body size, headings stay one size. */
 .dos-prose h1 { font-size: var(--dos-text-heading); line-height: var(--dos-text-heading-line); }
 .dos-prose h2 { font-size: var(--dos-text-title); line-height: var(--dos-text-title-line); }
@@ -3796,17 +3796,17 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   width: var(--dos-line-height);
   height: var(--dos-line-height);
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-text);
   border-radius: var(--dos-radius);
   cursor: inherit;
 }
-.dos-radio input:checked { box-shadow: inset 0 0 0 calc(var(--dos-line-height) / 4) var(--dos-surface); background: var(--dos-text); }
+.dos-radio input:checked { box-shadow: inset 0 0 0 calc(var(--dos-line-height) / 4) var(--dos-surface, var(--dos-page)); background: var(--dos-text); }
 .dos-radio:hover, .dos-radio.dos-is-hover { text-decoration: underline; }
-.dos-radio input:focus-visible, .dos-radio.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-radio input:focus-visible, .dos-radio.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-radio:has(:disabled), .dos-radio.dos-is-disabled { color: var(--dos-disabled); text-decoration: none; cursor: not-allowed; }
-.dos-radio input:disabled, .dos-radio.dos-is-disabled input { background: var(--dos-surface); border: var(--dos-line-width) dashed var(--dos-disabled-line); box-shadow: none; }
-.dos-radio input:disabled:checked, .dos-radio.dos-is-disabled input:checked { background: var(--dos-disabled); box-shadow: inset 0 0 0 calc(var(--dos-line-height) / 4) var(--dos-surface); }
+.dos-radio input:disabled, .dos-radio.dos-is-disabled input { background: var(--dos-surface, var(--dos-page)); border: var(--dos-line-width) dashed var(--dos-disabled-line); box-shadow: none; }
+.dos-radio input:disabled:checked, .dos-radio.dos-is-disabled input:checked { background: var(--dos-disabled); box-shadow: inset 0 0 0 calc(var(--dos-line-height) / 4) var(--dos-surface, var(--dos-page)); }
 
 /* Range slider: a span picked by feel, from one value to another, on a bar as tall as a line of text with two
    handles. Two native range inputs lie on the same bar; the bar fills between them. Both numbers are written beside
@@ -3836,16 +3836,16 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   box-sizing: border-box;
   width: var(--dos-range-knob);
   height: var(--dos-line-height);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-text);
   border-radius: var(--dos-radius);
   pointer-events: auto;
   cursor: pointer;
 }
-.dos-range-bar input::-moz-range-thumb { box-sizing: border-box; width: var(--dos-range-knob); height: var(--dos-line-height); background: var(--dos-surface); border: var(--dos-line-width) solid var(--dos-text); border-radius: var(--dos-radius); pointer-events: auto; cursor: pointer; }
+.dos-range-bar input::-moz-range-thumb { box-sizing: border-box; width: var(--dos-range-knob); height: var(--dos-line-height); background: var(--dos-surface, var(--dos-page)); border: var(--dos-line-width) solid var(--dos-text); border-radius: var(--dos-radius); pointer-events: auto; cursor: pointer; }
 .dos-range-bar input:focus-visible { outline: none; z-index: var(--dos-layer-focus); }
-.dos-range-bar input:focus-visible::-webkit-slider-thumb, .dos-range.dos-is-focus .dos-range-bar input:first-child::-webkit-slider-thumb { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
-.dos-range-bar input:focus-visible::-moz-range-thumb, .dos-range.dos-is-focus .dos-range-bar input:first-child::-moz-range-thumb { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-range-bar input:focus-visible::-webkit-slider-thumb, .dos-range.dos-is-focus .dos-range-bar input:first-child::-webkit-slider-thumb { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
+.dos-range-bar input:focus-visible::-moz-range-thumb, .dos-range.dos-is-focus .dos-range-bar input:first-child::-moz-range-thumb { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-range:hover .dos-range-bar::before, .dos-range.dos-is-hover .dos-range-bar::before { box-shadow: inset 0 0 0 calc(var(--dos-line-width) * 2) var(--dos-hover); }
 .dos-range output { min-width: calc(var(--dos-inset-1) * 5); text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .dos-range:has(:disabled) { color: var(--dos-disabled); }
@@ -3890,11 +3890,11 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   border-radius: var(--dos-radius-full);
 }
 .dos-rating-item:is(:has(input:checked), :has(~ .dos-rating-item input:checked)) { counter-increment: dos-rating-of dos-rating; }
-.dos-rating-item:is(:has(input:checked), :has(~ .dos-rating-item input:checked))::before { background: var(--dos-accent); border-color: var(--dos-accent); }
+.dos-rating-item:is(:has(input:checked), :has(~ .dos-rating-item input:checked))::before { background: var(--dos-accent, var(--dos-selected)); border-color: var(--dos-accent, var(--dos-selected)); }
 /* The preview: under the pointer, the marks up to the one pointed at fill and the others empty. */
 .dos-rating-marks:has(.dos-rating-item:is(:hover, .dos-is-hover)) .dos-rating-item:not(:has(:disabled))::before { background: none; border-color: var(--dos-edge); }
 .dos-rating-marks .dos-rating-item:not(:has(:disabled)):is(:hover, .dos-is-hover, :has(~ .dos-rating-item:is(:hover, .dos-is-hover)))::before { background: var(--dos-hover); border-color: var(--dos-hover); }
-.dos-rating-item:has(:focus-visible), .dos-rating-item.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); border-radius: var(--dos-radius); }
+.dos-rating-item:has(:focus-visible), .dos-rating-item.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); border-radius: var(--dos-radius); }
 .dos-rating-item:has(:disabled), .dos-rating-item.dos-is-disabled { cursor: not-allowed; }
 .dos-rating-item:has(:disabled)::before, .dos-rating-item.dos-is-disabled::before { border-style: dashed; border-color: var(--dos-disabled-line); }
 .dos-rating-item:has(:disabled):is(:has(input:checked), :has(~ .dos-rating-item input:checked))::before { background: var(--dos-disabled); border-color: var(--dos-disabled); border-style: solid; }
@@ -3905,7 +3905,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-rating-display { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 var(--dos-inset-1); margin: 0; }
 .dos-rating-display .dos-rating-marks { gap: var(--dos-space-050); }
 .dos-rating-display .dos-rating-item { min-width: 0; min-height: var(--dos-line-height); cursor: default; }
-.dos-rating-display .dos-rating-item.dos-rating-on::before { background: var(--dos-accent); border-color: var(--dos-accent); }
+.dos-rating-display .dos-rating-item.dos-rating-on::before { background: var(--dos-accent, var(--dos-selected)); border-color: var(--dos-accent, var(--dos-selected)); }
 @media (pointer: coarse) {
   .dos-rating-item { min-width: var(--dos-target); }
 }
@@ -3954,7 +3954,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   touch-action: none;
 }
 .dos-reorder-handle:hover, .dos-reorder-handle.dos-is-hover { border-color: var(--dos-hover); }
-.dos-reorder-handle:focus-visible, .dos-reorder-handle.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc((var(--dos-focus-width) + var(--dos-focus-offset)) * -1); }
+.dos-reorder-handle:focus-visible, .dos-reorder-handle.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc((var(--dos-focus-width) + var(--dos-focus-offset)) * -1); }
 .dos-reorder-handle:disabled, .dos-reorder-handle.dos-is-disabled { color: var(--dos-disabled); border: var(--dos-line-width) dashed var(--dos-disabled-line); cursor: not-allowed; }
 .dos-reorder > li:has(.dos-reorder-handle:disabled) .dos-reorder-text { color: var(--dos-disabled); }
 /* Dragging: the row on the tint, and the drop line over the rule it will land on. */
@@ -4128,8 +4128,8 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   margin-inline-start: calc(var(--dos-dot) / -2);
   margin-bottom: calc(var(--dos-dot) / -2);
   border-radius: calc(var(--dos-radius) * 100);
-  background: var(--dos-chart-pattern-1), var(--dos-surface);
-  box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1), 0 0 0 var(--dos-line-width) var(--dos-surface);
+  background: var(--dos-chart-pattern-1), var(--dos-surface, var(--dos-page));
+  box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1), 0 0 0 var(--dos-line-width) var(--dos-surface, var(--dos-page));
 }
 /* Groups two and three: larger, so their pattern shows inside the dot. */
 .dos-scatter-plot > :is(.dos-scatter-2, .dos-scatter-3) {
@@ -4138,8 +4138,8 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   margin-inline-start: calc(var(--dos-dot) * -0.75);
   margin-bottom: calc(var(--dos-dot) * -0.75);
 }
-.dos-scatter-plot > .dos-scatter-2 { background: var(--dos-chart-pattern-2), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2), 0 0 0 var(--dos-line-width) var(--dos-surface); }
-.dos-scatter-plot > .dos-scatter-3 { background: var(--dos-chart-pattern-3), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3), 0 0 0 var(--dos-line-width) var(--dos-surface); }
+.dos-scatter-plot > .dos-scatter-2 { background: var(--dos-chart-pattern-2), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2), 0 0 0 var(--dos-line-width) var(--dos-surface, var(--dos-page)); }
+.dos-scatter-plot > .dos-scatter-3 { background: var(--dos-chart-pattern-3), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3), 0 0 0 var(--dos-line-width) var(--dos-surface, var(--dos-page)); }
 /* The x labels: each a point at its place on the scale (first, middle, last), its words centred on it; the first and
    last keep to the plot's ends. */
 .dos-scatter-x { grid-column: 2; display: flex; justify-content: space-between; margin-inline-end: calc(var(--dos-dot) / 2); color: var(--dos-muted); }
@@ -4199,7 +4199,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   width: calc(var(--dos-line-height) / 2);
   height: calc(var(--dos-line-height) / 2);
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-text);
   border-radius: var(--dos-radius);
   cursor: inherit;
@@ -4207,7 +4207,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-segmented input:checked { background: var(--dos-text); }
 .dos-segmented label:hover, .dos-segmented label.dos-is-hover { text-decoration: underline; border-color: var(--dos-hover); z-index: var(--dos-layer-raise); }
 .dos-segmented input:focus-visible { outline: 0; }
-.dos-segmented label:has(:focus-visible), .dos-segmented label.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-focus); }
+.dos-segmented label:has(:focus-visible), .dos-segmented label.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-focus); }
 .dos-segmented label:has(:disabled) { color: var(--dos-disabled); border-style: dashed; border-color: var(--dos-disabled-line); text-decoration: none; cursor: not-allowed; }
 .dos-segmented input:disabled { border: var(--dos-line-width) dashed var(--dos-disabled); }
 .dos-segmented input:disabled:checked { background: var(--dos-disabled); }
@@ -4237,7 +4237,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-segmented-bar > .dos-segmented label, .dos-segmented-bar > .dos-segmented label:first-child, .dos-segmented-bar > .dos-segmented label:last-child { border-color: transparent; }
 .dos-segmented-bar > .dos-segmented label, .dos-segmented-bar > .dos-segmented label:first-child, .dos-segmented-bar > .dos-segmented label:last-child { min-height: calc(var(--dos-target) - var(--dos-space-025) * 2); border-radius: calc(var(--dos-radius) - var(--dos-space-025)); }
 .dos-segmented-bar > .dos-segmented label + label { margin-inline-start: 0; }
-.dos-segmented-bar > .dos-segmented label:has(:checked) { background: var(--dos-raised); box-shadow: 0 0 0 var(--dos-line-width) var(--dos-line); }
+.dos-segmented-bar > .dos-segmented label:has(:checked) { background: var(--dos-raised, var(--dos-page)); box-shadow: 0 0 0 var(--dos-line-width) var(--dos-line); }
 /* On touch, the options drop the inset above and below and take the bar's full height, so each is a whole target. */
 @media (pointer: coarse) {
   .dos-segmented-bar > .dos-segmented { padding-block: 0; }
@@ -4255,7 +4255,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   height: var(--dos-target);
   padding-block: 0; padding-inline: var(--dos-pad-field) calc(var(--dos-inset-2) + var(--dos-icon-16));
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
@@ -4269,7 +4269,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   transform: translateY(-50%);
   pointer-events: none;
 }
-.dos-select select:focus-visible, .dos-select.dos-is-focus select { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-select select:focus-visible, .dos-select.dos-is-focus select { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-select select:hover, .dos-select.dos-is-hover select { border-color: var(--dos-hover); }
 .dos-select select[aria-invalid="true"], .dos-select.dos-is-invalid select { box-shadow: inset calc(var(--dos-line-width) * 4) 0 0 var(--dos-text); }
 .dos-select:has(:disabled), .dos-select.dos-is-disabled { color: var(--dos-disabled); }
@@ -4289,9 +4289,9 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   max-height: none;
   margin: 0;
   padding: 0;
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-high);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: 0;
   border-inline-start: var(--dos-line-width) solid var(--dos-line);
@@ -4408,7 +4408,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   display: flex;
   align-items: center;
 }
-.dos-sidenav a:focus-visible, .dos-sidenav a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-raise); }
+.dos-sidenav a:focus-visible, .dos-sidenav a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-raise); }
 /* Groups: a heading over each list, muted and bold, in the title case. Nesting: one level, a details whose summary opens
    the pages under it, marked with the disclosure's closed and open marks at the row's end; the group that holds the
    current page is open. Its links sit one step in, the current mark with them. Works without scripts. */
@@ -4435,7 +4435,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-sidenav-sub > summary::after { content: var(--dos-mark-closed) / ""; margin-inline-start: auto; color: var(--dos-muted); }
 .dos-sidenav-sub[open] > summary::after { content: var(--dos-mark-open) / ""; }
 .dos-sidenav-sub > summary:hover, .dos-sidenav-sub > summary.dos-is-hover { text-decoration: underline; }
-.dos-sidenav-sub > summary:focus-visible, .dos-sidenav-sub > summary.dos-is-focus { position: relative; outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-raise); }
+.dos-sidenav-sub > summary:focus-visible, .dos-sidenav-sub > summary.dos-is-focus { position: relative; outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-raise); }
 .dos-sidenav .dos-sidenav-sub a { padding-inline-start: calc(var(--dos-inset-1) + var(--dos-inset-2) * 2); }
 .dos-sidenav .dos-sidenav-sub a[aria-current="page"]::before { inset-inline-start: calc(var(--dos-inset-1) + var(--dos-inset-2)); }
 /* Type role: text-small for a group's heading. */
@@ -4494,7 +4494,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-sitemenu-button .dos-icon { flex: none; }
 .dos-sitemenu-group[open] > .dos-sitemenu-button .dos-icon { transform: scaleY(-1); }
 .dos-sitemenu-button:hover, .dos-sitemenu-button.dos-is-hover { text-decoration: underline; }
-.dos-sitemenu-button:focus-visible, .dos-sitemenu-button.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); }
+.dos-sitemenu-button:focus-visible, .dos-sitemenu-button.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); }
 /* Here: the group that holds the current page is bold between the here marks, as the current link is. */
 .dos-sitemenu-group:has(.dos-sitemenu-link[aria-current="page"]) > .dos-sitemenu-button { font-weight: 700; }
 .dos-sitemenu-group:has(.dos-sitemenu-link[aria-current="page"]) > .dos-sitemenu-button::before,
@@ -4513,9 +4513,9 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   min-width: 100%;
   max-width: var(--dos-width-popover);
   padding: var(--dos-space-050) 0;
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -4543,7 +4543,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-sitemenu-title { text-underline-offset: calc(var(--dos-line-width) * 3); }
 .dos-sitemenu-note { color: var(--dos-muted); }
 .dos-topnav .dos-sitemenu-links .dos-sitemenu-link:hover .dos-sitemenu-title, .dos-topnav .dos-sitemenu-links .dos-sitemenu-link.dos-is-hover .dos-sitemenu-title { text-decoration: underline; }
-.dos-topnav .dos-sitemenu-links .dos-sitemenu-link:focus-visible, .dos-topnav .dos-sitemenu-links .dos-sitemenu-link.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); }
+.dos-topnav .dos-sitemenu-links .dos-sitemenu-link:focus-visible, .dos-topnav .dos-sitemenu-links .dos-sitemenu-link.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); }
 /* The current page in a panel: its title bold, and said as the current page. */
 .dos-topnav .dos-sitemenu-links .dos-sitemenu-link[aria-current="page"] .dos-sitemenu-title { font-weight: 700; }
 /* Type role: text-small for the line under a link's title. */
@@ -4619,7 +4619,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-slider input::-moz-range-thumb { width: calc(var(--dos-line-height) / 2); height: var(--dos-line-height); background: var(--dos-text); border: 0; border-radius: var(--dos-radius); }
 .dos-slider input:hover::-webkit-slider-runnable-track, .dos-slider.dos-is-hover input::-webkit-slider-runnable-track { background: var(--dos-text); }
 .dos-slider input:hover::-moz-range-track, .dos-slider.dos-is-hover input::-moz-range-track { background: var(--dos-text); }
-.dos-slider input:focus-visible, .dos-slider.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-slider input:focus-visible, .dos-slider.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-slider output { min-width: calc(var(--dos-inset-1) * 3); text-align: end; font-variant-numeric: tabular-nums; }
 .dos-slider:has(:disabled) { color: var(--dos-disabled); }
 .dos-slider input:disabled { cursor: not-allowed; }
@@ -4639,12 +4639,12 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 }
 .dos-slider.dos-slider-thick input::-moz-range-track { height: var(--dos-line-height); border-radius: var(--dos-radius); background: transparent; box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-hover); }
 .dos-slider.dos-slider-thick input::-moz-range-progress { height: var(--dos-line-height); border-radius: var(--dos-radius); background: var(--dos-text); }
-.dos-slider.dos-slider-thick input::-webkit-slider-thumb { width: var(--dos-slider-knob); height: var(--dos-line-height); margin-top: 0; background: var(--dos-surface); border: var(--dos-line-width) solid var(--dos-text); box-sizing: border-box; }
-.dos-slider.dos-slider-thick input::-moz-range-thumb { width: var(--dos-slider-knob); height: var(--dos-line-height); background: var(--dos-surface); border: var(--dos-line-width) solid var(--dos-text); box-sizing: border-box; }
+.dos-slider.dos-slider-thick input::-webkit-slider-thumb { width: var(--dos-slider-knob); height: var(--dos-line-height); margin-top: 0; background: var(--dos-surface, var(--dos-page)); border: var(--dos-line-width) solid var(--dos-text); box-sizing: border-box; }
+.dos-slider.dos-slider-thick input::-moz-range-thumb { width: var(--dos-slider-knob); height: var(--dos-line-height); background: var(--dos-surface, var(--dos-page)); border: var(--dos-line-width) solid var(--dos-text); box-sizing: border-box; }
 .dos-slider.dos-slider-thick input:hover::-webkit-slider-runnable-track, .dos-slider.dos-slider-thick.dos-is-hover input::-webkit-slider-runnable-track { box-shadow: inset 0 0 0 calc(var(--dos-line-width) * 2) var(--dos-hover); }
 .dos-slider.dos-slider-thick input:disabled::-webkit-slider-runnable-track { background: linear-gradient(to var(--dos-fill-to), var(--dos-disabled) calc(var(--dos-slider-knob) / 2 + (100% - var(--dos-slider-knob)) * var(--dos-slider-n)), transparent 0); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-disabled-line); }
 .dos-slider.dos-slider-thick input:disabled::-moz-range-progress { background: var(--dos-disabled); }
-.dos-slider.dos-slider-thick input:disabled::-webkit-slider-thumb, .dos-slider.dos-slider-thick input:disabled::-moz-range-thumb { background: var(--dos-surface); border-color: var(--dos-disabled); }
+.dos-slider.dos-slider-thick input:disabled::-webkit-slider-thumb, .dos-slider.dos-slider-thick input:disabled::-moz-range-thumb { background: var(--dos-surface, var(--dos-page)); border-color: var(--dos-disabled); }
 /* Bar: the whole row is the slider, for tool panels with many settings. The label sits at the start of the row and
    the number, with its unit, at the end; a fill in the edge colour grows from the start (the words keep 4.5:1 on it, and it stands apart from the tint), and the handle is a thin upright line. The native
    input covers the row, under the words, so a press or drag anywhere on it moves the value. The number can be typed:
@@ -4681,14 +4681,14 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-hover);
   background: linear-gradient(to var(--dos-fill-to), var(--dos-edge) calc(var(--dos-slider-knob) / 2 + (100% - var(--dos-slider-knob)) * var(--dos-slider-n)), var(--dos-hover-fill) 0);
 }
-.dos-slider.dos-slider-bar input:focus-visible, .dos-slider.dos-slider-bar.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-slider.dos-slider-bar input:focus-visible, .dos-slider.dos-slider-bar.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-slider.dos-slider-bar:has(:disabled) { cursor: not-allowed; }
 .dos-slider.dos-slider-bar input:disabled::-webkit-slider-runnable-track { background: var(--dos-hover-fill); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-disabled-line); }
 .dos-slider.dos-slider-bar input:disabled::-moz-range-progress { background: transparent; }
 .dos-slider.dos-slider-bar input:disabled::-webkit-slider-thumb { background: var(--dos-disabled); }
 .dos-slider.dos-slider-bar input:disabled::-moz-range-thumb { background: var(--dos-disabled); }
 .dos-slider.dos-slider-bar .dos-slider-type { width: calc(var(--dos-inset-2) * 4); padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-family: var(--dos-font-mono); text-align: end; }
-.dos-slider.dos-slider-bar .dos-slider-type:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-slider.dos-slider-bar .dos-slider-type:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 @media (forced-colors: active) {
   .dos-slider.dos-slider-bar input::-webkit-slider-runnable-track { border: var(--dos-line-width) solid CanvasText; }
   .dos-slider.dos-slider-bar input::-webkit-slider-thumb { background: Highlight; }
@@ -4806,7 +4806,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-split-handle:hover::before, .dos-split-handle.dos-is-hover::before, .dos-split-handle.dos-is-press::before { inset-inline-start: calc(50% - var(--dos-line-width) * 1.5); width: calc(var(--dos-line-width) * 3); background: var(--dos-hover); }
 .dos-split-handle:hover::after, .dos-split-handle.dos-is-hover::after { background: var(--dos-hover); }
 .dos-split-handle.dos-is-press::before, .dos-split-handle.dos-is-press::after { background: var(--dos-text); }
-.dos-split-handle:focus-visible, .dos-split-handle.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); border-radius: var(--dos-radius); }
+.dos-split-handle:focus-visible, .dos-split-handle.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); border-radius: var(--dos-radius); }
 .dos-split.dos-is-narrow > .dos-split-handle { display: none; }
 .dos-split.dos-is-narrow:has(> .dos-split-handle) { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 760px) {
@@ -4828,10 +4828,10 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 .dos-splitbutton > .dos-button { flex: 0 1 auto; min-width: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
 .dos-splitbutton > .dos-menu { flex: 0 1 auto; min-width: var(--dos-target); margin-inline-start: calc(var(--dos-line-width) * -1); }
 .dos-splitbutton > .dos-menu > summary { border-start-start-radius: 0; border-end-start-radius: 0; }
-.dos-splitbutton > .dos-button-primary, .dos-splitbutton > .dos-button-primary:is(:hover, .dos-is-hover) { border-inline-end-color: var(--dos-on-accent); }
-.dos-splitbutton > .dos-menu > summary.dos-button-primary, .dos-splitbutton > .dos-menu > summary.dos-button-primary:is(:hover, .dos-is-hover) { border-inline-start-color: var(--dos-on-accent); }
+.dos-splitbutton > .dos-button-primary, .dos-splitbutton > .dos-button-primary:is(:hover, .dos-is-hover) { border-inline-end-color: var(--dos-on-accent, var(--dos-on-selected)); }
+.dos-splitbutton > .dos-menu > summary.dos-button-primary, .dos-splitbutton > .dos-menu > summary.dos-button-primary:is(:hover, .dos-is-hover) { border-inline-start-color: var(--dos-on-accent, var(--dos-on-selected)); }
 /* Open: a filled arrow can't go inverse again, so it shows pressed, as a primary button held down does. */
-.dos-splitbutton > .dos-menu[open] > summary.dos-button-primary { background: var(--dos-accent-press); color: var(--dos-on-accent-press); border-color: var(--dos-accent-press); border-inline-start-color: var(--dos-on-accent-press); box-shadow: inset 0 0 0 var(--dos-focus-width) var(--dos-on-accent-press); }
+.dos-splitbutton > .dos-menu[open] > summary.dos-button-primary { background: var(--dos-accent-press, var(--dos-accent, var(--dos-selected))); color: var(--dos-on-accent-press, var(--dos-on-accent, var(--dos-on-selected))); border-color: var(--dos-accent-press, var(--dos-accent, var(--dos-selected))); border-inline-start-color: var(--dos-on-accent-press, var(--dos-on-accent, var(--dos-on-selected))); box-shadow: inset 0 0 0 var(--dos-focus-width) var(--dos-on-accent-press, var(--dos-on-accent, var(--dos-on-selected))); }
 /* Joined edges overlap: the hovered or focused half comes to the front, so its border and outline show whole. */
 .dos-splitbutton > .dos-button:is(:hover, .dos-is-hover), .dos-splitbutton > .dos-menu > summary:is(:hover, .dos-is-hover) { position: relative; z-index: var(--dos-layer-raise); }
 .dos-splitbutton > .dos-button:is(:focus-visible, .dos-is-focus), .dos-splitbutton > .dos-menu > summary:is(:focus-visible, .dos-is-focus) { position: relative; z-index: var(--dos-layer-focus); }
@@ -4890,10 +4890,10 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
 }
 /* The four fills, in the system's pattern order (--dos-chart-pattern-1 to -4, from [charts] patterns in the rules), on the
    bar's parts and on the list's swatches alike. Drawn patterns carry an outline in ink (--dos-chart-pattern-edge-N). */
-.dos-stackbar-bar > :nth-child(1), .dos-stackbar-parts > :nth-child(1)::before { background: var(--dos-chart-pattern-1), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1); }
-.dos-stackbar-bar > :nth-child(2), .dos-stackbar-parts > :nth-child(2)::before { background: var(--dos-chart-pattern-2), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2); }
-.dos-stackbar-bar > :nth-child(3), .dos-stackbar-parts > :nth-child(3)::before { background: var(--dos-chart-pattern-3), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3); }
-.dos-stackbar-bar > :nth-child(4), .dos-stackbar-parts > :nth-child(4)::before { background: var(--dos-chart-pattern-4), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-4); }
+.dos-stackbar-bar > :nth-child(1), .dos-stackbar-parts > :nth-child(1)::before { background: var(--dos-chart-pattern-1), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1); }
+.dos-stackbar-bar > :nth-child(2), .dos-stackbar-parts > :nth-child(2)::before { background: var(--dos-chart-pattern-2), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2); }
+.dos-stackbar-bar > :nth-child(3), .dos-stackbar-parts > :nth-child(3)::before { background: var(--dos-chart-pattern-3), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3); }
+.dos-stackbar-bar > :nth-child(4), .dos-stackbar-parts > :nth-child(4)::before { background: var(--dos-chart-pattern-4), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-4); }
 .dos-stackbar-bar > .dos-stackbar-rest, .dos-stackbar-parts > .dos-stackbar-rest::before {
   background: none;
   box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-quiet);
@@ -4960,7 +4960,7 @@ button.dos-colour-fill:enabled:hover, .dos-colour.dos-is-hover .dos-colour-fill 
   max-height: none;
   margin: 0;
   padding-block: max(var(--dos-space-1), env(safe-area-inset-top)) max(var(--dos-space-1), env(safe-area-inset-bottom)); padding-inline: max(var(--dos-inset-1), env(safe-area-inset-left)) max(var(--dos-inset-1), env(safe-area-inset-right));
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: 0;
   border-radius: 0;
@@ -5164,7 +5164,7 @@ a.dos-steps-label { padding: calc((var(--dos-target) - var(--dos-line-height)) /
 .dos-steps > li[aria-current="step"] { font-weight: 700; }
 .dos-steps > li[aria-current="step"] .dos-steps-label::before, .dos-steps > li[aria-current="step"] .dos-steps-label::after { color: inherit; }
 a.dos-steps-label:hover, a.dos-steps-label.dos-is-hover { text-decoration: underline; }
-a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* On a narrow screen the steps stack, one per row, so no name breaks mid-word. */
 @media (max-width: 760px) {
   .dos-steps { flex-direction: column; }
@@ -5238,9 +5238,9 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
   list-style: none;
   overflow-y: auto;
   overscroll-behavior: contain;
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
 }
@@ -5287,7 +5287,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
   width: var(--dos-target);
   height: var(--dos-target);
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
   cursor: inherit;
@@ -5301,13 +5301,13 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
   height: var(--dos-line-height);
   transform: translate(-50%, -50%);
   background: var(--dos-text);
-  box-shadow: inset 0 0 0 calc(var(--dos-line-height) / 4) var(--dos-surface);
+  box-shadow: inset 0 0 0 calc(var(--dos-line-height) / 4) var(--dos-surface, var(--dos-page));
   border-radius: var(--dos-radius);
 }
 .dos-swatch:has(:checked) .dos-swatch-name { font-weight: 700; }
 .dos-swatch:hover .dos-swatch-name, .dos-swatch.dos-is-hover .dos-swatch-name { text-decoration: underline; }
 .dos-swatch:hover input, .dos-swatch.dos-is-hover input { border-color: var(--dos-hover); }
-.dos-swatch input:focus-visible, .dos-swatch.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-swatch input:focus-visible, .dos-swatch.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-swatch:has(:disabled), .dos-swatch.dos-is-disabled { color: var(--dos-disabled); cursor: not-allowed; }
 .dos-swatch:has(:disabled) .dos-swatch-name { text-decoration: none; }
 .dos-swatch input:disabled, .dos-swatch.dos-is-disabled input { border: var(--dos-line-width) dashed var(--dos-disabled-line); }
@@ -5316,9 +5316,9 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
 .dos-swatch-ink input { background: var(--dos-chart-ink); }
 .dos-swatch-quiet input { background: var(--dos-chart-quiet); }
 .dos-swatch-grid input { background: var(--dos-chart-grid); }
-.dos-swatch-shade input { background: var(--dos-chart-shade); background-color: var(--dos-surface); }
-.dos-swatch-goal input { background: var(--dos-chart-goal); background-color: var(--dos-surface); }
-.dos-swatch-page input { background: var(--dos-surface); }
+.dos-swatch-shade input { background: var(--dos-chart-shade); background-color: var(--dos-surface, var(--dos-page)); }
+.dos-swatch-goal input { background: var(--dos-chart-goal); background-color: var(--dos-surface, var(--dos-page)); }
+.dos-swatch-page input { background: var(--dos-surface, var(--dos-page)); }
 .dos-swatch-tint input { background: var(--dos-tint); }
 /* Compact: squares only. Each name is in its label but hidden; the chosen one's name shows on the row under the squares. */
 .dos-swatches-compact { position: relative; gap: var(--dos-inset-1); padding-bottom: calc(var(--dos-line-height) + var(--dos-gap-tight)); }
@@ -5352,7 +5352,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
   width: calc(var(--dos-line-height) * 2);
   height: var(--dos-line-height);
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-text);
   border-radius: var(--dos-radius);
   cursor: inherit;
@@ -5368,9 +5368,9 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
 }
 .dos-switch input:checked::before { inset-inline-start: auto; inset-inline-end: var(--dos-switch-gap); background: var(--dos-text); }
 .dos-switch:hover, .dos-switch.dos-is-hover { text-decoration: underline; }
-.dos-switch input:focus-visible, .dos-switch.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-switch input:focus-visible, .dos-switch.dos-is-focus input { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-switch:has(:disabled), .dos-switch.dos-is-disabled { color: var(--dos-disabled); text-decoration: none; cursor: not-allowed; }
-.dos-switch input:disabled, .dos-switch.dos-is-disabled input { background: var(--dos-surface); border: var(--dos-line-width) dashed var(--dos-disabled-line); }
+.dos-switch input:disabled, .dos-switch.dos-is-disabled input { background: var(--dos-surface, var(--dos-page)); border: var(--dos-line-width) dashed var(--dos-disabled-line); }
 .dos-switch input:disabled::before, .dos-switch.dos-is-disabled input::before { border-color: var(--dos-disabled); }
 .dos-switch input:disabled:checked::before, .dos-switch.dos-is-disabled input:checked::before { background: var(--dos-disabled); }
 
@@ -5383,7 +5383,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
   white-space: nowrap;
   background: linear-gradient(var(--dos-line), var(--dos-line)) center / 100% var(--dos-line-width) no-repeat;
 }
-.dos-table thead th span { background: var(--dos-surface); padding-inline-end: var(--dos-inset-1); }
+.dos-table thead th span { background: var(--dos-surface, var(--dos-page)); padding-inline-end: var(--dos-inset-1); }
 .dos-table td, .dos-table th { padding-block: 0; padding-inline: 0 var(--dos-inset-1); vertical-align: top; }
 .dos-table td:last-child, .dos-table th:last-child { padding-inline-end: 0; }
 .dos-table .dos-num { text-align: end; white-space: nowrap; }
@@ -5409,8 +5409,8 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
   isolation: isolate;
   overflow-x: auto;
   background:
-    linear-gradient(var(--dos-surface), var(--dos-surface)) left / calc(var(--dos-cue) * 2) 100% no-repeat local,
-    linear-gradient(var(--dos-surface), var(--dos-surface)) right / calc(var(--dos-cue) * 2) 100% no-repeat local,
+    linear-gradient(var(--dos-surface, var(--dos-page)), var(--dos-surface, var(--dos-page))) left / calc(var(--dos-cue) * 2) 100% no-repeat local,
+    linear-gradient(var(--dos-surface, var(--dos-page)), var(--dos-surface, var(--dos-page))) right / calc(var(--dos-cue) * 2) 100% no-repeat local,
     linear-gradient(var(--dos-edge), var(--dos-edge)) left / var(--dos-cue) 100% no-repeat scroll,
     linear-gradient(var(--dos-edge), var(--dos-edge)) right / var(--dos-cue) 100% no-repeat scroll;
 }
@@ -5418,7 +5418,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
   position: sticky;
   inset-inline-start: 0;
   z-index: var(--dos-layer-raise);
-  background-color: var(--dos-surface);
+  background-color: var(--dos-surface, var(--dos-page));
 }
 /* Once the table has scrolled, a rule on the right of the names shows where the rest slides under. Browsers that
    can't tie this to the scroll show no rule, rather than one that's always there. */
@@ -5455,7 +5455,7 @@ a.dos-steps-label:focus-visible, a.dos-steps-label.dos-is-focus { outline: var(-
 .dos-table th:has(.dos-table-sort) { vertical-align: middle; }
 .dos-table th[aria-sort="ascending"], .dos-table th[aria-sort="descending"] { color: var(--dos-text); font-weight: 700; }
 .dos-table-sort:hover, .dos-table-sort.dos-is-hover { text-decoration: underline; }
-.dos-table-sort:focus-visible, .dos-table-sort.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-table-sort:focus-visible, .dos-table-sort.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* Selectable rows: a checkbox in the first column, and a select-all in the header. A ticked row sits on the quiet tint,
    not inverse: inverse is the cursor, one row at most, and a person may tick many rows, so many inverse rows would
    drown the one that Enter would open. The tick is the "on" mark; the tint only helps the eye run along the row.
@@ -5519,13 +5519,13 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
 .dos-table-open[aria-expanded="true"]::before { content: var(--dos-mark-open) / ""; }
 .dos-table-open > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dos-table-open:hover > span, .dos-table-open.dos-is-hover > span { text-decoration: underline; }
-.dos-table-open:focus-visible, .dos-table-open.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-table-open:focus-visible, .dos-table-open.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-table tr:has(.dos-table-open) > * { vertical-align: middle; }
 .dos-table-wrap .dos-table-parent > th {
   position: sticky;
   inset-inline-start: 0;
   z-index: var(--dos-layer-raise);
-  background-color: var(--dos-surface);
+  background-color: var(--dos-surface, var(--dos-page));
 }
 /* Figures take one width each, so numbers line up down a column and don't shift as they change. */
 .dos-table { font-variant-numeric: tabular-nums; }
@@ -5539,7 +5539,7 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--dos-inset-1);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border-top: var(--dos-line-width) solid var(--dos-line);
 }
 .dos-table-bulk:not(:has(tbody .dos-table-check input:checked)) .dos-table-bar { display: none; }
@@ -5582,11 +5582,11 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
 .dos-tabs label::after, .dos-tabs [role="tab"]::after { content: var(--dos-mark-here-after) / ""; color: transparent; display: inline-block; }
 .dos-tabs label:has(:checked), .dos-tabs [aria-selected="true"] { font-weight: 700; }
 .dos-tabs label:has(:checked)::before, .dos-tabs label:has(:checked)::after, .dos-tabs [aria-selected="true"]::before, .dos-tabs [aria-selected="true"]::after { color: inherit; }
-.dos-tabs label:has(:focus-visible), .dos-tabs label.dos-is-focus, .dos-tabs [role="tab"]:focus-visible, .dos-tabs [role="tab"].dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-focus); }
+.dos-tabs label:has(:focus-visible), .dos-tabs label.dos-is-focus, .dos-tabs [role="tab"]:focus-visible, .dos-tabs [role="tab"].dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); z-index: var(--dos-layer-focus); }
 .dos-tabs label:has(:disabled), .dos-tabs [role="tab"]:disabled { color: var(--dos-disabled); border-style: dashed; text-decoration: none; cursor: not-allowed; }
 /* The panel a tab shows starts a small step below the row. Without the script every panel shows, one after another. */
 .dos-tabs-panel { margin-top: var(--dos-space-1); }
-.dos-tabs-panel:focus-visible, .dos-tabs-panel.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-tabs-panel:focus-visible, .dos-tabs-panel.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* On touch, a tab with a short word is still a whole target wide. */
 @media (pointer: coarse) {
   .dos-tabs label, .dos-tabs [role="tab"] { min-width: var(--dos-target); justify-content: center; }
@@ -5635,9 +5635,9 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
 }
 .dos-tag-remove:focus-visible { outline: none; }
 .dos-tag:has(.dos-tag-remove:hover) .dos-tag-label, .dos-tag:has(.dos-tag-remove.dos-is-hover) .dos-tag-label { text-decoration: underline; }
-.dos-tag:has(.dos-tag-remove:focus-visible), .dos-tag:has(.dos-tag-remove.dos-is-focus) { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-tag:has(.dos-tag-remove:focus-visible), .dos-tag:has(.dos-tag-remove.dos-is-focus) { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-tag:has(.dos-tag-remove:disabled), .dos-tag.dos-is-disabled {
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-disabled);
   border: var(--dos-line-width) dashed var(--dos-disabled-line);
 }
@@ -5655,7 +5655,7 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
   min-height: var(--dos-target);
   padding: calc(var(--dos-space-1) - var(--dos-line-width)) var(--dos-pad-field);
   margin: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
@@ -5663,7 +5663,7 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
   resize: vertical;
 }
 .dos-textarea::placeholder { color: var(--dos-muted); opacity: 1; }
-.dos-textarea:focus-visible, .dos-textarea.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-textarea:focus-visible, .dos-textarea.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-textarea:hover, .dos-textarea.dos-is-hover { border-color: var(--dos-hover); }
 /* Invalid: a solid bar down the left edge, so it never looks like focus (an outline) or hover (a darker border). */
 .dos-textarea[aria-invalid="true"], .dos-textarea.dos-is-invalid { box-shadow: inset calc(var(--dos-line-width) * 4) 0 0 var(--dos-text); }
@@ -5699,7 +5699,7 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
   display: block;
   width: 100%;
   height: auto;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius);
 }
@@ -5711,7 +5711,7 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
   width: calc(var(--dos-line-height) / 2);
   height: calc(var(--dos-line-height) / 2);
   margin: calc(var(--dos-line-height) / 4) 0 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   border: var(--dos-line-width) solid var(--dos-text);
   border-radius: var(--dos-radius);
   cursor: inherit;
@@ -5722,7 +5722,7 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
 .dos-thumb:hover .dos-thumb-label, .dos-thumb.dos-is-hover .dos-thumb-label { text-decoration: underline; }
 .dos-thumb:hover .dos-thumb-pic, .dos-thumb.dos-is-hover .dos-thumb-pic { border-color: var(--dos-hover); }
 .dos-thumb input:focus-visible { outline: 0; }
-.dos-thumb:has(:focus-visible) .dos-thumb-pic, .dos-thumb.dos-is-focus .dos-thumb-pic { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-offset) + var(--dos-line-width)); }
+.dos-thumb:has(:focus-visible) .dos-thumb-pic, .dos-thumb.dos-is-focus .dos-thumb-pic { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-offset) + var(--dos-line-width)); }
 .dos-thumb:has(:disabled), .dos-thumb.dos-is-disabled { color: var(--dos-disabled); cursor: not-allowed; }
 .dos-thumb:has(:disabled) .dos-thumb-label { text-decoration: none; font-weight: 400; }
 .dos-thumb:has(:disabled) .dos-thumb-pic { border: var(--dos-line-width) dashed var(--dos-disabled-line); box-shadow: none; opacity: 0.5; }
@@ -5735,7 +5735,7 @@ table.dos-table tbody tr.dos-table-parent .dos-muted { color: var(--dos-muted); 
 button.dos-thumb { margin: 0; padding: 0; background: none; border: 0; border-radius: var(--dos-radius); color: inherit; font: inherit; text-align: inherit; }
 button.dos-thumb[aria-pressed="true"] .dos-thumb-pic, button.dos-thumb.dos-is-press .dos-thumb-pic { border-color: var(--dos-text); box-shadow: 0 0 0 var(--dos-line-width) var(--dos-text); }
 button.dos-thumb:focus-visible { outline: 0; }
-button.dos-thumb:focus-visible .dos-thumb-pic, button.dos-thumb.dos-is-focus .dos-thumb-pic { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-offset) + var(--dos-line-width)); }
+button.dos-thumb:focus-visible .dos-thumb-pic, button.dos-thumb.dos-is-focus .dos-thumb-pic { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-offset) + var(--dos-line-width)); }
 button.dos-thumb:disabled { color: var(--dos-disabled); cursor: not-allowed; }
 button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed var(--dos-disabled-line); box-shadow: none; opacity: 0.5; }
 
@@ -5796,9 +5796,9 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
   width: fit-content;
   max-width: min(100%, var(--dos-width-toast));
   padding-inline-start: var(--dos-inset-2);
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -5814,7 +5814,7 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
   width: var(--dos-target);
   min-height: var(--dos-target);
   padding: 0;
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: 0;
   border-inline-start: var(--dos-line-width) solid var(--dos-line);
@@ -5822,7 +5822,7 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
   cursor: pointer;
 }
 .dos-toast-close:hover, .dos-toast-close.dos-is-hover { box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-hover); }
-.dos-toast-close:focus-visible, .dos-toast-close.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-toast-close:focus-visible, .dos-toast-close.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* Several toasts stack, the newest first: first to be read and nearest the edge, so the column runs upward. */
 .dos-toast-region {
   position: fixed;
@@ -5897,7 +5897,7 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
   font-weight: 700;
 }
 .dos-toggletip-button:hover .dos-toggletip-mark, .dos-toggletip-button.dos-is-hover .dos-toggletip-mark { border-color: var(--dos-hover); background: var(--dos-hover-fill); }
-.dos-toggletip-button:focus-visible, .dos-toggletip-button.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-toggletip-button:focus-visible, .dos-toggletip-button.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* Open: the mark is inverse, as an open menu's button is. */
 .dos-toggletip-button:has(+ .dos-toggletip-note:popover-open) .dos-toggletip-mark,
 .dos-toggletip-button[aria-expanded="true"] .dos-toggletip-mark { background: var(--dos-selected); color: var(--dos-on-selected); border-color: var(--dos-selected); }
@@ -5909,9 +5909,9 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
   width: max-content;
   max-width: min(var(--dos-width-popover), calc(100% - var(--dos-inset-2) * 2));
   padding: var(--dos-space-1) var(--dos-inset-2);
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -5977,9 +5977,9 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
   margin-top: calc(var(--dos-gap-tight) - var(--dos-line-width));
   padding: 0 var(--dos-inset-1);
   border-radius: var(--dos-radius);
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   width: max-content;
@@ -6020,7 +6020,7 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
 .dos-topnav-links a[aria-current="page"] { font-weight: 700; }
 .dos-topnav-links a[aria-current="page"]::before, .dos-topnav-links a[aria-current="page"]::after { color: inherit; }
 .dos-topnav-links a:hover, .dos-topnav-links a.dos-is-hover { text-decoration: underline; }
-.dos-topnav-links a:focus-visible, .dos-topnav-links a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); }
+.dos-topnav-links a:focus-visible, .dos-topnav-links a.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); }
 /* Wide: the links show even while the details is closed. A browser without ::details-content keeps the Menu button. */
 @supports selector(::details-content) {
   .dos-topnav-fold > summary { display: none; }
@@ -6056,7 +6056,7 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
   max-width: min(var(--dos-width-popover), 100%);
   margin: var(--dos-space-1) 0;
   padding: var(--dos-space-1) var(--dos-inset-2);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -6064,7 +6064,7 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
 }
 .dos-tour:has(> .dos-tour-foot:not([hidden])) { padding-bottom: var(--dos-space-2); }
 .dos-tour:focus { outline: 0; }
-.dos-tour:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-tour:focus-visible { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-tour > p { margin: 0; }
 .dos-tour-head { display: flex; align-items: center; gap: var(--dos-inset-1); min-height: var(--dos-line-height); margin-inline-end: calc(var(--dos-inset-1) * -1); }
 .dos-tour-count { flex: 1; min-width: 0; margin: 0; color: var(--dos-muted); font-size: var(--dos-text-small); line-height: var(--dos-text-small-line); font-variant-numeric: tabular-nums; }
@@ -6075,10 +6075,10 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
 .dos-tour-foot[hidden], .dos-tour-head [hidden] { display: none; }
 /* Floating: an overlay beside its target, flipping to stay on screen. */
 .dos-tour:popover-open, .dos-tour.dos-is-open {
-  --dos-surface: var(--dos-overlay); /* an overlay: what's inside takes the overlay grey */
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page))); /* an overlay: what's inside takes the overlay grey */
   width: max-content;
   max-width: min(var(--dos-width-popover), calc(100% - var(--dos-inset-2) * 2));
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   box-shadow: var(--dos-shadow-mid);
 }
 .dos-tour:popover-open { inset: auto; margin: var(--dos-space-1); max-height: calc(100% - var(--dos-space-2) * 2); overflow: auto; }
@@ -6096,7 +6096,7 @@ button.dos-thumb:disabled .dos-thumb-pic { border: var(--dos-line-width) dashed 
 /* The ring: a thick line in the accent colour, standing clear of the target, so it never reads as the focus ring. */
 .dos-tour-target {
   anchor-name: --dos-tour-target;
-  outline: calc(var(--dos-focus-width) * 2) solid var(--dos-accent);
+  outline: calc(var(--dos-focus-width) * 2) solid var(--dos-accent, var(--dos-selected));
   outline-offset: calc(var(--dos-focus-offset) + var(--dos-focus-width) * 2);
   scroll-margin: var(--dos-space-3);
 }
@@ -6128,7 +6128,7 @@ summary.dos-tree-item::before { color: var(--dos-muted); }
 details[open] > summary.dos-tree-item::before { content: var(--dos-mark-open) / ""; }
 .dos-tree-name { min-width: 0; overflow-wrap: anywhere; }
 .dos-tree-item:hover .dos-tree-name, .dos-tree-item.dos-is-hover .dos-tree-name { text-decoration: underline; }
-.dos-tree-item:focus-visible, .dos-tree-item.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: calc(var(--dos-focus-width) * -1); z-index: var(--dos-layer-raise); }
+.dos-tree-item:focus-visible, .dos-tree-item.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: calc(var(--dos-focus-width) * -1); z-index: var(--dos-layer-raise); }
 .dos-tree-item[aria-current] { font-weight: 700; }
 /* The current mark sits in the gutter, out of the flow, so nothing moves when the current item changes. */
 .dos-tree-item[aria-current]::after {
@@ -6207,15 +6207,15 @@ details[open] > summary.dos-tree-item::before { content: var(--dos-mark-open) / 
   box-sizing: border-box;
   padding-inline: var(--dos-space-050);
   border-radius: calc(var(--dos-radius) - var(--dos-line-width) * 3); /* concentric with the box: its radius less the padding */
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
 }
 /* Each group's boxes take its fill: the system's pattern order, group by group. */
-.dos-treemap-group:nth-child(1) .dos-treemap-box { background: var(--dos-chart-pattern-1), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1); }
-.dos-treemap-group:nth-child(2) .dos-treemap-box { background: var(--dos-chart-pattern-2), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2); }
-.dos-treemap-group:nth-child(3) .dos-treemap-box { background: var(--dos-chart-pattern-3), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3); }
-.dos-treemap-group:nth-child(4) .dos-treemap-box { background: var(--dos-chart-pattern-4), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-4); }
-.dos-treemap-group:nth-child(5) .dos-treemap-box { background: var(--dos-chart-pattern-5), var(--dos-surface); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-5); }
+.dos-treemap-group:nth-child(1) .dos-treemap-box { background: var(--dos-chart-pattern-1), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-1); }
+.dos-treemap-group:nth-child(2) .dos-treemap-box { background: var(--dos-chart-pattern-2), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-2); }
+.dos-treemap-group:nth-child(3) .dos-treemap-box { background: var(--dos-chart-pattern-3), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-3); }
+.dos-treemap-group:nth-child(4) .dos-treemap-box { background: var(--dos-chart-pattern-4), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-4); }
+.dos-treemap-group:nth-child(5) .dos-treemap-box { background: var(--dos-chart-pattern-5), var(--dos-surface, var(--dos-page)); box-shadow: inset 0 0 0 var(--dos-line-width) var(--dos-chart-pattern-edge-5); }
 .dos-treemap > figcaption, .dos-treemap > details { grid-column: 1 / -1; }
 .dos-treemap > figcaption { margin-top: var(--dos-space-1); color: var(--dos-muted); }
 /* A narrow screen: groups stack down, each as tall as its total, and their parts run across. */
@@ -6243,7 +6243,7 @@ details[open] > summary.dos-tree-item::before { content: var(--dos-mark-open) / 
   margin: 0;
   padding-block: calc((var(--dos-target) - var(--dos-line-height)) / 2 - var(--dos-line-width));
   padding-inline: var(--dos-pad-field) var(--dos-inset-1);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-edge);
   border-radius: var(--dos-radius);
@@ -6262,7 +6262,7 @@ details[open] > summary.dos-tree-item::before { content: var(--dos-mark-open) / 
 .dos-treeselect-part + .dos-treeselect-part::before { content: var(--dos-mark-crumb) / ""; margin-inline: var(--dos-space-075); color: var(--dos-muted); }
 .dos-treeselect-part:not(:last-child) { color: var(--dos-muted); }
 .dos-treeselect:hover, .dos-treeselect.dos-is-hover { border-color: var(--dos-hover); }
-.dos-treeselect:focus-visible, .dos-treeselect.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-treeselect:focus-visible, .dos-treeselect.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-treeselect[aria-invalid="true"], .dos-treeselect.dos-is-invalid { box-shadow: inset calc(var(--dos-line-width) * 4) 0 0 var(--dos-text); }
 .dos-treeselect:disabled, .dos-treeselect.dos-is-disabled { color: var(--dos-disabled); border-style: dashed; border-color: var(--dos-disabled-line); cursor: not-allowed; }
 .dos-treeselect:disabled .dos-treeselect-part, .dos-treeselect.dos-is-disabled .dos-treeselect-part { color: inherit; }
@@ -6312,7 +6312,7 @@ details[open] > summary.dos-tree-item::before { content: var(--dos-mark-open) / 
 .dos-truncate-more > summary::before { content: var(--dos-mark-closed) / ""; color: var(--dos-muted); white-space: nowrap; }
 .dos-truncate-more[open] > summary::before { content: var(--dos-mark-open) / ""; }
 .dos-truncate-more > summary:hover, .dos-truncate-more > summary.dos-is-hover { text-decoration: underline; }
-.dos-truncate-more > summary:focus-visible, .dos-truncate-more > summary.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-truncate-more > summary:focus-visible, .dos-truncate-more > summary.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-truncate-more[open] .dos-truncate-closed, .dos-truncate-more:not([open]) .dos-truncate-opened { display: none; }
 /* "+N": a quiet button one tag high, with a target the full row height reached through a pseudo-element, so it lines up
    with the tags while still big enough to press. */
@@ -6343,16 +6343,16 @@ details[open] > summary.dos-tree-item::before { content: var(--dos-mark-open) / 
   transform: translate(-50%, -50%);
 }
 .dos-truncate-count:hover, .dos-truncate-count.dos-is-hover { border-color: var(--dos-hover); text-decoration: underline; text-underline-offset: calc(var(--dos-line-width) * 3); }
-.dos-truncate-count:focus-visible, .dos-truncate-count.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-truncate-count:focus-visible, .dos-truncate-count.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 .dos-truncate-count:has(+ :popover-open), .dos-truncate-count.dos-is-press { background: var(--dos-selected); color: var(--dos-on-selected); border-style: solid; border-color: var(--dos-selected); }
 /* The rest of the tags, in a box under the button. Native popover: Escape and a press outside close it. */
 .dos-truncate-rest {
   width: max-content;
   max-width: min(var(--dos-width-popover), calc(100% - var(--dos-inset-2) * 2));
   padding: var(--dos-space-1) var(--dos-inset-2);
-  --dos-surface: var(--dos-overlay);
+  --dos-surface: var(--dos-overlay, var(--dos-raised, var(--dos-page)));
   box-shadow: var(--dos-shadow-mid);
-  background: var(--dos-surface);
+  background: var(--dos-surface, var(--dos-page));
   color: var(--dos-text);
   border: var(--dos-line-width) solid var(--dos-line);
   border-radius: var(--dos-radius-outer);
@@ -6400,7 +6400,7 @@ details[open] > summary.dos-tree-item::before { content: var(--dos-mark-open) / 
 .dos-upload-limits { color: var(--dos-muted); }
 .dos-upload-drop:hover, .dos-upload-drop.dos-is-hover { border-color: var(--dos-hover); }
 .dos-upload-drop:hover .dos-upload-title, .dos-upload-drop.dos-is-hover .dos-upload-title { text-decoration: underline; }
-.dos-upload-drop:has(:focus-visible), .dos-upload-drop.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus); outline-offset: var(--dos-focus-offset); }
+.dos-upload-drop:has(:focus-visible), .dos-upload-drop.dos-is-focus { outline: var(--dos-focus-width) solid var(--dos-focus, var(--dos-text)); outline-offset: var(--dos-focus-offset); }
 /* Drag over: the edge thickens in the text colour, drawn inside so the area doesn't grow. */
 .dos-upload-drop.dos-is-over { border-color: var(--dos-text); box-shadow: inset 0 0 0 calc(var(--dos-line-width) * 2) var(--dos-text); }
 .dos-upload-drop:has(:disabled), .dos-upload-drop.dos-is-disabled { color: var(--dos-disabled); border-style: dashed; border-color: var(--dos-disabled-line); cursor: not-allowed; }
@@ -6450,11 +6450,11 @@ details[open] > summary.dos-tree-item::before { content: var(--dos-mark-open) / 
 /* divider: here-marks, from [shape] in the rules. */
 /* [shape] here = "marks": the line is drawn in box-drawing characters (─), one text row high, so it sits on the
    character grid like the rest of the screen; a label sits in the line after two of them: ── Yesterday ─────. */
-.dos-divider { height: var(--dos-line-height); border: 0; overflow: hidden; white-space: nowrap; color: var(--dos-quiet); }
+.dos-divider { height: var(--dos-line-height); border: 0; overflow: hidden; white-space: nowrap; color: var(--dos-quiet, var(--dos-muted)); }
 .dos-divider::before { content: "\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500" / ""; }
 .dos-divider-label { gap: var(--dos-inset-1); }
-.dos-divider-label::before { content: "\2500\2500" / ""; flex: none; color: var(--dos-quiet); }
-.dos-divider-label::after { content: "\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500" / ""; flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; border: 0; color: var(--dos-quiet); }
+.dos-divider-label::before { content: "\2500\2500" / ""; flex: none; color: var(--dos-quiet, var(--dos-muted)); }
+.dos-divider-label::after { content: "\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500\2500" / ""; flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; border: 0; color: var(--dos-quiet, var(--dos-muted)); }
 
 /* rating: here-marks, from [shape] in the rules. */
 /* [shape] here = "marks": the marks are characters, * for a filled one and · for an empty one, on the text grid. The
