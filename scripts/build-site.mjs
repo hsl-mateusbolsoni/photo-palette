@@ -11,6 +11,8 @@ const out = join(root, 'dist');
 const FILES = [
   'index.html', 'og.png', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
   'src/app.js', 'src/color.js', 'src/ramps.js', 'src/tokens.js', 'src/samples.js', 'src/styles.css',
+  'vendor/palette-engine/src/color.js', 'vendor/palette-engine/src/ramps.js', 'vendor/palette-engine/src/photo.js',
+  'vendor/palette-engine/LICENSE', 'vendor/palette-engine/VERSION',
   'vendor/dos/tokens.css', 'vendor/dos/components.css', 'vendor/dos/LICENSE', 'vendor/dos/VERSION',
   'vendor/dos/icons.svg', 'vendor/dos/icons/LICENSE',
   'vendor/dos/fonts/Hashdot.woff2', 'vendor/dos/fonts/Hashdot-Bold.woff2', 'vendor/dos/fonts/OFL.txt',
@@ -18,7 +20,7 @@ const FILES = [
 ];
 
 // The page and its scripts are revalidated on every visit, so a browser never runs a new app.js with an old
-// ramps.js (that left the ramps blank in testing). The CSP repeats the page's own, plus frame-ancestors, which
+// ramps.js or engine file (that left the ramps blank in testing). The CSP repeats the page's own, plus frame-ancestors, which
 // only works as a header.
 const HEADERS = `/*
   Content-Security-Policy: default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
@@ -30,6 +32,8 @@ const HEADERS = `/*
 /index.html
   Cache-Control: no-cache
 /src/*
+  Cache-Control: no-cache
+/vendor/palette-engine/*
   Cache-Control: no-cache
 `;
 
