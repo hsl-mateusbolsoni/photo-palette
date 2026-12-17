@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-17
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 2.7.0 and palette-engine v0.1.0 (vendored), deployed 2026-12-17 (version 62f077a5). Live checks passed: all 270 sample palettes unchanged, no outside requests, no errors at 375 and 1280 px in both themes. `npm test` passes 35 of 35. Nothing waiting. Design, technical and process questions go to Coach; public steps still need Mateus.
+**Current Status:** Live on DOS 2.7.0 and palette-engine v0.1.0 (version 62f077a5). Pushed, not deployed: DOS 2.8.0, with a components.css bundle of only the 17 parts the site uses (56 KB, was 406 KB). No screen or palette changes; `npm test` passes 35 of 35. Waiting on Mateus's go-ahead to deploy.
 
 ---
 
@@ -88,4 +88,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. After site changes: push, then `npm run deploy`.
+1. Deploy DOS 2.8.0 with Mateus's go-ahead.
+2. After site changes: push, then `npm run deploy`.

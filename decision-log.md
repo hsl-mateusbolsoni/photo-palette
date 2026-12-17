@@ -34,6 +34,22 @@
 
 -->
 
+## 2026-12-17 — DOS 2.8.0, shipped as a bundle of the parts the site uses
+
+**Decision:** Copy DOS 2.8.0 into `vendor/dos/` from the tag `dos-2.8.0` (commit 4a706735d, VERSION `2.8.0+524421f1db`). Replace the full `components.css` with a bundle from DOS's bundle tool, made by `npm run bundle-dos -- 2.8.0`. It keeps 17 parts (accordion, bar, button, checkbox, disclosure, facts, field, grid, icon, input, link, notice, panel, progress, radio, stepper, table), at 56 KB (14 KB gzipped) instead of 406 KB (88 KB). The bundle scans only `index.html` and `src/`, the files that build the start and result screens.
+
+**Why:** 2.8.0 fixes the 2.7.0 rollout findings and adds the bundle tool. Scanning the whole project folder would have added 6 parts (badge, empty, list, sidenav, thumbs, upload) only because the decision log mentions them, making the bundle 76 KB. The tool reads DOS's `manifest.json` and `css/` from an export of the tag, so those files don't sit in this repo.
+
+**Checked:**
+- The upgrade check finds no local edits and every class and token present. It flags `--dos-space-0`, but only DOS's own definition of it in `tokens.css`; Photo Palette doesn't use it.
+- Pixel diff of 48 screens: the full 2.8.0 copy changes 0; the bundle changes 0.
+- `npm test` 35/35, including the flat-image, stepper-limit, ramp-copy and failed-sample states; `npm run site` passes.
+- All 270 sample palettes and ramp sets match.
+
+**Affects:** `vendor/dos/`, `scripts/bundle-dos.sh`, `package.json`, `CLAUDE.md` (the update steps). A new DOS part used in `index.html` or `src/` needs `npm run bundle-dos` again.
+
+**Status:** Done and pushed, not deployed. Deploying waits for Mateus's go-ahead.
+
 ## 2026-12-17 — Colour code comes from palette-engine, as a vendored copy
 
 **Decision:** Photo Palette takes its colour method from palette-engine v0.1.0 (tag `v0.1.0`, commit 2f824e3), copied into `vendor/palette-engine/` by `npm run update-engine -- <tag>`. The script copies only the engine's `src/`, its `LICENSE` and a `VERSION` naming the tag and commit. `src/color.js` and `src/ramps.js` are now thin adapters that keep the old names (`toHex` is the engine's `rgbToHex`, `buildRamp` is `rampFromKey`, `buildRamps` is `photoRamps`), so the app and tests are unchanged.
