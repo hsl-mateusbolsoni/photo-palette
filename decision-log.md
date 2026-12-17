@@ -52,7 +52,7 @@
 
 **Affects:** `vendor/palette-engine/`, `scripts/update-engine.mjs`, `src/color.js`, `src/ramps.js`, `scripts/build-site.mjs` (ships the engine files and revalidates them), `tests/no-network.test.js`.
 
-**Status:** Done, not pushed or deployed. Both wait for Mateus's go-ahead: the push puts the engine's code in this public repo.
+**Status:** Done and live (pushed and deployed 2026-12-17 on Mateus's go-ahead, version 62f077a5). The live site's 270 sample palettes and ramp sets match the pre-critique build.
 
 ## 2026-12-17 — DOS 2.7.0
 
