@@ -34,6 +34,26 @@
 
 -->
 
+## 2026-12-17 — Colour code comes from palette-engine, as a vendored copy
+
+**Decision:** Photo Palette takes its colour method from palette-engine v0.1.0 (tag `v0.1.0`, commit 2f824e3), copied into `vendor/palette-engine/` by `npm run update-engine -- <tag>`. The script copies only the engine's `src/`, its `LICENSE` and a `VERSION` naming the tag and commit. `src/color.js` and `src/ramps.js` are now thin adapters that keep the old names (`toHex` is the engine's `rgbToHex`, `buildRamp` is `rampFromKey`, `buildRamps` is `photoRamps`), so the app and tests are unchanged.
+
+**Why:** Mateus chose a vendored copy (relayed by Coach): "go with a, the repo history is what matters". The engine's repository and history stay private; its MIT code can live in this public repo. A git dependency would break installs for anyone but Mateus, and the static site can't serve `node_modules` anyway.
+
+**Checked:**
+- All 270 sample palettes and ramp sets match both the 2.7.0 build and the pre-critique build.
+- Pixel diff of 48 screens: 0 changed.
+- `npm test` 35/35; `npm run site` passes, and `dist/` carries the engine's color.js, photo.js, ramps.js, LICENSE and VERSION.
+- The vendored files match the tag byte for byte and hold no addresses, paths or secrets.
+
+**Differences in the engine that don't change any output here:**
+- Channels round half to even, not half up, which only differs on an exact .5.
+- `hexToRgb` throws on a bad hex; Photo Palette only passes its own hexes.
+
+**Affects:** `vendor/palette-engine/`, `scripts/update-engine.mjs`, `src/color.js`, `src/ramps.js`, `scripts/build-site.mjs` (ships the engine files and revalidates them), `tests/no-network.test.js`.
+
+**Status:** Done, not pushed or deployed. Both wait for Mateus's go-ahead: the push puts the engine's code in this public repo.
+
 ## 2026-12-17 — DOS 2.7.0
 
 **Decision:** Copy DOS 2.7.0 into `vendor/dos/` from the tag `dos-2.7.0` (commit 5f35df674, VERSION `2.7.0+b103bbc21b`). Mateus held the upgrade until DS Generator finished. Keep DOS's two visible changes. Photo Palette's own colour code stays; the shared palette engine is still Mateus's call.

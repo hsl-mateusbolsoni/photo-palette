@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-17
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 2.7.0, deployed 2026-12-17 (version fa59ab54). Live checks passed at 375 and 1280 px in both themes: no outside requests, no errors, layout as before. `npm test` passes 35 of 35. Nothing waiting; the shared palette engine is Mateus's call, later.
+**Current Status:** Live on DOS 2.7.0 (version fa59ab54). Committed locally, not pushed or deployed: the colour code now comes from palette-engine v0.1.0, vendored in `vendor/palette-engine/`; all 270 sample palettes and every screen are unchanged, and `npm test` passes 35 of 35. Waiting on Mateus's go-ahead to push and deploy.
 
 ---
 
@@ -88,4 +88,5 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. After site changes: push, then `npm run deploy`.
+1. Push and deploy the palette-engine switch with Mateus's go-ahead.
+2. After site changes: push, then `npm run deploy`.

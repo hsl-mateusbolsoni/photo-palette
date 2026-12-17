@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 2.7.0, deployed 2026-12-17 (version fa59ab54). Live checks passed at 375 and 1280 px in both themes: no outside requests, no errors, layout as before. npm test passes 35 of 35. Nothing waiting; the shared palette engine is Mateus&#x27;s call, later.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Live on DOS 2.7.0 (version fa59ab54). Committed locally, not pushed or deployed: the colour code now comes from palette-engine v0.1.0, vendored in vendor/palette-engine/; all 270 sample palettes and every screen are unchanged, and npm test passes 35 of 35. Waiting on Mateus&#x27;s go-ahead to push and deploy.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-17</td></tr>
     </table>
@@ -63,7 +63,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">DOS 2.7.0 (2026-12-17) · Done and live (deployed 2026-12-17 on Mateus&#x27;s go-ahead,…</td><td role="cell">2.0.0 was major only because Ledger was renamed; DOS class names are unchanged. No local DOS workarounds were left to drop.</td></tr>
+      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">Colour code comes from palette-engine, as a vendored copy (2026-12-17) · Done, not pushed or deployed. Both wait for Mateus&#x27;s…</td><td role="cell">Mateus chose a vendored copy (relayed by Coach): &quot;go with a, the repo history is what matters&quot;. The engine&#x27;s repository and history stay private; its MIT code can live in this public repo.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">DOS 2.7.0 (2026-12-17) · Done and live (deployed 2026-12-17 on Mateus&#x27;s go-ahead,…</td><td role="cell">2.0.0 was major only because Ledger was renamed; DOS class names are unchanged. No local DOS workarounds were left to drop.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">DOS 1.4.0, and the last local table rule goes (2026-12-14) · Done and live (deployed 2026-12-14 on Mateus&#x27;s go-ahead,…</td><td role="cell">It was released for the gap Photo Palette reported. Health Coach found that 1.4.0 moves tables in a project that zeroes the disclosure&#x27;s padding; Photo Palette doesn&#x27;t, and its rule matched DOS&#x27;s exactly.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">DOS 1.3.0, and its sticky row names replace the local rule (2026-12-14) · Done and live (deployed 2026-12-14 on Mateus&#x27;s go-ahead,…</td><td role="cell">Coach&#x27;s brief, at Mateus&#x27;s request, says to take the DOS fix instead of patching locally. Each step was pixel-diffed in both themes at 1280 and 375 px, over 48 screens.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Fixes from the second design critique (2026-12-14) · Done and live (deployed 2026-12-14 on Mateus&#x27;s go-ahead,…</td><td role="cell">Mateus asked to fix all of them (&quot;fix all&quot;) after the second critique. The duplicate swatch was the one blocking issue: a flat graphic showed #c0392b twice.</td></tr>
@@ -77,10 +78,10 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Theme follows the device; a footer with credit and licence (2026-12-13) · Done and live (third deploy, 2026-12-13, version d77c60b3).</td><td role="cell">Mateus asked for both. The licence line says plainly that the tool is free to use and copy, and that the photos have their own terms.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Samples go once a photo of your own is added (2026-12-13)</td><td role="cell">Mateus asked for the placeholder photos to go once a picture is added. They are there to try the tool, not to sit beside real work.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">A loading bar while a photo is read (2026-12-13)</td><td role="cell">Mateus asked for loading feedback when choosing a picture. Everything runs in the visitor&#x27;s browser: the photo is decoded there, drawn to a 256px canvas, and k-means in src/color.js finds the colours.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">The empty state is a centred DOS panel that explains the app (2026-12-13)</td><td role="cell">Mateus asked for the empty state to use the DOS components, centred, with more explanation of what the app does.</td></tr>
     </table>
-    <details><summary>26 older</summary>
+    <details><summary>27 older</summary>
     <table role="table">
+      <tr role="row"><th role="rowheader"></th><td role="cell">The empty state is a centred DOS panel that explains the app (2026-12-13)</td><td role="cell">Mateus asked for the empty state to use the DOS components, centred, with more explanation of what the app does.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The page opens on the picker alone (2026-12-13)</td><td role="cell">Mateus asked for progressive disclosure: an empty state to choose from, swatches only after a choice. Starting empty also saves loading a 200 KB photo nobody asked for.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Going online: public, on Cloudflare, repo stays private (2026-12-13)</td><td role="cell">Mateus chose all four recommended options. Nothing personal is in the site:</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Rules between the collapsibles (2026-12-13)</td><td role="cell">Mateus asked for dividers so the sections read as separate.</td></tr>
@@ -120,7 +121,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">After site changes: push, then npm run deploy.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Push and deploy the palette-engine switch with Mateus&#x27;s go-ahead.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">After site changes: push, then npm run deploy.</td></tr>
     </table>
   </section>
 
