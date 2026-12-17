@@ -48,7 +48,7 @@
 
 **Affects:** `vendor/dos/`, `scripts/bundle-dos.sh`, `package.json`, `CLAUDE.md` (the update steps). A new DOS part used in `index.html` or `src/` needs `npm run bundle-dos` again.
 
-**Status:** Done and pushed, not deployed. Deploying waits for Mateus's go-ahead.
+**Status:** Done and live (deployed 2026-12-17 on Mateus's go-ahead, version 556a092a). The live site serves the 57,684-byte bundle, and its 270 sample palettes and ramp sets match.
 
 ## 2026-12-17 — Colour code comes from palette-engine, as a vendored copy
 

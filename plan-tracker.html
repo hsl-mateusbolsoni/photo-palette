@@ -29,7 +29,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Live on DOS 2.7.0 and palette-engine v0.1.0 (version 62f077a5). Pushed, not deployed: DOS 2.8.0, with a components.css bundle of only the 17 parts the site uses (56 KB, was 406 KB). No screen or palette changes; npm test passes 35 of 35. Waiting on Mateus&#x27;s go-ahead to deploy.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 2.8.0 (a 56 KB bundle of the 17 parts it uses) and palette-engine v0.1.0, deployed 2026-12-17 (version 556a092a). Live checks passed: 270 sample palettes unchanged, no outside requests, no errors at 375 and 1280 px in both themes. npm test passes 35 of 35. Nothing waiting.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-17</td></tr>
     </table>
@@ -63,7 +63,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">DOS 2.8.0, shipped as a bundle of the parts the site uses (2026-12-17) · Done and pushed, not deployed. Deploying waits for Mateus&#x27;s…</td><td role="cell">2.8.0 fixes the 2.7.0 rollout findings and adds the bundle tool.</td></tr>
+      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">DOS 2.8.0, shipped as a bundle of the parts the site uses (2026-12-17) · Done and live (deployed 2026-12-17 on Mateus&#x27;s go-ahead,…</td><td role="cell">2.8.0 fixes the 2.7.0 rollout findings and adds the bundle tool.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Colour code comes from palette-engine, as a vendored copy (2026-12-17) · Done and live (pushed and deployed 2026-12-17 on Mateus&#x27;s…</td><td role="cell">Mateus chose a vendored copy (relayed by Coach): &quot;go with a, the repo history is what matters&quot;. The engine&#x27;s repository and history stay private; its MIT code can live in this public repo.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">DOS 2.7.0 (2026-12-17) · Done and live (deployed 2026-12-17 on Mateus&#x27;s go-ahead,…</td><td role="cell">2.0.0 was major only because Ledger was renamed; DOS class names are unchanged. No local DOS workarounds were left to drop.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">DOS 1.4.0, and the last local table rule goes (2026-12-14) · Done and live (deployed 2026-12-14 on Mateus&#x27;s go-ahead,…</td><td role="cell">It was released for the gap Photo Palette reported. Health Coach found that 1.4.0 moves tables in a project that zeroes the disclosure&#x27;s padding; Photo Palette doesn&#x27;t, and its rule matched DOS&#x27;s exactly.</td></tr>
@@ -122,8 +122,7 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">Deploy DOS 2.8.0 with Mateus&#x27;s go-ahead.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">2</td><td role="cell">After site changes: push, then npm run deploy.</td></tr>
+      <tr role="row"><th role="rowheader">Next</th><td role="cell">1</td><td role="cell">After site changes: push, then npm run deploy.</td></tr>
     </table>
   </section>
 
