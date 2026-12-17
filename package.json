@@ -6,6 +6,7 @@
   "scripts": {
     "start": "python3 -m http.server 8417 --bind 127.0.0.1",
     "test": "node --test tests/*.test.js",
+    "update-engine": "node scripts/update-engine.mjs",
     "mark": "node brand/make-mark.mjs",
     "card": "node brand/make-card.mjs",
     "site": "node scripts/build-site.mjs && SITE_ROOT=dist node --test tests/no-network.test.js",
