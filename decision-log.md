@@ -47,7 +47,7 @@
 
 **Affects:** `vendor/dos/`.
 
-**Status:** Done, not deployed. Deploying waits for Mateus's go-ahead.
+**Status:** Done and live (deployed 2026-12-17 on Mateus's go-ahead, version fa59ab54).
 
 ## 2026-12-14 — DOS 1.4.0, and the last local table rule goes
 

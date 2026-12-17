@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-17
-**Current Status:** Live on DOS 1.4.0 (version 3e633056). DOS 2.7.0 is committed locally, not pushed or deployed: result screens unchanged; on the start screen the leader dots start right after each term and the error icon is filled. `npm test` passes 35 of 35. Waiting on Mateus's go-ahead to push and deploy. The shared palette engine is his call, later.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 2.7.0, deployed 2026-12-17 (version fa59ab54). Live checks passed at 375 and 1280 px in both themes: no outside requests, no errors, layout as before. `npm test` passes 35 of 35. Nothing waiting; the shared palette engine is Mateus's call, later.
 
 ---
 
@@ -88,5 +88,4 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Most urgent first. Remove a step when it's done.*
 
-1. Push and deploy DOS 2.7.0 with Mateus's go-ahead.
-2. After site changes: push, then `npm run deploy`.
+1. After site changes: push, then `npm run deploy`.
