@@ -71,7 +71,7 @@ body.dropping::after {
 .grid td, .grid th[scope="col"] { width: 15ch; min-width: 15ch; }
 /* A miss recedes: the ratio alone, grey on black (6.6:1), so the passing white chips are what the eye finds. */
 .grid td[data-level="Fail"] .badge { background: var(--dos-grey-0); color: var(--dos-grey-6); }
-/* Wide tables: DOS (1.4.0) keeps the row names (th scope="row") put, marks the edge that runs on, and indents a wrap
+/* Wide tables: DOS (since 1.4.0) keeps the row names (th scope="row") put, marks the edge that runs on, and indents a wrap
    inside a disclosure by margin, so nothing shows to the left of the stuck names. */
 
 .ramps td { min-width: 9ch; height: calc(var(--dos-line-height) * 3); padding: 0; vertical-align: top; }

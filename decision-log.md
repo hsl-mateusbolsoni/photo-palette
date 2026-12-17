@@ -34,6 +34,21 @@
 
 -->
 
+## 2026-12-17 — DOS 2.7.0
+
+**Decision:** Copy DOS 2.7.0 into `vendor/dos/` from the tag `dos-2.7.0` (commit 5f35df674, VERSION `2.7.0+b103bbc21b`). Mateus held the upgrade until DS Generator finished. Keep DOS's two visible changes. Photo Palette's own colour code stays; the shared palette engine is still Mateus's call.
+
+**Why:** 2.0.0 was major only because Ledger was renamed; DOS class names are unchanged. No local DOS workarounds were left to drop.
+
+**Checked:**
+- Pixel diff of 48 screens: every result screen is identical. The 24 start screens change in two DOS details: leader dots start right after each term (no space) and fill the line, and the error notice's icon is a filled circle.
+- `npm test` 35/35; `npm run site` passes.
+- All 270 sample palettes and ramp sets match.
+
+**Affects:** `vendor/dos/`.
+
+**Status:** Done, not deployed. Deploying waits for Mateus's go-ahead.
+
 ## 2026-12-14 — DOS 1.4.0, and the last local table rule goes
 
 **Decision:** Copy DOS 1.4.0 into `vendor/dos/` from the tag `dos-1.4.0` (commit e2294d7, VERSION `1.4.0+8a151dee12`). Drop the local rule that indented a table wrap inside a disclosure by margin: 1.4.0 ships the same rule. The `thead` added for 1.3.0 stays; 1.4.0 no longer needs it, but it's correct markup.
