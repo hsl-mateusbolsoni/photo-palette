@@ -7,7 +7,7 @@
   <!-- The photo never leaves the device: this page may not send anything anywhere. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Photo Palette</title>
-  <meta name="claude:search" content="A colour palette tool: choose a photo and get a few distinct swatches from it, with hex codes to copy. On request it checks WCAG contrast between the colours and builds OKLCH tonal ramps for an interface, exported as design tokens or CSS. Black-and-white DOS-style interface in a monospace font; the photo stays in the browser.">
+  <meta name="claude:search" content="A colour palette tool: choose a photo and get a few distinct swatches from it, with hex codes to copy. On request it checks WCAG contrast between the colours and builds OKLCH tonal ramps for an interface, exported as design tokens or CSS. A quiet grey interface (the Cambric design system with its colour taken out) so the photo's colours are the only colour; the photo stays in the browser.">
   <meta name="description" content="Turn a photo into colours you can design with: hex, OKLCH, contrast checks and UI ramps. Free, and your photo never leaves your device.">
   <!-- The link preview: what chat apps and social sites show when the link is shared. -->
   <meta property="og:type" content="website">
@@ -22,92 +22,90 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="vendor/dos/tokens.css">
-  <link rel="stylesheet" href="vendor/dos/components.css">
+  <!-- Cambric (vendor/cambric): its tokens with the hue taken out (vendor/cambric-tokens.css, made by
+       scripts/neutral-theme.mjs), only the parts this page uses (vendor/cambric-parts.css), then the page's own layout.
+       Its part scripts take the page drop, copy a colour and step the count; the page works without them. -->
+  <link rel="stylesheet" href="vendor/cambric-tokens.css">
+  <link rel="stylesheet" href="vendor/cambric-parts.css">
   <link rel="stylesheet" href="src/styles.css">
+  <script defer src="vendor/cambric/js/upload.js"></script>
+  <script defer src="vendor/cambric/js/palette.js"></script>
+  <script defer src="vendor/cambric/js/stepper.js"></script>
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
-  <header class="dos-bar">
-    <h1 class="dos-bar-title"><img class="mark" src="favicon.svg" alt="" width="24" height="24">Photo Palette</h1>
+  <header class="cb-bar">
+    <h1 class="cb-bar-title"><img class="mark" src="favicon.svg" alt="" width="24" height="24">Photo Palette</h1>
   </header>
-
-  <main>
-    <section class="start dos-panel" aria-labelledby="start-title">
-      <h2 class="dos-panel-title" id="start-title">New palette</h2>
+  <main class="page">
+    <section class="start cb-panel" aria-labelledby="start-title">
+      <h2 class="cb-panel-title" id="start-title">New palette</h2>
       <div class="intro">
         <p>Turn a photo into colours you can design with.</p>
-        <dl class="dos-facts">
-          <div><dt>Colours</dt><dd>the few that define it, as hex and OKLCH</dd></div>
-          <div><dt>Contrast</dt><dd>which pairs are readable together</dd></div>
-          <div><dt>Ramps</dt><dd>50–950 tones for an interface, with status colours</dd></div>
-          <div><dt>Export</dt><dd>design tokens or CSS</dd></div>
-        </dl>
+        <ul class="cb-list">
+          <li><div class="cb-list-text"><span class="cb-list-main">Colours</span><span class="cb-list-sub">the few that define it, as hex and OKLCH</span></div></li>
+          <li><div class="cb-list-text"><span class="cb-list-main">Contrast</span><span class="cb-list-sub">which pairs are readable together</span></div></li>
+          <li><div class="cb-list-text"><span class="cb-list-main">Ramps</span><span class="cb-list-sub">50–950 tones for an interface, with status colours</span></div></li>
+          <li><div class="cb-list-text"><span class="cb-list-main">Export</span><span class="cb-list-sub">design tokens or CSS</span></div></li>
+        </ul>
       </div>
-    <label class="drop" id="drop">
-      <input type="file" id="file" accept="image/*">
-      <span class="dos-button dos-button-primary">Choose a photo</span>
-      <span class="dos-muted drop-hint">or drop one anywhere</span>
-    </label>
-
-    <div class="samples" role="group" aria-labelledby="samples-label">
-      <p class="dos-muted" id="samples-label">Or try one:</p>
-      <ul id="samples"></ul>
-    </div>
-      <p class="status" id="status" role="status" hidden><span class="dos-progress" id="status-bar" aria-hidden="true"></span> <span id="status-text"></span></p>
-      <p class="dos-panel-foot">Your photo stays on your device. Nothing is uploaded.</p>
+      <div class="cb-upload cb-upload-single" id="drop"><label class="cb-upload-drop"><svg class="cb-icon cb-icon-24" aria-hidden="true"><use href="vendor/cambric/icons.svg#upload"/></svg><span class="cb-upload-title"><span class="cb-upload-wide">Drop a photo anywhere, or choose one</span><span class="cb-upload-short"><svg class="cb-icon cb-icon-16" aria-hidden="true"><use href="vendor/cambric/icons.svg#upload"/></svg><span>Choose a photo</span></span></span><span class="cb-upload-limits" id="file-limits">JPEG, PNG or WebP. It stays on your device: nothing is uploaded.</span><input class="cb-upload-input" type="file" id="file" accept="image/*" data-drop="page" aria-label="Choose a photo" aria-describedby="file-limits"></label><p class="cb-upload-file" aria-live="polite"></p></div>
+      <fieldset class="cb-field samples">
+        <legend class="cb-field-label">Or try one</legend>
+        <div class="cb-thumbs" id="samples"></div>
+      </fieldset>
+      <div class="cb-progress-full status" id="status" hidden>
+        <div class="cb-progress-head"><span class="cb-progress-label" id="status-text"></span><span class="cb-progress-number" id="status-count"></span></div>
+        <span class="cb-progress" id="status-bar" role="progressbar" aria-labelledby="status-text"></span>
+      </div>
     </section>
-
-    <div class="dos-notice" id="error" role="alert" hidden><svg class="dos-icon" aria-hidden="true"><use href="vendor/dos/icons.svg#x-circle"/></svg><p><strong>Error:</strong> <span id="error-text"></span></p></div>
-    <p class="dos-hidden" id="announce" role="status"></p>
-
-    <section id="result" aria-labelledby="result-title" hidden>
-      <h2 class="dos-hidden" id="result-title">Your palette</h2>
-      <div class="source">
-        <img id="photo" alt="The photo the palette comes from">
-        <div class="controls">
-          <div class="dos-field">
-            <label for="count"><span class="dos-field-label">Colours</span></label>
-            <div class="dos-stepper">
-              <button type="button" class="dos-button dos-button-icon" data-step="-1" aria-label="One colour fewer"><svg class="dos-icon dos-icon-16" aria-hidden="true"><use href="vendor/dos/icons.svg#minus"/></svg></button>
-              <input class="dos-input" type="number" id="count" min="3" max="10" value="6" inputmode="numeric" aria-describedby="count-help">
-              <button type="button" class="dos-button dos-button-icon" data-step="1" aria-label="One colour more"><svg class="dos-icon dos-icon-16" aria-hidden="true"><use href="vendor/dos/icons.svg#plus"/></svg></button>
-            </div>
-            <p class="dos-field-help" id="count-help">3 to 10.</p>
+    <div class="cb-notice cb-notice-danger" id="error" role="alert" hidden><svg class="cb-icon" aria-hidden="true"><use href="vendor/cambric/icons.svg#x-circle"/></svg><p><strong>Error:</strong> <span id="error-text"></span></p></div>
+    <p class="cb-hidden" id="announce" role="status"></p>
+    <section class="cb-panel result" id="result" aria-labelledby="result-title" hidden>
+      <h2 class="cb-panel-title" id="result-title">Your palette</h2>
+      <div class="workbench">
+        <figure class="photo"><img id="photo" alt="The photo the palette comes from"><figcaption class="cb-muted credit" id="credit" hidden>Photo: <a class="cb-link" id="credit-link" href="https://unsplash.com/" rel="noreferrer" target="_blank"></a><span class="cb-hidden"> (opens in a new tab)</span> on Unsplash</figcaption></figure>
+        <div class="cb-field">
+          <label for="count"><span class="cb-field-label">Colours</span></label>
+          <div class="cb-stepper">
+            <button type="button" class="cb-button cb-button-icon" data-step="-1" aria-label="One colour fewer"><svg class="cb-icon cb-icon-16" aria-hidden="true"><use href="vendor/cambric/icons.svg#minus"/></svg></button>
+            <input class="cb-input" type="number" id="count" min="3" max="10" value="6" inputmode="numeric" aria-describedby="count-help">
+            <button type="button" class="cb-button cb-button-icon" data-step="1" aria-label="One colour more"><svg class="cb-icon cb-icon-16" aria-hidden="true"><use href="vendor/cambric/icons.svg#plus"/></svg></button>
           </div>
-          <p class="dos-muted credit" id="credit" hidden>Photo: <a id="credit-link" href="https://unsplash.com/" rel="noreferrer" target="_blank"></a><span class="dos-hidden"> (opens in a new tab)</span> on Unsplash</p>
+          <p class="cb-field-help" id="count-help">3 to 10.</p>
+        </div>
+        <div class="settings">
+          <p class="cb-muted">Press a colour to copy its hex.</p>
+          <ul class="cb-colours palette" id="palette" aria-label="Palette"></ul>
+          <div class="cb-inlinemessage-row actions">
+            <button type="button" class="cb-button" data-copy="palette">Copy palette CSS</button>
+            <button type="button" class="cb-button" data-download="palette">Download palette tokens</button>
+            <span class="cb-inlinemessage" role="status" hidden><svg class="cb-icon cb-icon-16" aria-hidden="true"><use href="vendor/cambric/icons.svg#check-circle"/></svg><span></span></span>
+          </div>
         </div>
       </div>
-
-      <ol class="palette" id="palette" aria-label="Palette"></ol>
-      <div class="actions">
-        <button type="button" class="dos-button" data-copy="palette">Copy palette CSS</button>
-        <button type="button" class="dos-button" data-download="palette">Download palette tokens</button>
-      </div>
-
-      <div class="dos-accordion">
-        <details class="dos-disclosure" id="contrast">
+      <div class="cb-accordion">
+        <details class="cb-disclosure" id="contrast">
           <summary>Check contrast</summary>
-          <p class="dos-muted">Text down the side, background across the top. <b>AA</b> 4.5:1, <b>AA Large</b> 3:1, <b>AAA</b> 7:1.</p>
-          <div class="dos-table-wrap"><table class="grid" id="grid"></table></div>
+          <p class="cb-muted">Text down the side, background across the top. <b>AA</b> 4.5:1, <b>AA Large</b> 3:1, <b>AAA</b> 7:1.</p>
+          <div class="cb-table-wrap"><table class="cb-colour-matrix cb-colour-sample grid" id="grid" aria-label="Contrast between the palette's colours"></table></div>
         </details>
-
-        <details class="dos-disclosure" id="ui">
+        <details class="cb-disclosure" id="ui">
           <summary>Make UI ramps</summary>
-          <p class="dos-muted">Outlined: the photo's own colour. Dashed: the status colour to use first. Each step passes <b>AA</b> with black (B) or white (W) text.</p>
-          <div class="dos-table-wrap"><table class="ramps" id="ramps"></table></div>
-          <div class="actions">
-            <button type="button" class="dos-button" data-copy="ramps">Copy ramp CSS</button>
-            <button type="button" class="dos-button" data-download="ramps">Download ramp tokens</button>
+          <p class="cb-muted">Each step passes <b>AA</b> with the text it shows. Heavy frame: the photo's own colour, or in a status ramp the step to use first. Press a step to copy its hex.</p>
+          <div class="cb-table-wrap"><table class="cb-colour-matrix cb-colour-sample ramps" id="ramps" aria-label="UI ramps"></table></div>
+          <div class="cb-inlinemessage-row actions">
+            <button type="button" class="cb-button" data-copy="ramps">Copy ramp CSS</button>
+            <button type="button" class="cb-button" data-download="ramps">Download ramp tokens</button>
+            <span class="cb-inlinemessage" role="status" hidden><svg class="cb-icon cb-icon-16" aria-hidden="true"><use href="vendor/cambric/icons.svg#check-circle"/></svg><span></span></span>
           </div>
         </details>
       </div>
     </section>
   </main>
-
-  <footer class="dos-bar dos-bar-foot">
-    <p>Made by <a href="https://bolsoni.work/">Mateus Bolsoni</a></p>
-    <p class="dos-muted">Free to use. The code is <a href="https://github.com/hsl-mateusbolsoni/photo-palette">on GitHub</a> under the <a href="LICENSE.txt">MIT licence</a>: copy it, change it, build on it. Sample photos are under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
+  <footer class="cb-footer">
+    <p>Made by <a class="cb-link" href="https://bolsoni.work/">Mateus Bolsoni</a></p>
+    <p>Free to use. The code is <a class="cb-link" href="https://github.com/hsl-mateusbolsoni/photo-palette">on GitHub</a> under the <a class="cb-link" href="LICENSE.txt">MIT licence</a>: copy it, change it, build on it. Sample photos are under the <a class="cb-link" href="https://unsplash.com/license">Unsplash License</a>.</p>
   </footer>
 </body>
 </html>

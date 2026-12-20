@@ -29,9 +29,9 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 2.8.0 (a 56 KB bundle of the 17 parts it uses) and palette-engine v0.1.0, deployed 2026-12-17 (version 556a092a). Live checks passed: 270 sample palettes unchanged, no outside requests, no errors at 375 and 1280 px in both themes. npm test passes 35 of 35. Nothing waiting.</td></tr>
+      <tr role="row"><th role="rowheader">Photo Palette</th><td role="cell">Status</td><td role="cell">Moved from DOS 2.8.0 to Cambric 0.12.1 with its hue taken out (2026-12-20, not deployed yet). Checks passed: npm test 35 of 35, the 270 sample palettes and ramp sets unchanged, 48 screens at 375 and 1280 px in light and dark with no errors and no outside requests, every text role AA in all four themes. Waiting on Mateus&#x27;s yes to deploy. Live is still DOS 2.8.0 (version 556a092a).</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Started</td><td role="cell">2026-12-11</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-17</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Last Updated</td><td role="cell">2026-12-20</td></tr>
     </table>
   </section>
 
@@ -63,7 +63,8 @@
 
   <section>
     <table role="table">
-      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">DOS 2.8.0, shipped as a bundle of the parts the site uses (2026-12-17) · Done and live (deployed 2026-12-17 on Mateus&#x27;s go-ahead,…</td><td role="cell">2.8.0 fixes the 2.7.0 rollout findings and adds the bundle tool.</td></tr>
+      <tr role="row"><th role="rowheader">Decisions</th><td role="cell">Moved to Cambric 0.12.1, with its hue taken out (2026-12-20)</td><td role="cell">Greying by lightness keeps every pair&#x27;s contrast as Cambric measured it (every text role is still AA in light, dark and both more-contrast themes), and redoing it from the release means an upgrade needs no hand edits.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">DOS 2.8.0, shipped as a bundle of the parts the site uses (2026-12-17) · Done and live (deployed 2026-12-17 on Mateus&#x27;s go-ahead,…</td><td role="cell">2.8.0 fixes the 2.7.0 rollout findings and adds the bundle tool.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Colour code comes from palette-engine, as a vendored copy (2026-12-17) · Done and live (pushed and deployed 2026-12-17 on Mateus&#x27;s…</td><td role="cell">Mateus chose a vendored copy (relayed by Coach): &quot;go with a, the repo history is what matters&quot;. The engine&#x27;s repository and history stay private; its MIT code can live in this public repo.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">DOS 2.7.0 (2026-12-17) · Done and live (deployed 2026-12-17 on Mateus&#x27;s go-ahead,…</td><td role="cell">2.0.0 was major only because Ledger was renamed; DOS class names are unchanged. No local DOS workarounds were left to drop.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">DOS 1.4.0, and the last local table rule goes (2026-12-14) · Done and live (deployed 2026-12-14 on Mateus&#x27;s go-ahead,…</td><td role="cell">It was released for the gap Photo Palette reported. Health Coach found that 1.4.0 moves tables in a project that zeroes the disclosure&#x27;s padding; Photo Palette doesn&#x27;t, and its rule matched DOS&#x27;s exactly.</td></tr>
@@ -77,10 +78,10 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">Status ramps tuned to the photo, without losing their job (2026-12-13) · Done and live (third deploy, 2026-12-13, version d77c60b3).</td><td role="cell">Mateus: status colours are there to be accessible, so the photo influences them but they mustn&#x27;t lose their job.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Thirty sample photos, a random six per visit (2026-12-13) · Done and live (third deploy, 2026-12-13, version d77c60b3).</td><td role="cell">It feels fresh without a server or a key, and the page still only loads its own files. Each photo was checked as free (not Unsplash+) on its Unsplash page and looked at full size for people.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Theme follows the device; a footer with credit and licence (2026-12-13) · Done and live (third deploy, 2026-12-13, version d77c60b3).</td><td role="cell">Mateus asked for both. The licence line says plainly that the tool is free to use and copy, and that the photos have their own terms.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Samples go once a photo of your own is added (2026-12-13)</td><td role="cell">Mateus asked for the placeholder photos to go once a picture is added. They are there to try the tool, not to sit beside real work.</td></tr>
     </table>
-    <details><summary>28 older</summary>
+    <details><summary>29 older</summary>
     <table role="table">
+      <tr role="row"><th role="rowheader"></th><td role="cell">Samples go once a photo of your own is added (2026-12-13)</td><td role="cell">Mateus asked for the placeholder photos to go once a picture is added. They are there to try the tool, not to sit beside real work.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">A loading bar while a photo is read (2026-12-13)</td><td role="cell">Mateus asked for loading feedback when choosing a picture. Everything runs in the visitor&#x27;s browser: the photo is decoded there, drawn to a 256px canvas, and k-means in src/color.js finds the colours.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The empty state is a centred DOS panel that explains the app (2026-12-13)</td><td role="cell">Mateus asked for the empty state to use the DOS components, centred, with more explanation of what the app does.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">The page opens on the picker alone (2026-12-13)</td><td role="cell">Mateus asked for progressive disclosure: an empty state to choose from, swatches only after a choice. Starting empty also saves loading a 200 KB photo nobody asked for.</td></tr>
@@ -135,7 +136,7 @@
       <tr role="row"><th role="rowheader"></th><td role="cell">5</td><td role="cell">A plain static page with no build step, so it runs from any static host.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">6</td><td role="cell">Colours should look right together, not just be the most common ones. Mateus judges that by eye.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">7</td><td role="cell">Don&#x27;t copy OKpalette. Same goal for Graphic mode, written from scratch without reading its code. The difference is the contrast check, the UI mode and the export.</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">8</td><td role="cell">Uses the DOS design system from ds-generator, copied into vendor/dos/. Page styles use only its tokens; the photo&#x27;s colours are the only colour on the page.</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">8</td><td role="cell">Uses the Cambric design system from ds-generator, copied into vendor/cambric/, with its hue taken out (vendor/cambric-tokens.css). Page styles use only its tokens; the photo&#x27;s colours are the only colour on the page.</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">9</td><td role="cell">Check the license before using anyone&#x27;s code or fonts, and list what&#x27;s used in the README.</td></tr>
     </table>
   </section>
@@ -143,7 +144,7 @@
   <section>
     <table role="table">
       <tr role="row"><th role="rowheader">Generated</th><td role="cell">Source</td><td role="cell">GET_STARTED.md + decision-log.md</td></tr>
-      <tr role="row"><th role="rowheader"></th><td role="cell">Date</td><td role="cell">2026-12-17</td></tr>
+      <tr role="row"><th role="rowheader"></th><td role="cell">Date</td><td role="cell">2026-12-20</td></tr>
       <tr role="row"><th role="rowheader"></th><td role="cell">Toolkit by</td><td role="cell">Mateus Bolsoni · <a href="https://bolsoni.work/">bolsoni.work</a></td></tr>
     </table>
   </section>

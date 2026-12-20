@@ -1,19 +1,19 @@
 // The link preview card (og.png, 1200x630): what a chat app or social site shows when someone shares the link.
 // The mark, the name, one line on what it does, and a palette from one of the sample photos (the sunset), in the
-// page's own DOS font. Run: npm run card   (drawn by headless Chrome, like the icons)
+// page's own font (Inter, from Cambric). Run: npm run card   (drawn by headless Chrome, like the icons)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const root = new URL('..', import.meta.url).pathname;
-const font = (f) => readFileSync(root + 'vendor/dos/fonts/' + f).toString('base64');
+const font = (f) => readFileSync(root + 'vendor/cambric/fonts/' + f).toString('base64');
 const mark = readFileSync(root + 'favicon.svg', 'utf8');
 // The sunset sample's six colours, as the page gives them.
 const SWATCHES = ['#a7461d', '#c7692e', '#ee5826', '#f28137', '#f69d45', '#fcbb4e'];
 
 const html = `<style>
-@font-face { font-family: Hashdot; src: url(data:font/woff2;base64,${font('Hashdot.woff2')}); }
-@font-face { font-family: Hashdot; font-weight: 700; src: url(data:font/woff2;base64,${font('Hashdot-Bold.woff2')}); }
-body { margin: 0; width: 1200px; height: 630px; background: #000; color: #fff; font-family: Hashdot, monospace; box-sizing: border-box;
+@font-face { font-family: Inter; src: url(data:font/woff2;base64,${font('Inter-Regular.woff2')}); }
+@font-face { font-family: Inter; font-weight: 700; src: url(data:font/woff2;base64,${font('Inter-Bold.woff2')}); }
+body { margin: 0; width: 1200px; height: 630px; background: #000; color: #fff; font-family: Inter, sans-serif; box-sizing: border-box;
   padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
 .top { display: flex; align-items: center; gap: 32px; }
 .top img { width: 128px; height: 128px; image-rendering: pixelated; }

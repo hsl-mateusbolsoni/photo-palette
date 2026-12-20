@@ -1,4 +1,4 @@
-// The Photo Palette mark: a picture above, the swatches it gives below, on a 16x16 pixel grid in DOS greys.
+// The Photo Palette mark: a picture above, the swatches it gives below, on a 16x16 pixel grid in neutral greys.
 // This file is the source; it writes favicon.svg, favicon-32.png and apple-touch-icon.png at the repo root.
 // Run: npm run mark   (the PNGs are drawn by headless Chrome, so it needs Google Chrome, like the tests)
 import { writeFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 
 const root = new URL('..', import.meta.url).pathname;
 
-// '.' is the black tile. The other inks come from the DOS grey scale (vendor/dos/tokens.css).
+// '.' is the black tile. The other inks are fixed greys, first taken from the DOS grey scale the page used then.
 const INK = { '#': '#ffffff', b: '#919191', c: '#5e5e5e' };
 const MAP = [
   '................',

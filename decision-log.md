@@ -34,6 +34,18 @@
 
 -->
 
+## 2026-12-20 — Moved to Cambric 0.12.1, with its hue taken out
+
+**Decision:** The page runs on Cambric 0.12.1 instead of DOS 2.8.0, as Mateus asked through Coach. The release is copied untouched into `vendor/cambric/`; the page loads a bundle of the 23 parts it uses (131 KB, 29 KB gzipped) and a copy of Cambric's tokens with every colour turned to the grey of the same OKLab lightness, written by `scripts/neutral-theme.mjs`. The main action and focus use the text colour. Each task got the Cambric pattern built for it (`reviews/2026-12-20-cambric-analysis.md`): single-file upload with a page-wide drop, a thumbnail picker for the samples (radios, so arrow keys go through them), progress with its stage, large colour tiles for the swatches, colour matrices for contrast and ramps, buttons with an inline message for export, an accordion for the two checks. The result follows Adjust a design: the photo beside its one setting and the colours, so the colours show on the first screen at 375 and 1280 px. DOS, its bundle script and the Hashdot font are gone; the share card is redrawn in Inter.
+
+**Alternatives considered:** Cambric's terracotta and teal as they are (breaks the brief's rule that the photo's colours are the only colour); overriding a handful of roles by hand (leaves the scales hued, and misses any role added later); the plain 48 px colour tile (too small to judge a colour); keeping the balanced-rows swatch layout (a local workaround; Cambric's grid already keeps tiles equal).
+
+**Why:** Greying by lightness keeps every pair's contrast as Cambric measured it (every text role is still AA in light, dark and both more-contrast themes), and redoing it from the release means an upgrade needs no hand edits. The colour engine is untouched: all 270 sample palettes and ramp sets match DOS 2.8.0 exactly.
+
+**Affects:** Upgrades run `npm run update-cambric`. What Cambric lacks for this page went to Coach as one list (a no-hue theme option, a matrix with more than one mark, matrix cells that copy, a large tile without the value on the colour, a docs typo, a failing pair that can't show its result on the fill).
+
+**Status:** Active
+
 ## 2026-12-17 — DOS 2.8.0, shipped as a bundle of the parts the site uses
 
 **Decision:** Copy DOS 2.8.0 into `vendor/dos/` from the tag `dos-2.8.0` (commit 4a706735d, VERSION `2.8.0+524421f1db`). Replace the full `components.css` with a bundle from DOS's bundle tool, made by `npm run bundle-dos -- 2.8.0`. It keeps 17 parts (accordion, bar, button, checkbox, disclosure, facts, field, grid, icon, input, link, notice, panel, progress, radio, stepper, table), at 56 KB (14 KB gzipped) instead of 406 KB (88 KB). The bundle scans only `index.html` and `src/`, the files that build the start and result screens.

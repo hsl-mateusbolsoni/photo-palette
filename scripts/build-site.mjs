@@ -13,9 +13,11 @@ const FILES = [
   'src/app.js', 'src/color.js', 'src/ramps.js', 'src/tokens.js', 'src/samples.js', 'src/styles.css',
   'vendor/palette-engine/src/color.js', 'vendor/palette-engine/src/ramps.js', 'vendor/palette-engine/src/photo.js',
   'vendor/palette-engine/LICENSE', 'vendor/palette-engine/VERSION',
-  'vendor/dos/tokens.css', 'vendor/dos/components.css', 'vendor/dos/LICENSE', 'vendor/dos/VERSION',
-  'vendor/dos/icons.svg', 'vendor/dos/icons/LICENSE',
-  'vendor/dos/fonts/Hashdot.woff2', 'vendor/dos/fonts/Hashdot-Bold.woff2', 'vendor/dos/fonts/OFL.txt',
+  // Cambric: its tokens with no hue, the parts bundle, the three part scripts the page loads, Inter, icons, licences.
+  'vendor/cambric-tokens.css', 'vendor/cambric-parts.css',
+  'vendor/cambric/js/upload.js', 'vendor/cambric/js/palette.js', 'vendor/cambric/js/stepper.js',
+  'vendor/cambric/fonts/Inter-Regular.woff2', 'vendor/cambric/fonts/Inter-Bold.woff2', 'vendor/cambric/fonts/OFL.txt',
+  'vendor/cambric/icons.svg', 'vendor/cambric/icons/LICENSE', 'vendor/cambric/LICENSE', 'vendor/cambric/VERSION',
   'samples/CREDITS.md', ...SAMPLES.map((s) => s.name).flatMap((n) => [`samples/${n}.jpg`, `samples/${n}-thumb.jpg`]),
 ];
 
@@ -34,6 +36,8 @@ const HEADERS = `/*
 /src/*
   Cache-Control: no-cache
 /vendor/palette-engine/*
+  Cache-Control: no-cache
+/vendor/cambric*
   Cache-Control: no-cache
 `;
 

@@ -16,8 +16,10 @@ const root = fileURLToPath(new URL(process.env.SITE_ROOT ? `../${process.env.SIT
 const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/samples.js', '/src/styles.css',
   // The colour engine (palette-engine), copied into this repo and served from the same place.
   '/vendor/palette-engine/src/color.js', '/vendor/palette-engine/src/photo.js', '/vendor/palette-engine/src/ramps.js',
-  // The DOS design system, copied into this repo and served from the same place.
-  '/vendor/dos/tokens.css', '/vendor/dos/components.css', '/vendor/dos/fonts/Hashdot.woff2', '/vendor/dos/fonts/Hashdot-Bold.woff2', '/vendor/dos/icons.svg',
+  // The Cambric design system, copied into this repo and served from the same place: its tokens with no hue, the
+  // parts bundle, three part scripts, Inter and the icons.
+  '/vendor/cambric-tokens.css', '/vendor/cambric-parts.css', '/vendor/cambric/js/upload.js', '/vendor/cambric/js/palette.js',
+  '/vendor/cambric/js/stepper.js', '/vendor/cambric/fonts/Inter-Regular.woff2', '/vendor/cambric/fonts/Inter-Bold.woff2', '/vendor/cambric/icons.svg',
   // The mark and icons (brand/make-mark.mjs).
   '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png',
   // Sample photos saved with the page (samples/CREDITS.md).
@@ -61,19 +63,19 @@ test('the page sends nothing anywhere while making a palette', async () => {
     await page.click('[data-sample] >> nth=0');
     await page.waitForSelector('body[data-ready="true"]', { timeout: 10000 });
     assert.equal(await page.locator('#palette li').count(), 6, 'no palette from the chosen sample');
-    assert.equal(await page.getAttribute('[data-sample] >> nth=0', 'aria-pressed'), 'true');
+    assert.equal(await page.isChecked('[data-sample] >> nth=0'), true);
     assert.equal(await page.isVisible('#credit'), true, 'sample photographer not credited');
-    const firstHex = await page.textContent('#palette li b');
+    const firstHex = await page.textContent('#palette li .cb-colour-value');
     assert.equal(await page.isVisible('#status'), false, 'loading shown after the palette was ready');
     // A slow photo shows the loading bar and its stage until the palette is ready.
     const third = await page.getAttribute('[data-sample] >> nth=2', 'data-sample');
     await page.route(`**/${third}`, async (route) => { await new Promise((ok) => setTimeout(ok, 800)); await route.continue(); });
     await page.click('[data-sample] >> nth=2');
     await page.waitForSelector('#status:not([hidden])', { timeout: 2000 });
-    assert.match(await page.textContent('#status'), /1\/2 Loading the photo/);
-    await page.waitForFunction((hex) => document.querySelector('#palette li b').textContent !== hex, firstHex);
+    assert.match(await page.textContent('#status'), /Loading the photo\s*1 of 2/);
+    await page.waitForFunction((hex) => document.querySelector('#palette li .cb-colour-value').textContent !== hex, firstHex);
     assert.equal(await page.isVisible('#status'), false, 'loading still shown after the palette was ready');
-    assert.equal(await page.getAttribute('[data-sample] >> nth=2', 'aria-pressed'), 'true');
+    assert.equal(await page.isChecked('[data-sample] >> nth=2'), true);
 
     await page.setInputFiles('#file', { name: 'test.bmp', mimeType: 'image/bmp', buffer: fixtureBmp() });
     await page.waitForSelector('body[data-ready="true"]', { timeout: 10000 });
@@ -126,14 +128,14 @@ test('the page sends nothing anywhere while making a palette', async () => {
     await page.evaluate((bytes) => {
       const dt = new DataTransfer();
       dt.items.add(new File([new Uint8Array(bytes)], 'dropped.bmp', { type: 'image/bmp' }));
-      const target = document.querySelector('.dos-disclosure:last-of-type');
+      const target = document.querySelector('#ui');
       for (const type of ['dragenter', 'dragover', 'drop']) {
         target.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
       }
     }, bytes);
     await page.waitForFunction((before) => document.getElementById('photo').src !== before, before, { timeout: 5000 });
     assert.equal(page.url(), origin + '/', 'a drop away from the button navigated away from the page');
-    assert.equal(await page.evaluate(() => document.body.classList.contains('dropping')), false, 'drop outline left on');
+    assert.equal(await page.locator('.cb-upload-drop.cb-is-over').count(), 0, 'drop outline left on');
 
     const foreign = requests.filter((u) => {
       if (u.startsWith('blob:') || u.startsWith('data:')) return false; // the photo, read locally
@@ -177,11 +179,11 @@ test('flat images, the count limits, copying a ramp step and a failed sample', a
       document.body.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
     });
     await page.waitForSelector('body[data-ready="true"]');
-    const hexes = await page.locator('#palette li b').allTextContents();
+    const hexes = await page.locator('#palette li .cb-colour-value').allTextContents();
     assert.deepEqual([...hexes].sort(), ['#2980b9', '#c0392b'], `flat image gave ${hexes}`);
     assert.equal(await page.textContent('#count-help'), 'This image has 2 colours.');
     assert.equal(await page.isDisabled('[data-step="1"]'), true, 'plus offered more colours than the image has');
-    assert.equal(await page.textContent('.drop .dos-button'), 'Choose another photo');
+    assert.equal(await page.textContent('.cb-upload-file'), 'Opened flat.png');
 
     // A real photo at 10 colours: plus stops at 10, and the tiles sit in equal rows (no stretched last tile).
     await page.setInputFiles('#file', { name: 'test.bmp', mimeType: 'image/bmp', buffer: fixtureBmp() });
@@ -192,15 +194,15 @@ test('flat images, the count limits, copying a ramp step and a failed sample', a
       const widths = await page.$$eval('#palette li', (li) => li.map((l) => Math.round(l.getBoundingClientRect().width)));
       assert.equal(new Set(widths).size, 1, `${n} colours: tiles of different widths ${widths}`);
     }
-    assert.equal(await page.isDisabled('[data-step="1"]'), true, 'plus still enabled at 10');
+    assert.equal(await page.getAttribute('[data-step="1"]', 'aria-disabled'), 'true', 'plus still enabled at 10');
     await page.fill('#count', '3');
-    await page.waitForFunction(() => document.querySelector('[data-step="-1"]').disabled);
+    await page.waitForFunction(() => document.querySelector('[data-step="-1"]').getAttribute('aria-disabled') === 'true');
 
-    // On a phone the ramps table scrolls sideways and its row names stay at the visible edge (DOS sticky column).
+    // On a phone the ramps table scrolls sideways and its row names stay at the visible edge (Cambric's sticky column).
     await page.click('#ui > summary');
     await page.waitForSelector('#ramps td');
     const stuck = await page.evaluate(() => {
-      const wrap = document.querySelector('#ui .dos-table-wrap');
+      const wrap = document.querySelector('#ui .cb-table-wrap');
       wrap.scrollLeft = 300;
       const name = document.querySelector('#ramps th[scope="row"]').getBoundingClientRect().left;
       return { scrolled: wrap.scrollLeft > 0, offset: Math.round(name - wrap.getBoundingClientRect().left) };
@@ -211,10 +213,10 @@ test('flat images, the count limits, copying a ramp step and a failed sample', a
     // A ramp step copies its hex, the same as a swatch.
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
     const step = page.locator('#ramps td button').first();
-    const hex = await step.locator('b').textContent();
+    const hex = await step.locator('.cb-colour-value').textContent();
     await step.click();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), hex);
-    assert.equal(await step.locator('b').textContent(), 'Copied');
+    assert.equal(await step.locator('.cb-colour-pass').textContent(), 'Copied');
   } finally {
     await browser.close();
     server.close();

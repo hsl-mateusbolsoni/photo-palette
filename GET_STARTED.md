@@ -3,8 +3,8 @@
 *The living plan: what we're building, where it stands, what's next. Not a transcript.*
 
 **Started:** 2026-12-11
-**Last Updated:** 2026-12-17
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on DOS 2.8.0 (a 56 KB bundle of the 17 parts it uses) and palette-engine v0.1.0, deployed 2026-12-17 (version 556a092a). Live checks passed: 270 sample palettes unchanged, no outside requests, no errors at 375 and 1280 px in both themes. `npm test` passes 35 of 35. Nothing waiting.
+**Last Updated:** 2026-12-20
+**Current Status:** Moved from DOS 2.8.0 to Cambric 0.12.1 with its hue taken out (2026-12-20, not deployed yet). Checks passed: `npm test` 35 of 35, the 270 sample palettes and ramp sets unchanged, 48 screens at 375 and 1280 px in light and dark with no errors and no outside requests, every text role AA in all four themes. Waiting on Mateus's yes to deploy. Live is still DOS 2.8.0 (version 556a092a).
 
 ---
 
@@ -34,7 +34,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - A plain static page with no build step, so it runs from any static host.
 - Colours should look right together, not just be the most common ones. Mateus judges that by eye.
 - Don't copy OKpalette. Same goal for Graphic mode, written from scratch without reading its code. The difference is the contrast check, the UI mode and the export.
-- Uses the DOS design system from `ds-generator`, copied into `vendor/dos/`. Page styles use only its tokens; the photo's colours are the only colour on the page.
+- Uses the Cambric design system from `ds-generator`, copied into `vendor/cambric/`, with its hue taken out (`vendor/cambric-tokens.css`). Page styles use only its tokens; the photo's colours are the only colour on the page.
 - Check the license before using anyone's code or fonts, and list what's used in the README.
 
 ## Done Means
@@ -62,7 +62,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 - Link preview: `og.png`, made by `brand/make-card.mjs` (`npm run card`).
 - Source: https://github.com/hsl-mateusbolsoni/photo-palette (public, MIT).
 - Samples: `samples/` (30 Unsplash photos and thumbnails, a random 6 shown per visit; list in `src/samples.js`, credits in `samples/CREDITS.md`).
-- Design system: `~/Projects/ds-generator` (copied build in `vendor/dos/`, version in `vendor/dos/VERSION`).
+- Design system: `~/Projects/ds-generator` (Cambric release copied into `vendor/cambric/`, version in `vendor/cambric/VERSION`; parts bundle `vendor/cambric-parts.css`; no-hue tokens `vendor/cambric-tokens.css`).
 
 ## Plan of Execution
 

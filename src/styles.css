@@ -1,134 +1,69 @@
-/* Page layout on the DOS design system (vendor/dos). Only DOS tokens here:
-   the photo's colours are the only colour on the page, and they come from the script. */
+/* Page layout on the Cambric design system (vendor/cambric), with its hue taken out (vendor/cambric-tokens.css). Only Cambric
+   tokens here: the photo's colours are the only colour on the page, and they come from the script. */
 
-main { max-width: 132ch; margin: 0 auto; padding: var(--dos-space-1) var(--dos-inset-2) var(--dos-space-3); }
-main > * + * { margin-top: var(--dos-space-1); }
-h2 { font-size: inherit; }
 [hidden] { display: none !important; }
-.dos-bar { padding-right: var(--dos-inset-2); }
 
-/* Theme: data-theme="auto" on <html> follows the device, DOS Mono (dark) or Paper (light), from tokens.css. */
-
-/* Footer: a DOS foot bar with who made it and how it may be used. */
-.dos-bar-foot { gap: 0 var(--dos-inset-2); padding-top: var(--dos-space-1); padding-bottom: var(--dos-space-1); }
-.dos-bar-foot a { color: inherit; }
-/* The mark: a 16px pixel drawing shown at 24px (one DOS line), kept sharp. */
-.dos-bar-title .mark { display: inline-block; vertical-align: top; margin: 0 1ch 0 0; image-rendering: pixelated; }
-
-/* Choose: a row you can click. Dropping works anywhere on the page (see app.js); while a file is held over the
-   window, the whole page gets an outline. Not a dashed box: a dashed line means disabled in DOS. */
-.drop { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--dos-inset-2); cursor: pointer; }
-.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.drop:focus-within .dos-button { outline: var(--dos-focus-width) solid var(--dos-text); outline-offset: var(--dos-focus-offset); }
-.drop:hover .dos-button { text-decoration: underline; }
-body.dropping::after {
-  content: ""; position: fixed; inset: var(--dos-inset-1); pointer-events: none; z-index: 10;
-  outline: calc(var(--dos-line-width) * 3) solid var(--dos-text);
-}
-/* Phones and tablets can't drag a file in, so don't offer it. */
-@media (pointer: coarse) { .drop-hint { display: none; } }
-
-.source { display: flex; gap: var(--dos-inset-2); align-items: flex-start; margin-bottom: var(--dos-space-1); }
-.source img { display: block; max-height: calc(var(--dos-line-height) * 10); max-width: 50%; }
-/* A tiny image (under 120px) is shown larger, as sharp pixels, instead of as a sliver. */
-.source img.small { width: calc(var(--dos-line-height) * 6); height: auto; image-rendering: pixelated; }
-.controls { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dos-space-1); }
-
-
-/* Swatches and tables show the photo's colours; badges are plain black and white chips on them. */
-/* Swatches: the colour, its hex, then its OKLCH value and share of the photo. Each one is a button that copies its hex. */
-/* Equal tiles in balanced rows: app.js sets --cols from how many 14ch tiles fit (see layoutPalette). Each tile has a
-   one-line edge, as the contrast cells do, so a near-black swatch on Mono (or near-white on Paper) keeps its shape. */
-.palette { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.palette li { outline: var(--dos-line-width) solid var(--dos-line); outline-offset: calc(var(--dos-line-width) * -1); }
-.tile-probe { position: absolute; visibility: hidden; width: 14ch; height: 0; }
-.palette .lch { white-space: pre; }
-.palette button {
-  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; width: 100%;
-  min-height: calc(var(--dos-line-height) * 6);
-  padding: var(--dos-inset-1); border: 0; border-radius: 0; font: inherit; text-align: left; cursor: pointer;
-  text-underline-offset: calc(var(--dos-line-width) * 3);
-}
-.palette button b { font-weight: 700; }
-.palette button:hover b { text-decoration: underline; }
-.palette button:focus-visible { outline: var(--dos-focus-width) solid var(--dos-text); outline-offset: var(--dos-focus-offset); position: relative; }
-
-.actions { display: flex; flex-wrap: wrap; gap: var(--dos-inset-1); margin-top: var(--dos-space-1); }
-/* Check contrast and Make UI ramps: a DOS accordion, one line below the export buttons. */
-.actions + .dos-accordion { margin-top: var(--dos-space-1); }
-.dos-disclosure > p { margin-bottom: var(--dos-space-1); }
-
-.grid, .ramps { border-collapse: collapse; }
-.grid th, .ramps th { padding: 0 var(--dos-inset-1) 0 0; font-weight: 400; color: var(--dos-muted); white-space: nowrap; text-align: left; }
-.grid th i { display: inline-block; width: 1ch; height: 1ch; margin-right: var(--dos-inset-1); outline: var(--dos-line-width) solid var(--dos-line); }
-/* Each colour cell gets a one-line edge, so a column the colour of the page still shows where it is. */
-.grid td[data-level] { outline: var(--dos-line-width) solid var(--dos-line); outline-offset: calc(var(--dos-line-width) * -1); }
-/* position: relative keeps the hidden "Fail" inside the cell, so it can't widen the page on a phone. */
-.grid td { position: relative; width: 12ch; height: calc(var(--dos-line-height) * 3); padding: 0 var(--dos-inset-1); vertical-align: top; }
-.grid .aa { display: block; font-weight: 700; }
-.badge { display: inline-block; padding: 0 0.5ch; background: var(--dos-grey-10); color: var(--dos-grey-0); white-space: nowrap; }
-/* One width for every column, header included, so the triangle steps evenly. */
-.grid td, .grid th[scope="col"] { width: 15ch; min-width: 15ch; }
-/* A miss recedes: the ratio alone, grey on black (6.6:1), so the passing white chips are what the eye finds. */
-.grid td[data-level="Fail"] .badge { background: var(--dos-grey-0); color: var(--dos-grey-6); }
-/* Wide tables: DOS (since 1.4.0) keeps the row names (th scope="row") put, marks the edge that runs on, and indents a wrap
-   inside a disclosure by margin, so nothing shows to the left of the stuck names. */
-
-.ramps td { min-width: 9ch; height: calc(var(--dos-line-height) * 3); padding: 0; vertical-align: top; }
-/* Each step is a button that copies its hex, like a swatch. */
-.ramps td button { position: relative; display: block; width: 100%; height: 100%; padding: 0 0.5ch; border: 0; border-radius: 0;
-  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-underline-offset: calc(var(--dos-line-width) * 3); }
-.ramps td button:hover b { text-decoration: underline; }
-.ramps td button:focus-visible { outline: var(--dos-focus-width) solid var(--dos-text); outline-offset: var(--dos-focus-offset); z-index: 2; }
-.ramps td b { display: block; }
-.ramps td.key { outline: calc(var(--dos-line-width) * 3) solid var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
-.ramps .badge { margin-right: 0.5ch; }
-/* A status ramp's main step: dashed, so it isn't taken for the photo's own colour (solid). */
-.ramps td.main { outline: calc(var(--dos-line-width) * 3) dashed var(--dos-text); outline-offset: calc(var(--dos-line-width) * -3); }
-.ramps tr.group th { padding-top: var(--dos-space-1); color: var(--dos-text); }
-/* A miss has no chip and ends in ×; the number itself stays plain and readable. */
-
-@media (max-width: 600px) {
-  .source { flex-direction: column; }
-  /* Smaller on a phone, so the first row of swatches shows on the first screen. */
-  .source img { max-width: 100%; max-height: calc(var(--dos-line-height) * 6); }
-}
-
-/* Empty state: before a photo is chosen, the page is one DOS panel centred on the screen: what the app does, the
-   picker and the samples. Once there's a palette the panel opens out: its frame, title and explanation go, and the
-   picker stays above the results to switch photos. */
+/* One column at a reading width, between the bar and the footer. */
 body { display: flex; flex-direction: column; min-height: 100svh; }
-main { flex: 1; width: 100%; }
-body:not([data-ready]) main { display: flex; flex-direction: column; justify-content: center; }
-body:not([data-ready]) :is(.start, #error) { width: min(100%, calc(6 * (7.5rem + 2 * var(--dos-line-width)) + 5 * var(--dos-inset-1) + 2 * var(--dos-inset-2) + 2 * var(--dos-line-width))); margin-inline: auto; }
-body:not([data-ready]) .start { margin-block: 0; }
-.intro { margin-bottom: var(--dos-space-1); }
-.intro .dos-facts { margin-top: var(--dos-space-1); }
-.intro .dos-facts dt { flex: none; width: 12ch; }
-.intro .dos-facts dd { flex: 1; white-space: normal; text-align: left; }
-body[data-ready] .start { border: 0; padding: 0; margin-top: 0; }
-body[data-ready] .start > .dos-panel-title, body[data-ready] .intro { display: none; }
+.page { flex: 1; width: 100%; max-width: calc(var(--cb-width-xl) * 2); margin-inline: auto; padding: var(--cb-space-2) var(--cb-inset-2) var(--cb-space-3); }
+.page > * + * { margin-top: var(--cb-space-2); }
 
-/* Loading: the DOS progress bar and its stage, under the samples. */
-.status { margin-top: var(--dos-space-1); }
-/* The stage stays on one line: beside the bar where it fits, under it on a phone. */
-#status-text { white-space: nowrap; }
+/* Cambric's footer has no side inset of its own: it lines up with the page. */
+body > .cb-footer { width: calc(100% - var(--cb-inset-2) * 2); max-width: calc(var(--cb-width-xl) * 2 - var(--cb-inset-2) * 2); margin-inline: auto; }
 
-/* Samples: small photos to try before choosing one's own. */
-.samples { margin-top: var(--dos-space-1); }
-.samples p { margin: 0; }
-.samples ul { display: flex; flex-wrap: wrap; gap: var(--dos-inset-1); list-style: none; margin: 0; padding: 0; }
-.samples button { display: block; padding: 0; border: var(--dos-line-width) solid transparent; background: none; cursor: pointer; }
-.samples img { display: block; width: 7.5rem; height: 5rem; object-fit: cover; }
-.samples button:hover { border-color: var(--dos-muted, currentColor); }
-.samples button[aria-pressed="true"] { border-color: var(--dos-text); }
-/* Keyboard focus: the usual DOS outline, outside the border, so it shows on the chosen sample too. */
-.samples button:focus-visible { outline: var(--dos-focus-width) solid var(--dos-text); outline-offset: var(--dos-focus-offset); }
-.credit a { color: inherit; }
-/* On a phone the six thumbnails would take three rows; keep them in one row that scrolls sideways. */
-@media (max-width: 600px) {
-  .samples ul { flex-wrap: nowrap; overflow-x: auto; }
-  .samples li { flex: none; }
-  .samples img { width: 6rem; height: 4rem; }
-}
+/* The mark: a 16px pixel drawing shown at 24px, kept sharp, before the name. */
+.cb-bar-title { display: flex; align-items: center; gap: var(--cb-inset-1); }
+.cb-bar-title .mark { image-rendering: pixelated; }
 
+/* Empty state: before a photo is chosen, the page is the start panel, centred on the screen: what the app does, the
+   upload and the samples. Once there's a palette, the panel opens out: its frame, title and explanation go, and the
+   upload stays above the result, one row high, to switch photos. */
+body:not([data-ready]) .page { display: flex; flex-direction: column; justify-content: center; max-width: calc(var(--cb-width-xl) * 1.5); }
+.start > * + * { margin-top: var(--cb-space-2); }
+.intro .cb-list { margin-top: var(--cb-space-1); }
+body[data-ready] .start { padding: 0; border: 0; background: none; box-shadow: none; }
+body[data-ready] .start > .cb-panel-title, body[data-ready] .intro { display: none; }
+
+/* Samples: Cambric's thumbnail picker, six in one row, or three in two even rows on a narrow screen, so none is
+   left alone. Each photo keeps the thumbnails' 3:2 shape. */
+.samples .cb-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 700px) { .samples .cb-thumbs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.samples .cb-thumb-pic { aspect-ratio: 3 / 2; object-fit: cover; }
+/* With a palette on screen the samples are a way to switch, not the point: one row of small ones above the result,
+   which scrolls sideways on a phone, so the colours still show on the first screen. */
+body[data-ready] .samples .cb-thumbs { display: flex; gap: var(--cb-inset-2); overflow-x: auto; margin-block: 0; padding: calc(var(--cb-line-width) * 6); }
+body[data-ready] .samples .cb-thumb { flex: none; width: calc(var(--cb-target) * 3); }
+@media (max-width: 599px) { body[data-ready] .samples .cb-thumb { width: calc(var(--cb-target) * 2.25); } }
+
+/* The result, as in Cambric's Adjust a design: the photo beside its setting and the colours it gives, then the two
+   checks that open on request, full width. On a narrow screen the photo comes first, small, so the first colours
+   still show on the first screen. */
+.result > * + * { margin-top: var(--cb-space-2); }
+.workbench { display: grid; grid-template: "photo count" "colours colours" / minmax(0, 1fr) minmax(0, 1fr); gap: var(--cb-space-2) var(--cb-inset-2); align-items: start; }
+.workbench > .photo { grid-area: photo; }
+.workbench > .cb-field { grid-area: count; }
+.workbench > .settings { grid-area: colours; }
+@media (min-width: 761px) { .workbench { grid-template: "photo count" auto "photo colours" 1fr / minmax(0, 1fr) minmax(0, 2fr); } }
+.settings > * + * { margin-top: var(--cb-space-1); }
+.photo { margin: 0; }
+.photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(var(--cb-line-height) * 16); border-radius: var(--cb-radius); }
+/* A tiny image (under 120px) is shown larger, as sharp pixels, instead of as a sliver. */
+.photo img.small { width: calc(var(--cb-line-height) * 6); height: auto; image-rendering: pixelated; }
+.credit { margin-top: var(--cb-gap-tight); }
+@media (max-width: 760px) { .photo img { max-height: calc(var(--cb-line-height) * 6); } }
+
+/* Swatches: each part of the OKLCH value stays whole. */
+.palette .lch > span { white-space: nowrap; }
+
+/* Contrast grid: the row and column names carry a small sample of their colour. */
+.grid th { white-space: nowrap; }
+.grid th .cb-colour-fill { display: inline-block; width: var(--cb-icon-16); min-width: 0; height: var(--cb-icon-16); min-height: 0; margin-inline-end: var(--cb-inset-1); vertical-align: middle; }
+.grid td .cb-colour-value { font-weight: 700; }
+.grid td .cb-colour-pass { display: block; white-space: nowrap; }
+/* A pair that fails recedes, so the passes are what the eye finds; it still says Fail. */
+.grid td[data-level="Fail"] .cb-colour-pass { color: var(--cb-muted); }
+
+/* Ramps: each step's result on one line, so every cell in a row is the same height. The status group's name stands
+   above its ramps. */
+.ramps .cb-colour-pass { white-space: nowrap; }
+.ramps tr.group th { padding-top: var(--cb-space-1); font-weight: 700; }

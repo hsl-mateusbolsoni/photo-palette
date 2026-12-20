@@ -1,0 +1,1832 @@
+/* Cambric components bundle, version 0.12.1+e2ecb1cd7d, parts accordion,bar,button,checkbox,disclosure,field,footbar,footer,icon,inlinemessage,input,link,list,notice,palette,panel,progress,radio,stepper,table,thumbs,toolbar,upload. Made by generator/bundle.py from css/: load tokens.css first. Don't edit: run it again after an upgrade. */
+/* Base: the page itself. Every value is a token; "cb-" becomes the system's prefix in the build. */
+*, *::before, *::after { box-sizing: border-box; }
+:where(html) {
+  background: var(--cb-page);
+  color: var(--cb-text);
+  font: var(--cb-font-size) / var(--cb-line-height) var(--cb-font);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+}
+:where(body, h1, h2, h3, p, dl, dd, table) { margin: 0; }
+/* A word wider than its box (a long name, an address, a word in another language) breaks onto the next line rather
+   than spilling out. Spaces still come first. A table cell keeps whole words, so columns don't squeeze letter by letter
+   (the table's wrap scrolls instead); a cell that must narrow past a word says overflow-wrap: anywhere itself. */
+:where(html) { overflow-wrap: anywhere; }
+:where(th, td) { overflow-wrap: break-word; }
+:where(h1, h2, h3, th, button, input) { font: inherit; color: inherit; }
+:where(b, strong) { font-weight: 700; }
+:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-muted { color: var(--cb-muted); }
+/* hidden means hidden, even on components that set their own display (buttons, tabs). */
+[hidden] { display: none !important; }
+/* Read by screen readers, not shown: words a sighted reader gets from an icon or the layout. */
+/* A chart's note: the value under the pointer, or the one the arrow keys picked, beside its mark. A chart's script adds it. */
+.cb-chart-read { position: relative; }
+.cb-chart-note {
+  position: absolute;
+  z-index: var(--cb-layer-tooltip);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(100%, var(--cb-width-menu));
+  padding: var(--cb-space-050) var(--cb-inset-1);
+  border-radius: var(--cb-radius);
+  background: var(--cb-selected);
+  color: var(--cb-on-selected);
+  border: var(--cb-line-width) solid var(--cb-selected);
+  pointer-events: none;
+}
+.cb-chart-note-above { inset-inline: 0; inset-block-end: 100%; display: flex; flex-wrap: wrap; gap: 0 var(--cb-inset-2); width: auto; max-width: none; padding: 0; border: 0; border-radius: 0; color: var(--cb-text); } /* under a finger: a line above the chart, so the finger doesn't hide it */
+.cb-chart-note-above strong { margin-inline-end: var(--cb-space-050); }
+@media (pointer: coarse) {
+  .cb-chart-read.cb-chart-read:not(.cb-linechart-small) { margin-top: var(--cb-line-height); } /* room for that line, so the title above stays in view */
+}
+.cb-chart-touch { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.cb-chart-note[hidden] { display: none; }
+.cb-chart-note strong { font-weight: 700; }
+.cb-chart-note span { display: block; }
+/* Many days on a phone: wrap the days and the labels under them in <div class="cb-chart-slide"><div>…</div></div>. Days keep
+   a size to see, the newest show first, and sliding brings the older ones; an edge with more past it fades. Wider, it does nothing. */
+.cb-chart-slide { min-width: 0; }
+@media (max-width: 599px) {
+  .cb-chart-slide { display: flex; flex-direction: row-reverse; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: calc(var(--cb-focus-width) + var(--cb-focus-offset)); margin: calc((var(--cb-focus-width) + var(--cb-focus-offset)) * -1); }
+  .cb-chart-slide::-webkit-scrollbar { display: none; }
+  .cb-chart-slide > * { flex: none; box-sizing: border-box; min-width: 100%; }
+  .cb-chart-slide .cb-chart-touch { touch-action: pan-x pan-y; }
+  @supports (animation-timeline: scroll()) and (mask-image: none) {
+    .cb-chart-slide { animation: cb-chart-more linear both; animation-timeline: scroll(self inline); }
+    .cb-chart-slide:dir(rtl) { animation-name: cb-chart-more-rtl; }
+  }
+}
+@keyframes cb-chart-more {
+  from, 1% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target)); } /* physical: a mask has no logical direction; right to left has its own below */
+  2%, 98% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target) calc(100% - var(--cb-target)), transparent); } /* physical: as above */
+  99%, to { mask-image: linear-gradient(to left, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above */
+}
+@keyframes cb-chart-more-rtl {
+  from, 1% { mask-image: linear-gradient(to left, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above, for right to left */
+  2%, 98% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target) calc(100% - var(--cb-target)), transparent); } /* physical: as above */
+  99%, to { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above */
+}
+.cb-hidden { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); margin: calc(var(--cb-line-width) * -1); padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the negative margin keeps its one line inside the page, so a live region at the end of the body adds no scroll */
+/* Print. Paper takes the first light theme (tokens.css). Browsers leave background colours out by default, and much of
+   the system is drawn with them: a tick on its filled box, the main button, the cursor row, chart fills. Left out, a
+   ticked box prints empty and the main button's words vanish, so every colour prints as shown. On a light theme the
+   page itself is white, so this costs no ink. A link can't be followed on paper, so an outside link prints its address. */
+@media print {
+  *, *::before, *::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  a[href^="http"]:not([class*="button"])::after { content: " (" attr(href) ")"; color: var(--cb-muted); overflow-wrap: anywhere; }
+}
+/* Motion: what a pointer changes (fill, border, colour, underline) eases in over the fast duration. A system with no
+   [motion] has durations of 0, so it changes at once; so does a device set to reduce motion. */
+:is(.cb-button, .cb-link, .cb-link-go, .cb-chip, .cb-menu-item, .cb-tabs label, .cb-tabs [role="tab"], .cb-segmented label, .cb-sidenav a, .cb-topnav a, .cb-pagination a, .cb-breadcrumbs a, .cb-input, .cb-select, .cb-textarea) {
+  transition-property: background-color, border-color, color, box-shadow, text-decoration-color, opacity;
+  transition-duration: var(--cb-duration-fast);
+  transition-timing-function: var(--cb-ease-standard);
+}
+/* An iPhone zooms the page in when a field with text under 16 px takes focus, so on a touch screen none is. */
+@media (pointer: coarse) {
+  :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"]) { font-size: var(--cb-font-size-field); }
+}
+/* Accordion: a group of sections that fold. Each is a native <details> with the disclosure look (class cb-disclosure),
+   split by single rules, with a rule above and below the group. No box, so it can sit in a panel.
+   Give every details the same name and only one stays open. */
+/* Half a row from whatever comes before it (a line of text, a row of buttons), so its top rule never touches them. */
+* + .cb-accordion { margin-top: var(--cb-space-1); }
+.cb-accordion { border-top: var(--cb-line-width) solid var(--cb-line); border-bottom: var(--cb-line-width) solid var(--cb-line); }
+.cb-accordion > details + details { border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-accordion > details > summary { padding: calc(var(--cb-space-1) / 2) var(--cb-inset-1); font-weight: 700; overflow-wrap: anywhere; }
+.cb-accordion > details > summary > .cb-icon { flex: none; }
+/* The body starts under the summary's first word. */
+.cb-accordion > details > :not(summary) { padding-block: 0; padding-inline: calc(var(--cb-inset-1) + var(--cb-inset-2) * 2) var(--cb-inset-1); }
+/* Focus is drawn inside the row, so it never covers the rules around it. */
+.cb-accordion > details > summary:focus-visible, .cb-accordion > details > summary.cb-is-focus { outline-offset: calc(var(--cb-focus-width) * -1); }
+/* Boxes: each section in a box of its own, a small gap apart, for sections that stand alone. Not inside a panel. */
+.cb-accordion-boxes { display: grid; gap: calc(var(--cb-space-1) / 2); border: 0; }
+.cb-accordion-boxes > details, .cb-accordion-boxes > details + details { border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius-outer); }
+.cb-accordion-boxes > details > summary { border-radius: var(--cb-radius-outer); }
+/* accordion: rows-ruled, from [shape] in the rules. */
+/* [shape] rows = "ruled": roomier rows, with the mark at the end, so the titles line up at the start and the content starts
+   right under them with no indent. */
+.cb-accordion > details > summary { min-height: calc(var(--cb-target) + var(--cb-space-1)); padding-block: var(--cb-space-1); padding-inline: 0; }
+.cb-accordion > details > summary::before { order: 1; margin-inline: auto var(--cb-space-050); }
+.cb-accordion > details > :not(summary) { padding-inline: 0; color: var(--cb-muted); }
+.cb-accordion > details[open] { padding-block-end: var(--cb-space-2); }
+.cb-accordion-boxes > details > summary { padding-inline: var(--cb-inset-2); }
+.cb-accordion-boxes > details > :not(summary) { padding-inline: var(--cb-inset-2); }
+.cb-accordion-boxes > details[open] { padding-block-end: var(--cb-inset-2); }
+/* Bar: the strip at the top or bottom of a screen. A title on the left, actions on the right. */
+.cb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--cb-inset-2);
+  min-height: var(--cb-target);
+  padding-block: 0; padding-inline: var(--cb-inset-2) 0;
+  border-bottom: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-bar-foot { border-bottom: 0; border-top: var(--cb-line-width) solid var(--cb-line); }
+/* A long title wraps rather than being cut, and where it would have hardly any room the actions drop under it; the padding keeps one line a target high, as before. */
+.cb-bar-title { font-weight: 700; min-width: 0; flex: 1 1 calc(var(--cb-font-size) * 6); padding: calc((var(--cb-target) - var(--cb-line-height)) / 2) 0; overflow-wrap: anywhere; }
+.cb-bar-actions { display: flex; align-self: stretch; margin-inline-start: auto; }
+.cb-bar-actions .cb-button { border-block-width: 0; border-inline-end-width: 0; }
+/* Pickers in a bar: a segmented control or a select that sets a value for the screen (a period, a currency) sits in
+   the actions like a button, flush with the bar and split from its neighbour by one rule. Give each a hidden name
+   (a legend or a label with cb-hidden). */
+.cb-bar-actions > :is(.cb-segmented, .cb-select) { flex: none; width: auto; }
+.cb-bar-actions > .cb-segmented { flex-wrap: nowrap; }
+.cb-bar-actions > .cb-segmented label, .cb-bar-actions > .cb-select select { height: 100%; border-block-width: 0; border-inline-width: var(--cb-line-width) 0; border-radius: 0; }
+.cb-bar-actions > .cb-segmented label + label { margin-inline-start: 0; }
+/* On a narrow screen the pickers take a row of their own under the title, shared evenly, so the bar never wraps a
+   control halfway. */
+@media (max-width: 760px) {
+  .cb-bar:has(> .cb-bar-actions > :is(.cb-segmented, .cb-select)) > .cb-bar-title { flex-basis: 100%; }
+  .cb-bar-actions:has(> :is(.cb-segmented, .cb-select)) { flex: 1 1 100%; flex-wrap: wrap; margin-inline-start: calc(var(--cb-inset-2) * -1); border-top: var(--cb-line-width) solid var(--cb-line); }
+  .cb-bar-actions > :is(.cb-segmented, .cb-select) { flex: 1 1 auto; }
+  .cb-bar-actions > .cb-segmented label { flex: 1 1 auto; justify-content: center; }
+  .cb-bar-actions > :first-child, .cb-bar-actions > .cb-segmented:first-child label:first-child { border-inline-start-width: 0; }
+}
+/* A search field in a bar (.cb-bar-search round a search field): between the title and the actions, at its own size, with
+   room above and below it. On a narrow screen it takes a row of its own under the title; a bar that also holds a
+   .cb-bar-find button, a link to where the search is, shows that instead. */
+.cb-bar-search { flex: 0 1 var(--cb-width-sm); min-width: 0; margin-block: var(--cb-space-050); }
+.cb-bar .cb-bar-find { display: none; }
+@media (max-width: 760px) {
+  .cb-bar > .cb-bar-search { order: 1; flex: 1 1 100%; margin-inline-end: var(--cb-inset-2); }
+  .cb-bar:has(.cb-bar-find) > .cb-bar-search { display: none; }
+  .cb-bar .cb-bar-find { display: inline-flex; }
+}
+/* The person signed in: their avatar as a link, with no button's outline round it. */
+.cb-bar-person { display: inline-flex; align-items: center; justify-content: center; min-width: var(--cb-target); min-height: var(--cb-target); margin-inline-end: var(--cb-inset-2); color: inherit; text-decoration: none; border-radius: var(--cb-radius); }
+.cb-bar-person:hover .cb-avatar, .cb-bar-person.cb-is-hover .cb-avatar { border-color: var(--cb-hover); }
+.cb-bar-person:focus-visible, .cb-bar-person.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* A way back, before the title: an icon link with no box of its own. */
+.cb-bar:has(> .cb-bar-back) { padding-inline-start: 0; column-gap: 0; }
+.cb-bar > .cb-bar-back { flex: none; }
+.cb-bar > .cb-bar-back:not(:hover, .cb-is-hover) { border-color: transparent; }
+.cb-bar-back .cb-icon:dir(rtl) { transform: scaleX(-1); }
+/* On a phone the bar is one line: the way back, the title and at most two actions. A bar with more carries a menu
+   (.cb-bar-more) that shows only here and holds the rest; the main action stays beside it. */
+.cb-bar-more > summary { height: 100%; }
+.cb-bar .cb-bar-more { display: none; }
+@media (max-width: 599px) {
+  .cb-bar .cb-bar-more { display: block; }
+  .cb-bar-actions:has(> .cb-bar-more) > :not(.cb-bar-more, .cb-button-primary, .cb-bar-person) { display: none; }
+}
+/* bar: dividers-none, from [shape] in the rules. */
+/* No dividers: the actions are ordinary buttons with a gap, and the bar has a little room all round. */
+.cb-bar { padding: var(--cb-gap-tight) var(--cb-inset-2); }
+.cb-bar-actions { align-self: center; gap: var(--cb-inset-1); }
+.cb-bar-actions .cb-button { border-style: solid; border-width: var(--cb-line-width); }
+/* Pickers keep their own outline and corners, and sit apart like the buttons. */
+.cb-bar-actions > .cb-segmented label { height: auto; border-width: var(--cb-line-width); }
+.cb-bar-actions > .cb-segmented label:first-child { border-start-start-radius: var(--cb-radius); border-start-end-radius: 0; border-end-end-radius: 0; border-end-start-radius: var(--cb-radius); }
+.cb-bar-actions > .cb-segmented label:last-child { border-start-start-radius: 0; border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); border-end-start-radius: 0; }
+.cb-bar-actions > .cb-segmented label + label { margin-inline-start: calc(var(--cb-line-width) * -1); }
+.cb-bar-actions > .cb-select select { height: var(--cb-target); border-width: var(--cb-line-width); border-radius: var(--cb-radius); }
+@media (max-width: 760px) {
+  .cb-bar-actions:has(> :is(.cb-segmented, .cb-select)) { margin-inline-start: 0; border-top: 0; }
+  .cb-bar-actions > :first-child, .cb-bar-actions > .cb-segmented:first-child label:first-child { border-inline-start-width: var(--cb-line-width); }
+}
+/* The bar already has room all round, so its search field adds none. */
+.cb-bar-search { margin-block: 0; }
+@media (max-width: 760px) {
+  .cb-bar > .cb-bar-search { margin-inline-end: 0; margin-block-start: var(--cb-space-050); }
+}
+.cb-bar .cb-bar-person { margin-inline-end: 0; }
+.cb-bar:has(> .cb-bar-back) { padding-inline-start: var(--cb-space-050); }
+/* Button: one action. Primary is inverse: the one main action on a screen. Tertiary is words alone. A pressed toggle is "here": bold with the here mark, like a chosen tab. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cb-gap-icon);
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-pad-control);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  font: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-button:hover, .cb-button.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+.cb-button:focus-visible, .cb-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-button-primary { background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); border-color: var(--cb-accent, var(--cb-selected)); }
+/* The main action under the pointer: its own hover step (the accent itself where the system has no hue, so it stays inverse). */
+.cb-button-primary:hover, .cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); }
+.cb-button[aria-pressed] { padding: 0 var(--cb-inset-1); gap: 0; }
+.cb-button[aria-pressed]::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
+.cb-button[aria-pressed]::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
+.cb-button[aria-pressed="true"] { font-weight: 700; }
+.cb-button[aria-pressed="true"]::before, .cb-button[aria-pressed="true"]::after { color: inherit; }
+.cb-button:disabled, .cb-button.cb-is-disabled {
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-disabled);
+  border: var(--cb-line-width) dashed var(--cb-disabled-line);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+.cb-button-icon { width: var(--cb-target); padding: 0; }
+/* Tertiary: the least weight. Words alone, no box, for the actions people rarely need: Cancel beside a primary, Show more, Edit.
+   It keeps the full target height, so it's as easy to press as any button. Line tabs share this text style. */
+.cb-button-tertiary { border-color: transparent; padding: 0 var(--cb-inset-1); }
+.cb-button-tertiary:hover, .cb-button-tertiary.cb-is-hover { border-color: transparent; }
+.cb-button-tertiary:disabled, .cb-button-tertiary.cb-is-disabled { border-color: transparent; }
+/* Pressed: a key going down. The fill takes the press colour for as long as the pointer or key is down; primary keeps its colour and gains an inner ring. */
+.cb-button:active:not(:disabled), .cb-button.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+.cb-button-primary:active:not(:disabled), .cb-button-primary.cb-is-press { background: var(--cb-accent-press, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-press, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-press, var(--cb-accent, var(--cb-selected))); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-accent-press, var(--cb-on-accent, var(--cb-on-selected))); }
+/* Danger: the button that does the risky thing, inside a confirm step or a dialog's answers, never at rest on a page.
+   Where status is told in words, it is the primary button and its verb ("Remove", "Delete") says the risk. */
+.cb-button-danger { background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); border-color: var(--cb-accent, var(--cb-selected)); }
+.cb-button-danger:active:not(:disabled), .cb-button-danger.cb-is-press { background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-accent, var(--cb-on-selected)); }
+/* Where the system has a danger mark ([marks] danger), it sits before the words, so the risky button differs from the
+   main one by a shape as well as its verb. It is drawn, not read: the verb says it. Systems without one draw nothing. */
+.cb-button-danger::before { content: var(--cb-mark-danger) / ""; flex: none; }
+/* Inactive: looks off but can still be focused and pressed, so pressing it can say why it won't run (open a short
+   message, or move to the field that's missing). aria-disabled="true" instead of disabled; the page's own handler
+   does nothing else, and the button script stops it sending a form. */
+.cb-button[aria-disabled="true"]:not([aria-busy="true"]), .cb-button.cb-is-inactive {
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-disabled);
+  border: var(--cb-line-width) dashed var(--cb-disabled-line);
+  box-shadow: none;
+  text-decoration: none;
+  cursor: default;
+}
+.cb-button-tertiary:is([aria-disabled="true"]:not([aria-busy="true"]), .cb-is-inactive) { border-color: transparent; }
+/* Loading: the action is running. The button keeps its place, its width and its focus, and stands still to presses
+   (aria-disabled), with aria-busy. Its words give way to the spinner, in the middle of the same box, so nothing moves;
+   they stay its name for screen readers, and a line beside it with role="status" says what's happening. Under
+   reduced motion the spinner shows one still frame. */
+.cb-button[aria-busy="true"], .cb-button.cb-is-loading { --cb-button-turn: 0.8s; /* one full turn, as in loading */ position: relative; cursor: progress; text-decoration: none; color: transparent; }
+.cb-button-spin { display: none; }
+.cb-button:is([aria-busy="true"], .cb-is-loading) .cb-button-spin {
+  display: block;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--cb-text);
+  font-weight: 700;
+}
+.cb-button:is(.cb-button-primary, .cb-button-danger):is([aria-busy="true"], .cb-is-loading) .cb-button-spin { color: var(--cb-on-accent, var(--cb-on-selected)); }
+.cb-button-spin::before { content: var(--cb-mark-spin-1); animation: cb-button-spin var(--cb-button-turn) linear infinite; }
+@keyframes cb-button-spin {
+  0% { content: var(--cb-mark-spin-1); }
+  25% { content: var(--cb-mark-spin-2); }
+  50% { content: var(--cb-mark-spin-3); }
+  75% { content: var(--cb-mark-spin-4); }
+}
+@media (prefers-reduced-motion: reduce) { .cb-button-spin::before { animation: none; } }
+.cb-button.cb-is-still .cb-button-spin::before { animation: none; }
+/* Held down while loading: nothing changes, as it takes no press. */
+.cb-button:is([aria-busy="true"], .cb-is-loading):is(:hover, .cb-is-hover, :active, .cb-is-press) { color: transparent; box-shadow: none; }
+/* No icon to draw: when the page can't reach icons.svg (or the drawing isn't in it), the button script marks an
+   icon-only button .cb-is-bare and it shows its name in words instead of an empty box. */
+.cb-button-icon.cb-is-bare { width: auto; padding: 0 var(--cb-pad-control); }
+.cb-button-icon.cb-is-bare > .cb-icon { display: none; }
+.cb-button-icon.cb-is-bare::after { content: attr(aria-label); }
+/* button: here-tint, from [shape] in the rules. */
+/* Here as a tint: a pressed toggle sits on the tint instead of marks. */
+.cb-button[aria-pressed] { padding: 0 var(--cb-pad-control); }
+.cb-button[aria-pressed]::before, .cb-button[aria-pressed]::after { display: none; }
+.cb-button[aria-pressed="true"] { background: var(--cb-tint); }
+/* button: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the pointer fills a button with the hover grey; nothing underlines. The primary button takes
+   its own hover step, a darker accent solved and checked for contrast with its text, never a see-through fill. */
+.cb-button:hover, .cb-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-button-primary:hover, .cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
+/* A tertiary button keeps the same padding as the others, so its hover fill is a whole button, not a tight box round its word. */
+.cb-button-tertiary { padding: 0 var(--cb-pad-control); }
+/* button: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": the danger button takes the danger colour, so the one risky answer stands apart from the main action. */
+.cb-button-danger { background: var(--cb-danger); color: var(--cb-on-danger); border-color: var(--cb-danger); }
+.cb-button-danger:active:not(:disabled), .cb-button-danger.cb-is-press { background: var(--cb-danger); color: var(--cb-on-danger); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-danger); }
+.cb-button-danger:is([aria-busy="true"], .cb-is-loading) .cb-button-spin { color: var(--cb-on-danger); }
+/* Danger keeps its colour under the pointer, like the primary button; the soft grey hover fill is for plain buttons. */
+.cb-button-danger:hover, .cb-button-danger.cb-is-hover { background: var(--cb-danger); border-color: var(--cb-danger); color: var(--cb-on-danger); }
+/* button: loaders-drawn, from [shape] in the rules. */
+/* [shape] loaders = "drawn": a loading button carries a ring in place of the turning character, or three dots:
+   cb-button-spin with cb-button-dots. */
+.cb-button-spin:not(.cb-button-dots)::before {
+  content: "";
+  box-sizing: border-box;
+  width: var(--cb-icon-16);
+  height: var(--cb-icon-16);
+  border: var(--cb-space-025) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: cb-button-ring var(--cb-button-turn) linear infinite;
+}
+@keyframes cb-button-ring { to { rotate: 1turn; } }
+.cb-button:is([aria-busy="true"], .cb-is-loading) .cb-button-dots { display: flex; align-items: center; justify-content: center; gap: var(--cb-space-050); }
+.cb-button-dots::before { content: none; animation: none; }
+.cb-button-dots > i { border: calc(var(--cb-space-075) / 2) solid currentColor; border-radius: 50%; animation: cb-button-dots calc(var(--cb-button-turn) * 1.5) ease-in-out infinite; }
+.cb-button-dots > i:nth-child(2) { animation-delay: calc(var(--cb-button-turn) / 4); }
+.cb-button-dots > i:nth-child(3) { animation-delay: calc(var(--cb-button-turn) / 2); }
+@keyframes cb-button-dots { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+.cb-button.cb-is-still :is(.cb-button-spin::before, .cb-button-dots > i) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cb-button-spin::before, .cb-button-dots > i { animation: none; } }
+/* Checkbox: a yes or no that stands on its own, or several picks from a list. A native checkbox inside its label,
+   so the whole row is the target. Checked fills the box in the primary colour with the tick drawn on it, like the primary
+   button, so a ticked box reads at a glance; the tick keeps it readable without colour. The box's edge is in the text
+   colour, because the edge is the whole control. Forced-state classes (.cb-is-*) on the label are for the docs' States grid. */
+.cb-checkbox {
+  display: flex;
+  align-items: flex-start; /* the mark stays on the first line */
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2); /* a label on two lines keeps the same air as one */
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-checkbox input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  cursor: inherit;
+}
+.cb-checkbox input:checked { background: var(--cb-selected); border-color: var(--cb-selected); }
+.cb-checkbox input:checked::before {
+  content: "";
+  position: absolute;
+  left: 50%; /* physical: centred by translate(-50%), the same both ways */
+  top: 45%;
+  width: calc(var(--cb-line-height) / 4);
+  height: calc(var(--cb-line-height) / 2);
+  border: solid var(--cb-on-selected);
+  border-block-width: 0 calc(var(--cb-line-width) * 2); border-inline-width: 0 calc(var(--cb-line-width) * 2);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.cb-checkbox:hover, .cb-checkbox.cb-is-hover { text-decoration: underline; }
+.cb-checkbox input:focus-visible, .cb-checkbox.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-checkbox:has(:disabled), .cb-checkbox.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
+.cb-checkbox input:disabled, .cb-checkbox.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); }
+.cb-checkbox input:disabled:checked::before, .cb-checkbox.cb-is-disabled input:checked::before { border-color: var(--cb-disabled); }
+/* Partly ticked: the box stands for a group and only some of it is picked, such as select-all when some rows are
+   ticked. HTML has no attribute for it: a script sets input.indeterminate (the checkbox script does it for a box with
+   data-all), and .cb-is-mixed on the label draws it from markup alone. The box fills like a ticked one, with the
+   system's mixed mark in place of the tick, so it never reads as ticked or as empty. */
+.cb-checkbox input:indeterminate, .cb-checkbox.cb-is-mixed input { background: var(--cb-selected); border-color: var(--cb-selected); font: inherit; }
+.cb-checkbox input:indeterminate::before, .cb-checkbox.cb-is-mixed input::before {
+  content: var(--cb-mark-mixed) / "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  top: 50%;
+  display: block;
+  width: auto;
+  height: auto;
+  border: 0;
+  transform: translateY(-50%);
+  color: var(--cb-on-selected);
+  font-size: var(--cb-line-height); /* the mark fills the box as the tick does, not the size of a letter */
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-box: trim-both ex alphabetic; /* centred on the letters' middle, whatever the font's own spacing */
+}
+.cb-checkbox input:disabled:indeterminate, .cb-checkbox.cb-is-disabled.cb-is-mixed input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); }
+.cb-checkbox input:disabled:indeterminate::before, .cb-checkbox.cb-is-disabled.cb-is-mixed input::before { color: var(--cb-disabled); }
+/* The boxes a select-all box stands for sit under it, indented so their boxes line up with its label. */
+.cb-checkbox-sub { padding-inline-start: calc(var(--cb-line-height) + var(--cb-inset-1)); }
+/* checkbox: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": no underline; the box outline darkens. */
+.cb-checkbox:hover, .cb-checkbox.cb-is-hover { text-decoration: none; }
+/* Disclosure: a section that opens and closes. Its mark (from [marks] closed and open in the rules) shows which way it is. */
+.cb-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  list-style: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-disclosure > summary::-webkit-details-marker { display: none; }
+.cb-disclosure > summary::before { content: var(--cb-mark-closed) / ""; color: var(--cb-muted); white-space: nowrap; }
+.cb-disclosure[open] > summary::before { content: var(--cb-mark-open) / ""; }
+.cb-disclosure > summary:hover, .cb-disclosure > summary.cb-is-hover { text-decoration: underline; }
+.cb-disclosure > summary:focus-visible, .cb-disclosure > summary.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* The content starts under the summary's first word, no further in. Its indent is one setting, --cb-disclosure-indent, so a page that wants it gone (on a phone, say)
+   sets it to 0 once: a table wrap inside takes it as margin, everything else as padding. */
+.cb-disclosure { --cb-disclosure-indent: calc(var(--cb-inset-2) * 2); }
+.cb-disclosure > :not(summary) { padding-inline-start: var(--cb-disclosure-indent); }
+/* A table wrap scrolls, so its indent is margin: padding would let cells show left of its stuck row names. */
+.cb-disclosure > .cb-table-wrap { padding-inline-start: 0; margin-inline-start: var(--cb-disclosure-indent); }
+.cb-disclosure[open] { padding-bottom: var(--cb-space-1); }
+/* disclosure: rows-ruled, from [shape] in the rules. */
+/* [shape] rows = "ruled": the mark takes half a character's height across, so the content starts right under the title. */
+.cb-disclosure { --cb-disclosure-indent: calc(var(--cb-font-size) * 0.5 + var(--cb-inset-1)); }
+.cb-disclosure > summary::before { flex: none; width: calc(var(--cb-font-size) * 0.5); text-align: center; }
+/* disclosure: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the summary stays plain and turns to the text colour. */
+.cb-disclosure > summary:hover, .cb-disclosure > summary.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+/* disclosure: folds-chevron, from [shape] in the rules. */
+/* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
+   beside it never moves. */
+.cb-disclosure > summary::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cb-font-size) * 0.5);
+  height: calc(var(--cb-font-size) * 0.5);
+  border: solid currentColor;
+  border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+  rotate: -45deg;
+}
+.cb-disclosure > summary:dir(rtl)::before { rotate: 135deg; }
+.cb-disclosure[open] > summary::before, .cb-disclosure[open] > summary:dir(rtl)::before { content: ""; rotate: 45deg; translate: 0 calc(var(--cb-line-width) * -1); }
+/* The content starts under the summary's first word: the chevron's width and the gap after it. */
+.cb-disclosure { --cb-disclosure-indent: calc(var(--cb-font-size) * 0.5 + var(--cb-inset-1)); }
+/* Field: a label, one control, help text and an error message, stacked one row apart.
+   The label wraps the control, so it is linked without ids. Help and error are linked with aria-describedby.
+   A group of checkboxes or radios is a fieldset with the label as its legend. */
+.cb-field { display: grid; justify-items: start; margin: 0; padding: 0; border: 0; min-width: 0; }
+.cb-field + .cb-field { margin-top: var(--cb-space-2); }
+.cb-field > label:not(.cb-checkbox, .cb-radio, .cb-switch) { display: grid; gap: var(--cb-gap-tight); justify-self: stretch; cursor: pointer; }
+/* A label on its own line, with its control after it (a password box, a search box, a stepper, a drop area), keeps the
+   same gap as one that wraps its control. */
+.cb-field > label:not(:has(input, select, textarea)):not(:last-child), .cb-field > :is(p, span).cb-field-label:not(:last-child) { margin-block-end: var(--cb-gap-tight); }
+/* A group's question keeps the same gap over its choices. The ones left out bring the gap themselves. */
+.cb-field > legend:not(:has(+ :is(.cb-listbox, .cb-choicecards, .cb-multiselect-options[hidden]))) { margin-block-end: var(--cb-gap-tight); }
+.cb-field-label { padding: 0; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-field > label:hover .cb-field-label, .cb-field > label.cb-is-hover .cb-field-label { text-decoration: underline; }
+.cb-field > label:has(:disabled) { color: var(--cb-disabled); cursor: not-allowed; }
+.cb-field > label:has(:disabled) .cb-field-label { text-decoration: none; }
+.cb-field-help { margin: var(--cb-gap-tight) 0 0; color: var(--cb-muted); }
+.cb-field-error { margin: var(--cb-gap-tight) 0 0; color: var(--cb-text); }
+/* The icon hangs before the words, so a second line starts under them. */
+:is(.cb-field-error, .cb-field-warning):has(> .cb-icon) { padding-inline-start: calc(var(--cb-icon-16) + var(--cb-gap-icon)); }
+:is(.cb-field-error, .cb-field-warning) > .cb-icon { margin-inline: calc((var(--cb-icon-16) + var(--cb-gap-icon)) * -1) var(--cb-gap-icon); }
+/* Warning: something worth a second look that doesn't stop the form, such as an unusual value. Same place and shape as an
+   error, with its own icon and hidden leading word; the control is not marked invalid, so it can still be sent. */
+.cb-field-warning { margin: var(--cb-gap-tight) 0 0; color: var(--cb-text); }
+/* Count: how many characters are left, under an input or textarea with a limit. Plain words without scripts ("Up to 80
+   characters"); the field script counts as people type, and tells screen readers once they pause. Past the limit it
+   says how many too many, in bold, and the form's own check decides what happens. */
+.cb-field-count { margin: var(--cb-gap-tight) 0 0; color: var(--cb-muted); font-variant-numeric: tabular-nums; }
+.cb-field-count.cb-is-over { color: var(--cb-text); font-weight: 700; }
+/* Type role: text-small. */
+.cb-field-help, .cb-field-count { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* On a phone the button that sends the form fills the width. */
+@media (max-width: 599px) { .cb-field > .cb-button-primary { justify-self: stretch; justify-content: center; text-align: center; } }
+/* field: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the label stays plain. */
+.cb-field > label:hover .cb-field-label, .cb-field > label.cb-is-hover .cb-field-label { text-decoration: none; }
+/* field: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
+   carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
+.cb-field-error { color: var(--cb-danger); }
+.cb-field-warning { color: var(--cb-warning); }
+.cb-field-count.cb-is-over { color: var(--cb-danger); }
+/* Action footer: the bar at the bottom of a screen that holds what people do last, such as Save. It sticks to the
+   bottom while the page scrolls, keeps clear of a phone's home indicator, and with footbar.js rises above the
+   on-screen keyboard. A status on the left and at most three actions on the right; a toolbar may sit on its own row
+   above them. It is a rule across the screen, not a box. */
+.cb-footbar {
+  --cb-keyboard: 0;
+  position: sticky;
+  bottom: var(--cb-keyboard);
+  z-index: var(--cb-layer-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--cb-inset-2);
+  min-height: var(--cb-target);
+  margin-top: var(--cb-space-2);
+  padding-block: 0 env(safe-area-inset-bottom); padding-inline: var(--cb-inset-2) 0;
+  background: var(--cb-surface, var(--cb-page));
+  border-top: var(--cb-line-width) solid var(--cb-line);
+}
+/* Whatever scrolls the bar (the page or a box) keeps what takes focus clear of it when it scrolls into view, never under it (WCAG 2.4.11). */
+:where(:has(.cb-footbar)) { scroll-padding-bottom: calc(var(--cb-target) * 2); }
+.cb-footbar-status {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: normal; /* narrows past a word, which is then cut off; never split letter by letter */
+  color: var(--cb-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A question in the status's place, before an action that loses something: it wraps rather than be cut, since people
+   decide by it, and on a phone it takes a line of its own. The page swaps the status and actions for it, and back. */
+.cb-footbar-ask { flex: 1 1 calc(var(--cb-target) * 4); min-width: 0; margin: 0; padding-block: var(--cb-space-050); font-weight: 700; }
+.cb-footbar-actions { display: flex; align-self: stretch; margin-inline-start: auto; }
+.cb-footbar-actions .cb-button { border-top: 0; border-bottom: 0; border-inline-end: 0; border-radius: 0; }
+/* A toolbar takes the whole first row, the status and actions sit under it. */
+.cb-footbar > .cb-toolbar {
+  flex: 1 0 100%;
+  margin: 0;
+  padding-block: var(--cb-space-1); padding-inline: 0 var(--cb-inset-2);
+  border-bottom: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-footbar > .cb-toolbar + * { margin-top: 0; } /* the status lines up with the buttons beside it */
+/* On a phone the actions take their own row under the status and fill it: one the whole width, two side by side, three
+   stacked with the main one on top, as in a dialog. Tab follows what's seen where browsers have reading-flow. */
+@media (max-width: 599px) {
+  .cb-footbar:has(> .cb-footbar-actions) { gap: var(--cb-space-100) 0; padding-block: var(--cb-space-100) calc(var(--cb-space-150) + env(safe-area-inset-bottom)); padding-inline: var(--cb-inset-2); }
+  .cb-footbar:has(> .cb-footbar-actions) > .cb-footbar-status { flex: 1 0 100%; }
+  .cb-footbar:has(> .cb-footbar-actions) > .cb-footbar-ask { padding-block: 0; }
+  .cb-footbar > .cb-footbar-actions { flex: 1 0 100%; flex-wrap: nowrap; gap: var(--cb-space-100); margin: 0; }
+  .cb-footbar > .cb-footbar-actions > .cb-button { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius); }
+  .cb-footbar > .cb-footbar-actions > .cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+  .cb-footbar > .cb-footbar-actions:has(> :nth-child(3)) { flex-direction: column-reverse; reading-flow: flex-visual; }
+  .cb-footbar > .cb-footbar-actions:has(> :nth-child(3)) > .cb-button { flex: none; width: 100%; }
+  :where(:has(.cb-footbar-actions)) { scroll-padding-bottom: calc(var(--cb-target) * 3); }
+  :where(:has(.cb-footbar-actions > :nth-child(3))) { scroll-padding-bottom: calc(var(--cb-target) * 5); }
+}
+/* Buying (.cb-buybar): the price on top of the button that adds the thing, said once on the page, with a note such as how
+   many are left. Wide, they sit in the page where they're written, the note beside the button. On a phone they stay across
+   the foot of the screen, so people can buy from anywhere on it: the price and the note share a line, and the button fills
+   the width under them. */
+.cb-buybar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--cb-space-100) var(--cb-inset-2); }
+.cb-buybar-price { grid-column: 1 / -1; margin: 0; font-size: var(--cb-text-display); line-height: var(--cb-text-display-line); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cb-buybar-note { color: var(--cb-muted); }
+@media (max-width: 599px) {
+  .cb-buybar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--cb-layer-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    padding: var(--cb-space-150) var(--cb-inset-2) calc(var(--cb-space-150) + env(safe-area-inset-bottom));
+    background: var(--cb-surface, var(--cb-page));
+    border-top: var(--cb-line-width) solid var(--cb-line);
+  }
+  .cb-buybar > .cb-buybar-price { flex: 0 1 auto; min-width: 0; font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+  .cb-buybar > .cb-buybar-note { flex: 1 1 auto; order: 1; min-width: 0; text-align: end; overflow-wrap: anywhere; }
+  .cb-buybar > .cb-button { flex: 1 1 100%; order: 2; min-width: 0; justify-content: center; text-align: center; }
+  body:has(.cb-buybar) { padding-block-end: calc(var(--cb-target) + var(--cb-text-title-line) + var(--cb-space-150) * 2 + var(--cb-space-100) + var(--cb-line-width) * 2 + env(safe-area-inset-bottom)); }
+  :where(:has(.cb-buybar)) { scroll-padding-bottom: calc(var(--cb-target) * 3); }
+}
+/* footbar: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the bar holds its buttons as whole rounded buttons, apart from each other and from its edges, instead of joined to it. */
+.cb-footbar { padding: var(--cb-gap-tight) var(--cb-inset-2) calc(var(--cb-gap-tight) + env(safe-area-inset-bottom)); }
+.cb-footbar-actions { align-self: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--cb-space-100) var(--cb-inset-1); } /* on a small phone a third button takes a row of its own, rather than split its word */
+.cb-footbar-actions .cb-button { border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius); }
+.cb-footbar-actions .cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+.cb-footbar-actions .cb-button-tertiary { border-color: transparent; }
+.cb-footbar > .cb-toolbar { padding-inline-end: 0; }
+/* The status wraps to a second line rather than being cut, since the spaced buttons take more room on a phone. When even
+   that leaves it under three targets wide, the buttons move to a row of their own below it, so words never split letter by letter. */
+.cb-footbar-status { flex-basis: calc(var(--cb-target) * 3); white-space: normal; text-overflow: clip; overflow-wrap: break-word; }
+/* Under a toolbar, the status and buttons keep their distance from its rule. */
+.cb-footbar:has(> .cb-toolbar) { row-gap: var(--cb-space-100); }
+/* Page footer: the end of a page. Who made it, small print, a few links and the version, in muted text under a rule.
+   Links stay in the text colour so they read as links; the rows wrap on a narrow screen. Not a box. */
+.cb-footer {
+  margin-top: var(--cb-space-3);
+  padding: var(--cb-space-1) 0 calc(var(--cb-space-2) + env(safe-area-inset-bottom));
+  border-top: var(--cb-line-width) solid var(--cb-line);
+  color: var(--cb-muted);
+}
+.cb-footer > * { margin: 0; max-width: none; }
+.cb-footer > * + * { margin-top: var(--cb-space-1); }
+.cb-footer a { color: var(--cb-text); }
+.cb-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cb-space-1) var(--cb-inset-2); /* wrapped rows keep a half-row apart, so each link stays a separate target */
+  padding: 0;
+  list-style: none;
+}
+/* On touch, each link is a whole target, so the half-row between wrapped rows is no longer needed to keep them apart. */
+@media (pointer: coarse) {
+  .cb-footer-links { row-gap: 0; }
+  .cb-footer-links a { display: inline-flex; align-items: center; min-width: var(--cb-target); min-height: var(--cb-target); }
+}
+/* Icon: a drawing from the system's icons.svg, in the text colour. Size it with .cb-icon-<px>; the default is one row.
+   Small sizes get an outline (stroke) so no line draws thinner than the rules' min-line. */
+.cb-icon {
+  --cb-icon-size: var(--cb-icon-text);
+  --cb-icon-thicken: 0;
+  display: inline-block;
+  flex: none;
+  width: var(--cb-icon-size);
+  height: var(--cb-icon-size);
+  vertical-align: middle;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: var(--cb-icon-thicken);
+  stroke-linejoin: miter;
+  overflow: visible;
+}
+
+/* Icon sizes, from [icons] sizes in the rules. */
+.cb-icon-12{--cb-icon-size:var(--cb-icon-12);--cb-icon-thicken:var(--cb-icon-12-thicken)}
+.cb-icon-16{--cb-icon-size:var(--cb-icon-16);--cb-icon-thicken:var(--cb-icon-16-thicken)}
+.cb-icon-20{--cb-icon-size:var(--cb-icon-20);--cb-icon-thicken:var(--cb-icon-20-thicken)}
+.cb-icon-24{--cb-icon-size:var(--cb-icon-24);--cb-icon-thicken:var(--cb-icon-24-thicken)}
+.cb-icon-32{--cb-icon-size:var(--cb-icon-32);--cb-icon-thicken:var(--cb-icon-32-thicken)}
+.cb-icon-48{--cb-icon-size:var(--cb-icon-48);--cb-icon-thicken:var(--cb-icon-48-thicken)}
+/* Inline message: a short result right beside the field, button or row it is about: "Saved", "Couldn't send". An icon
+   and a few words, read where the eye already is, instead of a toast at the edge of the screen. Kinds differ by icon
+   and words; an error is set in bold, so it weighs more without colour. Put it in an element with role="status" that is
+   on the page from the start and empty (the message itself can be that element), then write the message into it: a
+   screen reader says it once. Empty, it takes no room.
+   Beside a button it sits on the same line; on a narrow screen, or after a field, it wraps under. */
+.cb-inlinemessage {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--cb-gap-icon);
+  max-width: 100%;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+/* The icon's box is one row high, so its drawing sits on the first line of text however the words wrap. */
+.cb-inlinemessage > .cb-icon { flex: none; height: var(--cb-line-height); }
+.cb-inlinemessage > span { min-width: 0; }
+.cb-inlinemessage-danger { font-weight: 700; }
+.cb-inlinemessage-muted { color: var(--cb-muted); }
+/* A row: a control and its message side by side, wrapping onto the next line when there isn't room. */
+.cb-inlinemessage-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-050) var(--cb-inset-1); }
+/* After a field, the message sits under the box, where the help and the error go. */
+.cb-field .cb-inlinemessage { display: flex; margin-top: var(--cb-space-050); }
+/* After a field or a line of text, a row starts a small step below it. */
+* + .cb-inlinemessage-row { margin-top: var(--cb-space-1); }
+/* On a phone the main button fills the row, and its message goes under it. */
+@media (max-width: 599px) { .cb-inlinemessage-row > .cb-button-primary { flex: 1 1 100%; justify-content: center; text-align: center; } }
+/* inlinemessage: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": the icon takes its kind's status colour, as a status does; the words carry the meaning. */
+.cb-inlinemessage-success > .cb-icon { color: var(--cb-success); }
+.cb-inlinemessage-warning > .cb-icon { color: var(--cb-warning); }
+.cb-inlinemessage-danger > .cb-icon { color: var(--cb-danger); }
+.cb-inlinemessage-info > .cb-icon { color: var(--cb-info); }
+/* Input: one line of text. Invalid adds a solid bar down the left edge, never a colour of its own;
+   the field's error message says what is wrong. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-input {
+  width: 100%;
+  min-width: 0;
+  height: var(--cb-target);
+  padding: 0 var(--cb-pad-field);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  font: inherit;
+}
+.cb-input::placeholder { color: var(--cb-muted); opacity: 1; }
+.cb-input:focus-visible, .cb-input.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-input:hover, .cb-input.cb-is-hover { border-color: var(--cb-hover); }
+/* Invalid: a solid bar down the left edge, so it never looks like focus (an outline) or hover (a darker border). */
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-input:disabled, .cb-input.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+/* Read-only: the value is shown, can be selected and copied, and still takes focus, but can't be changed. The box goes,
+   leaving the value on a rule like a filled-in form, so it reads as an answer rather than a field. Text keeps full contrast;
+   a disabled field is the one that fades. */
+.cb-input[readonly], .cb-input.cb-is-readonly { background: transparent; border-color: transparent; border-bottom-color: var(--cb-line); border-radius: 0; padding-inline: 0; cursor: default; }
+.cb-input[readonly]:hover, .cb-input.cb-is-readonly:hover { border-color: transparent; border-bottom-color: var(--cb-line); }
+/* Affix: a fixed unit or currency inside the same one-line box as its input, before or after the value, such as
+   "€" or "MB". The wrapper draws the box, so there is one box, not a box in a box; the input inside has no border of
+   its own. The affix is plain text outside the input: it isn't part of the value, can't be selected or typed over,
+   and a press on it still lands in the input (the field's label wraps both). It is hidden from screen readers, so
+   say the unit in the label (in words, with .cb-hidden if the box already shows it). Any one-line input can take one.
+   The box takes the input's states: hover darkens the border, focus is the outline, invalid the left bar,
+   disabled the dashed line. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-input-affix {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--cb-target);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  cursor: text;
+}
+/* input.cb-input outranks the input's own focus and invalid rules. */
+.cb-input-affix > input, .cb-input-affix > input.cb-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  min-height: var(--cb-target);
+  margin-block: calc(var(--cb-line-width) * -1); /* over the border, so a touch has the whole height */
+  align-self: stretch;
+  padding: 0 var(--cb-inset-1);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+}
+.cb-input-affix-text { flex: none; color: var(--cb-muted); white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.cb-input-affix-text:first-child { padding-inline-start: var(--cb-inset-1); }
+.cb-input-affix-text:last-child { padding-inline-end: var(--cb-inset-1); }
+.cb-input-affix:hover, .cb-input-affix.cb-is-hover { border-color: var(--cb-hover); }
+.cb-input-affix:has(input:focus-visible), .cb-input-affix:has(.cb-is-focus) {
+  outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text));
+  outline-offset: var(--cb-focus-offset);
+}
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-input-affix:has(:disabled) { border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+.cb-input-affix:has(:disabled) > input { color: var(--cb-disabled); cursor: not-allowed; }
+/* Read-only: as a read-only input, the box goes and the value with its unit sits on a rule; it can still be focused,
+   selected and copied. */
+.cb-input-affix:has(> input[readonly]), .cb-input-affix.cb-is-readonly { background: transparent; border-color: transparent; border-bottom-color: var(--cb-line); border-radius: 0; cursor: default; }
+.cb-input-affix:has(> input[readonly]) > :first-child { padding-inline-start: 0; }
+.cb-input-affix:has(> input[readonly]) > :last-child { padding-inline-end: 0; }
+/* Fixed words on the tint, such as the start of a web address: they read as already filled in. */
+.cb-input-affix-fixed { align-self: stretch; display: flex; align-items: center; max-width: 60%; padding-inline: var(--cb-inset-1); background: var(--cb-tint); color: var(--cb-text); overflow-wrap: anywhere; }
+.cb-input-affix-fixed:first-child { border-start-start-radius: calc(var(--cb-radius) - var(--cb-line-width)); border-end-start-radius: calc(var(--cb-radius) - var(--cb-line-width)); }
+/* An icon before the value says what kind it is, such as an envelope for an email address. */
+.cb-input-affix > .cb-icon { flex: none; margin-inline-start: var(--cb-inset-1); color: var(--cb-muted); pointer-events: none; }
+/* Clear, inside the box at its end. It starts hidden; input.js shows it while there is something to clear. */
+.cb-input-clear { flex: none; display: inline-flex; align-items: center; justify-content: center; align-self: stretch; width: var(--cb-target); margin: 0; padding: 0; background: none; color: var(--cb-text); border: 0; border-radius: var(--cb-radius); cursor: pointer; }
+.cb-input-clear[hidden] { display: none; }
+.cb-input-clear:hover, .cb-input-clear.cb-is-hover { background: var(--cb-tint); }
+/* A button joined to the end, for one short value sent on its own, such as a voucher. One box, split by a rule. */
+.cb-input-affix > .cb-button { flex: 0 1 auto; align-self: stretch; min-width: 0; max-width: 60%; overflow-wrap: anywhere; min-height: 0; height: auto; margin: 0; border: 0; border-inline-start: var(--cb-line-width) solid var(--cb-edge); border-radius: 0; border-start-end-radius: calc(var(--cb-radius) - var(--cb-line-width)); border-end-end-radius: calc(var(--cb-radius) - var(--cb-line-width)); }
+:is(.cb-input-clear, .cb-input-affix > .cb-button):is(:focus-visible, .cb-is-focus) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc((var(--cb-line-width) + var(--cb-focus-width) * 2) * -1); }
+/* The two fill the box inside its border; the border counts as part of the press, so each is still a whole target. */
+:is(.cb-input-clear, .cb-input-affix > .cb-button) { position: relative; }
+:is(.cb-input-clear, .cb-input-affix > .cb-button)::after { content: ""; position: absolute; inset-inline: 0; inset-block: calc(var(--cb-line-width) * -1); }
+/* input: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
+   carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
+/* input: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, instead of a bar
+   down its left edge; its message and icon still say it. A disabled one keeps a solid line and fades, so a dashed
+   line is free to mean "drop here". */
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input:disabled, .cb-input.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input-affix:has(> input:disabled) { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+.cb-input-affix > .cb-icon.cb-icon-16, .cb-input-clear .cb-icon.cb-icon-16 { width: var(--cb-icon-text); height: var(--cb-icon-text); }
+/* Link: goes somewhere. Inline links sit in running text with a dotted underline, so they show without colour;
+   hover makes the line solid. A standalone link (.cb-link-go) ends in an arrow and is big enough to touch. */
+.cb-link, .cb-link-go {
+  color: inherit;
+  text-decoration-thickness: var(--cb-line-width);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-link { text-decoration-line: underline; text-decoration-style: dotted; }
+.cb-link-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-gap-icon);
+  min-height: var(--cb-target);
+  text-decoration-line: none;
+}
+.cb-link:hover, .cb-link.cb-is-hover, .cb-link-go:hover, .cb-link-go.cb-is-hover { text-decoration-line: underline; text-decoration-style: solid; }
+.cb-link:focus-visible, .cb-link.cb-is-focus, .cb-link-go:focus-visible, .cb-link-go.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-link:not([href]), .cb-link.cb-is-disabled, .cb-link-go:not([href]), .cb-link-go.cb-is-disabled {
+  color: var(--cb-disabled);
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  cursor: not-allowed;
+}
+/* link: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a link's focus outline has the small rounded corners of the controls around it. */
+.cb-link:focus-visible, .cb-link.cb-is-focus, .cb-link-go:focus-visible, .cb-link-go.cb-is-focus { border-radius: calc(var(--cb-radius) / 2); }
+/* link: links-accent, from [shape] in the rules. */
+/* [shape] links = "accent": links in text take the link colour, the accent at a step that reads as text. */
+.cb-link, .cb-link-go { color: var(--cb-link, var(--cb-text)); }
+/* List: rows read down, split by single rules and no outer box, so it can sit in a panel.
+   A row has a main line, an optional muted second line and at most one action. The selected row is inverse. */
+.cb-list { margin: 0; padding: 0; list-style: none; }
+.cb-list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-2);
+  padding: var(--cb-space-1) var(--cb-inset-1);
+}
+/* In a panel, a dialog or a sheet the rows reach out by their own inset, into the box's padding, so the row text
+   lines up with the title and the text above and below it, while the cursor row keeps its room around the words. */
+:is(.cb-panel, .cb-panel > .cb-stack, .cb-dialog, .cb-sheet-body) > .cb-list { margin-inline: calc(var(--cb-inset-1) * -1); }
+.cb-list > li + li { border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-list-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cb-list-main, .cb-list-sub { overflow-wrap: anywhere; }
+/* A long name wraps, so the end that tells two rows apart (a number, an extension, who gets paid) is never cut.
+   .cb-list-clip keeps each line to one row, cut with an ellipsis, for dense lists where every name is short. */
+.cb-list-clip :is(.cb-list-main, .cb-list-sub) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+.cb-list-sub { color: var(--cb-muted); }
+.cb-list > li[aria-current="true"] { background: var(--cb-selected); color: var(--cb-on-selected); border-radius: var(--cb-radius); }
+.cb-list > li[aria-current="true"] .cb-list-sub { color: var(--cb-on-selected); }
+/* The action fills the target height but takes no extra room: the row's own padding is its overflow. */
+.cb-list-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  flex: none;
+  max-width: 50%;
+  min-height: var(--cb-target);
+  margin: calc(var(--cb-space-1) * -1) 0;
+  padding: 0 var(--cb-inset-1);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: underline; }
+.cb-list-action:focus-visible, .cb-list-action.cb-is-focus { outline: var(--cb-line-width) solid currentColor; outline-offset: calc(var(--cb-line-width) * -1); }
+.cb-list-action:disabled, .cb-list-action.cb-is-disabled {
+  color: var(--cb-disabled);
+  text-decoration: underline dashed;
+  cursor: not-allowed;
+}
+.cb-list-action:active:not(:disabled), .cb-list-action.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-list { font-variant-numeric: tabular-nums; }
+/* Compact: data-density="compact" on the list or round it. Rows lose their padding down to what is left of the compact
+   target round one line, and the action comes down to the compact target. On touch the action is the touch size
+   again, so a row with an action grows to it; a row without one stays tight. */
+.cb-list > li:is([data-density="compact"] *) { padding-block: var(--cb-pad-compact); }
+.cb-list-action:is([data-density="compact"] *) { min-height: var(--cb-target-compact); margin-block: calc(var(--cb-pad-compact) * -1); }
+/* On touch, an action that is only an icon is still a whole target wide. */
+@media (pointer: coarse) {
+  .cb-list-action { min-width: var(--cb-target); justify-content: center; }
+}
+/* The word someone searched for, marked in the rows it found. */
+.cb-list mark { border-radius: var(--cb-radius); background: var(--cb-tint); color: inherit; font-weight: 700; }
+/* A small picture before the words (.cb-list-image), and one short value at the row's end (.cb-list-value), such as a price. */
+.cb-list-image { display: block; flex: none; box-sizing: border-box; width: calc(var(--cb-target) * 1.25); height: calc(var(--cb-target) * 1.25); border-radius: var(--cb-radius); background: var(--cb-tint); color: var(--cb-text); object-fit: contain; }
+.cb-list > li:has(.cb-list-image), .cb-split-row:has(.cb-list-image) { gap: var(--cb-inset-1); }
+.cb-list-value { flex: none; text-align: end; }
+/* list: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": an action fills, no underline; the current row sits on the tint, not inverse. */
+.cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-list > li[aria-current="true"] { background: var(--cb-tint); color: var(--cb-text); }
+.cb-list > li[aria-current="true"] .cb-list-sub { color: var(--cb-muted); }
+/* Notice: a message about the page, in one single-line box. Kinds differ by icon and a leading word
+   (Note:, Warning:, Error:, Done:), never by colour. Error notices carry role="alert".
+   A longer one has .cb-notice-body: a title, a line and its buttons; the kind's word is then hidden in the title.
+   .cb-notice-close lets people close it; notice.js hides the notice and moves focus on. */
+.cb-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cb-gap-icon);
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-notice > p { margin: 0; min-width: 0; }
+.cb-notice > .cb-icon { margin-top: calc((var(--cb-line-height) - var(--cb-icon-text)) / 2); } /* centred on the first line */
+/* An error weighs more than a note or a warning: its box is drawn in the text colour with a line twice as thick, all
+   the way round, so it stands out before it is read, even without colour. Its icon, its word and role="alert" still say
+   what it is. */
+.cb-notice-danger { border-color: var(--cb-text); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-text); }
+.cb-notice > .cb-icon { flex: none; }
+/* Title, line and buttons: the title and its line sit together, the buttons stand apart. */
+.cb-notice:has(> .cb-notice-body) { padding-block: var(--cb-space-200); }
+.cb-notice-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cb-notice-body > p { margin: 0; }
+.cb-notice-title { font-weight: 700; }
+.cb-notice-actions { display: flex; flex-wrap: wrap; gap: var(--cb-space-050); margin-block-start: var(--cb-space-200); }
+.cb-notice-actions > .cb-button-tertiary { background: transparent; padding-inline: var(--cb-space-100); }
+/* The close button is a full target, centred on the first line without making the notice taller. */
+.cb-notice > p:not(:last-child) { flex: 1; }
+.cb-notice-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cb-target);
+  height: var(--cb-target);
+  margin-block: calc((var(--cb-line-height) - var(--cb-target)) / 2);
+  margin-inline: auto calc((var(--cb-line-height) - var(--cb-target)) / 2);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: var(--cb-radius);
+  cursor: pointer;
+}
+.cb-notice-close:hover, .cb-notice-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-notice-close:focus-visible, .cb-notice-close.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+/* A gap between notices that show; a hidden one between two doesn't add its own. */
+.cb-notice:not([hidden]) + .cb-notice, .cb-notice:not([hidden]) + .cb-notice[hidden] + .cb-notice { margin-top: var(--cb-space-1); }
+/* On a phone its buttons share the row and fill it. */
+@media (max-width: 599px) {
+  .cb-notice-actions > .cb-button { flex: 1 1 auto; justify-content: center; text-align: center; }
+}
+/* notice: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
+   carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
+.cb-notice-danger { background: var(--cb-danger-tint); border-color: color-mix(in oklab, var(--cb-danger) 35%, var(--cb-danger-tint)); }
+/* An error's red background and border do the work: no heavier line. */
+.cb-notice-danger { box-shadow: none; }
+.cb-notice-danger > .cb-icon { color: var(--cb-danger); }
+.cb-notice-warning { background: var(--cb-warning-tint); border-color: color-mix(in oklab, var(--cb-warning) 35%, var(--cb-warning-tint)); }
+.cb-notice-warning > .cb-icon { color: var(--cb-warning); }
+.cb-notice-success { background: var(--cb-success-tint); border-color: color-mix(in oklab, var(--cb-success) 35%, var(--cb-success-tint)); }
+.cb-notice-success > .cb-icon { color: var(--cb-success); }
+.cb-notice-info { background: var(--cb-info-tint); border-color: color-mix(in oklab, var(--cb-info) 35%, var(--cb-info-tint)); }
+.cb-notice-info > .cb-icon { color: var(--cb-info); }
+/* notice: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the close button fills with the softer grey on hover, as in the banner and toast. */
+.cb-notice-close:hover, .cb-notice-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+/* Colour tile: shows a colour that is content, such as a picture's palette or a book's cover, never a system colour.
+   The page sets it inline on the fill, style="--cb-value-colour:#3A6E8F"; this is the one place a raw colour is
+   allowed, because it is the thing being shown. The name and value sit beside the fill on the page, never on the
+   colour, so they stay readable whatever it is. The fill keeps an edge, so a colour close to the page still shows.
+   Tiles (.cb-colours): each fill is a native button that copies the value. It starts disabled; palette.js enables it
+   and says "Copied" in the tile's live region. Without the script the value is plain text to select.
+   Matrix (.cb-colour-matrix): a table of ramps, one per row, steps across. A key cell (.cb-colour-key) has a heavy
+   frame in the text colour, ringed in the page colour so it reads on any fill, and a bold value: never colour alone.
+   Forced-state classes (.cb-is-*) are for the docs. */
+:where(.cb-colour-fill) { --cb-value-colour: var(--cb-page); --cb-value-ink: var(--cb-text); }
+.cb-colours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cb-target) * 4)), 1fr));
+  gap: var(--cb-space-1) var(--cb-inset-2);
+  justify-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-colour {
+  display: grid;
+  grid-template-columns: var(--cb-target) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--cb-inset-1);
+  min-width: 0;
+}
+.cb-colour-fill {
+  display: block;
+  width: var(--cb-target);
+  height: var(--cb-target);
+  margin: 0;
+  padding: 0;
+  background: var(--cb-value-colour);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  font: inherit;
+}
+button.cb-colour-fill:enabled { cursor: copy; }
+.cb-colour-text { display: grid; min-width: 0; }
+.cb-colour-name { overflow-wrap: anywhere; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-colour-value { font: inherit; font-family: var(--cb-font-mono); font-variant-numeric: tabular-nums; }
+.cb-colour-said { color: var(--cb-muted); }
+.cb-colour-said:not(:empty) { margin-inline-start: var(--cb-inset-1); }
+.cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name, .cb-colour.cb-is-hover .cb-colour-name { text-decoration: underline; }
+button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { border-color: var(--cb-hover); }
+.cb-colour-fill:focus-visible, .cb-colour.cb-is-focus .cb-colour-fill { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Text on the colour (.cb-colour-sample, on a tile or on the matrix): for a tool whose point is how text reads on a
+   colour, the value sits on the fill, in the ink the page sets beside the colour, style="--cb-value-ink:#FFFFFF".
+   The page picks black or white by contrast and can say which test it passes in a second line on the fill
+   (.cb-colour-pass, in words such as "AA 5.9:1"), so the result never rests on how the colour looks. The ink is
+   content, like the colour, and the only other raw colour allowed. */
+.cb-colour-sample { grid-template-columns: minmax(0, 1fr); }
+.cb-colour-sample .cb-colour-fill {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  height: auto;
+  min-height: calc(var(--cb-target) * 2);
+  padding: var(--cb-gap-tight) var(--cb-inset-1);
+  color: var(--cb-value-ink);
+  text-align: start;
+}
+.cb-colour-sample .cb-colour-fill .cb-colour-value { font-weight: 700; }
+.cb-colour-pass { overflow-wrap: anywhere; }
+.cb-colour-matrix.cb-colour-sample td .cb-colour-fill { min-height: var(--cb-target); min-width: calc(var(--cb-target) * 2); }
+/* Matrix: a ramp per row, its steps across. Wrap it in .cb-table-wrap so a wide one scrolls inside, not the page;
+   name it with aria-label and say what the key marks in a line of text above, outside the part that scrolls. */
+.cb-colour-matrix { border-collapse: collapse; }
+/* After a line of text, a half-row gap before the matrix. */
+* + .cb-table-wrap:has(> .cb-colour-matrix) { margin-top: var(--cb-space-1); }
+.cb-colour-matrix th { font-weight: 400; text-align: start; white-space: nowrap; }
+.cb-colour-matrix thead th { color: var(--cb-muted); }
+.cb-colour-matrix th, .cb-colour-matrix td { padding-block: 0 var(--cb-space-1); padding-inline: 0 var(--cb-inset-1); vertical-align: top; }
+.cb-colour-matrix th:last-child, .cb-colour-matrix td:last-child { padding-inline-end: 0; }
+.cb-colour-matrix tbody th { line-height: var(--cb-target); }
+.cb-colour-matrix td .cb-colour-fill { width: 100%; min-width: calc(var(--cb-target) * 1.5); }
+.cb-colour-matrix td .cb-colour-value { display: block; white-space: nowrap; }
+.cb-colour-key .cb-colour-fill {
+  border: calc(var(--cb-line-width) * 2) solid var(--cb-text);
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-surface, var(--cb-page));
+}
+.cb-colour-key .cb-colour-value { font-weight: 700; }
+/* Holds the hidden words that say "key", so they scroll with the table instead of widening the page. */
+.cb-colour-key { position: relative; }
+/* After a line of text, the same half-row gap as a matrix has. */
+* + .cb-colours { margin-top: var(--cb-space-1); }
+/* On a phone, two tiles a row, so a set of sixteen doesn't take sixteen rows. */
+@media (max-width: 599px) {
+  .cb-colours { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cb-space-1) var(--cb-inset-1); }
+}
+/* palette: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the name stays plain. */
+.cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name, .cb-colour.cb-is-hover .cb-colour-name { text-decoration: none; }
+/* Panel: one single-line box, its title set into the top border. */
+.cb-panel {
+  position: relative;
+  border: var(--cb-line-width) solid var(--cb-line);
+  box-shadow: var(--cb-shadow-low); /* none unless the system turns on [elevation] */
+  padding: var(--cb-space-2) var(--cb-inset-2) var(--cb-space-1);
+  margin-top: var(--cb-space-1);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-panel-title {
+  position: absolute;
+  top: calc(var(--cb-line-height) / -2);
+  inset-inline-start: var(--cb-inset-1);
+  padding: 0 var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  font-weight: 700;
+  text-transform: var(--cb-title-case);
+}
+/* First in the panel, the title is a float lifted into the border: one line takes no room inside the box, and a title
+   long enough to wrap pushes the content down instead of covering it. */
+.cb-panel > .cb-panel-title:first-child { position: relative; top: auto; inset-inline-start: auto; float: inline-start; margin-block: calc(var(--cb-space-2) * -1 - var(--cb-line-height) / 2) 0; margin-inline: calc(var(--cb-inset-1) - var(--cb-inset-2)); }
+.cb-panel > .cb-panel-title:first-child + * { clear: inline-start; }
+/* A live value set into the top border on the right, such as a chart's figure under the pointer.
+   On a narrow screen it drops to its own right-aligned line, so nothing is cut. */
+.cb-panel-value {
+  position: absolute;
+  top: calc(var(--cb-line-height) / -2);
+  inset-inline-end: var(--cb-inset-1);
+  max-width: calc(100% - var(--cb-inset-2) * 10);
+  padding: 0 var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-muted);
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .cb-panel-value { position: static; display: block; max-width: none; padding: 0; margin-bottom: var(--cb-space-1); text-align: end; white-space: normal; background: none; }
+}
+/* The title's line (.cb-panel-head): the title, then a value or a small button at its end, in the top border. It never
+   drops to a line of its own. */
+.cb-panel-head { position: absolute; inset-block-start: 0; inset-inline: var(--cb-inset-1); translate: 0 -50%; display: flex; align-items: center; justify-content: space-between; gap: var(--cb-inset-2); }
+.cb-panel-head > .cb-panel-title, .cb-panel-head > .cb-panel-value { position: static; min-width: 0; margin: 0; padding: 0 var(--cb-inset-1); background: var(--cb-surface, var(--cb-page)); }
+.cb-panel-head > .cb-panel-value { flex: none; max-width: 60%; text-align: end; }
+.cb-panel-head > .cb-button { flex: none; background: var(--cb-surface, var(--cb-page)); border-color: transparent; }
+/* A part of the panel under a line of its own, edge to edge. */
+.cb-panel-part { margin-block: var(--cb-space-1) 0; margin-inline: calc(var(--cb-inset-2) * -1); padding-block: var(--cb-space-1) 0; padding-inline: var(--cb-inset-2); border-block-start: var(--cb-line-width) solid var(--cb-line); }
+.cb-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cb-space-1) var(--cb-inset-2);
+  margin-top: var(--cb-space-2);
+  color: var(--cb-muted);
+}
+.cb-panel-foot > * { min-width: 0; }
+/* Boxes on a page keep one step of space from whatever sits next to them, so stacked panels never touch and a
+   title set into the border has room above it. :where() keeps this at no weight, so another component's own margin wins;
+   a panel after something gets the step outright, over its own smaller margin. */
+:where(.cb-panel, .cb-card, .cb-checklist, .cb-split) + *,
+* + :where(.cb-card, .cb-checklist, .cb-split),
+* + .cb-panel { margin-top: var(--cb-space-2); }
+/* A grid or flex container that spaces its children with its own gap: give it cb-gapped and the boxes inside keep
+   no outer margin, so the gap alone spaces them. CSS can't see a parent's layout, so the container says so.
+   The class is doubled for weight, so it beats every box's own step. */
+.cb-gapped.cb-gapped > * { margin-block: 0; }
+/* Type role: text-title. */
+.cb-panel-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* Two buttons in the foot keep the gap buttons have anywhere. On a phone they take a row of their own under the note and
+   fill it, so the main one is easy to hit. */
+.cb-panel-foot > :has(> .cb-button + .cb-button) { display: flex; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-inset-1); }
+@media (max-width: 599px) {
+  .cb-panel-foot:has(.cb-button:not(.cb-button-icon)) > * { flex: 1 1 100%; }
+  .cb-panel-foot > :has(> .cb-button:not(.cb-button-icon)) { display: flex; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-inset-1); }
+  .cb-panel-foot > .cb-button:not(.cb-button-icon), .cb-panel-foot > * > .cb-button:not(.cb-button-icon) { flex: 1 1 40%; justify-content: center; text-align: center; }
+}
+/* panel: panel-title-inside, from [shape] in the rules. */
+/* The title sits inside the box, above its content, instead of in the top border. */
+.cb-panel { padding: var(--cb-inset-2); margin-top: 0; }
+/* No title in the border to make room for, but stacked panels still keep a step apart. */
+* + .cb-panel { margin-top: var(--cb-space-2); }
+.cb-panel-title, .cb-panel > .cb-panel-title:first-child { float: none; margin-top: 0; margin-inline: 0; position: static; padding: 0; margin-bottom: var(--cb-space-1); background: none; }
+/* The value sits at the top right, on the title's line. */
+.cb-panel-value { top: var(--cb-inset-2); inset-inline-end: var(--cb-inset-2); padding: 0; background: none; }
+/* The title's line sits at the top of the box, level with its value or button. */
+.cb-panel-head { position: static; translate: none; min-height: var(--cb-target); margin-block: calc(var(--cb-space-050) * -1) var(--cb-space-050); }
+.cb-panel-head > .cb-panel-title, .cb-panel-head > .cb-panel-value { padding: 0; background: none; }
+.cb-panel-head > .cb-button { border-color: var(--cb-edge); }
+/* The foot is a band across the bottom of the box, on a quiet tint, so it reads as apart from the text. */
+.cb-panel > .cb-panel-foot:last-child, .cb-panel > form:last-child > .cb-panel-foot:last-child { margin: var(--cb-space-2) calc(var(--cb-inset-2) * -1) calc(var(--cb-inset-2) * -1); padding: var(--cb-space-1) var(--cb-inset-2); background: var(--cb-tint); border-radius: 0 0 calc(var(--cb-radius-outer) - var(--cb-line-width)) calc(var(--cb-radius-outer) - var(--cb-line-width)); /* physical: the same on both sides */ }
+.cb-panel-part:last-child { margin-block-end: calc(var(--cb-space-1) - var(--cb-inset-2)); }
+/* panel: panels-raised, from [shape] in the rules. */
+/* [shape] panels = "raised": panels sit on the raised layer, so what's inside takes its grey. */
+.cb-panel { --cb-surface: var(--cb-raised, var(--cb-page)); background: var(--cb-surface, var(--cb-page)); }
+/* Progress: how far along, in whole character cells. Set --cb-value from 0 to 1 on the element.
+   Done cells are solid; the rest are a fine dither, like DOS's shaded blocks. Always show the number beside it.
+   .cb-progress-full is a label and number over a bar as wide as its place, with a note under it; .cb-progress-list lines
+   up several in columns; .cb-progress-ring goes round its number; .cb-progress-failed marks one that stopped. */
+.cb-progress {
+  --cb-value: 0;
+  --cb-cells: 20;
+  --cb-progress-done: linear-gradient(var(--cb-text), var(--cb-text));
+  --cb-progress-track: repeating-conic-gradient(var(--cb-muted) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+  --cb-progress-width: calc(round(down, var(--cb-value) * var(--cb-cells), 1) * var(--cb-inset-1));
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(var(--cb-cells) * var(--cb-inset-1));
+  max-width: 100%;
+  height: var(--cb-space-1);
+  background: var(--cb-progress-done) 0 0 / var(--cb-progress-width) 100% no-repeat, var(--cb-progress-track);
+}
+[dir="rtl"] .cb-progress, .cb-progress:dir(rtl) { background-position: 100% 0, 0 0; }
+/* Stopped: the done part breaks into blocks, half a cell each, so it reads without colour. The words say it too. */
+.cb-progress-failed { --cb-progress-done: repeating-linear-gradient(90deg, var(--cb-text) 0 calc(var(--cb-inset-1) / 2), transparent 0 var(--cb-inset-1)); }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-progress, .cb-progress-number, .cb-progress-ring { font-variant-numeric: tabular-nums; }
+/* Full width: still whole cells, so the bar ends on one. */
+.cb-progress-full > .cb-progress, .cb-progress-list .cb-progress {
+  --cb-progress-width: round(down, calc(var(--cb-value) * 100%), var(--cb-inset-1));
+  display: block;
+  width: round(down, 100%, var(--cb-inset-1));
+}
+.cb-progress-full { display: grid; gap: var(--cb-space-100); }
+.cb-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cb-inset-2); }
+.cb-progress-label { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.cb-progress-number { flex: none; }
+.cb-progress-note { margin: 0; color: var(--cb-muted); overflow-wrap: anywhere; }
+/* Several: names, bars and numbers each in a column, so bars start and end together and numbers line up. */
+.cb-progress-list {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;
+  gap: var(--cb-space-1) var(--cb-inset-2);
+  align-items: center;
+  margin: 0;
+}
+.cb-progress-list > div, .cb-progress-list dd { display: contents; }
+.cb-progress-list dt { min-width: 0; overflow-wrap: anywhere; }
+.cb-progress-list .cb-progress-number { text-align: end; }
+/* Ring: square here, a frame of blocks that fills clockwise in eighths, so it ends at a corner or halfway along a side; round where bars are solid. */
+.cb-progress-ring {
+  --cb-value: 0;
+  --cb-progress-ring-size: calc(var(--cb-target) + var(--cb-space-2));
+  --cb-progress-ring-line: var(--cb-space-1);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--cb-progress-ring-size);
+  height: var(--cb-progress-ring-size);
+  font-weight: 700;
+}
+.cb-progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(var(--cb-text) calc(round(down, var(--cb-value), 0.125) * 1turn), transparent 0),
+    repeating-conic-gradient(var(--cb-muted) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+  -webkit-mask: linear-gradient(currentcolor 0 0) content-box exclude, linear-gradient(currentcolor 0 0);
+  mask: linear-gradient(currentcolor 0 0) content-box exclude, linear-gradient(currentcolor 0 0);
+  padding: var(--cb-progress-ring-line);
+}
+.cb-progress-ring > * { position: relative; }
+.cb-progress-beside { display: flex; align-items: center; gap: var(--cb-inset-2); }
+.cb-progress-beside p { margin: 0; }
+/* In a line of text on a phone the bar is a third of the line at most, so the number stays beside it. */
+@media (max-width: 599px) {
+  p > .cb-progress {
+    --cb-progress-width: round(down, calc(var(--cb-value) * 100%), var(--cb-inset-1));
+    width: round(down, min(var(--cb-cells) * var(--cb-inset-1), 33%), var(--cb-inset-1));
+  }
+}
+/* progress: fill-solid, from [shape] in the rules. */
+/* Solid: the done part in the text colour on a plain track in the line colour, with soft ends. The ring is round. */
+.cb-progress { --cb-progress-track: linear-gradient(var(--cb-line), var(--cb-line)); height: var(--cb-gap-tight); border-radius: var(--cb-radius); }
+.cb-progress-full > .cb-progress, .cb-progress-list .cb-progress { --cb-progress-width: calc(var(--cb-value) * 100%); width: 100%; }
+.cb-progress-ring { --cb-progress-ring-line: var(--cb-space-075); }
+.cb-progress-ring::before {
+  border-radius: 50%;
+  background: conic-gradient(var(--cb-text) calc(var(--cb-value) * 1turn), var(--cb-line) 0);
+  padding: 0;
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--cb-progress-ring-line)), currentcolor calc(100% - var(--cb-progress-ring-line) + var(--cb-line-width) / 2));
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--cb-progress-ring-line)), currentcolor calc(100% - var(--cb-progress-ring-line) + var(--cb-line-width) / 2));
+}
+@media (max-width: 599px) {
+  p > .cb-progress { --cb-progress-width: calc(var(--cb-value) * 100%); }
+}
+/* progress: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a stopped bar is solid, in the danger colour; the words under it say what happened. */
+.cb-progress-failed { --cb-progress-done: linear-gradient(var(--cb-danger), var(--cb-danger)); }
+/* Radio: one choice from a short list, all shown. Native radios inside their labels, grouped in a fieldset.
+   Square like everything else; the chosen one has a solid square in the middle ("on"), so it never reads as a tick.
+   Forced-state classes (.cb-is-*) on the label are for the docs' States grid. */
+.cb-radio {
+  display: flex;
+  align-items: flex-start; /* the mark stays on the first line */
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2); /* a label on two lines keeps the same air as one */
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-radio input {
+  appearance: none;
+  flex: none;
+  width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  cursor: inherit;
+}
+.cb-radio input:checked { box-shadow: inset 0 0 0 calc(var(--cb-line-height) / 4) var(--cb-surface, var(--cb-page)); background: var(--cb-text); }
+.cb-radio:hover, .cb-radio.cb-is-hover { text-decoration: underline; }
+.cb-radio input:focus-visible, .cb-radio.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-radio:has(:disabled), .cb-radio.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
+.cb-radio input:disabled, .cb-radio.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); box-shadow: none; }
+.cb-radio input:disabled:checked, .cb-radio.cb-is-disabled input:checked { background: var(--cb-disabled); box-shadow: inset 0 0 0 calc(var(--cb-line-height) / 4) var(--cb-surface, var(--cb-page)); }
+/* radio: radio-round, from [shape] in the rules. */
+/* Round: the circle and its dot. A radius of one row is always at least half the size. */
+.cb-radio input { border-radius: var(--cb-radius-full); }
+/* radio: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": no underline. */
+.cb-radio:hover, .cb-radio.cb-is-hover { text-decoration: none; }
+/* Number stepper: a whole number, typed or stepped one at a time. A native number input between a minus and a plus
+   button, joined into one box split by rules. The buttons need the small script; without scripts they are not shown
+   and the input works on its own (type, or use the arrow keys). Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-stepper { display: inline-flex; max-width: 100%; }
+.cb-stepper input { width: calc(var(--cb-inset-2) * 4); text-align: center; border-radius: 0; font-variant-numeric: tabular-nums; }
+.cb-stepper input:hover, .cb-stepper input.cb-is-hover { z-index: var(--cb-layer-raise); }
+.cb-stepper input:focus-visible, .cb-stepper input.cb-is-focus { z-index: var(--cb-layer-focus); }
+.cb-stepper .cb-button { flex: none; border-color: var(--cb-edge); border-radius: 0; }
+.cb-stepper .cb-button:first-child { margin-inline-end: calc(var(--cb-line-width) * -1); border-start-start-radius: var(--cb-radius); border-start-end-radius: 0; border-end-end-radius: 0; border-end-start-radius: var(--cb-radius); }
+.cb-stepper .cb-button:last-child { margin-inline-start: calc(var(--cb-line-width) * -1); border-start-start-radius: 0; border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); border-end-start-radius: 0; }
+.cb-stepper .cb-button:hover, .cb-stepper .cb-button.cb-is-hover { z-index: var(--cb-layer-raise); border-color: var(--cb-hover); }
+.cb-stepper .cb-button:focus-visible, .cb-stepper .cb-button.cb-is-focus { z-index: var(--cb-layer-focus); }
+.cb-stepper .cb-button:disabled { border-color: var(--cb-disabled-line); }
+/* Read-only: the number stands on its own, on the read-only input's rule; the buttons go, as they would change it. */
+.cb-stepper:has(input[readonly]) .cb-button { display: none; }
+.cb-stepper input[readonly] { text-align: start; border-radius: 0; }
+@media (scripting: enabled) {
+  .cb-stepper input { appearance: textfield; }
+  .cb-stepper input::-webkit-inner-spin-button, .cb-stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+}
+@media (scripting: none) {
+  .cb-stepper .cb-button { display: none; }
+  .cb-stepper input { border-radius: var(--cb-radius); }
+}
+/* In a field on a phone it fills the width like the fields round it, with minus and plus at its ends. */
+@media (max-width: 599px) {
+  .cb-field .cb-stepper { display: flex; width: 100%; }
+  .cb-field .cb-stepper input { flex: 1 1 0; width: auto; min-width: 0; }
+}
+/* stepper: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": minus, number and plus sit in one rounded box with no rules between them, as a number
+   field with buttons inside; the focus ring goes round the whole box. */
+@media (scripting: enabled) {
+  .cb-stepper { border: var(--cb-line-width) solid var(--cb-edge); border-radius: var(--cb-radius); background: var(--cb-surface, var(--cb-page)); }
+  .cb-stepper:hover, .cb-stepper.cb-is-hover { border-color: var(--cb-hover); }
+  .cb-stepper:has(input:focus-visible), .cb-stepper:has(input.cb-is-focus) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+  .cb-stepper input, .cb-stepper input:focus-visible, .cb-stepper input.cb-is-focus, .cb-stepper input[aria-invalid="true"], .cb-stepper input.cb-is-invalid { border: 0; outline: none; box-shadow: none; background: none; height: calc(var(--cb-target) - var(--cb-line-width) * 2); }
+  .cb-stepper .cb-button, .cb-stepper .cb-button:first-child, .cb-stepper .cb-button:last-child {
+    margin: 0; border: 0; border-radius: calc(var(--cb-radius) - var(--cb-line-width)); background: none;
+    width: calc(var(--cb-target) - var(--cb-line-width) * 2); min-width: 0; height: calc(var(--cb-target) - var(--cb-line-width) * 2); padding: 0; justify-content: center;
+  }
+  .cb-stepper .cb-button:hover:not(:disabled), .cb-stepper .cb-button.cb-is-hover { background: var(--cb-tint); }
+  .cb-stepper .cb-button:focus-visible, .cb-stepper .cb-button.cb-is-focus { outline-offset: calc(var(--cb-focus-width) * -1); }
+  .cb-stepper:has(input[aria-invalid="true"]), .cb-stepper:has(.cb-is-invalid), .cb-stepper.cb-is-invalid { border-color: var(--cb-danger); box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); }
+  .cb-stepper:has(input:disabled), .cb-stepper.cb-is-disabled { border-style: solid; border-color: var(--cb-disabled-line); background: var(--cb-sunken, var(--cb-page)); }
+  .cb-stepper:has(input[readonly]), .cb-stepper:has(input[readonly]):hover { background: transparent; border-color: transparent; border-radius: 0; }
+  .cb-stepper input[readonly] { padding-inline: 0; border-bottom: var(--cb-line-width) solid var(--cb-line); }
+}
+/* On touch, minus and plus take the full target width, and the number the full height over the box's own line,
+   which its margins give back, so the box stays one target high. */
+@media (scripting: enabled) and (pointer: coarse) {
+  .cb-stepper .cb-button, .cb-stepper .cb-button:first-child, .cb-stepper .cb-button:last-child { width: var(--cb-target); }
+  .cb-stepper input, .cb-stepper input:focus-visible, .cb-stepper input.cb-is-focus, .cb-stepper input[aria-invalid="true"], .cb-stepper input.cb-is-invalid { height: var(--cb-target); margin-block: calc(var(--cb-line-width) * -1); }
+}
+/* Table: rows on the character grid. Headers sit on a rule; a row turns inverse on hover or focus. */
+.cb-table { border-collapse: collapse; width: 100%; }
+.cb-table thead th {
+  text-align: start;
+  font-weight: 400;
+  color: var(--cb-muted);
+  white-space: nowrap;
+  background: linear-gradient(var(--cb-line), var(--cb-line)) center / 100% var(--cb-line-width) no-repeat;
+}
+.cb-table thead th span { background: var(--cb-surface, var(--cb-page)); padding-inline-end: var(--cb-inset-1); }
+.cb-table td, .cb-table th { padding-block: 0; padding-inline: 0 var(--cb-inset-1); vertical-align: top; }
+.cb-table td:last-child, .cb-table th:last-child { padding-inline-end: 0; }
+.cb-table .cb-num { text-align: end; white-space: nowrap; }
+.cb-table th.cb-num span { padding-block: 0; padding-inline: var(--cb-inset-1) 0; }
+.cb-table .cb-clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-table tbody tr:hover, .cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] {
+  background: var(--cb-selected);
+  color: var(--cb-on-selected);
+}
+.cb-table tbody tr:hover .cb-muted, .cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted {
+  color: var(--cb-on-selected);
+}
+/* Wrap: a table wider than its room scrolls inside, not the page. A rule at an edge says there's more that way: it
+   sits still at the edge while a cover in the page colour rides with the table's own ends, so the rule shows only
+   while the table runs past that edge. Row headers (th scope="row") stay put while the rest scrolls, so a row is
+   never read without its name, and the first column header stays with them, in a thead or not. Inside a
+   disclosure, the wrap is indented by its margin, not its padding (see disclosure.css), so nothing shows to the left
+   of the stuck names. The wrap is the box that hidden words inside it (cb-hidden) are placed against, so a label in a
+   far column scrolls with the table instead of widening the page. */
+.cb-table-wrap {
+  --cb-cue: calc(var(--cb-line-width) * 2);
+  position: relative;
+  isolation: isolate;
+  overflow-x: auto;
+  background:
+    linear-gradient(var(--cb-surface, var(--cb-page)), var(--cb-surface, var(--cb-page))) left / calc(var(--cb-cue) * 2) 100% no-repeat local,
+    linear-gradient(var(--cb-surface, var(--cb-page)), var(--cb-surface, var(--cb-page))) right / calc(var(--cb-cue) * 2) 100% no-repeat local,
+    linear-gradient(var(--cb-edge), var(--cb-edge)) left / var(--cb-cue) 100% no-repeat scroll,
+    linear-gradient(var(--cb-edge), var(--cb-edge)) right / var(--cb-cue) 100% no-repeat scroll;
+}
+.cb-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) :is(thead th:first-child, tr > th[scope="col"]:first-child)) {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--cb-layer-raise);
+  background-color: var(--cb-surface, var(--cb-page));
+}
+/* Once the table has scrolled, a rule on the right of the names shows where the rest slides under. Browsers that
+   can't tie this to the scroll show no rule, rather than one that's always there. */
+@supports (animation-timeline: scroll()) {
+  .cb-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) :is(thead th:first-child, tr > th[scope="col"]:first-child)) {
+    animation: cb-table-stuck linear both;
+    animation-timeline: scroll(nearest inline);
+  }
+}
+@keyframes cb-table-stuck {
+  from { box-shadow: none; }
+  2%, to { box-shadow: inset calc(var(--cb-line-width) * -1) 0 0 var(--cb-line); }
+}
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-selected); }
+/* Sortable header: the header's words are a native button inside <th aria-sort>, so the column says how it's sorted
+   without a script; the page (or the app's own script) does the sorting. The button wraps the usual <span>, so the
+   heading still sits on its rule. Unsorted columns show the sort icon; the sorted one is "here": bold, in the text
+   colour, with a caret for its direction. The button is the full target height, so a sortable header row is a target
+   high; a hit area reaching past a one-row header would cover the top of the first row. */
+.cb-table-sort {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-table-sort span { display: inline-flex; align-items: center; gap: var(--cb-inset-1); }
+.cb-table th:has(.cb-table-sort) { vertical-align: middle; }
+.cb-table th[aria-sort="ascending"], .cb-table th[aria-sort="descending"] { color: var(--cb-text); font-weight: 700; }
+.cb-table-sort:hover, .cb-table-sort.cb-is-hover { text-decoration: underline; }
+.cb-table-sort:focus-visible, .cb-table-sort.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Selectable rows: a checkbox in the first column, and a select-all in the header. A ticked row sits on the quiet tint,
+   not inverse: inverse is the cursor, one row at most, and a person may tick many rows, so many inverse rows would
+   drown the one that Enter would open. The tick is the "on" mark; the tint only helps the eye run along the row.
+   Hover and focus still turn the row inverse, over the tint. The checkbox keeps its full target height, so a
+   selectable table's rows are a target high, not one row. */
+.cb-table .cb-table-check { width: 0; }
+.cb-table tr:has(.cb-table-check) > * { vertical-align: middle; }
+.cb-table tbody tr:where(:has(.cb-table-check :checked)), .cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:where(:has(.cb-table-check :checked)) > th[scope="row"] { background: var(--cb-tint); }
+/* Muted text isn't checked against the tint (in DOS's dark theme it falls under 4.5:1), so a ticked row's muted cells take the text colour, as inverse rows do. */
+.cb-table tbody tr:where(:has(.cb-table-check :checked)) .cb-muted { color: var(--cb-text); }
+.cb-table thead th.cb-table-check { background: none; }
+/* On an inverse row the checked box would vanish into the row, so its edge and focus ring take the row's text colour. */
+.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-on-selected); }
+.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-on-selected); }
+/* Groups and totals. Each group is its own <tbody>: a group row first, its label a body <th scope="rowgroup"> in
+   bold, then the rows, then a subtotal row that closes it. The grand total is the <tfoot>. A cell that names its row
+   (<th scope="row">) looks like any other cell: no header styling in the body. Group, subtotal and total rows are not
+   rows to pick, so they never turn inverse. A later group starts a row down, so groups read apart.
+   Subtotal: bold figures under a rule. Total: bold label and figures under the darker rule the header sits on. */
+.cb-table :is(tbody, tfoot) th { text-align: start; }
+.cb-table .cb-table-group th { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
+.cb-table tbody + tbody .cb-table-group th { padding-top: calc(var(--cb-gap-tight) + var(--cb-space-2)); }
+.cb-table .cb-table-subtotal > * { background: linear-gradient(var(--cb-line), var(--cb-line)) top / 100% var(--cb-line-width) no-repeat; }
+.cb-table .cb-table-subtotal > .cb-num, .cb-table tfoot > tr > * { font-weight: 700; }
+.cb-table tfoot > tr > * { background: linear-gradient(var(--cb-edge), var(--cb-edge)) top / 100% var(--cb-line-width) no-repeat; }
+.cb-table tbody tr:is(.cb-table-group, .cb-table-subtotal) { background: none; color: inherit; }
+.cb-table tbody tr:is(.cb-table-group, .cb-table-subtotal) .cb-muted { color: var(--cb-muted); }
+/* Nested rows: a parent row (.cb-table-parent) names a set and carries its subtotal, in the same columns as its items'
+   figures, so the totals line up to the digit with them; its child rows (.cb-table-child) follow it in the same
+   <tbody>. The parent's name is a body <th scope="rowgroup">. table.js turns its words into a disclosure button
+   (.cb-table-open, aria-expanded, the mark from [marks] closed and open), or the page writes the button in; closed,
+   the child rows are hidden. Without scripts every row shows and the name is plain bold words. A child's name starts
+   one disclosure indent in, so it reads under its parent. Parent rows aren't rows to pick, so they never turn
+   inverse; their button underlines and takes the focus ring. In a wrap the parent's name stays in view, as row
+   headers do. Not a treegrid: the rows are plain table rows and the buttons the only stops. */
+.cb-table { --cb-table-indent: calc(var(--cb-inset-2) * 2); }
+.cb-table .cb-table-parent > * { font-weight: 700; }
+.cb-table .cb-table-parent > th { max-width: 0; width: 100%; white-space: nowrap; }
+.cb-table .cb-table-parent > th:not(:has(.cb-table-open)) { overflow: hidden; text-overflow: ellipsis; }
+table.cb-table tbody tr.cb-table-parent { background: none; color: inherit; }
+table.cb-table tbody tr.cb-table-parent .cb-muted { color: var(--cb-muted); }
+.cb-table .cb-table-child > :first-child { padding-inline-start: var(--cb-table-indent); }
+.cb-table tbody:has(> .cb-table-parent .cb-table-open[aria-expanded="false"]) > .cb-table-child { display: none; }
+.cb-table-open {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--cb-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-table-open::before { content: var(--cb-mark-closed) / ""; flex: none; min-width: calc(var(--cb-table-indent) - var(--cb-inset-1)); color: var(--cb-muted); font-weight: 400; white-space: nowrap; }
+.cb-table-open[aria-expanded="true"]::before { content: var(--cb-mark-open) / ""; }
+.cb-table-open > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-table-open:hover > span, .cb-table-open.cb-is-hover > span { text-decoration: underline; }
+.cb-table-open:focus-visible, .cb-table-open.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-table tr:has(.cb-table-open) > * { vertical-align: middle; }
+.cb-table-wrap .cb-table-parent > th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--cb-layer-raise);
+  background-color: var(--cb-surface, var(--cb-page));
+}
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-table { font-variant-numeric: tabular-nums; }
+/* Select-all and the action bar. The head's box has data-all: the checkbox script ticks every row from it and shows it
+   partly ticked when only some are. Table and bar sit in .cb-table-bulk; the bar is an action footer (.cb-footbar) that
+   appears under the table as soon as a row is ticked, so no row moves: how many are picked on one side, the actions for
+   them on the other. While a long table scrolls it stays at the bottom of the screen, and it comes to rest under the
+   last row. Without scripts it shows and hides by itself; the table script keeps the count. */
+.cb-table-bulk { min-width: 0; }
+.cb-table-bar.cb-footbar { margin-top: 0; }
+.cb-table-bulk:not(:has(tbody .cb-table-check input:checked)) .cb-table-bar { display: none; }
+/* On a phone the count starts and the buttons end where the rows do, and each button is as wide as its words need. */
+@media (max-width: 599px) {
+  .cb-table-bar.cb-footbar:has(> .cb-footbar-actions) { padding-inline: 0; }
+  .cb-table-bar.cb-footbar > .cb-footbar-actions > .cb-button { flex: 1 1 auto; }
+}
+.cb-table-count { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cb-footbar .cb-table-count { color: var(--cb-text); }
+/* The bar as it was drawn before it became an action footer: loose buttons after the count. Still works. */
+.cb-table-bar:not(.cb-footbar) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--cb-inset-1); background: var(--cb-surface, var(--cb-page)); border-top: var(--cb-line-width) solid var(--cb-line); }
+/* Compact: data-density="compact" on the table or anything round it, for figures read many times a day. A sortable
+   header and a row's checkbox come down to the compact target (in DOS one line, so every row is one line); buttons in
+   the bar keep their size. On touch the compact target is the touch size again, so only rows that aren't targets stay tight. */
+.cb-table-sort:is([data-density="compact"] *), .cb-table-check .cb-checkbox:is([data-density="compact"] *) { min-height: var(--cb-target-compact); }
+.cb-table-check .cb-checkbox:is([data-density="compact"] *) { padding-block: calc((var(--cb-target-compact) - var(--cb-line-height)) / 2); }
+/* A compact box fills its row, so in the head row, at the top of a scrolling wrap, the ring outside it would be cut off:
+   draw it just inside the box there instead. */
+.cb-table-wrap thead .cb-table-check .cb-checkbox:is([data-density="compact"] *) input:focus-visible { outline-offset: calc(var(--cb-focus-width) * -2); }
+/* With a mouse it is at least 24 px wide, so it stands clear of the button or link next to it. */
+.cb-table-check .cb-checkbox { min-width: calc(var(--cb-target) * 2 / 3); }
+/* On touch, a row's checkbox is a whole target wide as well as high, not just its box. */
+@media (pointer: coarse) {
+  .cb-table-check .cb-checkbox { min-width: var(--cb-target); }
+}
+/* On a phone a long name takes a second line, since nothing there can show the rest of a cut one. The second line starts
+   a step in, so it doesn't read as a row of its own. A name keeps room for a word; past that the table slides. */
+@media (max-width: 599px) {
+  .cb-table .cb-clip, .cb-table .cb-table-group th, .cb-table .cb-table-parent > th, .cb-table-open > span { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+  .cb-table .cb-clip { min-width: calc(var(--cb-inset-2) * 5); }
+  .cb-table-wrap tbody th[scope="row"] { min-width: calc(var(--cb-inset-2) * 6); }
+  .cb-table tr:not(.cb-table-child) > .cb-clip { padding-inline-start: var(--cb-inset-2); text-indent: calc(var(--cb-inset-2) * -1); }
+}
+/* table: rows-ruled, from [shape] in the rules. */
+/* Ruled rows: each row padded by the small step and split by a rule; the header sits on a darker rule. */
+.cb-table thead th { background: none; border-bottom: var(--cb-line-width) solid var(--cb-edge); }
+.cb-table thead th span, .cb-table thead th.cb-num span { padding: 0; background: none; }
+.cb-table td, .cb-table th, .cb-table td:last-child, .cb-table th:last-child { padding: var(--cb-gap-tight) var(--cb-inset-1); }
+.cb-table td { border-bottom: var(--cb-line-width) solid var(--cb-line); }
+/* Groups and totals on ruled rows: every body cell keeps its rule, a row header included. The rule under the last row
+   already sits over a subtotal, so the subtotal draws none of its own; the total sits on a double-weight dark rule. */
+.cb-table tbody th { border-bottom: var(--cb-line-width) solid var(--cb-line); }
+.cb-table .cb-table-subtotal > * { background: none; }
+.cb-table tfoot > tr > * { background: none; border-top: calc(var(--cb-line-width) * 2) solid var(--cb-edge); border-bottom: 0; }
+/* Compact: a ruled row keeps only what is left of the compact target round its line of text. */
+.cb-table :is(td, th):is([data-density="compact"] *) { padding-block: var(--cb-pad-compact); }
+/* Nested rows on ruled rows: a child's name starts one disclosure indent past the row's own padding. */
+.cb-table .cb-table-child > :first-child { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-table-indent)); }
+/* Rules already part the rows, so a name's second line on a phone starts where its first does. */
+@media (max-width: 599px) {
+  .cb-table tr:not(.cb-table-child) > .cb-clip { padding-inline-start: var(--cb-inset-1); text-indent: 0; }
+}
+/* table: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a row fills with the hover grey and a chosen row sits on the tint, in the text colour, not inverse. */
+.cb-table tbody tr:hover, .cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] { background: var(--cb-hover-fill); color: var(--cb-text); }
+.cb-table tbody tr[aria-selected="true"] { background: var(--cb-tint); }
+.cb-table tbody tr:hover .cb-muted, .cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted { color: var(--cb-muted); }
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-hover-fill); }
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr[aria-selected="true"] > th[scope="row"] { background: var(--cb-tint); }
+.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-selected); }
+.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-text); }
+.cb-table-sort:hover, .cb-table-sort.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+/* table: folds-chevron, from [shape] in the rules. */
+/* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
+   beside it never moves. */
+.cb-table-open::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cb-font-size) * 0.5);
+  height: calc(var(--cb-font-size) * 0.5);
+  border: solid currentColor;
+  border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+  min-width: 0;
+  margin-inline-end: calc(var(--cb-table-indent) - var(--cb-inset-1) - calc(var(--cb-font-size) * 0.5));
+  rotate: -45deg;
+}
+.cb-table-open:dir(rtl)::before { rotate: 135deg; }
+.cb-table-open[aria-expanded="true"]::before, .cb-table-open[aria-expanded="true"]:dir(rtl)::before { content: ""; rotate: 45deg; translate: 0 calc(var(--cb-line-width) * -1); }
+/* Thumbnail picker: one picture from a few, such as a label or a cover. Native radios inside their labels, grouped in
+   a fieldset, so arrow keys move between them and it works without scripts. The chosen picture has a heavy ring a step
+   away from it, and its caption turns bold, so it never relies on the picture. The radio itself is hidden, not removed:
+   the whole tile is the target. Add .cb-thumbs-marked to the group to show the radio too, in the picture's corner. The
+   caption is optional: without one, give the radio an aria-label. Pictures are an <img> or an inline <svg> with class
+   .cb-thumb-pic; their shape sets the height. Forced-state classes (.cb-is-*) on a label are for the docs. */
+.cb-thumbs {
+  --cb-thumb-ring: calc(var(--cb-line-width) * 3);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--cb-target) * 2.25), 1fr));
+  gap: var(--cb-space-2) var(--cb-inset-2);
+  justify-self: stretch;
+  align-items: start;
+  margin-block: calc(var(--cb-thumb-ring) * 2); /* the ring stays clear of the question and the help */
+}
+.cb-thumb {
+  position: relative;
+  display: grid;
+  gap: var(--cb-inset-1);
+  min-width: 0;
+  max-width: calc(var(--cb-target) * 5);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-thumb-pic {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+}
+.cb-thumb-label { display: block; text-align: center; overflow-wrap: anywhere; }
+.cb-thumb-label:not(:has(> :not(input))) { display: contents; }
+.cb-thumb input { appearance: none; position: absolute; inset-block-start: 0; inset-inline-start: 0; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; opacity: 0; cursor: inherit; }
+.cb-thumb:has(:checked) .cb-thumb-label { font-weight: 700; }
+.cb-thumb:has(:checked) .cb-thumb-pic { outline: var(--cb-thumb-ring) solid var(--cb-text); outline-offset: var(--cb-thumb-ring); }
+.cb-thumb:hover .cb-thumb-label, .cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: underline; }
+.cb-thumb:hover .cb-thumb-pic, .cb-thumb.cb-is-hover .cb-thumb-pic { border-color: var(--cb-hover); }
+/* The focus ring goes round the whole tile, clear of the ring that says chosen. */
+.cb-thumb input:focus-visible { outline: 0; }
+.cb-thumb:has(:focus-visible), .cb-thumb.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-thumb-ring) * 2 + var(--cb-focus-offset)); border-radius: var(--cb-radius); }
+.cb-thumb:has(:disabled), .cb-thumb.cb-is-disabled { color: var(--cb-disabled); cursor: not-allowed; }
+.cb-thumb:has(:disabled) .cb-thumb-label { text-decoration: none; font-weight: 400; }
+.cb-thumb:has(:disabled) .cb-thumb-pic { border: var(--cb-line-width) dashed var(--cb-disabled-line); opacity: 0.5; }
+/* Marked: the radio shows in the picture's corner, the system's own radio on the page colour, so it reads on any picture. */
+.cb-thumbs-marked .cb-thumb input {
+  inset-block-start: var(--cb-space-1);
+  inset-inline-start: var(--cb-space-1);
+  width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  opacity: 1;
+}
+.cb-thumbs-marked .cb-thumb input:checked { box-shadow: inset 0 0 0 calc(var(--cb-line-height) / 4) var(--cb-surface, var(--cb-page)); background: var(--cb-text); }
+.cb-thumbs-marked .cb-thumb input:disabled { border: var(--cb-line-width) dashed var(--cb-disabled); }
+/* Pressed buttons (button.cb-thumb with aria-pressed): for pictures that act at once, such as loading a sample, where
+   arrow keys moving a radio would act on every press. Each is its own Tab stop with no caption: the picture's
+   alt text, or an aria-label, names it. The pressed one takes the chosen look (the ring), and the page keeps one
+   pressed at a time. Put them in a div with role="group" and an aria-label. */
+button.cb-thumb { margin: 0; padding: 0; background: none; border: 0; border-radius: var(--cb-radius); color: inherit; font: inherit; text-align: inherit; }
+button.cb-thumb[aria-pressed="true"] .cb-thumb-pic, button.cb-thumb.cb-is-press .cb-thumb-pic { outline: var(--cb-thumb-ring) solid var(--cb-text); outline-offset: var(--cb-thumb-ring); }
+button.cb-thumb:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-thumb-ring) * 2 + var(--cb-focus-offset)); }
+button.cb-thumb:disabled { color: var(--cb-disabled); cursor: not-allowed; }
+button.cb-thumb:disabled .cb-thumb-pic { border: var(--cb-line-width) dashed var(--cb-disabled-line); opacity: 0.5; }
+/* On a phone four pictures sit two by two, not three and one alone. */
+@media (max-width: 599px) {
+  .cb-thumbs:has(> .cb-thumb:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, calc(var(--cb-target) * 3))); }
+}
+/* thumbs: radio-round, from [shape] in the rules. */
+/* Round: the mark in the corner is a circle, like the system's radios. */
+.cb-thumbs-marked .cb-thumb input { border-radius: var(--cb-radius-full); }
+/* thumbs: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the caption stays plain. */
+.cb-thumb:hover .cb-thumb-label, .cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: none; }
+/* Toolbar: a row of related buttons (role="toolbar" with an aria-label). Buttons of one kind sit in a group
+   (role="group") with joined edges, like a segmented control; a separator (role="separator") is a rule between groups.
+   Buttons are cb-button; icon-only ones are cb-button-icon with an aria-label. A toggle uses aria-pressed and the
+   button's own "here" look, so a pressed toggle reads the same here as anywhere. On a narrow screen whole groups
+   wrap to the next line; a group never splits. toolbar.js adds arrow keys (one Tab stop); without it every button is a Tab stop. */
+.cb-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1) 0; }
+.cb-toolbar-group { display: inline-flex; flex: none; max-width: 100%; }
+.cb-toolbar-group > .cb-button { border-radius: 0; }
+.cb-toolbar-group > .cb-button + .cb-button { margin-inline-start: calc(var(--cb-line-width) * -1); }
+.cb-toolbar-group > .cb-button:first-child { border-start-start-radius: var(--cb-radius); border-start-end-radius: 0; border-end-end-radius: 0; border-end-start-radius: var(--cb-radius); }
+.cb-toolbar-group > .cb-button:last-child { border-start-start-radius: 0; border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); border-end-start-radius: 0; }
+.cb-toolbar-group > .cb-button:only-child { border-radius: var(--cb-radius); }
+/* Joined edges overlap: the hovered or focused button comes to the front, so its border and outline show whole. */
+.cb-toolbar-group > .cb-button:hover, .cb-toolbar-group > .cb-button.cb-is-hover { position: relative; z-index: var(--cb-layer-raise); }
+.cb-toolbar-group > .cb-button:focus-visible, .cb-toolbar-group > .cb-button.cb-is-focus { position: relative; z-index: var(--cb-layer-focus); }
+/* A pressed icon toggle keeps room for its here marks, pressed or not, so it never changes width. */
+.cb-toolbar .cb-button-icon[aria-pressed] { width: auto; min-width: var(--cb-target); padding: 0 var(--cb-inset-1); }
+.cb-toolbar-sep {
+  align-self: center;
+  width: var(--cb-line-width);
+  height: var(--cb-line-height);
+  margin: 0 var(--cb-inset-1);
+  background: var(--cb-line);
+}
+/* At the end of a wrapped line a separator would point at nothing: on a narrow screen, groups are split by space alone. */
+@media (max-width: 760px) {
+  .cb-toolbar-sep { background: none; margin-block: 0; margin-inline: 0 var(--cb-inset-1); }
+}
+/* Whatever follows a toolbar starts a small step below it, so the text it acts on doesn't crowd it. */
+.cb-toolbar + * { margin-top: var(--cb-space-1); }
+/* On a phone it is one row that slides sideways; the last button in view is cut or fades, so people see there's more. */
+@media (max-width: 599px) {
+  .cb-toolbar { --cb-ring: calc(var(--cb-focus-width) + var(--cb-focus-offset)); flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: var(--cb-target); padding: var(--cb-ring); margin: calc(var(--cb-ring) * -1); }
+  .cb-toolbar::-webkit-scrollbar { display: none; }
+  .cb-toolbar-group { max-width: none; }
+  .cb-toolbar-sep { flex: none; }
+  .cb-footbar > .cb-toolbar { min-width: 0; flex: 1 1 100%; width: 100%; margin: 0; }
+  @supports (animation-timeline: scroll()) and (mask-image: none) {
+    .cb-toolbar { animation: cb-toolbar-more linear both; animation-timeline: scroll(self inline); }
+    .cb-toolbar:dir(rtl) { animation-name: cb-toolbar-more-rtl; }
+  }
+}
+@keyframes cb-toolbar-more {
+  from, 98% { mask-image: linear-gradient(to left, transparent, var(--cb-text) var(--cb-target)); } /* physical: a mask has no logical direction; right to left has its own below */
+  99%, to { mask-image: none; }
+}
+@keyframes cb-toolbar-more-rtl {
+  from, 98% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above, for right to left */
+  99%, to { mask-image: none; }
+}
+/* toolbar: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": buttons in a group stand apart, each a whole rounded button. */
+.cb-toolbar-group { gap: var(--cb-space-050); }
+.cb-toolbar-group > .cb-button, .cb-toolbar-group > .cb-button:first-child, .cb-toolbar-group > .cb-button:last-child { border-radius: var(--cb-radius); }
+.cb-toolbar-group > .cb-button + .cb-button { margin-inline-start: 0; }
+/* Upload: a drop area for files, with the chosen files listed below it. The area is a <label> holding a native
+   <input type="file">, stretched over the whole area and see-through, so clicking anywhere opens the picker and
+   files dropped anywhere on it are taken, both without scripts. upload.js lists the chosen files (name, size, a
+   remove button), marks the ones over the limit, and shows drag over; without it the files are still sent with the form.
+   The edge is a solid line, not the dashed one drop areas often use: here dashed means disabled, so a dashed area
+   would read as switched off. Solid in the edge colour (the 3:1 outline of a control you use, like an input) says
+   "you can use this"; drag over thickens it in the text colour, so the area answers before you let go.
+   The list is cb-list rows below the area, never inside it, so no box sits in another. */
+.cb-upload { justify-self: stretch; min-width: 0; }
+.cb-upload-drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cb-gap-tight);
+  min-height: calc(var(--cb-target) * 3);
+  padding: var(--cb-space-2) var(--cb-inset-2);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius-outer);
+  text-align: center;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-upload-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.cb-upload-title { overflow-wrap: anywhere; }
+.cb-upload-limits { color: var(--cb-muted); }
+.cb-upload-drop:hover, .cb-upload-drop.cb-is-hover { border-color: var(--cb-hover); }
+.cb-upload-drop:hover .cb-upload-title, .cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: underline; }
+.cb-upload-drop:has(:focus-visible), .cb-upload-drop.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Drag over: the edge thickens in the text colour, drawn inside so the area doesn't grow. */
+.cb-upload-drop.cb-is-over { border-color: var(--cb-text); box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-text); }
+.cb-upload-drop:has(:disabled), .cb-upload-drop.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+.cb-upload-drop:has(:disabled) .cb-upload-title { text-decoration: none; }
+.cb-upload-list { margin-top: var(--cb-space-1); }
+.cb-upload-list:empty { display: none; }
+/* Names and the reason a file failed wrap rather than cut: people need the whole of both. */
+.cb-upload-list :is(.cb-list-main, .cb-list-sub) { overflow-wrap: anywhere; white-space: normal; }
+/* A file over the limit is invalid: the solid bar down its left edge, and its second line says why. */
+.cb-upload-list > li.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-upload-list > li.cb-is-invalid .cb-list-sub { color: var(--cb-text); }
+/* One file, at once (.cb-upload-single): for a tool that opens one file as soon as it is chosen, such as a picture to
+   take colours from. The area is one row: icon, words and limits side by side, wrapping on a phone. No list: the
+   chosen file's name shows in .cb-upload-file, a live line under the area. With data-drop="page" on the input,
+   upload.js also takes a file dropped anywhere on the page, and the area shows drag over while a file is held over
+   the window. Without the script, clicking or dropping on the area still works; the page reads the input's change. */
+.cb-upload-single .cb-upload-drop {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: var(--cb-inset-1);
+  min-height: calc(var(--cb-target) * 1.5);
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  text-align: start;
+}
+.cb-upload-single .cb-upload-limits { flex-basis: 100%; padding-inline-start: calc(var(--cb-icon-24) + var(--cb-inset-1)); }
+.cb-upload-file { margin: var(--cb-gap-tight) 0 0; overflow-wrap: anywhere; }
+.cb-upload-file:empty { display: none; }
+/* Once files are listed, the area shrinks to one row like the single one's, so the list has the room. */
+.cb-upload:has(> .cb-upload-list > li):not(.cb-upload-single) .cb-upload-drop {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  justify-items: start;
+  column-gap: var(--cb-inset-1);
+  min-height: 0;
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  text-align: start;
+}
+.cb-upload:has(> .cb-upload-list > li):not(.cb-upload-single) .cb-upload-drop > .cb-icon { grid-row: span 2; }
+.cb-upload:has(> .cb-upload-list > li):not(.cb-upload-single) .cb-upload-drop > :is(.cb-upload-title, .cb-upload-limits) { grid-column: 2; }
+/* A small square before each file: the picture itself, or the file's icon. */
+.cb-upload-pic { flex: none; display: grid; place-items: center; overflow: hidden; width: var(--cb-target); height: var(--cb-target); background: var(--cb-tint); border-radius: var(--cb-radius); }
+.cb-upload-pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cb-upload-list > li { flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-inset-1); }
+.cb-upload-list > li > .cb-list-text { flex: 1 1 calc(var(--cb-target) * 2); }
+.cb-upload-actions { display: flex; flex-wrap: wrap; flex: 0 1 auto; justify-content: flex-end; min-width: 0; max-width: 100%; margin-inline-start: auto; }
+.cb-upload-actions > .cb-list-action { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.cb-upload-actions > .cb-list-action[hidden] { display: none; }
+/* On its way: a bar the width of the words, with how far along it is under it. Set --cb-value from 0 to 1. Its track and
+   fill are borders, so they show in forced colours too. */
+.cb-upload-bar { --cb-value: 0; position: relative; display: block; margin-block: var(--cb-gap-tight); border-block-start: var(--cb-space-050) solid var(--cb-line); border-radius: var(--cb-radius-full); }
+.cb-upload-bar::before { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: calc(var(--cb-value) * 100%); border-block-start: var(--cb-space-050) solid var(--cb-text); border-radius: inherit; }
+/* A picture over the words, where there's nothing chosen yet: the empty state's drawing (.cb-empty-art). */
+.cb-upload-art { width: calc(var(--cb-inset-2) * 10); max-width: 100%; margin-block-end: var(--cb-space-050); }
+.cb-upload:has(> .cb-upload-list > li) .cb-upload-art { display: none; }
+.cb-upload-short { display: none; }
+/* On a phone nothing can be dropped, so the area is a button that says so (.cb-upload-short, beside the words for a
+   wide screen), full width, with the limits under it. An area without those words stays an area. */
+@media (max-width: 599px) {
+  .cb-upload:has(.cb-upload-short):has(.cb-upload-short):has(.cb-upload-drop) .cb-upload-drop {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: var(--cb-space-050);
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    text-align: center;
+  }
+  .cb-upload-drop:has(.cb-upload-short) > .cb-icon, .cb-upload-title:has(.cb-upload-short) > .cb-upload-wide { display: none; }
+  .cb-upload-drop:has(.cb-upload-short) .cb-upload-title { text-decoration: none; }
+  .cb-upload-drop:has(.cb-upload-short) > .cb-upload-limits { padding: 0; }
+  .cb-upload-art { align-self: center; margin-block-start: var(--cb-space-050); }
+  .cb-upload-short {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cb-gap-icon);
+    min-height: var(--cb-target);
+    padding-inline: var(--cb-pad-control);
+    background: var(--cb-surface, var(--cb-page));
+    border: var(--cb-line-width) solid var(--cb-edge);
+    border-radius: var(--cb-radius);
+  }
+  .cb-upload-drop:hover .cb-upload-short { border-color: var(--cb-hover); }
+  .cb-upload-drop:is(:has(:focus-visible), .cb-is-focus) .cb-upload-short { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+  .cb-upload-drop:is(:has(:disabled), .cb-is-disabled) .cb-upload-short { border-color: var(--cb-disabled-line); border-style: dashed; }
+  /* Remove and Stop are their icon alone, with their name still read out, so a long file name keeps its room. */
+  .cb-upload-word { display: none; }
+  .cb-upload-actions > .cb-list-action:has(.cb-upload-word) { justify-content: center; min-width: var(--cb-target); padding-inline: 0; }
+}
+/* upload: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the drop area fills, no underline. */
+.cb-upload-drop:hover .cb-upload-title, .cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: none; }
+.cb-upload-drop:hover, .cb-upload-drop.cb-is-hover { background: var(--cb-hover-fill); }
+@media (max-width: 599px) {
+  .cb-upload-drop:hover .cb-upload-short { background: var(--cb-hover-fill); }
+}
+/* upload: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": the drop area has the dashed edge drop areas usually have (a disabled field no longer uses
+   dashes here); a file held over it turns the edge to the accent and fills it with the accent's tint. A file over
+   the limit takes the danger colour on its edge, and its second line still says why. */
+.cb-upload-drop { border-style: dashed; }
+.cb-upload-drop.cb-is-over { border-style: solid; border-color: var(--cb-accent, var(--cb-selected)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-accent, var(--cb-selected)); background: var(--cb-tint); }
+.cb-upload-drop:has(:disabled), .cb-upload-drop.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+.cb-upload-list > li.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 2) 0 0 var(--cb-danger); }
+.cb-upload-list > li.cb-is-invalid .cb-list-sub { color: var(--cb-danger); }
+.cb-upload-bar::before { border-color: var(--cb-accent, var(--cb-selected)); }
+@media (max-width: 599px) {
+  .cb-upload-drop:is(:has(:disabled), .cb-is-disabled) .cb-upload-short { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+}
