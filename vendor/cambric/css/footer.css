@@ -8,8 +8,8 @@
   color: var(--cb-muted);
 }
 /* Straight on the page, with no frame round it to give the side room, it keeps clear of the screen's edges and in line
-   with an inset page's panels. */
-body > .cb-footer { margin-inline: var(--cb-inset-2); }
+   with an inset page's panels. With no weight at all, so any rule of a page's own margins (a centred footer's auto) win. */
+:where(body > .cb-footer) { margin-inline: var(--cb-inset-2); }
 .cb-footer > * { margin: 0; max-width: none; }
 .cb-footer > * + * { margin-top: var(--cb-space-1); }
 .cb-footer a { color: var(--cb-text); }

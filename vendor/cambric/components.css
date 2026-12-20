@@ -482,10 +482,12 @@
 }
 /* Figures take one width each, so numbers line up down a column and don't shift as they change. */
 .cb-barchart { font-variant-numeric: tabular-nums; }
-/* On a narrow screen, such as a phone at 320 px, labels stop at half the width, and a value too long for the room at
-   the bar's end drops under the bar instead of pushing the chart past the screen. */
+/* On a narrow screen, such as a phone at 320 px, a name takes up to two lines rather than be cut at one, and a value
+   too long for the room at the bar's end drops under the bar instead of pushing the chart past the screen. Names that
+   must stay whole go above their bars (.cb-barchart-over). */
 @media (max-width: 760px) {
-  .cb-barchart th span { max-width: calc(var(--cb-inset-2) * 5); }
+  .cb-barchart:not(.cb-barchart-over) tbody th { width: 40%; }
+  .cb-barchart:not(.cb-barchart-over) th span { display: -webkit-box; max-width: none; white-space: normal; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .cb-barchart-value { flex-wrap: wrap; row-gap: 0; }
 }
 /* Pointing at a row: the other bars fade, so it stands out beside its number. */
@@ -569,7 +571,10 @@
   -webkit-line-clamp: 2;
 }
 .cb-bottomnav-links a[aria-current="page"] { background: var(--cb-selected); color: var(--cb-on-selected); font-weight: 700; }
-.cb-bottomnav-links a:hover .cb-bottomnav-name, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-name { text-decoration: underline; }
+.cb-bottomnav-links a.cb-is-hover .cb-bottomnav-name { text-decoration: underline; }
+@media (hover: hover) {
+  .cb-bottomnav-links a:hover .cb-bottomnav-name { text-decoration: underline; }
+}
 .cb-bottomnav-links a:active, .cb-bottomnav-links a.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); }
 .cb-bottomnav-links a:focus-visible, .cb-bottomnav-links a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -2); }
 .cb-bottomnav-links a[aria-current="page"]:focus-visible, .cb-bottomnav-links a[aria-current="page"].cb-is-focus { outline-color: var(--cb-on-selected); }
@@ -2803,8 +2808,8 @@ label.cb-choicecard:has(:disabled) > .cb-choicecard-thumb, label.cb-choicecard.c
   color: var(--cb-muted);
 }
 /* Straight on the page, with no frame round it to give the side room, it keeps clear of the screen's edges and in line
-   with an inset page's panels. */
-body > .cb-footer { margin-inline: var(--cb-inset-2); }
+   with an inset page's panels. With no weight at all, so any rule of a page's own margins (a centred footer's auto) win. */
+:where(body > .cb-footer) { margin-inline: var(--cb-inset-2); }
 .cb-footer > * { margin: 0; max-width: none; }
 .cb-footer > * + * { margin-top: var(--cb-space-1); }
 .cb-footer a { color: var(--cb-text); }
@@ -8864,7 +8869,12 @@ label.cb-choicecard:has(:checked) { background: var(--cb-tint); }
 /* bottomnav: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the pointer fills the icon's pill, and a press fills it a step further; nothing underlines. */
 .cb-bottomnav-links a:hover .cb-bottomnav-name, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-name { text-decoration: none; }
-.cb-bottomnav-links a:hover .cb-bottomnav-icon, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-icon { background: var(--cb-hover-fill); }
+/* Only where there is a pointer that hovers: a touch screen keeps :hover on the last place tapped, so the pill would
+   stay on the place just left. */
+.cb-bottomnav-links a.cb-is-hover .cb-bottomnav-icon { background: var(--cb-hover-fill); }
+@media (hover: hover) {
+  .cb-bottomnav-links a:hover .cb-bottomnav-icon { background: var(--cb-hover-fill); }
+}
 .cb-bottomnav-links a:active, .cb-bottomnav-links a.cb-is-press { background: none; color: var(--cb-text); }
 .cb-bottomnav-links a:active .cb-bottomnav-icon, .cb-bottomnav-links a.cb-is-press .cb-bottomnav-icon { background: var(--cb-press-fill); color: var(--cb-on-press); }
 

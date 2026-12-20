@@ -51,7 +51,10 @@
   -webkit-line-clamp: 2;
 }
 .cb-bottomnav-links a[aria-current="page"] { background: var(--cb-selected); color: var(--cb-on-selected); font-weight: 700; }
-.cb-bottomnav-links a:hover .cb-bottomnav-name, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-name { text-decoration: underline; }
+.cb-bottomnav-links a.cb-is-hover .cb-bottomnav-name { text-decoration: underline; }
+@media (hover: hover) {
+  .cb-bottomnav-links a:hover .cb-bottomnav-name { text-decoration: underline; }
+}
 .cb-bottomnav-links a:active, .cb-bottomnav-links a.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); }
 .cb-bottomnav-links a:focus-visible, .cb-bottomnav-links a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -2); }
 .cb-bottomnav-links a[aria-current="page"]:focus-visible, .cb-bottomnav-links a[aria-current="page"].cb-is-focus { outline-color: var(--cb-on-selected); }
@@ -79,6 +82,11 @@
 /* bottomnav: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the pointer fills the icon's pill, and a press fills it a step further; nothing underlines. */
 .cb-bottomnav-links a:hover .cb-bottomnav-name, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-name { text-decoration: none; }
-.cb-bottomnav-links a:hover .cb-bottomnav-icon, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-icon { background: var(--cb-hover-fill); }
+/* Only where there is a pointer that hovers: a touch screen keeps :hover on the last place tapped, so the pill would
+   stay on the place just left. */
+.cb-bottomnav-links a.cb-is-hover .cb-bottomnav-icon { background: var(--cb-hover-fill); }
+@media (hover: hover) {
+  .cb-bottomnav-links a:hover .cb-bottomnav-icon { background: var(--cb-hover-fill); }
+}
 .cb-bottomnav-links a:active, .cb-bottomnav-links a.cb-is-press { background: none; color: var(--cb-text); }
 .cb-bottomnav-links a:active .cb-bottomnav-icon, .cb-bottomnav-links a.cb-is-press .cb-bottomnav-icon { background: var(--cb-press-fill); color: var(--cb-on-press); }

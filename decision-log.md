@@ -34,6 +34,14 @@
 
 -->
 
+## 2026-12-20 — Cambric 0.12.3: the bundle is back to the parts the page uses
+
+**Decision:** Move to Cambric 0.12.3 (VERSION `0.12.3+cbbacdc0b2`), as Coach asked. Its bundler gives a class to a part only if that part alone defines it, so `cb-hidden` no longer pulls in `agentsteps` and `loading`. The bundle is back to the same 23 parts as 0.12.1: 132 KB, 30 KB gzipped (0.12.2 shipped 25 parts, 143 KB and 33 KB). This closes the gap reported with 0.12.2.
+
+**Checked:** `npm test` 36/36. All 270 sample palettes and ramp sets match 0.12.2. Of 48 screens, 17 are identical; the other 31 differ only by JPEG scaling inside the sample photos and one antialiased pixel at swatch corners, with no page size or style change.
+
+**Status:** Active. Not live until Mateus says so in this chat.
+
 ## 2026-12-20 — Cambric 0.12.2: the scan finds the Colour tile itself
 
 **Decision:** Move to Cambric 0.12.2 (VERSION `0.12.2+1c81f50ef3`), as Coach asked, and drop `--include palette` from `scripts/update-cambric.sh`: the bundler now finds the tile from its `cb-colour...` classes, and the bundle is the same byte for byte with or without the flag. The no-hue tokens are regenerated from 0.12.2 by the same script.

@@ -24,10 +24,12 @@
 }
 /* Figures take one width each, so numbers line up down a column and don't shift as they change. */
 .cb-barchart { font-variant-numeric: tabular-nums; }
-/* On a narrow screen, such as a phone at 320 px, labels stop at half the width, and a value too long for the room at
-   the bar's end drops under the bar instead of pushing the chart past the screen. */
+/* On a narrow screen, such as a phone at 320 px, a name takes up to two lines rather than be cut at one, and a value
+   too long for the room at the bar's end drops under the bar instead of pushing the chart past the screen. Names that
+   must stay whole go above their bars (.cb-barchart-over). */
 @media (max-width: 760px) {
-  .cb-barchart th span { max-width: calc(var(--cb-inset-2) * 5); }
+  .cb-barchart:not(.cb-barchart-over) tbody th { width: 40%; }
+  .cb-barchart:not(.cb-barchart-over) th span { display: -webkit-box; max-width: none; white-space: normal; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   .cb-barchart-value { flex-wrap: wrap; row-gap: 0; }
 }
 /* Pointing at a row: the other bars fade, so it stands out beside its number. */
