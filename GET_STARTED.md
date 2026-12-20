@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-20
-**Current Status:** Moved from DOS 2.8.0 to Cambric 0.12.1 with its hue taken out (2026-12-20, not deployed yet). Checks passed: `npm test` 35 of 35, the 270 sample palettes and ramp sets unchanged, 48 screens at 375 and 1280 px in light and dark with no errors and no outside requests, every text role AA in all four themes. Waiting on Mateus's yes to deploy. Live is still DOS 2.8.0 (version 556a092a).
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on Cambric 0.12.1 with its hue taken out and palette-engine v0.1.0, deployed 2026-12-20 (version 11241cf7). Live checks passed: all 90 served files match the build, 270 sample palettes and ramp sets unchanged, no errors or outside requests at 375 and 1280 px in both themes. `npm test` passes 36 of 36. Waiting on Cambric's next patch (bundler sees the Colour tile) and minor (a neutral theme) to retire the local workarounds.
 
 ---
 

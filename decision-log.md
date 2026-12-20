@@ -46,6 +46,8 @@
 
 **DS Generator's answer (via Coach, 2026-12-20):** the next patch makes the bundler see the Colour tile (then drop `--include palette` from `scripts/update-cambric.sh`); the next minor adds a neutral theme (then retire `scripts/neutral-theme.mjs` after checking the output matches). Declined: two matrix marks, copyable matrix cells, a large tile with the value outside, and the result outside the fill. Those stay local, labelled `LOCAL` in `src/app.js` and `src/styles.css`, until a second project needs them.
 
+**Deployed:** 2026-12-20 on Mateus's yes in this chat, version 11241cf7. The live files match the build byte for byte and the 270 sets match.
+
 **Affects:** Upgrades run `npm run update-cambric`. What Cambric lacks for this page went to Coach as one list (a no-hue theme option, a matrix with more than one mark, matrix cells that copy, a large tile without the value on the colour, a docs typo, a failing pair that can't show its result on the fill).
 
 **Status:** Active
