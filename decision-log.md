@@ -44,6 +44,8 @@
 
 **Temporary:** the no-hue theme is generated here only until Cambric has a neutral option of its own (gap 1 on the list to Coach); then the page switches to that and `scripts/neutral-theme.mjs` goes. Coach agreed on 2026-12-20 on four conditions: generate it rather than fork it, states still read without colour, a contrast test (`tests/theme.test.js`: every colour grey, words 4.5:1 and controls 3:1 in all four themes), and the warm and no-hue swatches side by side for Mateus, whose yes on the look is final. Without hue, an invalid field shows only a heavier border, close to focus, because Cambric's soft forms draw invalid as a red border; this page has no field that can be invalid, and it went to Coach as gap 7.
 
+**DS Generator's answer (via Coach, 2026-12-20):** the next patch makes the bundler see the Colour tile (then drop `--include palette` from `scripts/update-cambric.sh`); the next minor adds a neutral theme (then retire `scripts/neutral-theme.mjs` after checking the output matches). Declined: two matrix marks, copyable matrix cells, a large tile with the value outside, and the result outside the fill. Those stay local, labelled `LOCAL` in `src/app.js` and `src/styles.css`, until a second project needs them.
+
 **Affects:** Upgrades run `npm run update-cambric`. What Cambric lacks for this page went to Coach as one list (a no-hue theme option, a matrix with more than one mark, matrix cells that copy, a large tile without the value on the colour, a docs typo, a failing pair that can't show its result on the fill).
 
 **Status:** Active

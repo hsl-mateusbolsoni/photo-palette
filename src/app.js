@@ -200,7 +200,8 @@ const named = (th, hex) => { th.append(chip(hex), el('code', 'cb-colour-value', 
 
 // Contrast is the same either way round, so each pair shows once: rows 2…N against columns 1…N−1, lower triangle only.
 // A Cambric colour matrix with text on the colour: each cell is the background with the row's colour as its text.
-// The result sits under the cell in the page's own text, not on the colour, because a pair that fails can't be read.
+// LOCAL (Cambric declined it, 2026-12-20; keep until a second project needs it): the result sits under the cell in the page's
+// own text, not on the colour, because a pair that fails can't be read.
 function renderGrid(palette) {
   const table = $('grid');
   const head = document.createElement('tr');
@@ -246,6 +247,8 @@ const ratioText = (r) => (Math.floor(r * 10) / 10).toFixed(1);
 // Ramps: a Cambric colour matrix, one ramp a row. Each step shows its hex in the text colour it's made for, with the
 // result on the colour ("AA 5.9:1"). The heavy key frame marks the photo's own colour, or in a status ramp the step to
 // use first. Each step is a button that copies its hex.
+// LOCAL (Cambric declined it, 2026-12-20; keep until a second project needs it): one key frame serves both marks, and each step
+// is a copy button the page wires itself (Cambric's matrix has one mark and its cells don't copy).
 function renderRamps(ramps) {
   const table = $('ramps');
   const head = document.createElement('tr');

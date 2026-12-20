@@ -60,7 +60,8 @@ body[data-ready] .samples .cb-thumb { flex: none; width: calc(var(--cb-target) *
 .grid th .cb-colour-fill { display: inline-block; width: var(--cb-icon-16); min-width: 0; height: var(--cb-icon-16); min-height: 0; margin-inline-end: var(--cb-inset-1); vertical-align: middle; }
 .grid td .cb-colour-value { font-weight: 700; }
 .grid td .cb-colour-pass { display: block; white-space: nowrap; }
-/* A pair that fails recedes, so the passes are what the eye finds; it still says Fail. */
+/* LOCAL (Cambric declined a result outside the fill, 2026-12-20; keep until a second project needs it).
+   A pair that fails recedes, so the passes are what the eye finds; it still says Fail. */
 .grid td[data-level="Fail"] .cb-colour-pass { color: var(--cb-muted); }
 
 /* Ramps: each step's result on one line, so every cell in a row is the same height. The status group's name stands
