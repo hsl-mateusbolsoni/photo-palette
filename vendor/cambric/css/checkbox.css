@@ -12,6 +12,9 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
+/* Compact: in a dense list (data-density="compact" on it or round it, such as to-dos whose label is the row's own
+   text) the row is the compact target, in DOS one line; on touch it is the touch size again. */
+.cb-checkbox:is([data-density="compact"] *) { min-height: var(--cb-target-compact); padding-block: calc((var(--cb-target-compact) - var(--cb-line-height)) / 2); }
 .cb-checkbox input {
   appearance: none;
   position: relative;

@@ -1,13 +1,13 @@
 #!/bin/sh
 # Copies one Cambric release into vendor/cambric/ untouched, then writes vendor/cambric-parts.css: only the parts this
-# site's pages use, and the parts they need. Run with `npm run update-cambric -- 0.12.1`.
+# site's pages use, and the parts they need. Run with `npm run update-cambric -- 0.12.2`.
 # The copy holds what a project takes from a release (tokens, the whole components.css and .js, each part's css/ and
 # js/, fonts, icons, licences, VERSION and manifest.json), straight from the tag `cambric-<version>` in ds-generator,
 # never from its working tree. The bundle scans only the files the site serves (index.html and src/), so class names
-# in the decision log or reviews don't add parts. Then it writes the tokens with no hue (scripts/neutral-theme.mjs). The Colour tile is named outright: its classes (cb-colour...) don't carry
-# its part name (palette), so the scan can't find it. The site ships the bundle, not the whole components.css.
+# in the decision log or reviews don't add parts. Then it writes the tokens with no hue (scripts/neutral-theme.mjs).
+# Since Cambric 0.12.2 the scan finds the Colour tile (cb-colour..., part palette) by itself. The site ships the bundle, not the whole components.css.
 set -eu
-version="${1:?give a Cambric version, e.g. npm run update-cambric -- 0.12.1}"
+version="${1:?give a Cambric version, e.g. npm run update-cambric -- 0.12.2}"
 ds="${DS_GENERATOR:-$HOME/Projects/ds-generator}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/vendor/cambric"
@@ -26,6 +26,6 @@ cp -R "$tmp/build/cambric/." "$out/"
 mkdir -p "$tmp/site"
 cp -R "$root/index.html" "$root/src" "$tmp/site/"
 cd "$ds"
-uv run generator/bundle.py "$out" --scan "$tmp/site" --include palette -o "$root/vendor/cambric-parts.css"
+uv run generator/bundle.py "$out" --scan "$tmp/site" -o "$root/vendor/cambric-parts.css"
 cd "$root"
 node scripts/neutral-theme.mjs

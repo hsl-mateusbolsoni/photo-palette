@@ -1082,6 +1082,9 @@ a.cb-card:not([href]) .cb-card-image, .cb-card.cb-is-disabled .cb-card-image { c
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
+/* Compact: in a dense list (data-density="compact" on it or round it, such as to-dos whose label is the row's own
+   text) the row is the compact target, in DOS one line; on touch it is the touch size again. */
+.cb-checkbox:is([data-density="compact"] *) { min-height: var(--cb-target-compact); padding-block: calc((var(--cb-target-compact) - var(--cb-line-height)) / 2); }
 .cb-checkbox input {
   appearance: none;
   position: relative;
@@ -2558,8 +2561,9 @@ label.cb-choicecard:has(:disabled) > .cb-choicecard-thumb, label.cb-choicecard.c
 /* Facts: labelled values in two columns, joined by a dotted leader so the eye can follow the row. */
 .cb-facts { margin: 0; min-width: 0; } /* safe in a grid: its long leader never widens the page */
 .cb-facts > div { display: flex; gap: var(--cb-inset-1); }
-/* The label wraps when it can't fit, so nothing is cut off; the leader fills whatever room is left on its line. */
-.cb-facts dt { flex: 1 1 0; min-width: 0; display: flex; color: var(--cb-muted); }
+/* The label wraps when it can't fit, so nothing is cut off; the leader fills whatever room is left on its line. A long
+   value wraps rather than squeeze the label below eight characters (or 40% of the row), so it never reads a letter a line. */
+.cb-facts dt { flex: 1 1 0; min-width: min(calc(var(--cb-measure) * 8), 40%); display: flex; color: var(--cb-muted); }
 .cb-facts dt::after { content: var(--cb-mark-leader) / ""; flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; }
 .cb-facts dd { margin: 0; text-align: end; white-space: nowrap; }
 /* On a narrow screen a long value may wrap too, rather than push the page sideways. */
@@ -2574,7 +2578,7 @@ label.cb-choicecard:has(:disabled) > .cb-choicecard-thumb, label.cb-choicecard.c
    payee</span>"), so each link makes sense on its own in a list of links. The facts then lay out in three columns, so
    values and links line up down the list, and a row with no link leaves its last column empty. A value not given yet is
    a link to its question, in the value's place. A link in a value, or a Change link, has a target a full row high, over the row's padding. */
-.cb-facts:has(.cb-facts-action) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto; column-gap: 0; }
+.cb-facts:has(.cb-facts-action) { display: grid; grid-template-columns: minmax(min(calc(var(--cb-measure) * 8), 40%), 1fr) minmax(0, auto) auto; column-gap: 0; }
 .cb-facts:has(.cb-facts-action) > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 0; align-items: baseline; }
 .cb-facts .cb-facts-action { grid-column: 3; min-width: 0; padding-inline-start: var(--cb-inset-1); }
 /* The value keeps to its column's end, so figures still line up; where the system joins label and value with a leader,
@@ -2728,14 +2732,13 @@ label.cb-choicecard:has(:disabled) > .cb-choicecard-thumb, label.cb-choicecard.c
 }
 /* Whatever scrolls the bar (the page or a box) keeps what takes focus clear of it when it scrolls into view, never under it (WCAG 2.4.11). */
 :where(:has(.cb-footbar)) { scroll-padding-bottom: calc(var(--cb-target) * 2); }
+/* The status wraps rather than be cut off: it may say why an action is off, which has to be read whole. */
 .cb-footbar-status {
   flex: 1 1 0;
   min-width: 0;
-  overflow-wrap: normal; /* narrows past a word, which is then cut off; never split letter by letter */
+  padding-block: var(--cb-space-050);
+  overflow-wrap: break-word; /* a word longer than the room breaks; otherwise lines break between words */
   color: var(--cb-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 /* A question in the status's place, before an action that loses something: it wraps rather than be cut, since people
    decide by it, and on a phone it takes a line of its own. The page swaps the status and actions for it, and back. */
@@ -2799,6 +2802,9 @@ label.cb-choicecard:has(:disabled) > .cb-choicecard-thumb, label.cb-choicecard.c
   border-top: var(--cb-line-width) solid var(--cb-line);
   color: var(--cb-muted);
 }
+/* Straight on the page, with no frame round it to give the side room, it keeps clear of the screen's edges and in line
+   with an inset page's panels. */
+body > .cb-footer { margin-inline: var(--cb-inset-2); }
 .cb-footer > * { margin: 0; max-width: none; }
 .cb-footer > * + * { margin-top: var(--cb-space-1); }
 .cb-footer a { color: var(--cb-text); }
@@ -3755,7 +3761,6 @@ table.cb-table tbody tr:has(.cb-inlineedit-form:not([hidden])) { background: non
   top: 100%;
   inset-inline-start: 0;
   width: max-content;
-  min-width: 100%;
   max-width: var(--cb-width-menu);
   margin: calc(var(--cb-line-width) * -1) 0 0;
   padding: 0;
@@ -3765,6 +3770,9 @@ table.cb-table tbody tr:has(.cb-inlineedit-form:not([hidden])) { background: non
   background: var(--cb-surface, var(--cb-page));
   border: var(--cb-line-width) solid var(--cb-line);
 }
+/* Under its button the list is at least as wide as the button. A list a page places itself (on <body>, by script, at a
+   block or the pointer) has no button to match, so it keeps to its items' width. */
+.cb-menu > .cb-menu-list { min-width: 100%; }
 /* On a phone the list keeps clear of the screen's far edge, since its button may not sit at the near one. */
 @media (max-width: 599px) {
   .cb-menu { --cb-menu-up: 1; } /* menu.js reads this: a pressed menu rises from the bottom instead */
@@ -4474,6 +4482,9 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
    long enough to wrap pushes the content down instead of covering it. */
 .cb-panel > .cb-panel-title:first-child { position: relative; top: auto; inset-inline-start: auto; float: inline-start; margin-block: calc(var(--cb-space-2) * -1 - var(--cb-line-height) / 2) 0; margin-inline: calc(var(--cb-inset-1) - var(--cb-inset-2)); }
 .cb-panel > .cb-panel-title:first-child + * { clear: inline-start; }
+/* In a panel laid out as a flex column or a grid the float does nothing, so the title keeps to its words' width there
+   too: otherwise its background would run along the whole border. */
+.cb-panel > .cb-panel-title:first-child { align-self: flex-start; justify-self: start; max-width: calc(100% - var(--cb-inset-1) * 2); }
 /* A live value set into the top border on the right, such as a chart's figure under the pointer.
    On a narrow screen it drops to its own right-aligned line, so nothing is cut. */
 .cb-panel-value {
@@ -6064,12 +6075,14 @@ a.cb-schedule-block:focus-visible, a.cb-schedule-block.cb-is-focus { outline: va
 .cb-slider.cb-slider-thick input:disabled::-moz-range-progress { background: var(--cb-disabled); }
 .cb-slider.cb-slider-thick input:disabled::-webkit-slider-thumb, .cb-slider.cb-slider-thick input:disabled::-moz-range-thumb { background: var(--cb-surface, var(--cb-page)); border-color: var(--cb-disabled); }
 /* Bar: the whole row is the slider, for tool panels with many settings. The label sits at the start of the row and
-   the number, with its unit, at the end; a fill in the edge colour grows from the start (the words keep 4.5:1 on it, and it stands apart from the tint), and the handle is a thin upright line. The native
+   the number, with its unit, at the end; a fill grows from the start: a quarter of the text colour mixed into the track, so the words keep the system's
+   text contrast on it in every theme (5:1 and more; the edge grey fell short where a theme's edge is light). The text-coloured handle marks the exact value, and the handle is a thin upright line. The native
    input covers the row, under the words, so a press or drag anywhere on it moves the value. The number can be typed:
    double-click it, or press Enter on the slider (the script). Three classes, so no shape choice's rules reach it. */
 .cb-slider.cb-slider-bar {
   --cb-slider-n: 0;
   --cb-slider-knob: calc(var(--cb-line-width) * 2);
+  --cb-slider-fill: color-mix(in srgb, var(--cb-text) 25%, var(--cb-hover-fill));
   position: relative;
   isolation: isolate;
   display: flex;
@@ -6089,15 +6102,15 @@ a.cb-schedule-block:focus-visible, a.cb-schedule-block.cb-is-focus { outline: va
   height: 100%;
   border-radius: inherit;
   box-shadow: none;
-  background: linear-gradient(to var(--cb-fill-to), var(--cb-edge) calc(var(--cb-slider-knob) / 2 + (100% - var(--cb-slider-knob)) * var(--cb-slider-n)), var(--cb-hover-fill) 0);
+  background: linear-gradient(to var(--cb-fill-to), var(--cb-slider-fill) calc(var(--cb-slider-knob) / 2 + (100% - var(--cb-slider-knob)) * var(--cb-slider-n)), var(--cb-hover-fill) 0);
 }
 .cb-slider.cb-slider-bar input::-moz-range-track { height: 100%; border-radius: var(--cb-radius); box-shadow: none; background: var(--cb-hover-fill); }
-.cb-slider.cb-slider-bar input::-moz-range-progress { height: 100%; border-radius: var(--cb-radius); background: var(--cb-edge); }
+.cb-slider.cb-slider-bar input::-moz-range-progress { height: 100%; border-radius: var(--cb-radius); background: var(--cb-slider-fill); }
 .cb-slider.cb-slider-bar input::-webkit-slider-thumb { width: var(--cb-slider-knob); height: 100%; margin-top: 0; border: 0; border-radius: 0; background: var(--cb-text); box-shadow: none; outline: none; }
 .cb-slider.cb-slider-bar input::-moz-range-thumb { width: var(--cb-slider-knob); height: 100%; border: 0; border-radius: 0; background: var(--cb-text); box-shadow: none; outline: none; }
 .cb-slider.cb-slider-bar input:hover::-webkit-slider-runnable-track, .cb-slider.cb-slider-bar.cb-is-hover input::-webkit-slider-runnable-track {
   box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover);
-  background: linear-gradient(to var(--cb-fill-to), var(--cb-edge) calc(var(--cb-slider-knob) / 2 + (100% - var(--cb-slider-knob)) * var(--cb-slider-n)), var(--cb-hover-fill) 0);
+  background: linear-gradient(to var(--cb-fill-to), var(--cb-slider-fill) calc(var(--cb-slider-knob) / 2 + (100% - var(--cb-slider-knob)) * var(--cb-slider-n)), var(--cb-hover-fill) 0);
 }
 .cb-slider.cb-slider-bar input:focus-visible, .cb-slider.cb-slider-bar.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-slider.cb-slider-bar:has(:disabled) { cursor: not-allowed; }
@@ -9220,9 +9233,10 @@ a.cb-steps-label:hover, a.cb-steps-label.cb-is-hover { text-decoration: none; ba
 /* daystrip: charts-colour, from [shape] in the rules. */
 /* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
    or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
-/* Days take the sequential ramp: a day that met its goal the strongest step (seq-5), a day short of it a middle step
-   (seq-3), 3:1 apart and each 3:1 on the page. Stripes past a limit, an open day and a day with no record keep their shapes. */
-.cb-daystrip { --cb-chart-ink: var(--cb-seq-5); --cb-chart-quiet: var(--cb-seq-3); }
+/* A day that met its goal takes the strongest step of the sequential ramp (seq-5); a day short of it stays the quiet
+   outline grey, so a miss never reads louder than a hit (in dark the middle step was the more saturated one). Stripes
+   past a limit, an open day and a day with no record keep their shapes. */
+.cb-daystrip { --cb-chart-ink: var(--cb-seq-5); }
 
 /* dial: charts-colour, from [shape] in the rules. */
 /* [shape] charts = "colour": the hours take a soft step of the first chart colour, the busiest all of it. */
@@ -9635,12 +9649,12 @@ label.cb-choicecard:has([aria-invalid="true"]), label.cb-choicecard.cb-is-invali
 label.cb-choicecard:has(:disabled), label.cb-choicecard.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
 
 /* input: forms-soft, from [shape] in the rules. */
-/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, instead of a bar
-   down its left edge; its message and icon still say it. A disabled one keeps a solid line and fades, so a dashed
+/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, and keeps the bar
+   down its edge, so invalid never rests on colour alone (without it, it reads close to focus); its message and icon say it too. A disabled one keeps a solid line and fades, so a dashed
    line is free to mean "drop here". */
-.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger), 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
 .cb-input:disabled, .cb-input.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
-.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger), 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
 .cb-input-affix:has(> input:disabled) { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
 .cb-input-affix > .cb-icon.cb-icon-16, .cb-input-clear .cb-icon.cb-icon-16 { width: var(--cb-icon-text); height: var(--cb-icon-text); }
 

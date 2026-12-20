@@ -34,6 +34,16 @@
 
 -->
 
+## 2026-12-20 — Cambric 0.12.2: the scan finds the Colour tile itself
+
+**Decision:** Move to Cambric 0.12.2 (VERSION `0.12.2+1c81f50ef3`), as Coach asked, and drop `--include palette` from `scripts/update-cambric.sh`: the bundler now finds the tile from its `cb-colour...` classes, and the bundle is the same byte for byte with or without the flag. The no-hue tokens are regenerated from 0.12.2 by the same script.
+
+**Checked:** `npm test` 36/36 and the built site 3/3. All 270 sample palettes and ramp sets match 0.12.1. Of 48 screens, 30 are identical; the other 18 differ by at most 386 pixels, all JPEG scaling inside the sample photos and one antialiased pixel at swatch corners, with no page size or style change. Gap 7 is closed: under soft forms an invalid field keeps its bar down the edge, so it no longer rests on colour.
+
+**New gap (sent to Coach):** the new owner rule gives `cb-hidden` (the visually-hidden utility in `base.css`) to `agentsteps`, which pulls in `loading`. The bundle grows from 23 to 25 parts (143 KB, 33 KB gzipped, up from 131 KB and 29 KB). Both parts style only their own classes and keyframes, so the page is unchanged; it ships as is until the bundler skips classes `base.css` defines.
+
+**Status:** Active. Not live until Mateus says so in this chat.
+
 ## 2026-12-20 — Moved to Cambric 0.12.1, with its hue taken out
 
 **Decision:** The page runs on Cambric 0.12.1 instead of DOS 2.8.0, as Mateus asked through Coach. The release is copied untouched into `vendor/cambric/`; the page loads a bundle of the 23 parts it uses (131 KB, 29 KB gzipped) and a copy of Cambric's tokens with every colour turned to the grey of the same OKLab lightness, written by `scripts/neutral-theme.mjs`. The main action and focus use the text colour. Each task got the Cambric pattern built for it (`reviews/2026-12-20-cambric-analysis.md`): single-file upload with a page-wide drop, a thumbnail picker for the samples (radios, so arrow keys go through them), progress with its stage, large colour tiles for the swatches, colour matrices for contrast and ramps, buttons with an inline message for export, an accordion for the two checks. The result follows Adjust a design: the photo beside its one setting and the colours, so the colours show on the first screen at 375 and 1280 px. DOS, its bundle script and the Hashdot font are gone; the share card is redrawn in Inter.

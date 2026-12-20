@@ -1,4 +1,4 @@
-/* Cambric components bundle, version 0.12.1+e2ecb1cd7d, parts accordion,bar,button,checkbox,disclosure,field,footbar,footer,icon,inlinemessage,input,link,list,notice,palette,panel,progress,radio,stepper,table,thumbs,toolbar,upload. Made by generator/bundle.py from css/: load tokens.css first. Don't edit: run it again after an upgrade. */
+/* Cambric components bundle, version 0.12.2+1c81f50ef3, parts accordion,agentsteps,bar,button,checkbox,disclosure,field,footbar,footer,icon,inlinemessage,input,link,list,loading,notice,palette,panel,progress,radio,stepper,table,thumbs,toolbar,upload. Made by generator/bundle.py from css/: load tokens.css first. Don't edit: run it again after an upgrade. */
 /* Base: the page itself. Every value is a token; "cb-" becomes the system's prefix in the build. */
 *, *::before, *::after { box-sizing: border-box; }
 :where(html) {
@@ -116,6 +116,70 @@
 .cb-accordion-boxes > details > summary { padding-inline: var(--cb-inset-2); }
 .cb-accordion-boxes > details > :not(summary) { padding-inline: var(--cb-inset-2); }
 .cb-accordion-boxes > details[open] { padding-block-end: var(--cb-inset-2); }
+/* Agent steps: a log of what an agent, a script or a long job is doing: marks joined by a line, as in Steps. A done step's
+   mark is filled and holds a tick; a failed one holds a cross; the running one has a heavier mark, or the system's
+   spinner, and bold words; a waiting one is empty. Each state is also a word at the row's end: Failed and Running are
+   seen, the rest are .cb-hidden, still read out. The line is in the text colour up to the running step.
+   An <ol aria-live="polite">, so new steps and changed words are read once. */
+.cb-agentsteps {
+  --cb-agentsteps-size: calc(var(--cb-line-height) + var(--cb-space-1) / 2);
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-agentsteps-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cb-agentsteps-size) minmax(0, 1fr) auto;
+  column-gap: var(--cb-inset-1);
+  align-items: start;
+  padding-block-end: var(--cb-space-2);
+}
+.cb-agentsteps-step:last-child { padding-block-end: 0; }
+.cb-agentsteps-mark {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--cb-agentsteps-size);
+  height: var(--cb-agentsteps-size);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  background: var(--cb-surface, var(--cb-page));
+}
+.cb-agentsteps-text, .cb-agentsteps-state { padding-block: calc((var(--cb-agentsteps-size) - var(--cb-line-height)) / 2); }
+.cb-agentsteps-text { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
+.cb-agentsteps-state { grid-column: 3; color: var(--cb-muted); }
+/* A line under a step's words: what it found, or why it failed. */
+.cb-agentsteps-note { grid-column: 2 / -1; min-width: 0; margin: 0; color: var(--cb-muted); overflow-wrap: anywhere; }
+/* The line from a step's mark to the next one's. */
+.cb-agentsteps-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--cb-agentsteps-size) 0;
+  inset-inline-start: calc(var(--cb-agentsteps-size) / 2 - var(--cb-line-width));
+  width: calc(var(--cb-line-width) * 2);
+  background: var(--cb-line);
+}
+.cb-agentsteps-step:is(.cb-agentsteps-done, .cb-agentsteps-failed):not(:last-child)::after { background: var(--cb-text); }
+.cb-agentsteps-done > .cb-agentsteps-mark { border-color: var(--cb-selected); background: var(--cb-selected); color: var(--cb-on-selected); }
+.cb-agentsteps-failed > .cb-agentsteps-mark, .cb-agentsteps-running > .cb-agentsteps-mark { border: calc(var(--cb-line-width) * 2) solid var(--cb-text); }
+.cb-agentsteps-failed > .cb-agentsteps-state { color: var(--cb-text); font-weight: 700; }
+.cb-agentsteps-running > .cb-agentsteps-text { font-weight: 700; }
+/* A text system's moving mark sits after the running step's words, like a cursor. */
+.cb-agentsteps-text > [aria-hidden="true"] { margin-inline-start: var(--cb-inset-1); vertical-align: top; }
+.cb-agentsteps-waiting, .cb-agentsteps-skipped { color: var(--cb-muted); }
+.cb-agentsteps-skipped .cb-agentsteps-text { text-decoration: line-through; }
+/* agentsteps: avatar-round, from [shape] in the rules. */
+/* Marks are round where the system's avatars are. */
+.cb-agentsteps-mark { border-radius: var(--cb-radius-full); }
+/* agentsteps: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a failed step's mark fills with the danger colour; its cross and its word say it too. */
+.cb-agentsteps-failed > .cb-agentsteps-mark { border-color: var(--cb-danger); background: var(--cb-danger-tint); color: var(--cb-danger); }
+/* agentsteps: loaders-drawn, from [shape] in the rules. */
+/* [shape] loaders = "drawn": the running step's mark is the turning ring itself, as large as the other marks. */
+.cb-agentsteps-running > .cb-agentsteps-mark { border: 0; border-radius: 0; }
+.cb-agentsteps-mark > .cb-loading-spin { box-sizing: border-box; width: 100%; height: 100%; }
 /* Bar: the strip at the top or bottom of a screen. A title on the left, actions on the right. */
 .cb-bar {
   display: flex;
@@ -345,6 +409,9 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
+/* Compact: in a dense list (data-density="compact" on it or round it, such as to-dos whose label is the row's own
+   text) the row is the compact target, in DOS one line; on touch it is the touch size again. */
+.cb-checkbox:is([data-density="compact"] *) { min-height: var(--cb-target-compact); padding-block: calc((var(--cb-target-compact) - var(--cb-line-height)) / 2); }
 .cb-checkbox input {
   appearance: none;
   position: relative;
@@ -513,14 +580,13 @@
 }
 /* Whatever scrolls the bar (the page or a box) keeps what takes focus clear of it when it scrolls into view, never under it (WCAG 2.4.11). */
 :where(:has(.cb-footbar)) { scroll-padding-bottom: calc(var(--cb-target) * 2); }
+/* The status wraps rather than be cut off: it may say why an action is off, which has to be read whole. */
 .cb-footbar-status {
   flex: 1 1 0;
   min-width: 0;
-  overflow-wrap: normal; /* narrows past a word, which is then cut off; never split letter by letter */
+  padding-block: var(--cb-space-050);
+  overflow-wrap: break-word; /* a word longer than the room breaks; otherwise lines break between words */
   color: var(--cb-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 /* A question in the status's place, before an action that loses something: it wraps rather than be cut, since people
    decide by it, and on a phone it takes a line of its own. The page swaps the status and actions for it, and back. */
@@ -596,6 +662,9 @@
   border-top: var(--cb-line-width) solid var(--cb-line);
   color: var(--cb-muted);
 }
+/* Straight on the page, with no frame round it to give the side room, it keeps clear of the screen's edges and in line
+   with an inset page's panels. */
+body > .cb-footer { margin-inline: var(--cb-inset-2); }
 .cb-footer > * { margin: 0; max-width: none; }
 .cb-footer > * + * { margin-top: var(--cb-space-1); }
 .cb-footer a { color: var(--cb-text); }
@@ -765,12 +834,12 @@
 .cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
 .cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
 /* input: forms-soft, from [shape] in the rules. */
-/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, instead of a bar
-   down its left edge; its message and icon still say it. A disabled one keeps a solid line and fades, so a dashed
+/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, and keeps the bar
+   down its edge, so invalid never rests on colour alone (without it, it reads close to focus); its message and icon say it too. A disabled one keeps a solid line and fades, so a dashed
    line is free to mean "drop here". */
-.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger), 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
 .cb-input:disabled, .cb-input.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
-.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger), 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
 .cb-input-affix:has(> input:disabled) { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
 .cb-input-affix > .cb-icon.cb-icon-16, .cb-input-clear .cb-icon.cb-icon-16 { width: var(--cb-icon-text); height: var(--cb-icon-text); }
 /* Link: goes somewhere. Inline links sit in running text with a dotted underline, so they show without colour;
@@ -871,6 +940,65 @@
 .cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
 .cb-list > li[aria-current="true"] { background: var(--cb-tint); color: var(--cb-text); }
 .cb-list > li[aria-current="true"] .cb-list-sub { color: var(--cb-muted); }
+/* Loading: shown while waiting. A character spinner, | / - \, beside words that say what's happening.
+   The spinner stands still when people ask for less motion; the words carry the meaning. */
+.cb-loading {
+  --cb-loading-turn: 0.8s; /* one full turn of the spinner */
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--cb-gap-icon); /* the spinner stands where an icon would */
+  margin: 0;
+}
+.cb-loading-spin { display: inline-block; width: var(--cb-inset-1); text-align: center; font-weight: 700; }
+.cb-loading-spin::before { content: var(--cb-mark-spin-1); animation: cb-loading-spin var(--cb-loading-turn) linear infinite; }
+@keyframes cb-loading-spin {
+  0% { content: var(--cb-mark-spin-1); }
+  25% { content: var(--cb-mark-spin-2); }
+  50% { content: var(--cb-mark-spin-3); }
+  75% { content: var(--cb-mark-spin-4); }
+}
+.cb-loading.cb-is-still .cb-loading-spin::before { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cb-loading-spin::before { animation: none; }
+}
+/* loading: loaders-drawn, from [shape] in the rules. */
+/* [shape] loaders = "drawn": a ring in place of the turning character, and dots and a bar beside it. All of them stand still
+   when people ask for less motion, and the words beside them carry the meaning.
+   Ring: an arc that turns round a faint circle, the one most people know. It is what .cb-loading-spin draws. */
+.cb-loading-spin::before { content: none; animation: none; }
+.cb-loading-spin {
+  --cb-loading-turn: 0.8s; /* one full turn */
+  flex: none;
+  align-self: start;
+  margin-block-start: calc((var(--cb-line-height) - var(--cb-icon-16)) / 2); /* centred on the first line, however many there are */
+  box-sizing: border-box;
+  width: var(--cb-icon-16);
+  height: var(--cb-icon-16);
+  border: var(--cb-space-025) solid var(--cb-line);
+  border-block-start-color: var(--cb-accent, var(--cb-selected));
+  border-radius: 50%;
+  animation: cb-loading-ring var(--cb-loading-turn) linear infinite;
+}
+.cb-loading-spin-large { width: calc(var(--cb-icon-16) * 2); height: calc(var(--cb-icon-16) * 2); border-width: var(--cb-space-050); align-self: center; margin-block-start: 0; }
+.cb-loading:has(> .cb-loading-spin-large) { align-items: center; }
+@keyframes cb-loading-ring { to { rotate: 1turn; } }
+/* Dots: three that light in turn, for something being written or worked out. Their borders draw them, so they show in
+   forced colours too. */
+.cb-loading-dots { --cb-loading-beat: 1.2s; /* all three, once */ flex: none; align-self: start; margin-block-start: calc((var(--cb-line-height) - var(--cb-space-075)) / 2); display: inline-flex; gap: var(--cb-space-050); }
+.cb-loading-dots > i { border: calc(var(--cb-space-075) / 2) solid currentColor; border-radius: 50%; opacity: 0.25; animation: cb-loading-dots var(--cb-loading-beat) ease-in-out infinite; }
+.cb-loading-dots > i:nth-child(2) { animation-delay: calc(var(--cb-loading-beat) / 6); }
+.cb-loading-dots > i:nth-child(3) { animation-delay: calc(var(--cb-loading-beat) / 3); }
+@keyframes cb-loading-dots { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+/* Bar: a band that runs along a thin track, for a whole panel or page that is loading. It never stands for how far
+   along it is; with a known end, use progress. */
+.cb-loading:has(> .cb-loading-bar) { display: grid; gap: var(--cb-space-1); }
+.cb-loading-bar { --cb-loading-run: 1.4s; /* once along */ position: relative; display: block; overflow: hidden; height: var(--cb-space-050); background: var(--cb-line); border-radius: var(--cb-radius-full); }
+.cb-loading-bar::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 30%; border-block-start: var(--cb-space-050) solid var(--cb-accent, var(--cb-selected)); border-radius: inherit; animation: cb-loading-bar var(--cb-loading-run) ease-in-out infinite; }
+@keyframes cb-loading-bar { from { inset-inline-start: -30%; } to { inset-inline-start: 100%; } }
+.cb-is-still > .cb-loading-bar::before, .cb-is-still > .cb-loading-spin, .cb-is-still > .cb-loading-dots > i { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cb-loading-spin, .cb-loading-dots > i, .cb-loading-bar::before { animation: none; }
+}
 /* Notice: a message about the page, in one single-line box. Kinds differ by icon and a leading word
    (Note:, Warning:, Error:, Done:), never by colour. Error notices carry role="alert".
    A longer one has .cb-notice-body: a title, a line and its buttons; the kind's word is then hidden in the title.
@@ -1054,6 +1182,9 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
    long enough to wrap pushes the content down instead of covering it. */
 .cb-panel > .cb-panel-title:first-child { position: relative; top: auto; inset-inline-start: auto; float: inline-start; margin-block: calc(var(--cb-space-2) * -1 - var(--cb-line-height) / 2) 0; margin-inline: calc(var(--cb-inset-1) - var(--cb-inset-2)); }
 .cb-panel > .cb-panel-title:first-child + * { clear: inline-start; }
+/* In a panel laid out as a flex column or a grid the float does nothing, so the title keeps to its words' width there
+   too: otherwise its background would run along the whole border. */
+.cb-panel > .cb-panel-title:first-child { align-self: flex-start; justify-self: start; max-width: calc(100% - var(--cb-inset-1) * 2); }
 /* A live value set into the top border on the right, such as a chart's figure under the pointer.
    On a narrow screen it drops to its own right-aligned line, so nothing is cut. */
 .cb-panel-value {

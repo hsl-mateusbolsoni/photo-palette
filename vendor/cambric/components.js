@@ -686,6 +686,8 @@ document.addEventListener("close", e => {
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
   addEventListener("hashchange", update);
+  // A page drawn or filled in by script changes height without a scroll: mark the section being read again then.
+  if (window.ResizeObserver) new ResizeObserver(update).observe(document.body);
   each(".cb-contents", nav => { fold(nav); lists.add(nav); mark(nav); });
 })();
 

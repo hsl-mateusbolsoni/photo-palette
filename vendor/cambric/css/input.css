@@ -96,11 +96,11 @@
 .cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
 .cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
 /* input: forms-soft, from [shape] in the rules. */
-/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, instead of a bar
-   down its left edge; its message and icon still say it. A disabled one keeps a solid line and fades, so a dashed
+/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, and keeps the bar
+   down its edge, so invalid never rests on colour alone (without it, it reads close to focus); its message and icon say it too. A disabled one keeps a solid line and fades, so a dashed
    line is free to mean "drop here". */
-.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger), 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
 .cb-input:disabled, .cb-input.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
-.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger), 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
 .cb-input-affix:has(> input:disabled) { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
 .cb-input-affix > .cb-icon.cb-icon-16, .cb-input-clear .cb-icon.cb-icon-16 { width: var(--cb-icon-text); height: var(--cb-icon-text); }

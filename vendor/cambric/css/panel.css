@@ -21,6 +21,9 @@
    long enough to wrap pushes the content down instead of covering it. */
 .cb-panel > .cb-panel-title:first-child { position: relative; top: auto; inset-inline-start: auto; float: inline-start; margin-block: calc(var(--cb-space-2) * -1 - var(--cb-line-height) / 2) 0; margin-inline: calc(var(--cb-inset-1) - var(--cb-inset-2)); }
 .cb-panel > .cb-panel-title:first-child + * { clear: inline-start; }
+/* In a panel laid out as a flex column or a grid the float does nothing, so the title keeps to its words' width there
+   too: otherwise its background would run along the whole border. */
+.cb-panel > .cb-panel-title:first-child { align-self: flex-start; justify-self: start; max-width: calc(100% - var(--cb-inset-1) * 2); }
 /* A live value set into the top border on the right, such as a chart's figure under the pointer.
    On a narrow screen it drops to its own right-aligned line, so nothing is cut. */
 .cb-panel-value {

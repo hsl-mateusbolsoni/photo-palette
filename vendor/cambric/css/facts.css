@@ -2,8 +2,9 @@
 /* Facts: labelled values in two columns, joined by a dotted leader so the eye can follow the row. */
 .cb-facts { margin: 0; min-width: 0; } /* safe in a grid: its long leader never widens the page */
 .cb-facts > div { display: flex; gap: var(--cb-inset-1); }
-/* The label wraps when it can't fit, so nothing is cut off; the leader fills whatever room is left on its line. */
-.cb-facts dt { flex: 1 1 0; min-width: 0; display: flex; color: var(--cb-muted); }
+/* The label wraps when it can't fit, so nothing is cut off; the leader fills whatever room is left on its line. A long
+   value wraps rather than squeeze the label below eight characters (or 40% of the row), so it never reads a letter a line. */
+.cb-facts dt { flex: 1 1 0; min-width: min(calc(var(--cb-measure) * 8), 40%); display: flex; color: var(--cb-muted); }
 .cb-facts dt::after { content: var(--cb-mark-leader) / ""; flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; }
 .cb-facts dd { margin: 0; text-align: end; white-space: nowrap; }
 /* On a narrow screen a long value may wrap too, rather than push the page sideways. */
@@ -18,7 +19,7 @@
    payee</span>"), so each link makes sense on its own in a list of links. The facts then lay out in three columns, so
    values and links line up down the list, and a row with no link leaves its last column empty. A value not given yet is
    a link to its question, in the value's place. A link in a value, or a Change link, has a target a full row high, over the row's padding. */
-.cb-facts:has(.cb-facts-action) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto; column-gap: 0; }
+.cb-facts:has(.cb-facts-action) { display: grid; grid-template-columns: minmax(min(calc(var(--cb-measure) * 8), 40%), 1fr) minmax(0, auto) auto; column-gap: 0; }
 .cb-facts:has(.cb-facts-action) > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 0; align-items: baseline; }
 .cb-facts .cb-facts-action { grid-column: 3; min-width: 0; padding-inline-start: var(--cb-inset-1); }
 /* The value keeps to its column's end, so figures still line up; where the system joins label and value with a leader,

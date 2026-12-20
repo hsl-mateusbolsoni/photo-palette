@@ -148,6 +148,7 @@
 /* daystrip: charts-colour, from [shape] in the rules. */
 /* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
    or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
-/* Days take the sequential ramp: a day that met its goal the strongest step (seq-5), a day short of it a middle step
-   (seq-3), 3:1 apart and each 3:1 on the page. Stripes past a limit, an open day and a day with no record keep their shapes. */
-.cb-daystrip { --cb-chart-ink: var(--cb-seq-5); --cb-chart-quiet: var(--cb-seq-3); }
+/* A day that met its goal takes the strongest step of the sequential ramp (seq-5); a day short of it stays the quiet
+   outline grey, so a miss never reads louder than a hit (in dark the middle step was the more saturated one). Stripes
+   past a limit, an open day and a day with no record keep their shapes. */
+.cb-daystrip { --cb-chart-ink: var(--cb-seq-5); }

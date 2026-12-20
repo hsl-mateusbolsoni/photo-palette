@@ -12,7 +12,6 @@
   top: 100%;
   inset-inline-start: 0;
   width: max-content;
-  min-width: 100%;
   max-width: var(--cb-width-menu);
   margin: calc(var(--cb-line-width) * -1) 0 0;
   padding: 0;
@@ -22,6 +21,9 @@
   background: var(--cb-surface, var(--cb-page));
   border: var(--cb-line-width) solid var(--cb-line);
 }
+/* Under its button the list is at least as wide as the button. A list a page places itself (on <body>, by script, at a
+   block or the pointer) has no button to match, so it keeps to its items' width. */
+.cb-menu > .cb-menu-list { min-width: 100%; }
 /* On a phone the list keeps clear of the screen's far edge, since its button may not sit at the near one. */
 @media (max-width: 599px) {
   .cb-menu { --cb-menu-up: 1; } /* menu.js reads this: a pressed menu rises from the bottom instead */

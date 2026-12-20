@@ -49,12 +49,14 @@
 .cb-slider.cb-slider-thick input:disabled::-moz-range-progress { background: var(--cb-disabled); }
 .cb-slider.cb-slider-thick input:disabled::-webkit-slider-thumb, .cb-slider.cb-slider-thick input:disabled::-moz-range-thumb { background: var(--cb-surface, var(--cb-page)); border-color: var(--cb-disabled); }
 /* Bar: the whole row is the slider, for tool panels with many settings. The label sits at the start of the row and
-   the number, with its unit, at the end; a fill in the edge colour grows from the start (the words keep 4.5:1 on it, and it stands apart from the tint), and the handle is a thin upright line. The native
+   the number, with its unit, at the end; a fill grows from the start: a quarter of the text colour mixed into the track, so the words keep the system's
+   text contrast on it in every theme (5:1 and more; the edge grey fell short where a theme's edge is light). The text-coloured handle marks the exact value, and the handle is a thin upright line. The native
    input covers the row, under the words, so a press or drag anywhere on it moves the value. The number can be typed:
    double-click it, or press Enter on the slider (the script). Three classes, so no shape choice's rules reach it. */
 .cb-slider.cb-slider-bar {
   --cb-slider-n: 0;
   --cb-slider-knob: calc(var(--cb-line-width) * 2);
+  --cb-slider-fill: color-mix(in srgb, var(--cb-text) 25%, var(--cb-hover-fill));
   position: relative;
   isolation: isolate;
   display: flex;
@@ -74,15 +76,15 @@
   height: 100%;
   border-radius: inherit;
   box-shadow: none;
-  background: linear-gradient(to var(--cb-fill-to), var(--cb-edge) calc(var(--cb-slider-knob) / 2 + (100% - var(--cb-slider-knob)) * var(--cb-slider-n)), var(--cb-hover-fill) 0);
+  background: linear-gradient(to var(--cb-fill-to), var(--cb-slider-fill) calc(var(--cb-slider-knob) / 2 + (100% - var(--cb-slider-knob)) * var(--cb-slider-n)), var(--cb-hover-fill) 0);
 }
 .cb-slider.cb-slider-bar input::-moz-range-track { height: 100%; border-radius: var(--cb-radius); box-shadow: none; background: var(--cb-hover-fill); }
-.cb-slider.cb-slider-bar input::-moz-range-progress { height: 100%; border-radius: var(--cb-radius); background: var(--cb-edge); }
+.cb-slider.cb-slider-bar input::-moz-range-progress { height: 100%; border-radius: var(--cb-radius); background: var(--cb-slider-fill); }
 .cb-slider.cb-slider-bar input::-webkit-slider-thumb { width: var(--cb-slider-knob); height: 100%; margin-top: 0; border: 0; border-radius: 0; background: var(--cb-text); box-shadow: none; outline: none; }
 .cb-slider.cb-slider-bar input::-moz-range-thumb { width: var(--cb-slider-knob); height: 100%; border: 0; border-radius: 0; background: var(--cb-text); box-shadow: none; outline: none; }
 .cb-slider.cb-slider-bar input:hover::-webkit-slider-runnable-track, .cb-slider.cb-slider-bar.cb-is-hover input::-webkit-slider-runnable-track {
   box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover);
-  background: linear-gradient(to var(--cb-fill-to), var(--cb-edge) calc(var(--cb-slider-knob) / 2 + (100% - var(--cb-slider-knob)) * var(--cb-slider-n)), var(--cb-hover-fill) 0);
+  background: linear-gradient(to var(--cb-fill-to), var(--cb-slider-fill) calc(var(--cb-slider-knob) / 2 + (100% - var(--cb-slider-knob)) * var(--cb-slider-n)), var(--cb-hover-fill) 0);
 }
 .cb-slider.cb-slider-bar input:focus-visible, .cb-slider.cb-slider-bar.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-slider.cb-slider-bar:has(:disabled) { cursor: not-allowed; }
