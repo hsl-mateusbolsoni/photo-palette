@@ -1,0 +1,55 @@
+/* Cambric Timeline, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Timeline: what happened, newest first. Each event is one row: its time on the left, muted, then its text.
+   One single rule runs down between them, with a small solid mark at each event. Long text wraps under itself,
+   never under the time. An <ol> of <li>, each a <time> and a <p>. */
+/* The time column is as wide as the longest time, up to just under half the row, where a longer one wraps. Every event shares it, so the rule is straight. */
+/* The mark is seven lines wide, an odd number, so the rule runs through its exact middle. */
+.cb-timeline {
+  --cb-timeline-mark: calc(var(--cb-line-width) * 7);
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: 0 var(--cb-inset-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-timeline > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.cb-timeline-time {
+  color: var(--cb-muted);
+  font-variant-numeric: tabular-nums;
+}
+.cb-timeline-text {
+  position: relative;
+  margin: 0;
+  padding-block: 0 var(--cb-space-1); padding-inline: var(--cb-inset-2) 0;
+  border-inline-start: var(--cb-line-width) solid var(--cb-line);
+  overflow-wrap: anywhere;
+}
+.cb-timeline > li:last-child .cb-timeline-text { padding-bottom: 0; }
+.cb-timeline-text::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--cb-line-height) - var(--cb-timeline-mark)) / 2);
+  inset-inline-start: calc((var(--cb-timeline-mark) + var(--cb-line-width)) / -2);
+  width: var(--cb-timeline-mark);
+  height: var(--cb-timeline-mark);
+  background: var(--cb-text);
+  border-radius: var(--cb-radius);
+}
+/* On a phone the time goes above its words, so they get the full width; the rule runs from the first mark to the last,
+   each level with its time. */
+@media (max-width: 599px) {
+  .cb-timeline { display: block; }
+  .cb-timeline > li { position: relative; display: block; padding-block-end: var(--cb-space-1); padding-inline-start: var(--cb-inset-2); }
+  .cb-timeline > li:last-child { padding-block-end: 0; }
+  .cb-timeline-time { display: block; font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+  .cb-timeline-text { position: static; padding: 0; border: 0; }
+  .cb-timeline-text::before { top: calc((var(--cb-text-small-line) - var(--cb-timeline-mark)) / 2); inset-inline-start: 0; }
+  .cb-timeline > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--cb-text-small-line) / 2) calc(var(--cb-text-small-line) / -2);
+    inset-inline-start: calc((var(--cb-timeline-mark) - var(--cb-line-width)) / 2);
+    border-inline-start: var(--cb-line-width) solid var(--cb-line);
+  }
+}

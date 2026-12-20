@@ -1,0 +1,172 @@
+/* Cambric Menu, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Menu: a button that opens a short list of actions. Built on <details>, so it opens and closes without scripts.
+   The open button is inverse; the list is one single-line box on the page colour, no shadow.
+   .cb-is-open lays the open list in the flow, for the docs' States grid. */
+.cb-menu { --cb-menu-layer: var(--cb-layer-dropdown); position: relative; display: inline-block; max-width: 100%; }
+.cb-menu > summary { list-style: none; }
+.cb-menu > summary::-webkit-details-marker { display: none; }
+.cb-menu[open] > summary { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+.cb-menu-list {
+  position: absolute;
+  z-index: var(--cb-menu-layer);
+  top: 100%;
+  inset-inline-start: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: var(--cb-width-menu);
+  margin: calc(var(--cb-line-width) * -1) 0 0;
+  padding: 0;
+  list-style: none;
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-line);
+}
+/* On a phone the list keeps clear of the screen's far edge, since its button may not sit at the near one. */
+@media (max-width: 599px) {
+  .cb-menu { --cb-menu-up: 1; } /* menu.js reads this: a pressed menu rises from the bottom instead */
+  .cb-menu-list { max-width: calc(var(--cb-inset-2) * 14); }
+}
+.cb-menu-end .cb-menu-list { inset-inline-start: auto; inset-inline-end: 0; }
+/* A closed menu's list takes no room at all, so a long one can't widen the page while it is shut. */
+.cb-menu:not([open]) .cb-menu-list { display: none; }
+.cb-menu.cb-is-open .cb-menu-list { position: static; width: auto; }
+.cb-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-gap-icon);
+  width: 100%;
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-pad-control);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: 0;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-menu-item > span { min-width: 0; overflow-wrap: anywhere; }
+.cb-menu-item:hover, .cb-menu-item.cb-is-hover { text-decoration: underline; }
+.cb-menu-item:focus-visible, .cb-menu-item.cb-is-focus { outline: var(--cb-line-width) solid var(--cb-text); outline-offset: calc(var(--cb-line-width) * -3); }
+.cb-menu-item:disabled, .cb-menu-item.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
+.cb-menu-list > li[role="separator"] { border-top: var(--cb-line-width) dashed var(--cb-line); }
+.cb-menu-item:active:not(:disabled), .cb-menu-item.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* Groups: a short heading in the muted colour names a few items that belong together, such as "Sort by". The items
+   sit in their own list (role="group", named by the heading), so a screen reader says the name on the way in. */
+.cb-menu-group { margin: 0; padding: 0; list-style: none; }
+.cb-menu-heading { display: block; padding: var(--cb-space-050) var(--cb-pad-control) 0; color: var(--cb-muted); }
+/* A tick: role="menuitemcheckbox" turns one thing on or off, role="menuitemradio" picks one of a group; aria-checked
+   says which. The system's own marks draw it, in a column every item in the list keeps, so the words line up. */
+.cb-menu-item:is([role="menuitemcheckbox"], [role="menuitemradio"])::before { content: var(--cb-mark-tick) / ""; flex: none; width: var(--cb-icon-text); color: transparent; text-align: center; }
+.cb-menu-item[role="menuitemradio"]::before { content: var(--cb-mark-dot) / ""; }
+.cb-menu-item[aria-checked="true"]::before { color: inherit; }
+.cb-menu-list:has([aria-checked]) .cb-menu-item:not([aria-checked])::before { content: ""; flex: none; width: var(--cb-icon-text); }
+/* A risky action, such as Delete. Where status is in words, it is set in bold and its words say what is lost. */
+.cb-menu-item-danger { font-weight: 700; }
+/* The danger mark, where the system has one, leads the row (in the tick column when the list has one), so a risky
+   item differs by a shape as well as its words. */
+.cb-menu-item-danger::before, .cb-menu-list .cb-menu-item.cb-menu-item-danger:not([aria-checked])::before { content: var(--cb-mark-danger) / ""; flex: none; }
+/* A shortcut at the end of an item, in the key's look (<kbd class="cb-kbd cb-kbd-end">); on a pressed row it takes the row's text colour. */
+.cb-menu-item:has(> .cb-kbd-end) { gap: var(--cb-space-2); }
+.cb-menu-item:active:not(:disabled) .cb-kbd, .cb-menu-item.cb-is-press .cb-kbd { border-color: currentColor; }
+/* An access letter: one letter of an item's word, underlined (<span><u class="cb-menu-key">O</u>pen</span>: the span keeps the word whole). With components.js, pressing it picks the item. */
+.cb-menu-key { text-decoration: underline; text-decoration-thickness: var(--cb-line-width); text-underline-offset: calc(var(--cb-line-width) * 3); }
+/* Compact: data-density="compact" on the menu or round it brings each item down to the compact target (in DOS one
+   line); the button that opens it keeps its size. On touch the items are the touch size again. */
+.cb-menu-item:is([data-density="compact"] *) { min-height: var(--cb-target-compact); }
+/* From the bottom: on a phone menu.js opens the list as a sheet at the foot of the screen (.cb-menu-up), over a veil,
+   full width and near the thumb. Its head says what the actions are for and can be pulled down; a press on the veil,
+   Escape or running an item closes it too. It is drawn over everything, so no box it sits in can cut it off. Without
+   the script the list opens under its button, as on a wide screen. With .cb-is-open it lies in the flow, for the docs. */
+.cb-menu-up.cb-menu-up.cb-menu-up > .cb-menu-list.cb-menu-list {
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  max-height: 80dvh;
+  margin: 0;
+  padding: 0 0 calc(var(--cb-space-1) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--cb-text);
+  border: 0;
+  border-top: var(--cb-line-width) solid var(--cb-line);
+  border-radius: 0;
+  border-start-start-radius: var(--cb-radius-outer); border-start-end-radius: var(--cb-radius-outer);
+  box-shadow: var(--cb-shadow-high);
+  transition: translate var(--cb-duration-fast) var(--cb-ease-exit);
+}
+.cb-menu-up > .cb-menu-list:popover-open { animation: cb-menu-rise var(--cb-duration-moderate) var(--cb-ease-enter); }
+@keyframes cb-menu-rise { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .cb-menu-up > .cb-menu-list:popover-open { animation: none; } }
+.cb-menu-up > .cb-menu-list::backdrop {
+  background: repeating-conic-gradient(var(--cb-page) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+}
+.cb-menu-head {
+  position: sticky;
+  top: 0;
+  padding: calc(var(--cb-space-1) / 2 + var(--cb-line-width) * 4 + var(--cb-icon-16)) var(--cb-pad-control) var(--cb-space-050); /* 16 px under the handle, in every system */
+  background: var(--cb-overlay, var(--cb-raised, var(--cb-page)));
+  color: var(--cb-muted);
+  overflow-wrap: anywhere;
+  touch-action: none;
+  user-select: none;
+}
+.cb-menu-head::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--cb-space-1) / 2);
+  inset-inline: 0;
+  width: var(--cb-space-3);
+  margin-inline: auto;
+  border-top: calc(var(--cb-line-width) * 4) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+}
+.cb-menu-up.cb-menu-up.cb-menu-up.cb-is-open > .cb-menu-list.cb-menu-list { position: relative; inset: auto; box-shadow: none; }
+.cb-menu-up.cb-is-open > summary { display: none; }
+/* Keys are for people with a keyboard: on a touch screen the rows leave them out. */
+@media (pointer: coarse) { .cb-menu-item > .cb-kbd { display: none; } }
+/* menu: fill-solid, from [shape] in the rules. */
+/* Solid: on a phone, the page behind a menu that rose from the bottom fades under a plain veil in the page colour. */
+.cb-menu-up > .cb-menu-list::backdrop { background: var(--cb-page); opacity: 0.8; }
+/* menu: dividers-none, from [shape] in the rules. */
+/* A plain rule between groups of items, not a dashed one. */
+.cb-menu-list > li[role="separator"] { border-top-style: solid; }
+/* menu: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the list has rounded corners and a small inset, so each item fills as its own rounded row; the open button sits on the tint, not inverse. */
+.cb-menu-list { border-radius: var(--cb-radius-outer); padding: var(--cb-space-050); }
+.cb-menu-item { border-radius: var(--cb-radius); }
+.cb-menu-item:hover, .cb-menu-item.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-menu[open] > summary { background: var(--cb-tint); color: var(--cb-text); border-color: var(--cb-line); }
+/* Focus follows the item's rounded corners, drawn on its edge rather than inside it. */
+.cb-menu-item:focus-visible, .cb-menu-item.cb-is-focus { outline-offset: 0; }
+.cb-menu-up.cb-menu-up.cb-menu-up > .cb-menu-list.cb-menu-list { padding-inline: var(--cb-space-050); }
+/* menu: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a risky action takes the danger colour, icon and all, instead of bold. Disabled and pressed still win. */
+.cb-menu-item-danger { color: var(--cb-danger); font-weight: inherit; }
+/* On hover the row fills with the danger tint, so the red reads on it (checked as danger on danger-tint). */
+.cb-menu-item-danger:hover:not(:disabled), .cb-menu-item-danger.cb-is-hover { background: var(--cb-danger-tint); }
+/* menu: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the list opens a little apart from its button, not joined to it. */
+.cb-menu-list { margin-top: var(--cb-space-075); }
+/* menu: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the list's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-menu-list {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}
+/* Items let the frost show; hover and press still fill them. */
+.cb-menu-item { background: transparent; }
+.cb-menu-head { background: transparent; }

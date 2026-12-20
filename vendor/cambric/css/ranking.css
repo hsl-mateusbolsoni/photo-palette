@@ -1,0 +1,47 @@
+/* Cambric Rank chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Rank chart: who was first, second and third each month, and who climbed. A grid of one column a period and one row a
+   place: set --cb-cols on the plot, and --cb-col and --cb-place on each dot, which holds its place as a number. The lines
+   are one stretched SVG behind, viewBox "0 0 <periods> <places>", each a <path> through the cells' middles (period - 0.5,
+   place - 0.5). The names stand past the last column on their last place. One line is followed (.cb-is-on); the rest stay
+   quiet. The table under it has every place. */
+.cb-ranking { margin: 0; font-variant-numeric: tabular-nums; }
+.cb-ranking-plot {
+  --cb-cols: 5;
+  --cb-places: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--cb-cols), minmax(0, 1fr)) fit-content(34%);
+  grid-template-rows: repeat(var(--cb-places), minmax(calc(var(--cb-line-height) * 1.75), 1fr)) auto;
+  align-items: center;
+  justify-items: center;
+}
+.cb-ranking-plot > svg { grid-area: 1 / 1 / -1 / calc(var(--cb-cols) + 1); grid-row-end: span var(--cb-places); width: 100%; height: 100%; }
+.cb-ranking-plot > svg:dir(rtl) { scale: -1 1; }
+.cb-ranking-plot path { fill: none; stroke: var(--cb-edge); stroke-width: calc(var(--cb-line-width) * 2); vector-effect: non-scaling-stroke; }
+.cb-ranking-plot path.cb-is-on { stroke: var(--cb-chart-ink); stroke-width: calc(var(--cb-line-width) * 4); }
+.cb-ranking-dot {
+  --cb-col: 1;
+  --cb-place: 1;
+  z-index: 1;
+  grid-area: var(--cb-place) / var(--cb-col);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: calc(var(--cb-line-height) * 1.2);
+  aspect-ratio: 1;
+  border: calc(var(--cb-line-width) * 2) solid var(--cb-edge);
+  background: var(--cb-surface, var(--cb-page));
+  font-style: normal;
+}
+.cb-ranking-dot.cb-is-on { border-color: var(--cb-chart-ink); background: var(--cb-chart-ink); color: var(--cb-on-selected); font-weight: 700; }
+.cb-ranking-name { --cb-place: 1; grid-area: var(--cb-place) / calc(var(--cb-cols) + 1); justify-self: start; padding-inline-start: var(--cb-inset-1); overflow-wrap: anywhere; }
+.cb-ranking-name.cb-is-on { font-weight: 700; }
+.cb-ranking-x { grid-row: calc(var(--cb-places) + 1); color: var(--cb-muted); }
+.cb-ranking.cb-is-reading .cb-ranking-dot:not(.cb-is-picked) { opacity: 0.35; }
+.cb-ranking > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* ranking: knob-round, from [shape] in the rules. */
+/* [shape] knob = "round": round dots. */
+.cb-ranking-dot { border-radius: 50%; }
+/* ranking: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": the line followed takes the first chart colour. */
+.cb-ranking-plot path.cb-is-on { stroke: var(--cb-chart-1); }
+.cb-ranking-dot.cb-is-on { border-color: var(--cb-chart-1); background: var(--cb-chart-1); }

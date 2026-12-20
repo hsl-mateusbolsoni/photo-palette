@@ -1,0 +1,72 @@
+/* Cambric Tree select, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Tree select: one pick from a tree (a shelf in a room, a file in a folder), shown in a button as its whole path.
+   Native first: a button with popovertarget opens a .cb-popover holding the tree part, whose folders are <details> and
+   whose leaves are radios in their labels, so it opens, closes on Escape or a press outside, and sends the pick with
+   the form without scripts. The radios are hidden, not removed: each leaf row is the target, and the chosen one takes
+   the system's chosen fill and a tick at its end. treeselect.js writes the chosen path into the button, its parts
+   split by the system's crumb mark, closes the tree on a pick and opens it at the chosen leaf.
+   Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-treeselect {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  width: 100%;
+  min-width: 0;
+  max-width: var(--cb-width-md);
+  min-height: var(--cb-target);
+  margin: 0;
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2 - var(--cb-line-width));
+  padding-inline: var(--cb-pad-field) var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.cb-field > :is(.cb-field-label, label) + .cb-treeselect { margin-top: var(--cb-gap-tight); }
+/* In a field, the column never grows past its holder: the label and the path wrap instead. */
+.cb-field:has(> .cb-treeselect) { grid-template-columns: minmax(0, 1fr); }
+.cb-field > .cb-field-label:has(+ .cb-treeselect) { max-width: 100%; overflow-wrap: anywhere; }
+.cb-treeselect > .cb-icon { flex: none; margin-inline-start: auto; }
+.cb-treeselect-value { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cb-treeselect-none { color: var(--cb-muted); }
+/* The path: its parts split by the system's crumb mark, drawn, not read; the leaf is the last part, in full strength. */
+.cb-treeselect-part + .cb-treeselect-part::before { content: var(--cb-mark-crumb) / ""; margin-inline: var(--cb-space-075); color: var(--cb-muted); }
+.cb-treeselect-part:not(:last-child) { color: var(--cb-muted); }
+.cb-treeselect:hover, .cb-treeselect.cb-is-hover { border-color: var(--cb-hover); }
+.cb-treeselect:focus-visible, .cb-treeselect.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-treeselect[aria-invalid="true"], .cb-treeselect.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-treeselect:disabled, .cb-treeselect.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+.cb-treeselect:disabled .cb-treeselect-part, .cb-treeselect.cb-is-disabled .cb-treeselect-part { color: inherit; }
+/* The panel: a popover as wide as the button at least, so the tree lines up under it; it scrolls past about eight rows. */
+.cb-treeselect-panel.cb-is-open { justify-self: stretch; width: auto; max-width: var(--cb-width-md); }
+/* Doubled class: the popover's own padding, and its variants', come later in components.css. */
+.cb-popover.cb-treeselect-panel { max-height: calc(var(--cb-target) * 8.5); padding: var(--cb-space-075); }
+@supports (position-area: block-end) {
+  .cb-popover.cb-treeselect-panel[popover] { min-width: min(anchor-size(width), calc(100% - var(--cb-inset-2) * 2)); margin-top: var(--cb-gap-tight); }
+}
+.cb-treeselect-panel fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+/* A leaf: the radio stays for the keys, the form and screen readers; the row shows the pick. */
+.cb-treeselect-panel label.cb-tree-item input { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; opacity: 0; pointer-events: none; }
+.cb-treeselect-panel label.cb-tree-item::after { content: var(--cb-mark-tick) / ""; flex: none; margin-inline-start: auto; visibility: hidden; }
+.cb-treeselect-panel label.cb-tree-item:has(:checked) { background: var(--cb-selected); color: var(--cb-on-selected); font-weight: 700; }
+.cb-treeselect-panel label.cb-tree-item:has(:checked)::after { visibility: visible; }
+.cb-treeselect-panel label.cb-tree-item:has(:focus-visible), .cb-treeselect-panel label.cb-tree-item.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-text); outline-offset: calc(var(--cb-focus-width) * -1); }
+.cb-treeselect-panel label.cb-tree-item:has(:checked:focus-visible) { outline-color: var(--cb-on-selected); }
+/* On a phone treeselect.js reads this and the tree rises from the bottom (.cb-rise, drawn by the popover). Without the
+   script it opens under the button. The button fills its field. */
+@media (max-width: 599px) {
+  .cb-treeselect-panel { --cb-rises: 1; }
+  .cb-treeselect, .cb-treeselect-panel.cb-is-open { max-width: none; }
+}
+/* treeselect: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the chosen leaf sits on the tint with its tick, rounded, as a chosen listbox row does. */
+.cb-treeselect-panel label.cb-tree-item:has(:checked) { background: var(--cb-tint); color: var(--cb-text); border-radius: var(--cb-radius); }
+.cb-treeselect-panel label.cb-tree-item:has(:checked:focus-visible) { outline-color: var(--cb-text); }
+/* treeselect: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": an invalid tree select takes a danger border all round, as a soft input does, instead of a
+   bar down its left edge; a disabled one keeps a solid line and fades. */
+.cb-treeselect[aria-invalid="true"], .cb-treeselect.cb-is-invalid { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-treeselect:disabled, .cb-treeselect.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }

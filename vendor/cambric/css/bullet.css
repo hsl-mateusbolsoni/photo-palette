@@ -1,0 +1,73 @@
+/* Cambric Bullet chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Bullet chart: one amount against its goal, on quiet bands for poor, fair and good. Built as a real table, so
+   screen readers read every label and number; the drawing is hidden from them. Set --cb-max on the table,
+   --cb-poor and --cb-fair (where those bands end) on the table or a row, and --cb-value and --cb-goal on
+   each track. The bar is solid; the goal is a dashed line across it; the worse the band, the stronger its grey.
+   Say the band in words beside the number: the bands alone don't. Put it in a .cb-table-wrap, like any table, so
+   long words or big numbers scroll inside it on a phone instead of widening the page. */
+.cb-bullet {
+  --cb-max: 100;
+  --cb-poor: 0;
+  --cb-fair: 0;
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.cb-bullet caption { caption-side: bottom; text-align: start; color: var(--cb-muted); padding-top: var(--cb-space-1); }
+.cb-bullet th, .cb-bullet td { font-weight: 400; text-align: start; vertical-align: top; padding-block: 0; padding-inline: var(--cb-inset-2) 0; white-space: nowrap; }
+.cb-bullet th:first-child { padding-inline-start: 0; }
+.cb-bullet thead th { color: var(--cb-muted); }
+.cb-bullet th span { display: block; max-width: calc(var(--cb-inset-2) * 10); overflow: hidden; text-overflow: ellipsis; }
+.cb-bullet .cb-num { text-align: end; }
+.cb-bullet-chart { width: 100%; }
+.cb-bullet-track {
+  --cb-value: 0;
+  --cb-goal: 0;
+  position: relative;
+  display: block;
+  min-width: calc(var(--cb-inset-2) * 4);
+  height: calc(var(--cb-line-height) * 2 / 3);
+  margin-top: calc(var(--cb-line-height) / 6);
+  background:
+    linear-gradient(var(--cb-chart-ink), var(--cb-chart-ink)) 0 50% / calc(min(var(--cb-value) / var(--cb-max), 1) * 100%) calc(var(--cb-line-height) / 4) no-repeat,
+    linear-gradient(var(--cb-chart-quiet), var(--cb-chart-quiet)) 0 0 / calc(var(--cb-poor) / var(--cb-max) * 100%) 100% no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 0 / calc(var(--cb-fair) / var(--cb-max) * 100%) 100% no-repeat,
+    var(--cb-tint);
+}
+.cb-bullet-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(min(var(--cb-goal) / var(--cb-max), 1) * 100%);
+  width: var(--cb-line-height);
+  height: calc(var(--cb-line-width) * 2);
+  background: var(--cb-chart-goal);
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+/* Right to left, the bar and the bands grow from the right, and the goal is placed from there too. */
+.cb-bullet-track:dir(rtl) { background-position: 100% 50%, 100% 0, 100% 0; }
+.cb-bullet-track:dir(rtl)::after { transform: translate(50%, -50%) rotate(90deg); }
+@media (max-width: 760px) {
+  .cb-bullet th span { max-width: calc(var(--cb-inset-2) * 5); }
+}
+
+/* On a narrow screen the columns sit closer and the bar may get shorter, so the table fits a 320 px screen. */
+@media (max-width: 760px) {
+  .cb-bullet th, .cb-bullet td { padding-inline-start: var(--cb-inset-1); }
+  .cb-bullet th:first-child { padding-inline-start: 0; }
+  .cb-bullet-track { min-width: calc(var(--cb-inset-2) * 2); }
+}
+/* On a phone each bar takes its own line under its row, across the whole width. */
+@media (max-width: 599px) {
+  .cb-bullet thead td { display: none; }
+  .cb-bullet tbody tr { position: relative; }
+  .cb-bullet tbody :is(th, td) { padding-bottom: calc(var(--cb-line-height) * 1.25); }
+  .cb-bullet th:first-child { width: 100%; white-space: normal; }
+  .cb-bullet th span { max-width: none; overflow-wrap: anywhere; }
+  .cb-bullet tbody .cb-bullet-chart { position: absolute; z-index: 2; inset-inline: 0; inset-block-end: calc(var(--cb-line-height) * 0.5); width: auto; padding: 0; }
+  .cb-bullet-track { margin-top: 0; }
+}
+/* bullet: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-bullet { --cb-chart-ink: var(--cb-chart-1); }

@@ -1,0 +1,55 @@
+/* Cambric Banner, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Banner: news about the whole site or program, across the full width at the very top, above the top nav.
+   Not a box: a quiet tint with one rule under it. Kinds differ by icon and a leading word (Note:, Warning:), never by colour.
+   The dismiss button is icon-only, so it carries aria-label. banner.js hides the banner when it's pressed. */
+.cb-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cb-gap-icon);
+  padding-inline-start: var(--cb-inset-2);
+  background: var(--cb-tint);
+  color: var(--cb-text);
+  box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 var(--cb-line);
+}
+.cb-banner > .cb-icon { flex: none; margin-top: calc(var(--cb-space-1) + (var(--cb-line-height) - var(--cb-icon-text)) / 2); } /* centred on the first line */
+.cb-banner > p { flex: 1; min-width: 0; margin: 0; padding-block: var(--cb-space-1); padding-inline: 0 var(--cb-inset-1); }
+/* No dismiss button: the text keeps the same room on the right as the left. */
+.cb-banner > p:last-child { padding-inline-end: var(--cb-inset-2); }
+.cb-banner-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: calc((var(--cb-line-height) + var(--cb-space-1) * 2 - var(--cb-target)) / 2) 0; margin-inline: auto 0;
+  width: var(--cb-target);
+  min-height: var(--cb-target);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: var(--cb-radius-outer);
+  cursor: pointer;
+}
+.cb-banner-close:hover, .cb-banner-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-banner-close:focus-visible, .cb-banner-close.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+/* On a phone the words run up to the close button, whose own room is gap enough. */
+@media (max-width: 599px) {
+  .cb-banner > p:not(:last-child) { padding-inline-end: 0; }
+  .cb-banner > .cb-banner-close { margin-inline-start: calc(var(--cb-gap-icon) * -1); }
+}
+/* banner: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
+   carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
+.cb-banner-danger { background: var(--cb-danger-tint); box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 color-mix(in oklab, var(--cb-danger) 35%, var(--cb-danger-tint)); }
+.cb-banner-danger > .cb-icon { color: var(--cb-danger); }
+.cb-banner-warning { background: var(--cb-warning-tint); box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 color-mix(in oklab, var(--cb-warning) 35%, var(--cb-warning-tint)); }
+.cb-banner-warning > .cb-icon { color: var(--cb-warning); }
+.cb-banner-success { background: var(--cb-success-tint); box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 color-mix(in oklab, var(--cb-success) 35%, var(--cb-success-tint)); }
+.cb-banner-success > .cb-icon { color: var(--cb-success); }
+.cb-banner-info { background: var(--cb-info-tint); box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 color-mix(in oklab, var(--cb-info) 35%, var(--cb-info-tint)); }
+.cb-banner-info > .cb-icon { color: var(--cb-info); }
+/* banner: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the close button stands inside the banner with the same room on its right as above
+   and below it, as in the toast, not against the edge. It fills with the softer grey on hover. */
+.cb-banner-close { margin-inline-end: calc((var(--cb-line-height) + var(--cb-space-1) * 2 - var(--cb-target)) / 2); border-radius: var(--cb-radius); }
+.cb-banner-close:hover, .cb-banner-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }

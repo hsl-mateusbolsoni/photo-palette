@@ -1,0 +1,153 @@
+/* Cambric Day strip, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Day strip: one narrow column per day, side by side, each as tall as that day's number, with a dashed goal or limit
+   line across. Set --cb-max (the top of the plot) and --cb-goal on the figure, and --cb-value on each day's <i>.
+   A day reads apart by its fill, never colour: solid ink by default; the quiet fill when it fell short of the goal
+   (.cb-daystrip-under); stripes on the part above the line when it went past a limit (.cb-daystrip-over); a shaded
+   band from top to bottom when there is no record (.cb-daystrip-none), so it never reads as zero; an outline with
+   no fill for a day still running, such as today (.cb-daystrip-open), so it reads as neither short nor met.
+   The strip is a picture with a summary; every day is in the table under it. With daystrip.js, the pointer or the
+   arrow keys pick a day (.cb-is-picked, a mark under it) and write its data-label into the panel's value.
+   Columns share the width, so 30 or 90 days fit any screen without scrolling. A week (.cb-daystrip-week on the figure)
+   is seven wider columns, each named under it. An optional trend line (.cb-daystrip-trend, an SVG in the plot) is drawn
+   as the column chart's: x = 0.5, 1.5… for the middle of each day, y = minus the value, viewBox 0 -max days max.
+   For months of days, one column can stand for a week: set the goal to seven times the daily one and say so. */
+.cb-daystrip {
+  --cb-max: 100;
+  --cb-goal: 0;
+  --cb-rows: 6;
+  --cb-gap: var(--cb-line-width);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--cb-inset-1);
+  margin: 0;
+  padding-top: calc(var(--cb-line-height) / 2);
+}
+.cb-daystrip-y { display: flex; flex-direction: column; justify-content: space-between; text-align: end; color: var(--cb-muted); }
+.cb-daystrip-y > * { margin: calc(var(--cb-line-height) / -2) 0; }
+.cb-daystrip-plot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--cb-gap);
+  height: calc(var(--cb-rows) * var(--cb-line-height));
+  touch-action: pan-y;
+  background:
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 0 / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 100% / 100% var(--cb-line-width) no-repeat;
+}
+.cb-daystrip-plot:focus-visible, .cb-daystrip-plot.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* The goal or limit, drawn over the days. */
+.cb-daystrip-plot::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  bottom: calc(min(var(--cb-goal) / var(--cb-max), 1) * 100%);
+  height: calc(var(--cb-line-width) * 2);
+  transform: translateY(50%);
+  background: var(--cb-chart-goal);
+  pointer-events: none;
+}
+.cb-daystrip-plot > i {
+  --cb-value: 0;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: calc(min(var(--cb-value) / var(--cb-max), 1) * 100%);
+}
+/* The fills, on the days and on the key's swatches alike. */
+.cb-daystrip-plot > i, .cb-daystrip-key > li::before { background: var(--cb-chart-ink); }
+.cb-daystrip-plot > .cb-daystrip-under, .cb-daystrip-key > .cb-daystrip-under::before { background: var(--cb-chart-quiet); }
+.cb-daystrip-plot > .cb-daystrip-over, .cb-daystrip-key > .cb-daystrip-over::before {
+  background:
+    linear-gradient(var(--cb-chart-ink), var(--cb-chart-ink)) 0 100% / 100% calc(var(--cb-goal) / var(--cb-value) * 100%) no-repeat,
+    repeating-linear-gradient(to top, var(--cb-chart-ink) 0 var(--cb-line-width), transparent 0 calc(var(--cb-line-width) * 3));
+}
+.cb-daystrip-plot > .cb-daystrip-open, .cb-daystrip-key > .cb-daystrip-open::before {
+  background: none;
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-ink);
+}
+.cb-daystrip-plot > .cb-daystrip-none { height: 100%; }
+.cb-daystrip-plot > .cb-daystrip-none, .cb-daystrip-key > .cb-daystrip-none::before { background: var(--cb-chart-shade); }
+/* The picked day: a small caret under its column, pointing up at it, in the room above the dates. A pointer, not a
+   block, so it never reads as a bar below the zero line. */
+.cb-daystrip-plot > .cb-is-picked::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + var(--cb-line-width) * 2);
+  left: 50%; /* physical: centred by translate(-50%), the same both ways */
+  width: var(--cb-inset-1);
+  height: calc(var(--cb-line-height) / 4);
+  transform: translateX(-50%);
+  background: var(--cb-text);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cb-daystrip-x {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--cb-inset-1);
+  padding-top: calc(var(--cb-line-height) / 4 + var(--cb-line-width) * 2);
+  color: var(--cb-muted);
+}
+.cb-daystrip-key {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--cb-inset-2);
+  margin: var(--cb-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-daystrip-key > li { --cb-value: 2; --cb-goal: 1; display: inline-flex; align-items: center; gap: var(--cb-inset-1); }
+.cb-daystrip-key > li::before {
+  content: "";
+  flex: none;
+  width: calc(var(--cb-line-height) / 2);
+  height: calc(var(--cb-line-height) * 2 / 3);
+}
+.cb-daystrip-key > .cb-daystrip-line::before { width: var(--cb-line-height); height: calc(var(--cb-line-width) * 2); background: var(--cb-text); }
+.cb-daystrip-key > .cb-daystrip-goal::before { width: var(--cb-line-height); height: calc(var(--cb-line-width) * 2); background: var(--cb-chart-goal); }
+/* The trend line, set off from the days by a band of page above and below it, so it reads over solid ink too. */
+.cb-daystrip-trend {
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(var(--cb-gap) / -2);
+  width: calc(100% + var(--cb-gap));
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(var(--cb-line-width) * 2) 0 var(--cb-surface, var(--cb-page))) drop-shadow(0 calc(var(--cb-line-width) * -2) 0 var(--cb-surface, var(--cb-page)));
+}
+/* Right to left, the days run from the right, so the trend line is mirrored to match. */
+.cb-daystrip-trend:dir(rtl) { scale: -1 1; }
+.cb-daystrip-trend polyline {
+  fill: none;
+  stroke: var(--cb-text);
+  stroke-width: calc(var(--cb-line-width) * 2);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* A week: seven wider columns, each named under it. */
+.cb-daystrip-week { --cb-gap: var(--cb-inset-1); }
+.cb-daystrip-week .cb-daystrip-x { gap: var(--cb-gap); }
+.cb-daystrip-week .cb-daystrip-x > * { flex: 1 1 0; min-width: 0; text-align: center; overflow-wrap: normal; } /* a day's short name may run into the gap; never split it */
+/* The picked day's own line, for a panel whose value says something else: put <output class="cb-daystrip-value">
+   first in the strip, and the script writes the day there instead. */
+.cb-daystrip > .cb-daystrip-value { grid-column: 1 / -1; order: -1; margin-bottom: var(--cb-space-1); }
+.cb-daystrip > figcaption, .cb-daystrip > details { grid-column: 1 / -1; }
+.cb-daystrip > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-daystrip { font-variant-numeric: tabular-nums; }
+/* In a .cb-chart-slide the scale stays put and keeps the plot's height; on a phone each day keeps a width to see and touch. */
+.cb-daystrip > .cb-daystrip-y { align-self: start; height: calc(var(--cb-rows) * var(--cb-line-height)); }
+.cb-daystrip > .cb-chart-slide { grid-column: 2; }
+@media (max-width: 599px) {
+  .cb-chart-slide .cb-daystrip-plot > i { min-width: calc(var(--cb-icon-16) * 0.75); }
+}
+/* daystrip: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+/* Days take the sequential ramp: a day that met its goal the strongest step (seq-5), a day short of it a middle step
+   (seq-3), 3:1 apart and each 3:1 on the page. Stripes past a limit, an open day and a day with no record keep their shapes. */
+.cb-daystrip { --cb-chart-ink: var(--cb-seq-5); --cb-chart-quiet: var(--cb-seq-3); }

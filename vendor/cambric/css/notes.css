@@ -1,0 +1,46 @@
+/* Cambric Notes thread, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Notes: what people wrote about one thing, in the order they wrote it. An <ol> of notes; each is an <article> with
+   the writer's avatar, a head (a heading, so a screen reader can jump note to note: the name, the time as a relative
+   time, and marks such as "edited"), the words, and links to act on it. Replies are a list inside the note's item,
+   one step in, under the words they answer. Events (a change to the record rather than words someone wrote) are a
+   quiet line with a small mark where the avatar would be, so a record's history reads in one column. The form to add
+   a note sits under the list, lined up with the notes. No script: it is a list and a form. */
+.cb-notes { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.cb-notes > li { min-width: 0; }
+.cb-notes > li + li { margin-top: var(--cb-space-2); }
+/* Replies: one step in, lined up with the words of the note they answer. */
+.cb-notes .cb-notes { margin-top: var(--cb-space-2); margin-inline-start: calc(var(--cb-size-avatar) + var(--cb-inset-1)); }
+.cb-note, .cb-notes-add { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--cb-inset-1); align-items: start; min-width: 0; }
+.cb-note-main { min-width: 0; }
+.cb-note-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--cb-inset-1); margin: 0; font: inherit; }
+.cb-note-author { font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+.cb-note-head time, .cb-note-mark { color: var(--cb-muted); }
+.cb-note-head time, .cb-note-event-text > time { overflow-wrap: anywhere; }
+.cb-note-mark { display: inline-flex; align-items: baseline; gap: var(--cb-gap-icon); min-width: 0; overflow-wrap: anywhere; }
+.cb-note-mark .cb-icon { flex: none; align-self: center; }
+.cb-note-text { margin: 0; overflow-wrap: anywhere; }
+.cb-note-main > * + * { margin-top: var(--cb-gap-tight); }
+.cb-note-actions { display: flex; flex-wrap: wrap; gap: 0 var(--cb-inset-2); margin: var(--cb-gap-tight) 0 0; }
+/* Each link's press area is a whole target, over the row's spacing, as a Change link's is. */
+.cb-note-actions > a { position: relative; display: inline-block; }
+.cb-note-actions > a::before { content: ""; position: absolute; inset-block: calc((var(--cb-line-height) - var(--cb-target)) / 2); inset-inline: calc(var(--cb-gap-tight) / -2); min-width: var(--cb-target); }
+/* While the page saves a new note it sets aria-busy="true" on the note: its links go until it is saved, and its head
+   says so ("Saving" in a .cb-note-mark) in place of the time. */
+.cb-note[aria-busy="true"] .cb-note-actions { display: none; }
+/* Picked out (the note a link led to, :target, or .cb-note-here): on the quiet tint, reaching a step past the note on
+   every side, so nothing moves. Words that are muted elsewhere take the text colour there, as on a ticked row. */
+.cb-note:is(:target, .cb-note-here) { position: relative; isolation: isolate; }
+.cb-note:is(:target, .cb-note-here)::before { content: ""; position: absolute; inset: calc(var(--cb-inset-1) * -1); z-index: -1; background: var(--cb-tint); border-radius: var(--cb-radius-outer); }
+.cb-note:is(:target, .cb-note-here) :is(time, .cb-note-mark, .cb-note-event-text, .cb-link) { color: var(--cb-text); }
+/* An event: what happened to the record, in words, with who and when. A small mark sits in the avatar's column. */
+.cb-note-event { display: grid; grid-template-columns: var(--cb-size-avatar) minmax(0, 1fr); gap: 0 var(--cb-inset-1); align-items: baseline; }
+.cb-note-event::before { content: ""; justify-self: center; align-self: center; width: calc(var(--cb-line-height) / 3); height: calc(var(--cb-line-height) / 3); background: var(--cb-muted); border-radius: var(--cb-radius); }
+.cb-note-event-text { margin: 0; color: var(--cb-muted); overflow-wrap: anywhere; }
+.cb-note-event-text :is(b, strong) { color: var(--cb-text); }
+.cb-note-event-text > time::before { content: "\00b7\00a0" / ""; }
+/* The form under the list: an avatar for the person writing, then the field and its button. */
+* + .cb-notes-add { margin-top: var(--cb-space-2); }
+.cb-notes-add > .cb-notes-field { min-width: 0; }
+.cb-notes-add .cb-notes-send { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--cb-gap-tight) var(--cb-inset-1); margin-top: var(--cb-gap-tight); }
+/* On a phone Add fills the row. */
+@media (max-width: 599px) { .cb-notes-add .cb-notes-send > .cb-button:not(.cb-button-icon) { flex: 1 1 40%; justify-content: center; text-align: center; } }

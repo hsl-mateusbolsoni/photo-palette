@@ -1,0 +1,140 @@
+/* Cambric Sheet, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Sheet: a panel that slides over the right edge of the page, full height, for the details of one row or a short form
+   beside a list. A native <dialog> opened by <button command="show-modal" commandfor="...">, like a dialog, so no script.
+   Inside, one <form method="dialog">: a head with the title and a close button, a body that scrolls, and the actions at
+   the bottom. One line down its left edge and rules between its three parts; nothing boxed inside. On a phone it
+   rises from the bottom instead, only as tall as what it holds. Behind it the page is dithered, like behind a dialog.
+   .cb-is-open (with the open attribute) lays it in the flow at a fixed height instead of over the page, for the docs. */
+.cb-sheet {
+  inset-block: 0; inset-inline: auto 0;
+  width: min(var(--cb-width-sheet), 75%); /* some of the page always stays in sight */
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-high);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: 0;
+  border-inline-start: var(--cb-line-width) solid var(--cb-line);
+  border-radius: 0;
+  border-start-start-radius: var(--cb-radius-outer); border-end-start-radius: var(--cb-radius-outer);
+  overflow: auto; /* the body scrolls; the whole sheet scrolls only when its head and actions alone don't fit */
+}
+.cb-sheet::backdrop {
+  background: repeating-conic-gradient(var(--cb-page) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+}
+.cb-sheet.cb-is-open {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: min(var(--cb-width-sheet), 100%);
+  height: calc(var(--cb-line-height) * 12);
+  margin-block: 0; margin-inline: auto 0;
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-sheet-form { display: flex; flex-direction: column; height: 100%; margin: 0; }
+.cb-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-2);
+  flex: none;
+  padding-block: var(--cb-space-1); padding-inline: var(--cb-inset-2) var(--cb-inset-1);
+  border-bottom: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-sheet-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: var(--cb-title-case);
+  font-weight: 700;
+}
+.cb-sheet-head .cb-button-icon { flex: none; }
+.cb-sheet-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--cb-space-2) var(--cb-inset-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cb-sheet-body > * + * { margin-top: var(--cb-space-2); }
+.cb-sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--cb-space-1) var(--cb-inset-1);
+  flex: none;
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  border-top: var(--cb-line-width) solid var(--cb-line);
+}
+/* Type role: text-title. */
+.cb-sheet-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* From the bottom: below the small width the sheet rises from the bottom edge, the full width and only as tall as what
+   it holds, up to nine tenths of the screen; then its body scrolls. Its top corners take the box radius and it keeps
+   clear of the phone's home indicator. The bar on its head says it can be pulled down, which sheet.js does; Close, the
+   actions and Escape close it too. .cb-is-small (with .cb-is-open) shows this look anywhere, for the docs. */
+@media (max-width: 599px) {
+  .cb-sheet {
+    inset-block: auto 0; inset-inline: 0;
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-top: var(--cb-line-width) solid var(--cb-line);
+    border-end-start-radius: 0; border-start-end-radius: var(--cb-radius-outer);
+    padding-block-end: env(safe-area-inset-bottom);
+    transition: translate var(--cb-duration-fast) var(--cb-ease-exit);
+  }
+  .cb-sheet .cb-sheet-form { height: auto; max-height: calc(90dvh - env(safe-area-inset-bottom)); }
+  .cb-sheet[open] { animation: cb-sheet-rise var(--cb-duration-moderate) var(--cb-ease-enter); }
+  .cb-sheet .cb-sheet-head { position: relative; padding-top: calc(var(--cb-space-1) / 2 + var(--cb-line-width) * 4 + var(--cb-icon-16)); touch-action: none; } /* 16 px under the handle, in every system */
+  .cb-sheet .cb-sheet-head .cb-button-icon:not(:hover, .cb-is-hover) { border-color: transparent; }
+  .cb-sheet .cb-sheet-head::before { content: ""; }
+}
+.cb-sheet-head::before {
+  position: absolute;
+  top: calc(var(--cb-space-1) / 2);
+  inset-inline: 0;
+  width: var(--cb-space-3);
+  margin-inline: auto;
+  border-top: calc(var(--cb-line-width) * 4) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+}
+@keyframes cb-sheet-rise { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .cb-sheet[open] { animation: none; } }
+.cb-sheet.cb-is-open.cb-is-small {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-top: var(--cb-line-width) solid var(--cb-line);
+  border-radius: 0;
+  border-start-start-radius: var(--cb-radius-outer); border-start-end-radius: var(--cb-radius-outer);
+}
+.cb-sheet.cb-is-small .cb-sheet-form { height: auto; }
+.cb-sheet.cb-is-small .cb-sheet-head { position: relative; padding-top: calc(var(--cb-space-1) / 2 + var(--cb-line-width) * 4 + var(--cb-icon-16)); }
+.cb-sheet.cb-is-small .cb-sheet-head::before { content: ""; }
+/* On a phone the answers fill the row, as in a dialog. */
+@media (max-width: 599px) { .cb-sheet-foot > .cb-button:not(.cb-button-icon) { flex: 1 1 40%; justify-content: center; text-align: center; } }
+/* sheet: fill-solid, from [shape] in the rules. */
+/* Solid: the page behind the sheet fades under a plain veil in the page colour. */
+.cb-sheet::backdrop { background: var(--cb-page); opacity: 0.8; }
+/* sheet: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the sheet's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-sheet {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

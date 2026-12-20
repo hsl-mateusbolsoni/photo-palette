@@ -1,0 +1,81 @@
+/* Cambric Treemap, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Treemap: what a whole is made of when its parts have parts, such as disk space by folder and then by the folders
+   inside. Each group is a box as large as its total (--cb-value), side by side across the plot, with its name and
+   total on a line at its top; under that, each of its parts is a box as large as its own number (--cb-value), stacked
+   down. Flex shares out the room, so areas follow the numbers, less the hairlines between boxes and each group's name
+   line. Each group takes the next fill in the system's pattern order, softened, and each box carries its name and number
+   on it; a box too small for its label cuts it short, and the table
+   under the plot has every one. On a narrow screen the groups stack down and their parts run across, so the boxes are
+   redrawn for the shape of the screen, never squeezed into slivers. Plain HTML and CSS. */
+.cb-treemap {
+  --cb-treemap-soft: linear-gradient(color-mix(in srgb, var(--cb-surface, var(--cb-page)) 72%, transparent) 0 0); /* page over the fill, so it stays quiet */
+  --cb-rows: 12;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cb-treemap-plot {
+  display: flex;
+  gap: var(--cb-inset-1);
+  height: calc(var(--cb-rows) * var(--cb-line-height));
+}
+.cb-treemap-group {
+  --cb-value: 1;
+  flex: var(--cb-value) 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cb-treemap-name { flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cb-treemap-name > strong { font-weight: 700; }
+.cb-treemap-parts {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cb-line-width) * 2);
+}
+.cb-treemap-box {
+  --cb-value: 1;
+  flex: var(--cb-value) 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  padding: var(--cb-space-050) var(--cb-inset-1);
+  border-radius: var(--cb-radius);
+}
+/* A box's label: its name and number straight on the fill, which is softened so the words read over it. */
+.cb-treemap-box > span { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--cb-text); }
+/* Each group's boxes take its fill: the system's pattern order, group by group. */
+.cb-treemap-group:nth-child(1) .cb-treemap-box { background: var(--cb-treemap-soft), var(--cb-chart-pattern-1), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-1); }
+.cb-treemap-group:nth-child(2) .cb-treemap-box { background: var(--cb-treemap-soft), var(--cb-chart-pattern-2), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-2); }
+.cb-treemap-group:nth-child(3) .cb-treemap-box { background: var(--cb-treemap-soft), var(--cb-chart-pattern-3), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-3); }
+.cb-treemap-group:nth-child(4) .cb-treemap-box { background: var(--cb-treemap-soft), var(--cb-chart-pattern-4), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-4); }
+.cb-treemap-group:nth-child(5) .cb-treemap-box { background: var(--cb-treemap-soft), var(--cb-chart-pattern-5), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-5); }
+.cb-treemap > figcaption, .cb-treemap > details { grid-column: 1 / -1; }
+.cb-treemap > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* A narrow screen: groups stack down, each as tall as its total, and their parts run across. */
+@media (max-width: 760px) {
+  .cb-treemap { --cb-rows: 18; }
+  .cb-treemap-plot { flex-direction: column; gap: calc(var(--cb-line-width) * 4); }
+  .cb-treemap-parts { flex-direction: row; }
+}
+/* treemap: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": each group's boxes take a soft tint of the next chart colour, instead of a pattern. Every box
+   still names itself in words, and the build checks the colours stay apart with colour blindness. */
+.cb-treemap-group:nth-child(1) .cb-treemap-box { background: color-mix(in srgb, var(--cb-chart-1) 24%, var(--cb-surface, var(--cb-page))); box-shadow: none; }
+.cb-treemap-group:nth-child(2) .cb-treemap-box { background: color-mix(in srgb, var(--cb-chart-2) 24%, var(--cb-surface, var(--cb-page))); box-shadow: none; }
+.cb-treemap-group:nth-child(3) .cb-treemap-box { background: color-mix(in srgb, var(--cb-chart-3) 24%, var(--cb-surface, var(--cb-page))); box-shadow: none; }
+.cb-treemap-group:nth-child(4) .cb-treemap-box { background: color-mix(in srgb, var(--cb-chart-4) 24%, var(--cb-surface, var(--cb-page))); box-shadow: none; }
+.cb-treemap-group:nth-child(5) .cb-treemap-box { background: color-mix(in srgb, var(--cb-chart-5) 24%, var(--cb-surface, var(--cb-page))); box-shadow: none; }
+/* In forced colours every chart colour turns to the one text colour, so the boxes are drawn as outlines on the page
+   instead of as solid blocks, and the labels still name each one. */
+@media (forced-colors: active) {
+  .cb-treemap-group:nth-child(n) .cb-treemap-box { background: var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-ink); }
+}

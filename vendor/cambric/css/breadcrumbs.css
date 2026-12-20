@@ -1,0 +1,50 @@
+/* Cambric Breadcrumbs, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Breadcrumbs: where this page sits, as a path. Parts are split by "\" like a DOS path; the current page is bold ("here"), not inverse: inverse is kept for the one chosen thing on a screen. */
+.cb-breadcrumbs > ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; }
+.cb-breadcrumbs > ol > li { display: flex; align-items: center; }
+.cb-breadcrumbs > ol > li + li::before { content: var(--cb-mark-crumb) / ""; color: var(--cb-muted); }
+.cb-breadcrumbs > ol > li > a, .cb-breadcrumbs [aria-current="page"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-breadcrumbs > ol > li > a:hover, .cb-breadcrumbs > ol > li > a.cb-is-hover { text-decoration: underline; }
+.cb-breadcrumbs > ol > li > a:focus-visible, .cb-breadcrumbs > ol > li > a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-breadcrumbs [aria-current="page"] { font-weight: 700; }
+/* The first part starts where the page text starts. */
+.cb-breadcrumbs > ol > li:first-child > * { padding-inline-start: 0; }
+/* On touch, a short crumb (C:, Home) is still a whole target wide; the first keeps its words at the page's edge. */
+@media (pointer: coarse) {
+  .cb-breadcrumbs > ol > li > a { min-width: var(--cb-target); justify-content: center; }
+  .cb-breadcrumbs > ol > li:first-child > a { justify-content: flex-start; }
+}
+/* A long path keeps its first level and its last two; the levels between go in a menu behind "…". */
+.cb-breadcrumbs-more { font-weight: 400; }
+/* On a phone: one link back, to the level above. The page's own name is its title, right under it. */
+@media (max-width: 599px) {
+  .cb-breadcrumbs > ol:has(> :nth-child(2)) > li:not(:nth-last-child(2)), .cb-breadcrumbs > ol > li:nth-child(n):nth-last-child(2)::before { display: none; }
+  .cb-breadcrumbs > ol > li:nth-last-child(2) > a { justify-content: flex-start; padding-inline-start: 0; overflow-wrap: anywhere; }
+  .cb-breadcrumbs > ol > li:nth-last-child(2) > a::before {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    width: calc(var(--cb-font-size) * 0.5);
+    height: calc(var(--cb-font-size) * 0.5);
+    margin-inline: var(--cb-space-025) var(--cb-gap-icon);
+    border: solid currentColor;
+    border-width: 0 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5); /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+    rotate: 45deg;
+  }
+  .cb-breadcrumbs > ol > li:nth-last-child(2) > a:dir(rtl)::before { rotate: 225deg; }
+}
+/* breadcrumbs: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a crumb turns to the text colour, no underline. */
+.cb-breadcrumbs > ol > li > a:hover, .cb-breadcrumbs > ol > li > a.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+/* A crumb fills with the softer grey on hover; focus follows its rounded corners. */
+.cb-breadcrumbs > ol > li > a { border-radius: var(--cb-radius); }
+.cb-breadcrumbs > ol > li > a:hover, .cb-breadcrumbs > ol > li > a.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-breadcrumbs > ol > li > a:focus-visible, .cb-breadcrumbs > ol > li > a.cb-is-focus { outline-offset: 0; }

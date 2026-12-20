@@ -1,0 +1,108 @@
+/* Cambric Line chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Line chart: how one number changed over time, small and static. The plot's top, middle and bottom rules
+   are the labelled values on the left; draw the points in the numbers' own units (x = 0, 1, 2…, y = minus the value)
+   with a viewBox from the bottom value to the top one, so the line is exact. The numbers sit in a table below it.
+   A reference line, such as a goal or an average, is a <span class="cb-linechart-ref" style="--cb-at:150"> after the
+   SVG, holding its label in words; set the same scale on the figure as --cb-min and --cb-max.
+   The line ends in a dot: <path class="cb-linechart-dot" d="M11,-190h0"/>, a path of no length, so the stretched drawing
+   never turns it into an oval. A <span class="cb-linechart-name" style="--cb-at:190"> after the SVG names it at its value.
+   Up to four lines: the second, third and fourth take .cb-linechart-2, -3 and -4, on the line and on its dot. */
+.cb-linechart {
+  --cb-rows: 6;
+  --cb-min: 0;
+  --cb-max: 100;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) fit-content(40%);
+  gap: 0 var(--cb-inset-1);
+  margin: 0;
+  padding-top: calc(var(--cb-line-height) / 2);
+}
+.cb-linechart-y { grid-row: 1; grid-column: 1; display: flex; flex-direction: column; justify-content: space-between; text-align: end; color: var(--cb-muted); }
+.cb-linechart-y > * { margin: calc(var(--cb-line-height) / -2) 0; }
+.cb-linechart svg {
+  grid-row: 1;
+  grid-column: 2;
+  display: block;
+  width: 100%;
+  height: calc(var(--cb-rows) * var(--cb-line-height));
+  overflow: visible;
+  background:
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 0 / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 50% / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 100% / 100% var(--cb-line-width) no-repeat;
+}
+.cb-linechart polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--cb-line-width) * 2);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* Without colour, lines differ by their dashes; their names at the ends say which is which. */
+.cb-linechart polyline.cb-linechart-2 { stroke-dasharray: calc(var(--cb-line-width) * 6) calc(var(--cb-line-width) * 3); }
+.cb-linechart polyline.cb-linechart-3 { stroke-dasharray: calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2); }
+.cb-linechart polyline.cb-linechart-4 { stroke-dasharray: calc(var(--cb-line-width) * 10) calc(var(--cb-line-width) * 3) calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 3); }
+/* What came before, such as last year: thinner and quiet, behind the line that matters. */
+.cb-linechart polyline.cb-linechart-before { stroke: var(--cb-chart-quiet); stroke-width: var(--cb-line-width); }
+.cb-linechart-dot { fill: none; stroke: currentColor; stroke-width: calc(var(--cb-line-width) * 8); stroke-linecap: square; vector-effect: non-scaling-stroke; }
+.cb-linechart-dot.cb-linechart-before { stroke: var(--cb-chart-quiet); }
+/* Filled, for one amount that builds up: a <polygon> under the line, closed along the zero rule. */
+.cb-linechart-fill { fill: color-mix(in srgb, currentColor 16%, transparent); stroke: none; }
+/* A name at a line's end, level with its dot. */
+.cb-linechart-name {
+  --cb-at: 0;
+  grid-row: 1;
+  grid-column: 3;
+  align-self: end;
+  --cb-linechart-y: 50% - (var(--cb-at) - var(--cb-min)) / (var(--cb-max) - var(--cb-min)) * var(--cb-rows) * var(--cb-line-height);
+  transform: translateY(clamp(100% - var(--cb-rows) * var(--cb-line-height) - var(--cb-line-height) / 2, var(--cb-linechart-y), var(--cb-line-height) / 2)); /* level with its value; a label of several lines stays beside the plot */
+  overflow-wrap: anywhere;
+}
+/* Reading a value (linechart.js): an upright line at the point picked, and a dot on each line. */
+.cb-linechart-at { stroke: var(--cb-chart-ink); stroke-width: var(--cb-line-width); vector-effect: non-scaling-stroke; }
+.cb-linechart.cb-is-reading .cb-linechart-dot:not(.cb-is-picked) { visibility: hidden; }
+.cb-linechart svg { touch-action: pan-y; }
+.cb-linechart svg:focus-visible, .cb-linechart svg.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Several small ones side by side, on one scale, each with its name and last value above it. */
+.cb-linechart-set { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cb-width-xs)), 1fr)); gap: var(--cb-space-2) var(--cb-inset-2); }
+.cb-linechart-small { --cb-rows: 3; }
+.cb-linechart-small > .cb-linechart-head { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: var(--cb-inset-1); margin: calc(var(--cb-line-height) / -2) 0 calc(var(--cb-line-height) / 2); }
+.cb-linechart-small :is(.cb-linechart-y, svg) { grid-row: 2; }
+/* A reference line: a rule across the plot at its value, with its label in words at its end, beside the plot. */
+.cb-linechart-ref {
+  --cb-at: 0;
+  grid-row: 1;
+  grid-column: 2 / -1;
+  align-self: end;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  --cb-linechart-y: 50% - (var(--cb-at) - var(--cb-min)) / (var(--cb-max) - var(--cb-min)) * var(--cb-rows) * var(--cb-line-height);
+  transform: translateY(clamp(100% - var(--cb-rows) * var(--cb-line-height) - var(--cb-line-height) / 2, var(--cb-linechart-y), var(--cb-line-height) / 2)); /* level with its value; a label of several lines stays beside the plot */
+  color: var(--cb-muted);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+/* The rule keeps to the value even when its label is several lines and had to move: as tall as the label, so both shifts
+   are measured on one height. */
+.cb-linechart-ref::before { content: ""; align-self: stretch; background: var(--cb-chart-goal) center / 100% calc(var(--cb-line-width) * 2) no-repeat; transform: translateY(calc(var(--cb-linechart-y) - clamp(100% - var(--cb-rows) * var(--cb-line-height) - var(--cb-line-height) / 2, var(--cb-linechart-y), var(--cb-line-height) / 2))); }
+.cb-linechart-x { grid-column: 2; display: flex; justify-content: space-between; gap: var(--cb-inset-1); color: var(--cb-muted); }
+.cb-linechart > figcaption, .cb-linechart > details { grid-column: 1 / -1; }
+.cb-linechart > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* Right to left, time runs from the right like the labels under the plot, so the drawing is mirrored to match. */
+.cb-linechart svg:dir(rtl) { scale: -1 1; }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-linechart { font-variant-numeric: tabular-nums; }
+/* linechart: knob-round, from [shape] in the rules. */
+/* [shape] knob = "round": the dot at the end of a line is round, like the knob on a slider. */
+.cb-linechart-dot { stroke-linecap: round; }
+/* linechart: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-linechart polyline { stroke: var(--cb-chart-1); }
+.cb-linechart-dot { stroke: var(--cb-chart-1); }
+.cb-linechart-fill { fill: color-mix(in srgb, var(--cb-chart-1) 16%, transparent); }
+.cb-linechart polyline.cb-linechart-2, .cb-linechart-dot.cb-linechart-2 { stroke: var(--cb-chart-2); stroke-dasharray: none; }
+.cb-linechart polyline.cb-linechart-3, .cb-linechart-dot.cb-linechart-3 { stroke: var(--cb-chart-3); stroke-dasharray: none; }
+.cb-linechart polyline.cb-linechart-4, .cb-linechart-dot.cb-linechart-4 { stroke: var(--cb-chart-4); stroke-dasharray: none; }
+.cb-linechart polyline.cb-linechart-before, .cb-linechart-dot.cb-linechart-before { stroke: var(--cb-chart-quiet); }

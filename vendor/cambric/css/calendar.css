@@ -1,0 +1,74 @@
+/* Cambric Calendar, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Calendar: a month grid for choosing a day. A real table, so the weekday names head their columns, and every day is a
+   native button: in a form it sends its date (name="day"), so choosing works without scripts. Today is "here": bold with
+   the here mark (aria-current="date"). The chosen day is inverse (aria-pressed="true"): the one chosen thing on the grid.
+   Days from the months either side are muted; days that can't be chosen are grey and struck through, with no box, so
+   they draw less attention than the ones that can. A span fills its first and last day and tints the days between; a
+   dot under a day says it holds something, and the day's name says what. */
+.cb-calendar { width: 100%; max-width: calc(var(--cb-target) * 8); }
+.cb-calendar + * { margin-top: var(--cb-space-1); }
+.cb-calendar-head { display: flex; align-items: center; gap: var(--cb-inset-1); margin-bottom: var(--cb-space-1); }
+.cb-calendar-title { flex: 1; min-width: 0; text-align: center; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-calendar table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.cb-calendar th { padding: 0; font-weight: 400; color: var(--cb-muted); text-align: center; }
+.cb-calendar th abbr { text-decoration: none; }
+.cb-calendar td { padding: 0; text-align: center; }
+.cb-calendar-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--cb-target);
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: var(--cb-line-width) solid transparent;
+  border-radius: var(--cb-radius);
+  font: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+/* Every day keeps room for the here mark, so nothing moves when today is marked. */
+.cb-calendar-day::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
+.cb-calendar-day::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
+.cb-calendar-day[aria-current="date"] { font-weight: 700; }
+.cb-calendar-day[aria-current="date"]::before, .cb-calendar-day[aria-current="date"]::after { color: inherit; }
+.cb-calendar-outside { color: var(--cb-muted); }
+.cb-calendar-day:hover, .cb-calendar-day.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+.cb-calendar-in { background: var(--cb-tint); color: var(--cb-text); border-radius: 0; }
+td:first-child > .cb-calendar-in { border-start-start-radius: var(--cb-radius); border-end-start-radius: var(--cb-radius); }
+td:last-child > .cb-calendar-in { border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); }
+.cb-calendar-from { border-start-end-radius: 0; border-end-end-radius: 0; }
+.cb-calendar-to { border-start-start-radius: 0; border-end-start-radius: 0; }
+.cb-calendar-dot { position: absolute; inset-block-end: calc(var(--cb-line-width) * 3); inset-inline: 0; margin-inline: auto; width: calc(var(--cb-line-width) * 4); height: calc(var(--cb-line-width) * 4); background: currentColor; border-radius: var(--cb-radius); forced-color-adjust: none; }
+.cb-calendar-day[aria-pressed="true"] { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+.cb-calendar-day:focus-visible, .cb-calendar-day.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); z-index: var(--cb-layer-raise); }
+.cb-calendar-day:disabled, .cb-calendar-day.cb-is-disabled {
+  background: none;
+  color: var(--cb-disabled);
+  border-color: transparent;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.cb-calendar-day:active:not(:disabled):not([aria-pressed="true"]), .cb-calendar-day.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-calendar { font-variant-numeric: tabular-nums; }
+/* Forced colours drop the tint: a rule above and below the days between keeps the span in one piece. */
+@media (forced-colors: active) {
+  .cb-calendar-in { border-block-color: CanvasText; }
+}
+/* In a panel on a phone the grid takes a little of the panel's side room, so a day stays a whole target wide. */
+@media (max-width: 599px) {
+  .cb-panel .cb-calendar table { width: calc(100% + var(--cb-space-050) * 2); margin-inline: calc(var(--cb-space-050) * -1); }
+}
+/* calendar: here-tint, from [shape] in the rules. */
+/* Here as a tint: today sits on the tint and is bold; the chosen day keeps its fill. */
+.cb-calendar-day::before, .cb-calendar-day::after { content: none; }
+.cb-calendar-day[aria-current="date"]:not([aria-pressed="true"]) { background: var(--cb-tint); }
+/* calendar: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a day fills with the hover grey; the chosen day keeps its fill. */
+.cb-calendar-day:hover, .cb-calendar-day.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-calendar-day[aria-pressed="true"]:hover, .cb-calendar-day[aria-pressed="true"].cb-is-hover { background: var(--cb-selected); }

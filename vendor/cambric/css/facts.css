@@ -1,0 +1,49 @@
+/* Cambric Facts, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Facts: labelled values in two columns, joined by a dotted leader so the eye can follow the row. */
+.cb-facts { margin: 0; min-width: 0; } /* safe in a grid: its long leader never widens the page */
+.cb-facts > div { display: flex; gap: var(--cb-inset-1); }
+/* The label wraps when it can't fit, so nothing is cut off; the leader fills whatever room is left on its line. */
+.cb-facts dt { flex: 1 1 0; min-width: 0; display: flex; color: var(--cb-muted); }
+.cb-facts dt::after { content: var(--cb-mark-leader) / ""; flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; }
+.cb-facts dd { margin: 0; text-align: end; white-space: nowrap; }
+/* On a narrow screen a long value may wrap too, rather than push the page sideways. */
+@media (max-width: 760px) { .cb-facts dd { white-space: normal; } }
+/* Progress as a value (the bar, then its figure): on a narrow screen the bar takes ten cells, half its width, so the
+   label keeps room to be read. */
+@media (max-width: 760px) { .cb-facts dd > .cb-progress { --cb-cells: 10; } }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-facts { font-variant-numeric: tabular-nums; }
+/* Change links (a summary list, to check answers or a bill before going on): a last <dd class="cb-facts-action"> in a
+   row holds a link back to where that value is set, with hidden words that name the row ("Change<span class="cb-hidden">
+   payee</span>"), so each link makes sense on its own in a list of links. The facts then lay out in three columns, so
+   values and links line up down the list, and a row with no link leaves its last column empty. A value not given yet is
+   a link to its question, in the value's place. A link in a value, or a Change link, has a target a full row high, over the row's padding. */
+.cb-facts:has(.cb-facts-action) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto; column-gap: 0; }
+.cb-facts:has(.cb-facts-action) > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 0; align-items: baseline; }
+.cb-facts .cb-facts-action { grid-column: 3; min-width: 0; padding-inline-start: var(--cb-inset-1); }
+/* The value keeps to its column's end, so figures still line up; where the system joins label and value with a leader,
+   the leader runs on up to the value, across the column's edge. */
+.cb-facts:has(.cb-facts-action) > div > dd:not(.cb-facts-action) { display: flex; justify-content: flex-end; padding-inline-start: var(--cb-inset-1); }
+.cb-facts:has(.cb-facts-action) > div > dd:not(.cb-facts-action)::before { content: var(--cb-mark-leader) / ""; flex: 1 1 0; min-width: 0; contain: inline-size; /* adds no width to the column */ margin-inline: calc(var(--cb-inset-1) * -1) var(--cb-inset-1); overflow: hidden; white-space: nowrap; color: var(--cb-muted); }
+.cb-facts dd > a { position: relative; display: inline-block; }
+/* The way back to a value is a pencil; its hidden words name the row. */
+.cb-facts .cb-facts-edit { color: var(--cb-muted); text-decoration: none; }
+.cb-facts .cb-facts-edit:hover, .cb-facts .cb-facts-edit.cb-is-hover { color: var(--cb-text); }
+.cb-facts .cb-facts-edit:focus-visible, .cb-facts .cb-facts-edit.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-facts .cb-facts-edit::before { min-width: var(--cb-target); inset-inline: auto calc(var(--cb-gap-tight) / -2); } /* reaches inwards, so the page never scrolls for it */
+.cb-facts dd > a::before { content: ""; position: absolute; inset-block: calc((var(--cb-line-height) - var(--cb-target)) / 2); inset-inline: calc(var(--cb-gap-tight) / -2); }
+/* facts: rows-ruled, from [shape] in the rules. */
+/* Ruled rows: with no leader, a rule under each row carries the eye from label to value, and the list stays narrow. */
+.cb-facts { max-width: calc(var(--cb-inset-2) * 24); }
+/* In a panel the rows run its whole width, as a table's do, so their values line up with the panel's other edge. */
+.cb-panel > .cb-facts { max-width: none; }
+.cb-facts > div { padding: var(--cb-gap-tight) 0; border-bottom: var(--cb-line-width) solid var(--cb-line); }
+/* Compact: a ruled row keeps only what is left of the compact target round its line. Facts aren't targets, so they
+   stay this tight on touch too. */
+.cb-facts > div:is([data-density="compact"] *) { padding-block: var(--cb-pad-compact); }
+/* No leader to draw, and an empty one would set the value higher than its label. */
+.cb-facts:has(.cb-facts-action) > div > dd:not(.cb-facts-action)::before { content: none; }
+/* facts: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": inside a sheet, dialog or popover the facts fill the box, so their values line up with
+   the buttons' right edge instead of stopping short of it. */
+:is(.cb-sheet, .cb-dialog, .cb-popover) .cb-facts { max-width: none; }

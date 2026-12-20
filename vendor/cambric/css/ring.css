@@ -1,0 +1,48 @@
+/* Cambric Ring, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Ring: one value toward a goal, drawn as a ring that fills clockwise, with the number in the middle.
+   Set --cb-value and --cb-max (the goal) on it; past the goal the ring stays full and the number says how far.
+   It's one picture (role="img") whose label says the value and the goal in words. Small is three rows tall;
+   .cb-ring-large is six, with the number at twice the size. The rest of the ring is shaded, as in progress. */
+.cb-ring {
+  --cb-value: 0;
+  --cb-max: 100;
+  --cb-rows: 3;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: calc(var(--cb-rows) * var(--cb-line-height));
+  aspect-ratio: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-inline-end: var(--cb-inset-1);
+}
+.cb-ring::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  background:
+    conic-gradient(var(--cb-chart-ink) 0 calc(min(var(--cb-value) / var(--cb-max), 1) * 100%), transparent 0),
+    var(--cb-chart-shade);
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--cb-rows) * var(--cb-line-height) / 10), var(--cb-text) 0 100%, transparent 0);
+}
+.cb-ring > * { grid-area: 1 / 1; text-box: trim-both cap alphabetic; } /* the digits themselves sit in the middle, not their line */
+.cb-ring-large { --cb-rows: 6; font-weight: 700; font-size: var(--cb-text-display); line-height: var(--cb-text-display-line); }
+/* A ring beside its words (.cb-ring-row): what it measures, then the numbers, level with the ring's middle. */
+.cb-ring-row { display: flex; align-items: center; gap: var(--cb-inset-2); margin: 0; }
+.cb-ring-row + .cb-ring-row { margin-top: var(--cb-space-1); }
+.cb-ring-row > .cb-ring { flex: none; margin-inline-end: 0; }
+.cb-ring-row > :last-child { min-width: 0; overflow-wrap: anywhere; }
+.cb-ring-row strong, .cb-ring-set strong { display: block; }
+/* Several at once (.cb-ring-set, a list): rings in a row, each with its words centred under it. */
+.cb-ring-set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--cb-line-height) * 3.5)), 1fr)); gap: var(--cb-space-1) var(--cb-inset-2); margin: 0; padding: 0; list-style: none; text-align: center; }
+.cb-ring-set > li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: var(--cb-space-050); min-width: 0; overflow-wrap: anywhere; }
+.cb-ring-set .cb-ring { --cb-rows: 4; margin-inline-end: 0; }
+/* ring: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-ring::before {
+  background:
+    conic-gradient(var(--cb-chart-1) 0 calc(min(var(--cb-value) / var(--cb-max), 1) * 100%), transparent 0),
+    var(--cb-chart-grid);
+}

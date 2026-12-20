@@ -1,0 +1,60 @@
+/* Cambric Loading, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Loading: shown while waiting. A character spinner, | / - \, beside words that say what's happening.
+   The spinner stands still when people ask for less motion; the words carry the meaning. */
+.cb-loading {
+  --cb-loading-turn: 0.8s; /* one full turn of the spinner */
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--cb-gap-icon); /* the spinner stands where an icon would */
+  margin: 0;
+}
+.cb-loading-spin { display: inline-block; width: var(--cb-inset-1); text-align: center; font-weight: 700; }
+.cb-loading-spin::before { content: var(--cb-mark-spin-1); animation: cb-loading-spin var(--cb-loading-turn) linear infinite; }
+@keyframes cb-loading-spin {
+  0% { content: var(--cb-mark-spin-1); }
+  25% { content: var(--cb-mark-spin-2); }
+  50% { content: var(--cb-mark-spin-3); }
+  75% { content: var(--cb-mark-spin-4); }
+}
+.cb-loading.cb-is-still .cb-loading-spin::before { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cb-loading-spin::before { animation: none; }
+}
+/* loading: loaders-drawn, from [shape] in the rules. */
+/* [shape] loaders = "drawn": a ring in place of the turning character, and dots and a bar beside it. All of them stand still
+   when people ask for less motion, and the words beside them carry the meaning.
+   Ring: an arc that turns round a faint circle, the one most people know. It is what .cb-loading-spin draws. */
+.cb-loading-spin::before { content: none; animation: none; }
+.cb-loading-spin {
+  --cb-loading-turn: 0.8s; /* one full turn */
+  flex: none;
+  align-self: start;
+  margin-block-start: calc((var(--cb-line-height) - var(--cb-icon-16)) / 2); /* centred on the first line, however many there are */
+  box-sizing: border-box;
+  width: var(--cb-icon-16);
+  height: var(--cb-icon-16);
+  border: var(--cb-space-025) solid var(--cb-line);
+  border-block-start-color: var(--cb-accent, var(--cb-selected));
+  border-radius: 50%;
+  animation: cb-loading-ring var(--cb-loading-turn) linear infinite;
+}
+.cb-loading-spin-large { width: calc(var(--cb-icon-16) * 2); height: calc(var(--cb-icon-16) * 2); border-width: var(--cb-space-050); align-self: center; margin-block-start: 0; }
+.cb-loading:has(> .cb-loading-spin-large) { align-items: center; }
+@keyframes cb-loading-ring { to { rotate: 1turn; } }
+/* Dots: three that light in turn, for something being written or worked out. Their borders draw them, so they show in
+   forced colours too. */
+.cb-loading-dots { --cb-loading-beat: 1.2s; /* all three, once */ flex: none; align-self: start; margin-block-start: calc((var(--cb-line-height) - var(--cb-space-075)) / 2); display: inline-flex; gap: var(--cb-space-050); }
+.cb-loading-dots > i { border: calc(var(--cb-space-075) / 2) solid currentColor; border-radius: 50%; opacity: 0.25; animation: cb-loading-dots var(--cb-loading-beat) ease-in-out infinite; }
+.cb-loading-dots > i:nth-child(2) { animation-delay: calc(var(--cb-loading-beat) / 6); }
+.cb-loading-dots > i:nth-child(3) { animation-delay: calc(var(--cb-loading-beat) / 3); }
+@keyframes cb-loading-dots { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+/* Bar: a band that runs along a thin track, for a whole panel or page that is loading. It never stands for how far
+   along it is; with a known end, use progress. */
+.cb-loading:has(> .cb-loading-bar) { display: grid; gap: var(--cb-space-1); }
+.cb-loading-bar { --cb-loading-run: 1.4s; /* once along */ position: relative; display: block; overflow: hidden; height: var(--cb-space-050); background: var(--cb-line); border-radius: var(--cb-radius-full); }
+.cb-loading-bar::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 30%; border-block-start: var(--cb-space-050) solid var(--cb-accent, var(--cb-selected)); border-radius: inherit; animation: cb-loading-bar var(--cb-loading-run) ease-in-out infinite; }
+@keyframes cb-loading-bar { from { inset-inline-start: -30%; } to { inset-inline-start: 100%; } }
+.cb-is-still > .cb-loading-bar::before, .cb-is-still > .cb-loading-spin, .cb-is-still > .cb-loading-dots > i { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cb-loading-spin, .cb-loading-dots > i, .cb-loading-bar::before { animation: none; }
+}

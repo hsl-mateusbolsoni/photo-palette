@@ -1,0 +1,30 @@
+/* Cambric Link, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Link: goes somewhere. Inline links sit in running text with a dotted underline, so they show without colour;
+   hover makes the line solid. A standalone link (.cb-link-go) ends in an arrow and is big enough to touch. */
+.cb-link, .cb-link-go {
+  color: inherit;
+  text-decoration-thickness: var(--cb-line-width);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-link { text-decoration-line: underline; text-decoration-style: dotted; }
+.cb-link-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-gap-icon);
+  min-height: var(--cb-target);
+  text-decoration-line: none;
+}
+.cb-link:hover, .cb-link.cb-is-hover, .cb-link-go:hover, .cb-link-go.cb-is-hover { text-decoration-line: underline; text-decoration-style: solid; }
+.cb-link:focus-visible, .cb-link.cb-is-focus, .cb-link-go:focus-visible, .cb-link-go.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-link:not([href]), .cb-link.cb-is-disabled, .cb-link-go:not([href]), .cb-link-go.cb-is-disabled {
+  color: var(--cb-disabled);
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  cursor: not-allowed;
+}
+/* link: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a link's focus outline has the small rounded corners of the controls around it. */
+.cb-link:focus-visible, .cb-link.cb-is-focus, .cb-link-go:focus-visible, .cb-link-go.cb-is-focus { border-radius: calc(var(--cb-radius) / 2); }
+/* link: links-accent, from [shape] in the rules. */
+/* [shape] links = "accent": links in text take the link colour, the accent at a step that reads as text. */
+.cb-link, .cb-link-go { color: var(--cb-link, var(--cb-text)); }

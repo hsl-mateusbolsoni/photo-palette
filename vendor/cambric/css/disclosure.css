@@ -1,0 +1,47 @@
+/* Cambric Disclosure, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Disclosure: a section that opens and closes. Its mark (from [marks] closed and open in the rules) shows which way it is. */
+.cb-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  list-style: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-disclosure > summary::-webkit-details-marker { display: none; }
+.cb-disclosure > summary::before { content: var(--cb-mark-closed) / ""; color: var(--cb-muted); white-space: nowrap; }
+.cb-disclosure[open] > summary::before { content: var(--cb-mark-open) / ""; }
+.cb-disclosure > summary:hover, .cb-disclosure > summary.cb-is-hover { text-decoration: underline; }
+.cb-disclosure > summary:focus-visible, .cb-disclosure > summary.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* The content starts under the summary's first word, no further in. Its indent is one setting, --cb-disclosure-indent, so a page that wants it gone (on a phone, say)
+   sets it to 0 once: a table wrap inside takes it as margin, everything else as padding. */
+.cb-disclosure { --cb-disclosure-indent: calc(var(--cb-inset-2) * 2); }
+.cb-disclosure > :not(summary) { padding-inline-start: var(--cb-disclosure-indent); }
+/* A table wrap scrolls, so its indent is margin: padding would let cells show left of its stuck row names. */
+.cb-disclosure > .cb-table-wrap { padding-inline-start: 0; margin-inline-start: var(--cb-disclosure-indent); }
+.cb-disclosure[open] { padding-bottom: var(--cb-space-1); }
+/* disclosure: rows-ruled, from [shape] in the rules. */
+/* [shape] rows = "ruled": the mark takes half a character's height across, so the content starts right under the title. */
+.cb-disclosure { --cb-disclosure-indent: calc(var(--cb-font-size) * 0.5 + var(--cb-inset-1)); }
+.cb-disclosure > summary::before { flex: none; width: calc(var(--cb-font-size) * 0.5); text-align: center; }
+/* disclosure: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the summary stays plain and turns to the text colour. */
+.cb-disclosure > summary:hover, .cb-disclosure > summary.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+/* disclosure: folds-chevron, from [shape] in the rules. */
+/* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
+   beside it never moves. */
+.cb-disclosure > summary::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cb-font-size) * 0.5);
+  height: calc(var(--cb-font-size) * 0.5);
+  border: solid currentColor;
+  border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+  rotate: -45deg;
+}
+.cb-disclosure > summary:dir(rtl)::before { rotate: 135deg; }
+.cb-disclosure[open] > summary::before, .cb-disclosure[open] > summary:dir(rtl)::before { content: ""; rotate: 45deg; translate: 0 calc(var(--cb-line-width) * -1); }
+/* The content starts under the summary's first word: the chevron's width and the gap after it. */
+.cb-disclosure { --cb-disclosure-indent: calc(var(--cb-font-size) * 0.5 + var(--cb-inset-1)); }

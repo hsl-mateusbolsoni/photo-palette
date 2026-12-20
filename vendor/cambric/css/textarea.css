@@ -1,0 +1,53 @@
+/* Cambric Textarea, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Textarea: several lines of text. Its padding keeps one line of text at the target height,
+   and it grows a row at a time. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--cb-target);
+  padding: calc(var(--cb-space-1) - var(--cb-line-width)) var(--cb-pad-field);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  font: inherit;
+  resize: vertical;
+}
+.cb-textarea::placeholder { color: var(--cb-muted); opacity: 1; }
+.cb-textarea:focus-visible, .cb-textarea.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-textarea:hover, .cb-textarea.cb-is-hover { border-color: var(--cb-hover); }
+/* Invalid: a solid bar down the left edge, so it never looks like focus (an outline) or hover (a darker border). */
+.cb-textarea[aria-invalid="true"], .cb-textarea.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-textarea:disabled, .cb-textarea.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; resize: none; }
+/* Read-only: the value is shown, can be selected and copied, and still takes focus, but can't be changed. The box goes,
+   leaving the value on a rule like a filled-in form, so it reads as an answer rather than a field. Text keeps full contrast;
+   a disabled field is the one that fades. */
+.cb-textarea[readonly], .cb-textarea.cb-is-readonly { background: transparent; border-color: transparent; border-bottom-color: var(--cb-line); border-radius: 0; padding-inline: 0; cursor: default; }
+.cb-textarea[readonly]:hover, .cb-textarea.cb-is-readonly:hover { border-color: transparent; border-bottom-color: var(--cb-line); }
+/* Nothing to type, so no grip. */
+.cb-textarea[readonly], .cb-textarea.cb-is-readonly { resize: none; }
+/* On a phone it grows as people type, so the text isn't a scroll inside a scroll, until half the screen; then it scrolls.
+   It starts at its rows (two to six; three where the rows aren't said). A browser without field-sizing keeps the rows and the scroll. */
+@media (max-width: 599px) {
+  @supports (field-sizing: content) {
+    .cb-textarea {
+      --cb-textarea-rows: 3;
+      field-sizing: content;
+      min-height: calc(var(--cb-line-height) * var(--cb-textarea-rows) + var(--cb-space-1) * 2);
+      max-height: 50dvh;
+      resize: none;
+    }
+    .cb-textarea[rows="2"] { --cb-textarea-rows: 2; }
+    .cb-textarea[rows="4"] { --cb-textarea-rows: 4; }
+    .cb-textarea[rows="5"] { --cb-textarea-rows: 5; }
+    .cb-textarea[rows="6"] { --cb-textarea-rows: 6; }
+  }
+}
+/* textarea: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, instead of a bar
+   down its left edge; its message and icon still say it. A disabled one keeps a solid line and fades, so a dashed
+   line is free to mean "drop here". */
+.cb-textarea[aria-invalid="true"], .cb-textarea.cb-is-invalid { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-textarea:disabled, .cb-textarea.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }

@@ -1,0 +1,82 @@
+/* Cambric Stage, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Stage: a framed area for a picture that moves or is drawn by script (a canvas, an SVG, a video), at a fixed shape,
+   with icon buttons in its top right corner. One single-line frame; .cb-stage-plain drops it when the stage is the
+   picture of a panel, so it never sits as a box in a box. 16:9 by default, .cb-stage-square for 1:1. In the page it is
+   at most 24 rows tall, keeping its shape; full screen is for seeing it bigger.
+   The full-screen button carries the hidden attribute, so without scripts the stage shows in the page and the button
+   doesn't. stage.js shows it, and on press moves this same stage into a page-wide <dialog> and back, so the scene is
+   only resized, never copied. The dialog keeps clear of a phone's notch and home bar (safe-area insets).
+   .cb-is-open (with the open attribute) lays the full-screen dialog in the flow at a fixed height, for the docs. */
+.cb-stage {
+  --cb-stage-ratio: calc(16 / 9);
+  position: relative;
+  width: min(100%, var(--cb-line-height) * 24 * var(--cb-stage-ratio));
+  aspect-ratio: var(--cb-stage-ratio);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+  overflow: hidden;
+  background: var(--cb-tint);
+  color: var(--cb-text);
+}
+.cb-stage-square { --cb-stage-ratio: 1; }
+/* Stay: beside settings that change it (in .cb-columns), on a phone the picture keeps to the top of the screen, less tall,
+   while the settings slide under it. */
+@media (max-width: 599px) {
+  .cb-columns:has(> * > .cb-stage-stay) { display: flex; flex-direction: column; align-items: stretch; }
+  .cb-columns > :has(> .cb-stage-stay) { display: contents; }
+  .cb-stage.cb-stage-stay { position: sticky; top: 0; z-index: var(--cb-layer-sticky); width: 100%; aspect-ratio: auto; height: min(calc(var(--cb-target) * 5), 40svh); background: linear-gradient(var(--cb-tint) 0 0), var(--cb-surface, var(--cb-page)); box-shadow: 0 calc(var(--cb-radius-outer) * -1) 0 var(--cb-surface, var(--cb-page)); } /* the shadow covers what would show past its rounded top corners */
+}
+.cb-stage-plain { border: 0; border-radius: var(--cb-radius); }
+/* The picture fills the frame. A canvas draws in the text colour, which it can read from its own style. */
+.cb-stage > :first-child { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cb-stage-tools {
+  position: absolute;
+  top: var(--cb-space-1);
+  inset-inline-end: var(--cb-inset-1);
+  display: flex;
+  gap: var(--cb-inset-1);
+}
+.cb-stage-tools [hidden] { display: none; }
+/* What sits on the picture has a surface of its own, so it reads over anything. */
+.cb-stage-tools > .cb-button:not(:hover, :active, .cb-is-hover, .cb-is-press, [aria-pressed="true"]) { background: var(--cb-surface, var(--cb-page)); }
+/* Zoom, in the bottom corner, one over the other (stage.js makes them work and then shows them). */
+.cb-stage-zoom { top: auto; inset-block-end: var(--cb-space-1); flex-direction: column; }
+.cb-stage-zoom[hidden] { display: none; }
+/* A few words about the picture, in its bottom corner. */
+.cb-stage-words { position: absolute; inset-block-end: var(--cb-space-1); inset-inline-start: var(--cb-inset-1); max-width: calc(100% - var(--cb-inset-1) * 2); margin: 0; padding: var(--cb-space-050) var(--cb-inset-1); background: var(--cb-surface, var(--cb-page)); border-radius: var(--cb-radius); }
+/* Play or pause first, then how far along it is and the time, along the bottom. */
+.cb-stage-play { position: absolute; inset-block-end: var(--cb-space-1); inset-inline: var(--cb-inset-1); display: flex; align-items: center; gap: var(--cb-inset-1); padding-inline-end: var(--cb-inset-1); background: var(--cb-surface, var(--cb-page)); border-radius: var(--cb-radius); }
+.cb-stage-play > .cb-progress { flex: 1; width: auto; min-width: 0; margin: 0; }
+.cb-stage-play > :last-child { font-variant-numeric: tabular-nums; }
+
+/* Full screen: one dialog over the whole page, the stage as large as fits at its own shape. */
+.cb-stage-dialog {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding-block: max(var(--cb-space-1), env(safe-area-inset-top)) max(var(--cb-space-1), env(safe-area-inset-bottom)); padding-inline: max(var(--cb-inset-1), env(safe-area-inset-left)) max(var(--cb-inset-1), env(safe-area-inset-right));
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.cb-stage-dialog[open] { display: grid; place-items: center; }
+.cb-stage-dialog::backdrop { background: var(--cb-page); }
+/* The screen's edge is the frame now, so the stage drops its own line. */
+.cb-stage-dialog > .cb-stage { width: min(100cqw, 100cqh * var(--cb-stage-ratio)); border: 0; border-radius: 0; }
+/* Fill the screen (.cb-stage-fill): for a scene that redraws at any shape, such as a canvas the page draws itself. In the
+   page it keeps its shape; in full screen it takes the whole screen, with no bands, and the page redraws at the new
+   size (watch the stage with a ResizeObserver; stage.js also sends a "cb-stage" event with detail.full). */
+.cb-stage-dialog > .cb-stage-fill { width: 100cqw; height: 100cqh; aspect-ratio: auto; }
+.cb-stage-dialog.cb-is-open {
+  position: relative;
+  z-index: auto;
+  height: calc(var(--cb-line-height) * 12);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}

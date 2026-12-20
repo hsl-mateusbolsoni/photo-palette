@@ -1,0 +1,45 @@
+/* Cambric Meter, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Meter: a level within a known range, like space on a disk. Native <meter>, so the browser knows its
+   low, high and best ranges. The filled part is solid; the rest is a fine dither, as in progress.
+   Always print the number and say in words which range it's in: the bar looks the same in every range. */
+.cb-meter {
+  --cb-cells: 20;
+  appearance: none;
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(var(--cb-cells) * var(--cb-inset-1));
+  max-width: 100%;
+  height: var(--cb-space-1);
+  margin: 0;
+  border: 0;
+  --cb-track: repeating-conic-gradient(var(--cb-muted) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+  background: var(--cb-track);
+}
+.cb-meter::-webkit-meter-inner-element { display: block; height: 100%; }
+.cb-meter::-webkit-meter-bar { height: 100%; border: 0; border-radius: 0; background: var(--cb-track); }
+@supports selector(::-webkit-meter-bar) { .cb-meter { background: none; } }
+.cb-meter::-webkit-meter-optimum-value, .cb-meter::-webkit-meter-suboptimum-value, .cb-meter::-webkit-meter-even-less-good-value { background: var(--cb-text); }
+.cb-meter::-moz-meter-bar { background: var(--cb-text); }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-meter { font-variant-numeric: tabular-nums; }
+p:not(.cb-meter-row) > .cb-meter { margin-inline-end: var(--cb-space-050); }
+/* A level on two lines (.cb-meter-row): its name and word at the start, the number at the end, the bar across under both.
+   Several go in a list, .cb-meters. */
+.cb-meter-row + .cb-meter-row { margin-top: calc(var(--cb-space-1) * 1.5); }
+.cb-meters { display: grid; gap: calc(var(--cb-space-1) * 1.5); margin: 0; padding: 0; list-style: none; }
+.cb-meters > .cb-meter-row { margin-top: 0; }
+.cb-meter-row { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: calc(var(--cb-space-1) * 0.75) var(--cb-inset-2); }
+.cb-meter-row > * { min-width: 0; overflow-wrap: anywhere; }
+.cb-meter-row > :nth-child(2) { text-align: end; }
+.cb-meter-row > .cb-meter { grid-column: 1 / -1; width: 100%; }
+/* meter: fill-solid, from [shape] in the rules. */
+/* Solid: the level in the text colour on a plain track in the line colour, with soft ends. */
+.cb-meter { --cb-track: var(--cb-line); height: var(--cb-gap-tight); border-radius: var(--cb-radius); }
+.cb-meter::-webkit-meter-bar { border-radius: var(--cb-radius); }
+.cb-meter::-webkit-meter-optimum-value, .cb-meter::-webkit-meter-suboptimum-value, .cb-meter::-webkit-meter-even-less-good-value { border-radius: var(--cb-radius); }
+.cb-meter::-moz-meter-bar { border-radius: var(--cb-radius); }
+/* meter: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-meter::-webkit-meter-optimum-value, .cb-meter::-webkit-meter-suboptimum-value, .cb-meter::-webkit-meter-even-less-good-value { background: var(--cb-chart-1); }
+.cb-meter::-moz-meter-bar { background: var(--cb-chart-1); }

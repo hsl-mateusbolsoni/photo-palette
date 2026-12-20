@@ -1,0 +1,54 @@
+/* Cambric Chart key, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Chart key: one line that names what each mark in a chart stands for, each name beside a small sample of its mark.
+   Any chart can use it, under the plot. Plain entries (no class) are series and take the four fills in order, the same
+   as the stacked bar's: solid ink, a hatch, the quiet fill, level lines. An entry with a class is a mark, not a series:
+   .cb-chartkey-line (a trend or a series drawn as a line), .cb-chartkey-goal (a dashed goal, limit or reference line),
+   .cb-chartkey-open (an outline: a period still running), .cb-chartkey-none (the shade: no record), .cb-chartkey-quiet
+   (the quiet fill: set back). A value may follow the name in <strong>. It is a plain list, so it reads without the chart. */
+.cb-chartkey {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--cb-inset-2);
+  margin: var(--cb-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.cb-chartkey > li { display: inline-flex; align-items: baseline; gap: 0 var(--cb-inset-1); min-width: 0; }
+.cb-chartkey > li::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: var(--cb-line-height);
+  height: calc(var(--cb-line-height) / 2);
+  border-radius: var(--cb-radius);
+}
+.cb-chartkey strong { font-weight: 700; white-space: nowrap; }
+/* Series, by their place among the plain entries. */
+/* In the system's pattern order (--cb-chart-pattern-N), as the stacked bar, columns and donut draw them. */
+.cb-chartkey > :nth-child(1 of :not([class]))::before { background: var(--cb-chart-pattern-1), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-1); }
+.cb-chartkey > :nth-child(2 of :not([class]))::before { background: var(--cb-chart-pattern-2), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-2); }
+.cb-chartkey > :nth-child(3 of :not([class]))::before { background: var(--cb-chart-pattern-3), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-3); }
+.cb-chartkey > :nth-child(4 of :not([class]))::before { background: var(--cb-chart-pattern-4), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-4); }
+.cb-chartkey > :nth-child(5 of :not([class]))::before { background: var(--cb-chart-pattern-5), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-5); }
+/* Marks. */
+.cb-chartkey > .cb-chartkey-line::before { height: calc(var(--cb-line-width) * 2); border-radius: 0; background: var(--cb-chart-ink); }
+.cb-chartkey > .cb-chartkey-goal::before { height: calc(var(--cb-line-width) * 2); border-radius: 0; background: var(--cb-chart-goal); }
+.cb-chartkey > .cb-chartkey-open::before { background: none; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-ink); }
+.cb-chartkey > .cb-chartkey-none::before { background: var(--cb-chart-shade); }
+.cb-chartkey > .cb-chartkey-quiet::before { background: var(--cb-chart-quiet); }
+/* chartkey: fill-solid, from [shape] in the rules. */
+/* Solid: as in the stacked bar, the fourth series keeps its hatch the other way, in the quiet colour. */
+.cb-chartkey > :nth-child(4 of :not([class]))::before {
+  background: repeating-linear-gradient(-45deg, var(--cb-chart-quiet) 0 var(--cb-line-width), transparent 0 calc(var(--cb-line-width) * 3));
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet);
+}
+/* chartkey: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-chartkey > :is(:nth-child(1 of :not([class])), :nth-child(2 of :not([class])), :nth-child(3 of :not([class])), :nth-child(4 of :not([class])))::before { box-shadow: none; }
+.cb-chartkey > :nth-child(1 of :not([class]))::before { background: var(--cb-chart-1); }
+.cb-chartkey > :nth-child(2 of :not([class]))::before { background: var(--cb-chart-2); }
+.cb-chartkey > :nth-child(3 of :not([class]))::before { background: var(--cb-chart-3); }
+.cb-chartkey > :nth-child(4 of :not([class]))::before { background: var(--cb-chart-4); }

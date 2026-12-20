@@ -1,0 +1,118 @@
+/* Cambric Truncate, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Truncate: long text cut to a few lines, with Show more to read the rest; or a row of tags cut to what matters, the
+   rest behind a "+3" button. Nothing is lost: the whole text stays in the page, so a screen reader reads all of it and
+   find-in-page finds it, and only what shows is cut.
+   Lines: a <p class="cb-truncate-text"> cut at --cb-truncate-lines (3), then a <details class="cb-truncate-more">
+   whose summary says Show more or Show less. It opens without scripts; truncate.js hides it when the text fits.
+   "+N": the last item of a .cb-tags row is a button that opens a native popover with the rest of the tags. */
+.cb-truncate { --cb-truncate-lines: 3; min-width: 0; }
+.cb-truncate-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--cb-truncate-lines);
+  line-clamp: var(--cb-truncate-lines);
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+.cb-truncate:has(> .cb-truncate-more[open]) > .cb-truncate-text { display: block; -webkit-line-clamp: none; line-clamp: none; overflow: visible; }
+.cb-truncate-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  list-style: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-truncate-more > summary::-webkit-details-marker { display: none; }
+.cb-truncate-more > summary::before { content: var(--cb-mark-closed) / ""; color: var(--cb-muted); white-space: nowrap; }
+.cb-truncate-more[open] > summary::before { content: var(--cb-mark-open) / ""; }
+.cb-truncate-more > summary:hover, .cb-truncate-more > summary.cb-is-hover { text-decoration: underline; }
+.cb-truncate-more > summary:focus-visible, .cb-truncate-more > summary.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-truncate-more[open] .cb-truncate-closed, .cb-truncate-more:not([open]) .cb-truncate-opened { display: none; }
+/* "+N": a quiet button one tag high, with a target the full row height reached through a pseudo-element, so it lines up
+   with the tags while still big enough to press. */
+.cb-truncate-count {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--cb-line-height);
+  padding: 0 var(--cb-inset-1);
+  background: none;
+  color: inherit;
+  border: var(--cb-line-width) dashed var(--cb-line);
+  border-radius: var(--cb-radius);
+  font: inherit;
+  line-height: calc(var(--cb-line-height) - var(--cb-line-width) * 2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.cb-truncate-count::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%; /* physical: centred by translate(-50%), the same both ways */
+  width: max(100% + var(--cb-line-width) * 2, var(--cb-target));
+  height: var(--cb-target);
+  transform: translate(-50%, -50%);
+}
+.cb-truncate-count:hover, .cb-truncate-count.cb-is-hover { border-color: var(--cb-hover); text-decoration: underline; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-truncate-count:focus-visible, .cb-truncate-count.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-truncate-count:has(+ :popover-open), .cb-truncate-count.cb-is-press { background: var(--cb-selected); color: var(--cb-on-selected); border-style: solid; border-color: var(--cb-selected); }
+/* The rest of the tags, in a box under the button. Native popover: Escape and a press outside close it. */
+.cb-truncate-rest {
+  width: max-content;
+  max-width: min(var(--cb-width-popover), calc(100% - var(--cb-inset-2) * 2));
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page)));
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+  max-height: calc((var(--cb-line-height) + var(--cb-space-1)) * 6); /* about six rows of tags, then it scrolls */
+  overflow: auto;
+}
+@supports (position-area: block-end) {
+  .cb-truncate-rest[popover] {
+    inset: auto;
+    margin: var(--cb-space-050) 0 0;
+    position-area: block-end span-inline-end;
+    /* Near the end of a narrow row, take whichever side, or the whole width under it, gives the tags most room. */
+    position-try-fallbacks: flip-inline, block-end span-all, flip-block, flip-block flip-inline;
+    position-try-order: most-width;
+  }
+}
+.cb-truncate-rest.cb-is-open { display: block; margin-top: var(--cb-space-050); }
+/* truncate: folds-chevron, from [shape] in the rules. */
+/* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
+   beside it never moves. */
+.cb-truncate-more > summary::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cb-font-size) * 0.5);
+  height: calc(var(--cb-font-size) * 0.5);
+  border: solid currentColor;
+  border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+  rotate: -45deg;
+}
+.cb-truncate-more > summary:dir(rtl)::before { rotate: 135deg; }
+.cb-truncate-more[open] > summary::before, .cb-truncate-more[open] > summary:dir(rtl)::before { content: ""; rotate: 45deg; translate: 0 calc(var(--cb-line-width) * -1); }
+/* truncate: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the fill of the list of the other tags lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-truncate-rest {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

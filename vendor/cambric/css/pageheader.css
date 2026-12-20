@@ -1,0 +1,37 @@
+/* Cambric Page header, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Page header: the top of a page. Breadcrumbs, then the title and a one-line description on the left with the page's
+   actions on the right, then optional tabs. The actions are plain or tertiary buttons and at most one primary;
+   extra ones go in a menu at the end. On a narrow screen the actions drop under the title.
+   .cb-is-narrow shows the narrow look anywhere, for the docs. */
+.cb-pageheader { display: flex; flex-direction: column; gap: var(--cb-space-1); }
+.cb-pageheader-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cb-space-1) var(--cb-inset-2);
+}
+.cb-pageheader-text { flex: 1 1 calc(var(--cb-inset-2) * 12); min-width: 0; }
+.cb-pageheader-title { font-weight: 700; text-transform: var(--cb-title-case); overflow-wrap: anywhere; }
+.cb-pageheader-about { color: var(--cb-muted); }
+.cb-pageheader-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-gap-tight) var(--cb-inset-1); }
+/* Tabs under the header sit on its foot, the full width. */
+.cb-pageheader > .cb-tabs { align-self: stretch; }
+.cb-pageheader.cb-is-narrow .cb-pageheader-main { flex-direction: column; align-items: stretch; }
+.cb-pageheader.cb-is-narrow .cb-pageheader-text { flex: none; }
+@media (max-width: 760px) {
+  .cb-pageheader .cb-pageheader-main { flex-direction: column; align-items: stretch; }
+  .cb-pageheader .cb-pageheader-text { flex: none; }
+}
+/* Type role: text-heading. */
+.cb-pageheader-title { font-size: var(--cb-text-heading); line-height: var(--cb-text-heading-line); }
+/* On a phone the actions fill the row under the title, so the main one is easy to hit. */
+@media (max-width: 599px) {
+  .cb-pageheader-actions:has(> .cb-button:not(.cb-button-icon)) { flex: 1 1 100%; }
+  .cb-pageheader-actions > .cb-button:not(.cb-button-icon) { flex: 1 1 40%; justify-content: center; text-align: center; }
+}
+/* A More menu stays on the actions' row, at the end, rather than dropping under it. */
+@media (max-width: 599px) {
+  .cb-pageheader-actions:has(> .cb-menu) { flex-wrap: nowrap; align-items: stretch; }
+  .cb-pageheader-actions:has(> .cb-menu) > .cb-button:not(.cb-button-icon) { flex: 1 1 0; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}

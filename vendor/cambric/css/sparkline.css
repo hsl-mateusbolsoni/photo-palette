@@ -1,0 +1,32 @@
+/* Cambric Sparkline, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Sparkline: a trend drawn small, next to its latest number. Draw the points in the numbers' own units
+   (x = 0, 1, 2…, y = minus the value) and set the viewBox to the range, so the line is exact.
+   The line takes the text colour; the label on the drawing lists every value for screen readers. */
+.cb-sparkline { --cb-cells: 8; --cb-digits: 4; display: inline-flex; align-items: center; gap: var(--cb-inset-1); vertical-align: top; max-width: 100%; }
+.cb-sparkline svg { flex: none; width: calc(var(--cb-cells) * var(--cb-inset-1)); height: calc(var(--cb-line-height) * 2 / 3); overflow: visible; }
+/* Right to left, the line runs from the right, toward the number it ends at. */
+.cb-sparkline svg:dir(rtl) { scale: -1 1; }
+.cb-sparkline polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--cb-line-width) * 2);
+  vector-effect: non-scaling-stroke;
+}
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-sparkline { font-variant-numeric: tabular-nums; }
+/* A dot on the latest value: a path of no length, so the stretched drawing never turns it into an oval. */
+.cb-sparkline-dot { fill: none; stroke: currentColor; stroke-width: calc(var(--cb-line-width) * 6); stroke-linecap: square; vector-effect: non-scaling-stroke; }
+/* In a column, the number and an optional change keep one width each (--cb-digits), so every line starts and ends together. */
+.cb-sparkline-number, .cb-sparkline-change { min-width: calc(var(--cb-digits) * var(--cb-inset-1)); text-align: end; white-space: nowrap; }
+.cb-sparkline-number { font-weight: 700; }
+.cb-sparkline-change { color: var(--cb-muted); }
+/* A column of them (.cb-sparkline-list on a table): the lines, numbers and changes end on one edge. */
+.cb-sparkline-list :is(th, td):last-child { text-align: end; }
+/* sparkline: knob-round, from [shape] in the rules. */
+/* [shape] knob = "round": the dot at the end of a line is round, like the knob on a slider. */
+.cb-sparkline-dot { stroke-linecap: round; }
+/* sparkline: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-sparkline polyline { stroke: var(--cb-chart-1); }
+.cb-sparkline-dot { stroke: var(--cb-chart-1); }

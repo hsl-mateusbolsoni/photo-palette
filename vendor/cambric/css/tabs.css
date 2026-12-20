@@ -1,0 +1,74 @@
+/* Cambric Tabs, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Tabs: one choice from a few, side by side. Radio inputs inside labels, so it works without scripts.
+   The chosen tab is "here": bold with the here mark from the rules. Every tab keeps room for the mark, so nothing moves when the choice changes.
+   The second form is a real tab list (role="tablist" of buttons with role="tab", each with its role="tabpanel"): it looks
+   the same, and components.js gives it the arrow keys and shows one panel at a time. */
+.cb-tabs { display: inline-flex; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+.cb-tabs label, .cb-tabs [role="tab"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+/* A tab that is a button starts from the label's plain look. */
+.cb-tabs [role="tab"] { margin: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; }
+.cb-tabs label + label, .cb-tabs [role="tab"] + [role="tab"] { margin-inline-start: calc(var(--cb-line-width) * -1); }
+.cb-tabs input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: inherit; }
+.cb-tabs label:hover, .cb-tabs label.cb-is-hover, .cb-tabs [role="tab"]:hover, .cb-tabs [role="tab"].cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+.cb-tabs label::before, .cb-tabs [role="tab"]::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
+.cb-tabs label::after, .cb-tabs [role="tab"]::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
+.cb-tabs label:has(:checked), .cb-tabs [aria-selected="true"] { font-weight: 700; }
+.cb-tabs label:has(:checked)::before, .cb-tabs label:has(:checked)::after, .cb-tabs [aria-selected="true"]::before, .cb-tabs [aria-selected="true"]::after { color: inherit; }
+.cb-tabs label:has(:focus-visible), .cb-tabs label.cb-is-focus, .cb-tabs [role="tab"]:focus-visible, .cb-tabs [role="tab"].cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); z-index: var(--cb-layer-focus); }
+.cb-tabs label:has(:disabled), .cb-tabs [role="tab"]:disabled { color: var(--cb-disabled); border-style: dashed; text-decoration: none; cursor: not-allowed; }
+/* The panel a tab shows starts a step below the row. Without the script every panel shows, one after another. */
+.cb-tabs-panel, .cb-tabs + p, .cb-panel > .cb-tabs + * { margin-top: var(--cb-space-2); }
+.cb-tabs-panel:focus-visible, .cb-tabs-panel.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* On touch, a tab with a short word is still a whole target wide. */
+@media (pointer: coarse) {
+  .cb-tabs label, .cb-tabs [role="tab"] { min-width: var(--cb-target); justify-content: center; }
+}
+/* Box: the chosen tab is a filled box and the row has no rule, for a choice over a list or inside a card. */
+.cb-tabs.cb-tabs-box { display: inline-flex; gap: var(--cb-space-050); box-shadow: none; }
+.cb-tabs.cb-tabs-box > label, .cb-tabs.cb-tabs-box > [role="tab"] { margin-inline-start: 0; border: 0; border-radius: var(--cb-radius); }
+.cb-tabs.cb-tabs-box > label:has(:checked), .cb-tabs.cb-tabs-box > [aria-selected="true"] { background: var(--cb-tint); box-shadow: none; }
+/* On a phone tabs that don't fit are one row that slides sideways; the last one in view fades. */
+@media (max-width: 599px) {
+  .cb-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: var(--cb-target); }
+  .cb-tabs::-webkit-scrollbar { display: none; }
+  .cb-tabs > * { flex: none; max-width: 100%; }
+  .cb-tabs label:has(:focus-visible), .cb-tabs label.cb-is-focus, .cb-tabs [role="tab"]:focus-visible, .cb-tabs [role="tab"].cb-is-focus { outline-offset: calc(var(--cb-focus-width) * -1); }
+  @supports (animation-timeline: scroll()) and (mask-image: none) {
+    .cb-tabs { animation: cb-tabs-more linear both; animation-timeline: scroll(self inline); }
+    .cb-tabs:dir(rtl) { animation-name: cb-tabs-more-rtl; }
+  }
+}
+@keyframes cb-tabs-more {
+  from, 98% { mask-image: linear-gradient(to left, transparent, var(--cb-text) var(--cb-target)); } /* physical: a mask has no logical direction; right to left has its own below */
+  99%, to { mask-image: none; }
+}
+@keyframes cb-tabs-more-rtl {
+  from, 98% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above, for right to left */
+  99%, to { mask-image: none; }
+}
+/* tabs: here-tint, from [shape] in the rules. */
+/* Here as a tint: on a row with a rule a filled tab looks like a button, so the chosen one stands on a bar over the rule.
+   .cb-tabs-box has the fill, without the rule. */
+.cb-tabs label::before, .cb-tabs label::after, .cb-tabs [role="tab"]::before, .cb-tabs [role="tab"]::after { display: none; }
+.cb-tabs label, .cb-tabs [role="tab"] { padding: 0 var(--cb-inset-2); }
+.cb-tabs label:has(:checked), .cb-tabs [aria-selected="true"] { box-shadow: inset 0 calc(var(--cb-line-width) * -3) 0 var(--cb-text); }
+/* tabs: tabs-line, from [shape] in the rules. */
+/* Line tabs: no boxes. Each tab is set like a tertiary button (words alone, same padding, underline on hover), and the row
+   sits on one rule as wide as its container. The rule and the "here" marker are what make it a set to choose from, not a row of actions. */
+.cb-tabs { display: flex; box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 var(--cb-line); }
+.cb-tabs label, .cb-tabs label + label, .cb-tabs [role="tab"], .cb-tabs [role="tab"] + [role="tab"] { margin-inline-start: 0; border: 0; border-radius: 0; }
+/* tabs: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": no underline; a tab fills with the softer grey, its top corners round over the rule. */
+.cb-tabs label:hover, .cb-tabs label.cb-is-hover, .cb-tabs [role="tab"]:hover, .cb-tabs [role="tab"].cb-is-hover { text-decoration: none; color: var(--cb-text); }
+.cb-tabs label, .cb-tabs label + label, .cb-tabs [role="tab"], .cb-tabs [role="tab"] + [role="tab"] { border-radius: var(--cb-radius) var(--cb-radius) 0 0; }
+.cb-tabs label:hover:not(:has(:checked)), .cb-tabs label.cb-is-hover:not(:has(:checked)), .cb-tabs [role="tab"]:hover:not([aria-selected="true"]), .cb-tabs [role="tab"].cb-is-hover:not([aria-selected="true"]) { background: var(--cb-hover-fill); }

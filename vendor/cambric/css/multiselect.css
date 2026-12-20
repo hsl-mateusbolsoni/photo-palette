@@ -1,0 +1,87 @@
+/* Cambric Multi-select, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Multi-select: several values from a longer list, the picks shown as removable tokens in the field. Native first: a
+   fieldset of checkboxes in .cb-multiselect-options, which works with no script and is what the form sends.
+   components.js hides that list and builds one box drawn as an input: each pick a tag with a remove button, then a
+   text box that filters the combobox's own list of every option. An option's square fills when it is picked, like a
+   chip; the row the arrows are on is inverse, as in the combobox. The checkboxes stay, hidden, and hold the value.
+   .cb-is-open lays the list in the flow, and .cb-is-* force states, for the docs' States grid. */
+.cb-multiselect { justify-self: stretch; }
+.cb-multiselect > .cb-combobox { margin-top: var(--cb-gap-tight); }
+.cb-multiselect-box.cb-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cb-gap-tight) var(--cb-inset-1);
+  height: auto;
+  min-height: var(--cb-target);
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2 - var(--cb-line-width));
+  cursor: text;
+}
+.cb-multiselect-tokens { display: flex; flex-wrap: wrap; gap: inherit; min-width: 0; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.cb-multiselect-tokens:empty { display: none; }
+.cb-multiselect-tokens > li { display: flex; min-width: 0; max-width: 100%; }
+.cb-multiselect-input {
+  flex: 1 0 calc(var(--cb-inset-2) * 4);
+  min-width: 0;
+  height: var(--cb-target);
+  margin-block: calc((var(--cb-line-height) - var(--cb-target)) / 2); /* a full target to press, without growing the row */
+  margin-inline: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  font: inherit;
+}
+.cb-multiselect-input::placeholder { color: var(--cb-muted); opacity: 1; }
+/* The ring goes round the whole box, as on any input, while its text box has the keyboard. */
+.cb-multiselect-input:focus-visible { outline: 0; }
+.cb-multiselect-box:has(.cb-multiselect-input:focus-visible), .cb-multiselect-box.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-multiselect-box.cb-is-disabled { cursor: not-allowed; }
+.cb-multiselect-option {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  color: var(--cb-text);
+  overflow-wrap: anywhere;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-multiselect-option::before {
+  content: "";
+  flex: none;
+  width: calc(var(--cb-line-height) / 2);
+  height: calc(var(--cb-line-height) / 2);
+  border: var(--cb-line-width) solid currentColor;
+  border-radius: calc(var(--cb-radius) / 2);
+}
+.cb-multiselect-option[aria-selected="true"]::before { background: currentColor; }
+.cb-multiselect-option:hover, .cb-multiselect-option.cb-is-hover { text-decoration: underline; }
+.cb-multiselect-option.cb-is-active { background: var(--cb-selected); color: var(--cb-on-selected); }
+.cb-multiselect-option:active, .cb-multiselect-option.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* On a phone a press on the box brings the options up from the bottom (.cb-rise, drawn by the popover), with no keyboard.
+   multiselect.js does it for up to twelve options; past that, typing is quicker, so the list stays under the box. */
+@media (max-width: 599px) {
+  .cb-multiselect-short { --cb-rises: 1; }
+  .cb-multiselect-short .cb-multiselect-input { flex-basis: 0; } /* nobody types in it there, so it needs no line of its own */
+}
+.cb-combobox > .cb-rise > .cb-multiselect-list { position: static; max-height: none; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* multiselect: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": options are rounded rows that fill on hover; the arrowed one sits on the tint. A picked
+   option shows a tick, as an on chip does, and every row keeps room for it, so nothing moves. */
+.cb-multiselect-option { border-radius: var(--cb-radius); }
+.cb-multiselect-option:hover, .cb-multiselect-option.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-multiselect-option.cb-is-active { background: var(--cb-tint); color: var(--cb-text); }
+.cb-multiselect-option::before {
+  width: calc(var(--cb-line-height) / 4);
+  height: calc(var(--cb-line-height) / 2.5);
+  margin: 0 var(--cb-space-025) calc(var(--cb-line-width) * 2);
+  border: 0;
+  border-inline-end: calc(var(--cb-line-width) * 2) solid currentColor;
+  border-bottom: calc(var(--cb-line-width) * 2) solid currentColor;
+  border-radius: 0;
+  transform: rotate(45deg);
+  visibility: hidden;
+}
+.cb-multiselect-option[aria-selected="true"]::before { background: none; visibility: visible; }

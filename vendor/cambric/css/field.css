@@ -1,0 +1,42 @@
+/* Cambric Field, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Field: a label, one control, help text and an error message, stacked one row apart.
+   The label wraps the control, so it is linked without ids. Help and error are linked with aria-describedby.
+   A group of checkboxes or radios is a fieldset with the label as its legend. */
+.cb-field { display: grid; justify-items: start; margin: 0; padding: 0; border: 0; min-width: 0; }
+.cb-field + .cb-field { margin-top: var(--cb-space-2); }
+.cb-field > label:not(.cb-checkbox, .cb-radio, .cb-switch) { display: grid; gap: var(--cb-gap-tight); justify-self: stretch; cursor: pointer; }
+/* A label on its own line, with its control after it (a password box, a search box, a stepper, a drop area), keeps the
+   same gap as one that wraps its control. */
+.cb-field > label:not(:has(input, select, textarea)):not(:last-child), .cb-field > :is(p, span).cb-field-label:not(:last-child) { margin-block-end: var(--cb-gap-tight); }
+/* A group's question keeps the same gap over its choices. The ones left out bring the gap themselves. */
+.cb-field > legend:not(:has(+ :is(.cb-listbox, .cb-choicecards, .cb-multiselect-options[hidden]))) { margin-block-end: var(--cb-gap-tight); }
+.cb-field-label { padding: 0; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-field > label:hover .cb-field-label, .cb-field > label.cb-is-hover .cb-field-label { text-decoration: underline; }
+.cb-field > label:has(:disabled) { color: var(--cb-disabled); cursor: not-allowed; }
+.cb-field > label:has(:disabled) .cb-field-label { text-decoration: none; }
+.cb-field-help { margin: var(--cb-gap-tight) 0 0; color: var(--cb-muted); }
+.cb-field-error { margin: var(--cb-gap-tight) 0 0; color: var(--cb-text); }
+/* The icon hangs before the words, so a second line starts under them. */
+:is(.cb-field-error, .cb-field-warning):has(> .cb-icon) { padding-inline-start: calc(var(--cb-icon-16) + var(--cb-gap-icon)); }
+:is(.cb-field-error, .cb-field-warning) > .cb-icon { margin-inline: calc((var(--cb-icon-16) + var(--cb-gap-icon)) * -1) var(--cb-gap-icon); }
+/* Warning: something worth a second look that doesn't stop the form, such as an unusual value. Same place and shape as an
+   error, with its own icon and hidden leading word; the control is not marked invalid, so it can still be sent. */
+.cb-field-warning { margin: var(--cb-gap-tight) 0 0; color: var(--cb-text); }
+/* Count: how many characters are left, under an input or textarea with a limit. Plain words without scripts ("Up to 80
+   characters"); the field script counts as people type, and tells screen readers once they pause. Past the limit it
+   says how many too many, in bold, and the form's own check decides what happens. */
+.cb-field-count { margin: var(--cb-gap-tight) 0 0; color: var(--cb-muted); font-variant-numeric: tabular-nums; }
+.cb-field-count.cb-is-over { color: var(--cb-text); font-weight: 700; }
+/* Type role: text-small. */
+.cb-field-help, .cb-field-count { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* On a phone the button that sends the form fills the width. */
+@media (max-width: 599px) { .cb-field > .cb-button-primary { justify-self: stretch; justify-content: center; text-align: center; } }
+/* field: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the label stays plain. */
+.cb-field > label:hover .cb-field-label, .cb-field > label.cb-is-hover .cb-field-label { text-decoration: none; }
+/* field: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
+   carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
+.cb-field-error { color: var(--cb-danger); }
+.cb-field-warning { color: var(--cb-warning); }
+.cb-field-count.cb-is-over { color: var(--cb-danger); }

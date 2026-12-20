@@ -1,0 +1,25 @@
+/* Cambric Icon, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Icon: a drawing from the system's icons.svg, in the text colour. Size it with .cb-icon-<px>; the default is one row.
+   Small sizes get an outline (stroke) so no line draws thinner than the rules' min-line. */
+.cb-icon {
+  --cb-icon-size: var(--cb-icon-text);
+  --cb-icon-thicken: 0;
+  display: inline-block;
+  flex: none;
+  width: var(--cb-icon-size);
+  height: var(--cb-icon-size);
+  vertical-align: middle;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: var(--cb-icon-thicken);
+  stroke-linejoin: miter;
+  overflow: visible;
+}
+
+/* Icon sizes, from [icons] sizes in the rules. */
+.cb-icon-12{--cb-icon-size:var(--cb-icon-12);--cb-icon-thicken:var(--cb-icon-12-thicken)}
+.cb-icon-16{--cb-icon-size:var(--cb-icon-16);--cb-icon-thicken:var(--cb-icon-16-thicken)}
+.cb-icon-20{--cb-icon-size:var(--cb-icon-20);--cb-icon-thicken:var(--cb-icon-20-thicken)}
+.cb-icon-24{--cb-icon-size:var(--cb-icon-24);--cb-icon-thicken:var(--cb-icon-24-thicken)}
+.cb-icon-32{--cb-icon-size:var(--cb-icon-32);--cb-icon-thicken:var(--cb-icon-32-thicken)}
+.cb-icon-48{--cb-icon-size:var(--cb-icon-48);--cb-icon-thicken:var(--cb-icon-48-thicken)}

@@ -1,0 +1,31 @@
+/* Cambric Split button, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Split button: the common action as a button, joined to an arrow that opens a menu of related ones. The arrow is the
+   menu's own <summary>, so it opens without scripts and menu.js adds its keys; the two halves are two targets. A
+   rule in the button's own text colour splits a filled pair, so the halves read as two even when both are inverse. */
+.cb-splitbutton { position: relative; display: inline-flex; align-items: flex-start; max-width: 100%; vertical-align: middle; }
+/* The menu opens under the whole pair, from its start edge, at least as wide as both halves; .cb-splitbutton-end opens
+   it from the end edge instead, for a split button at the end of a row. */
+.cb-splitbutton > .cb-menu { position: static; }
+.cb-splitbutton > .cb-menu > .cb-menu-list { inset-inline-start: 0; inset-inline-end: auto; }
+.cb-splitbutton-end > .cb-menu > .cb-menu-list { inset-inline-start: auto; inset-inline-end: 0; }
+.cb-splitbutton > .cb-button { flex: 0 1 auto; min-width: 0; border-start-end-radius: 0; border-end-end-radius: 0; }
+.cb-splitbutton > .cb-menu { flex: 0 1 auto; min-width: var(--cb-target); margin-inline-start: calc(var(--cb-line-width) * -1); }
+.cb-splitbutton > .cb-menu > summary { border-start-start-radius: 0; border-end-start-radius: 0; }
+.cb-splitbutton > .cb-button-primary, .cb-splitbutton > .cb-button-primary:is(:hover, .cb-is-hover) { border-inline-end-color: var(--cb-on-accent, var(--cb-on-selected)); }
+.cb-splitbutton > .cb-menu > summary.cb-button-primary, .cb-splitbutton > .cb-menu > summary.cb-button-primary:is(:hover, .cb-is-hover) { border-inline-start-color: var(--cb-on-accent, var(--cb-on-selected)); }
+/* Open: a filled arrow can't go inverse again, so it shows pressed, as a primary button held down does. */
+.cb-splitbutton > .cb-menu[open] > summary.cb-button-primary { background: var(--cb-accent-press, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-press, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-press, var(--cb-accent, var(--cb-selected))); border-inline-start-color: var(--cb-on-accent-press, var(--cb-on-accent, var(--cb-on-selected))); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-accent-press, var(--cb-on-accent, var(--cb-on-selected))); }
+/* Joined edges overlap: the hovered or focused half comes to the front, so its border and outline show whole. */
+.cb-splitbutton > .cb-button:is(:hover, .cb-is-hover), .cb-splitbutton > .cb-menu > summary:is(:hover, .cb-is-hover) { position: relative; z-index: var(--cb-layer-raise); }
+.cb-splitbutton > .cb-button:is(:focus-visible, .cb-is-focus), .cb-splitbutton > .cb-menu > summary:is(:focus-visible, .cb-is-focus) { position: relative; z-index: var(--cb-layer-focus); }
+/* A very long word breaks inside its half or its menu item rather than pushing the page sideways. */
+.cb-splitbutton > .cb-button, .cb-splitbutton .cb-menu-item { overflow-wrap: anywhere; }
+/* splitbutton: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the halves stand a hair apart, each a whole button with its inner corners kept small, so
+   they read as a pair without sharing an edge. */
+.cb-splitbutton { gap: var(--cb-space-025); }
+.cb-splitbutton > .cb-menu { margin-inline-start: 0; }
+.cb-splitbutton > .cb-button { border-start-end-radius: var(--cb-radius-xs); border-end-end-radius: var(--cb-radius-xs); }
+.cb-splitbutton > .cb-menu > summary { border-start-start-radius: var(--cb-radius-xs); border-end-start-radius: var(--cb-radius-xs); }
+.cb-splitbutton > .cb-button-primary, .cb-splitbutton > .cb-menu > summary.cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+.cb-splitbutton > .cb-button-primary:is(:hover, .cb-is-hover), .cb-splitbutton > .cb-menu > summary.cb-button-primary:is(:hover, .cb-is-hover) { border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); }

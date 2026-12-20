@@ -1,0 +1,39 @@
+/* Cambric Search field, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Search field: a search box inside a form with role="search"; Enter sends the form. The search icon sits at the start
+   of the box and ignores the pointer. Clear is a reset button joined to the end of the box, one box split by a rule,
+   shown only once there is text (it reads that from the placeholder, so give the input one).
+   Forced-state classes (.cb-is-*) are for the docs' States grid. */
+/* isolation keeps the icon's and the parts' layers inside the field, so a sticky footer or table header still covers it. */
+.cb-search { isolation: isolate; position: relative; display: flex; width: 100%; min-width: 0; }
+.cb-search > .cb-icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: var(--cb-pad-field);
+  z-index: var(--cb-layer-inset);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.cb-search:has(input:disabled) > .cb-icon { color: var(--cb-disabled); }
+.cb-search input { appearance: none; flex: 1; padding-inline-start: calc(var(--cb-pad-field) + var(--cb-icon-16) + var(--cb-gap-icon)); }
+.cb-search input::-webkit-search-cancel-button, .cb-search input::-webkit-search-decoration { appearance: none; }
+.cb-search input:focus-visible, .cb-search input.cb-is-focus { z-index: var(--cb-layer-focus); }
+.cb-search .cb-button { flex: none; margin-inline-start: calc(var(--cb-line-width) * -1); border-color: var(--cb-edge); border-start-start-radius: 0; border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); border-end-start-radius: 0; }
+.cb-search .cb-button:hover, .cb-search .cb-button.cb-is-hover { z-index: var(--cb-layer-raise); border-color: var(--cb-hover); }
+.cb-search .cb-button:focus-visible, .cb-search .cb-button.cb-is-focus { z-index: var(--cb-layer-focus); }
+.cb-search .cb-button:disabled { border-color: var(--cb-disabled-line); }
+.cb-search:not(:has(input:placeholder-shown)) input { border-start-end-radius: 0; border-end-end-radius: 0; }
+.cb-search:has(input:placeholder-shown) .cb-button { display: none; }
+/* search: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": clear sits inside the box, as Show does in a password box, with no rule between them;
+   the focus ring goes round the whole box. The magnifier draws at the icon size beside text. */
+.cb-search > .cb-icon.cb-icon-16 { width: var(--cb-icon-text); height: var(--cb-icon-text); }
+.cb-search input { padding-inline-start: calc(var(--cb-pad-field) + var(--cb-icon-text) + var(--cb-gap-icon)); }
+.cb-search:not(:has(input:placeholder-shown)) input { padding-inline-end: var(--cb-target); border-radius: var(--cb-radius); }
+.cb-search .cb-button {
+  position: absolute; top: 0; inset-inline-end: 0; z-index: var(--cb-layer-inset);
+  width: var(--cb-target); min-width: 0; height: var(--cb-target); margin: 0; padding: 0;
+  justify-content: center; background: none; border: 0; border-radius: var(--cb-radius);
+}
+.cb-search .cb-button:hover, .cb-search .cb-button.cb-is-hover { background: var(--cb-tint); }
+.cb-search .cb-button:focus-visible, .cb-search .cb-button.cb-is-focus { outline-offset: calc((var(--cb-line-width) + var(--cb-focus-width) * 2) * -1); }
+.cb-search input:disabled, .cb-search.cb-is-disabled input { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }

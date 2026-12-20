@@ -1,0 +1,42 @@
+/* Cambric Dumbbell chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Dumbbell chart: where each thing was and where it is now, joined by a bar, such as sales in March and in April. It is a
+   real <table>: a name, the track, and the change in words of the number. On each track set --cb-from and --cb-to, the two
+   values; on the table, --cb-min and --cb-max, the ends of the scale. The hollow dot is before, the solid one now. */
+.cb-dumbbell-plot { --cb-min: 0; --cb-max: 100; width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cb-dumbbell { margin: 0; }
+.cb-dumbbell-plot :is(th, td) { padding: var(--cb-space-050) 0; border: 0; font-weight: 400; text-align: start; vertical-align: middle; }
+.cb-dumbbell-plot th:first-child { box-sizing: border-box; width: 30%; padding-inline-end: var(--cb-inset-2); overflow-wrap: anywhere; }
+.cb-dumbbell-plot td:last-child { box-sizing: border-box; width: calc(var(--cb-line-height) * 2.25); padding-inline-start: var(--cb-inset-2); font-weight: 700; text-align: end; white-space: nowrap; }
+.cb-dumbbell-track {
+  --cb-from: 0;
+  --cb-to: 0;
+  --cb-a: calc((var(--cb-from) - var(--cb-min)) / (var(--cb-max) - var(--cb-min)) * 100%);
+  --cb-b: calc((var(--cb-to) - var(--cb-min)) / (var(--cb-max) - var(--cb-min)) * 100%);
+  --cb-dot: calc(var(--cb-line-height) * 0.6);
+  display: block;
+  position: relative;
+  height: var(--cb-line-height);
+  margin-inline: calc(var(--cb-dot) / 2);
+}
+.cb-dumbbell-track > i { position: absolute; top: 50%; inset-inline-start: min(var(--cb-a), var(--cb-b)); width: max(var(--cb-a) - var(--cb-b), var(--cb-b) - var(--cb-a)); height: calc(var(--cb-dot) / 2); margin-top: calc(var(--cb-dot) / -4); background: var(--cb-chart-grid); }
+.cb-dumbbell-track::before, .cb-dumbbell-track::after, .cb-dumbbell .cb-chartkey > li::before {
+  content: "";
+  box-sizing: border-box;
+  width: var(--cb-dot);
+  height: var(--cb-dot);
+  border: calc(var(--cb-line-width) * 2) solid var(--cb-chart-ink);
+  background: var(--cb-chart-ink);
+}
+.cb-dumbbell-track::before, .cb-dumbbell-track::after { position: absolute; z-index: 1; top: calc(50% - var(--cb-dot) / 2); inset-inline-start: calc(var(--cb-a) - var(--cb-dot) / 2); }
+.cb-dumbbell-track::after { inset-inline-start: calc(var(--cb-b) - var(--cb-dot) / 2); }
+.cb-dumbbell-track::before, .cb-dumbbell .cb-chartkey > .cb-dumbbell-before::before { background: var(--cb-surface, var(--cb-page)); }
+.cb-dumbbell .cb-chartkey { --cb-dot: calc(var(--cb-line-height) * 0.6); }
+.cb-dumbbell .cb-chartkey > li::before { border-radius: 0; box-shadow: none; }
+.cb-dumbbell > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* dumbbell: knob-round, from [shape] in the rules. */
+/* [shape] knob = "round": round dots. */
+.cb-dumbbell-track::before, .cb-dumbbell-track::after, .cb-dumbbell .cb-chartkey > li::before { border-radius: 50%; }
+/* dumbbell: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": both dots take the first chart colour; hollow and solid tell them apart. */
+.cb-dumbbell-track::before, .cb-dumbbell-track::after, .cb-dumbbell .cb-chartkey > li::before { border-color: var(--cb-chart-1); background: var(--cb-chart-1); }
+.cb-dumbbell-track::before, .cb-dumbbell .cb-chartkey > .cb-dumbbell-before::before { background: var(--cb-surface, var(--cb-page)); }

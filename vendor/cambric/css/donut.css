@@ -1,0 +1,86 @@
+/* Cambric Donut chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Donut chart: parts of one whole as a ring, with the total in the middle. The ring is a picture only (aria-hidden):
+   the key beside it is a real table with every part's name, count and share, and it carries the meaning.
+   Each part is an <i class="cb-donut-part cb-donut-N"> with --cb-from and --cb-to, where it starts and ends
+   in percent of the whole (add up the shares). Parts differ by fill, never by colour, in the system's pattern
+   order (--cb-chart-pattern-1 to -5, from [charts] patterns: by default solid, a hatch, the quiet fill, level lines,
+   dots), largest first. Five parts at most; a thin gap (--cb-gap, percent of the ring) splits them. */
+.cb-donut {
+  --cb-rows: 8;
+  --cb-gap: 0.6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cb-space-1) var(--cb-inset-2);
+  margin: 0;
+}
+.cb-donut-1 { --cb-fill: var(--cb-chart-pattern-1); }
+.cb-donut-2 { --cb-fill: var(--cb-chart-pattern-2); }
+.cb-donut-3 { --cb-fill: var(--cb-chart-pattern-3); }
+.cb-donut-4 { --cb-fill: var(--cb-chart-pattern-4); }
+.cb-donut-5 { --cb-fill: var(--cb-chart-pattern-5); }
+.cb-donut-ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--cb-rows) * var(--cb-line-height));
+  aspect-ratio: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cb-donut-part {
+  --cb-from: 0;
+  --cb-to: 0;
+  position: absolute;
+  inset: 0;
+  background: var(--cb-fill);
+  mask:
+    conic-gradient(transparent 0 calc((var(--cb-from) + var(--cb-gap) / 2) * 1%), var(--cb-text) 0 calc((var(--cb-to) - var(--cb-gap) / 2) * 1%), transparent 0),
+    radial-gradient(closest-side, transparent calc(100% - var(--cb-rows) * var(--cb-line-height) / 8), var(--cb-text) 0 100%, transparent 0);
+  mask-composite: intersect;
+}
+.cb-donut-total { position: relative; color: var(--cb-muted); }
+.cb-donut-total b { display: block; color: var(--cb-text); font-size: var(--cb-text-display); line-height: var(--cb-text-display-line); }
+/* Put the key in a .cb-table-wrap, like any table, so a long word or number scrolls inside it on a phone. */
+.cb-donut > .cb-table-wrap { flex: 0 1 auto; min-width: 0; }
+.cb-donut-key { flex: 0 1 auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cb-donut-key th, .cb-donut-key td { padding-block: 0; padding-inline: var(--cb-inset-2) 0; text-align: end; font-weight: 400; white-space: nowrap; vertical-align: top; }
+.cb-donut-key thead th { color: var(--cb-muted); }
+.cb-donut-key th:first-child { padding-inline-start: 0; text-align: start; white-space: normal; }
+.cb-donut-key tbody th:first-child { display: flex; align-items: flex-start; gap: var(--cb-inset-1); }
+.cb-donut-key tfoot th, .cb-donut-key tfoot td { font-weight: 700; }
+.cb-donut-swatch {
+  flex: none;
+  width: calc(var(--cb-line-height) * 2 / 3);
+  height: calc(var(--cb-line-height) * 2 / 3);
+  margin-top: calc(var(--cb-line-height) / 6);
+  background: var(--cb-fill);
+  outline: var(--cb-line-width) solid var(--cb-chart-grid);
+}
+/* On a narrow screen the key's columns sit closer, so a long key still fits beside nothing but the page edge. */
+@media (max-width: 760px) {
+  .cb-donut-key th, .cb-donut-key td { padding-inline-start: var(--cb-inset-1); }
+  .cb-donut-key th:first-child { overflow-wrap: anywhere; }
+}
+/* Nothing to split: one grey ring, so it never reads as one full part. */
+.cb-donut-none { --cb-gap: 0; --cb-to: 100; --cb-fill: var(--cb-chart-shade); }
+.cb-donut-total { display: grid; justify-items: center; }
+/* Pointing at a part or its row (donut.js): the rest fade, and the middle says the part's own number. */
+.cb-donut.cb-is-reading .cb-donut-part:not(.cb-is-picked) { opacity: 0.35; }
+.cb-donut-key tr.cb-is-picked > * { font-weight: 700; color: var(--cb-text); }
+/* On a phone the ring sits in the middle and the key fills the width. */
+@media (max-width: 599px) {
+  .cb-donut { flex-flow: column nowrap; } /* one column, so a long name wraps in it and can't widen it */
+  .cb-donut > :is(.cb-table-wrap, .cb-donut-key) { align-self: stretch; }
+  .cb-donut > .cb-table-wrap > .cb-donut-key { width: 100%; }
+}
+/* donut: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-donut-1 { --cb-fill: linear-gradient(var(--cb-chart-1), var(--cb-chart-1)); }
+.cb-donut-2 { --cb-fill: linear-gradient(var(--cb-chart-2), var(--cb-chart-2)); }
+.cb-donut-3 { --cb-fill: linear-gradient(var(--cb-chart-3), var(--cb-chart-3)); }
+.cb-donut-4 { --cb-fill: linear-gradient(var(--cb-chart-4), var(--cb-chart-4)); }
+.cb-donut-5 { --cb-fill: linear-gradient(var(--cb-chart-5), var(--cb-chart-5)); }
+.cb-donut-none { --cb-fill: linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)); }

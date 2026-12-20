@@ -1,0 +1,84 @@
+/* Cambric Bottom navigation, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Bottom navigation: a phone's main places in one bar across the bottom of the screen, three to five links, each an
+   icon over a short name. It sticks to the bottom while the page scrolls and keeps clear of the phone's home indicator
+   and rounded corners. The current place is "here": inverse, like the chosen item of a menu bar, and
+   aria-current="page" says it to screen readers. Put it last in the page, after the content, so it reads last.
+   On a wider screen the same links go in a top nav or side nav instead. */
+.cb-bottomnav {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--cb-layer-sticky);
+  padding-block-end: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left); /* physical: the screen's own corners, which don't turn with the text */
+  padding-right: env(safe-area-inset-right); /* physical: the screen's own corners, which don't turn with the text */
+  background: var(--cb-surface, var(--cb-page));
+  border-top: var(--cb-line-width) solid var(--cb-line);
+}
+/* Whatever scrolls the bar (the page or a box) keeps what takes focus clear of it when it scrolls into view, never under it (WCAG 2.4.11). */
+:where(:has(.cb-bottomnav)) { scroll-padding-bottom: calc(var(--cb-target) * 2.5 + env(safe-area-inset-bottom)); }
+.cb-bottomnav-links {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);  /* places share the width evenly, so a long name wraps under its own icon */
+  margin: 0;
+  padding: 0 var(--cb-inset-1);  /* the names at the ends stay clear of the screen's edges */
+  list-style: none;
+}
+.cb-bottomnav-links a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cb-space-025);
+  height: 100%;
+  min-height: var(--cb-target);
+  padding: calc(var(--cb-space-1) / 2) 0;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  -webkit-tap-highlight-color: transparent;
+}
+.cb-bottomnav-icon { display: inline-flex; }
+/* A name stays one or two lines: a long word breaks to fit, and past two lines it ends in an ellipsis. */
+.cb-bottomnav-name {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.cb-bottomnav-links a[aria-current="page"] { background: var(--cb-selected); color: var(--cb-on-selected); font-weight: 700; }
+.cb-bottomnav-links a:hover .cb-bottomnav-name, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-name { text-decoration: underline; }
+.cb-bottomnav-links a:active, .cb-bottomnav-links a.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); }
+.cb-bottomnav-links a:focus-visible, .cb-bottomnav-links a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -2); }
+.cb-bottomnav-links a[aria-current="page"]:focus-visible, .cb-bottomnav-links a[aria-current="page"].cb-is-focus { outline-color: var(--cb-on-selected); }
+/* A count sits at the top corner of its icon; its hidden words say what it counts. */
+.cb-bottomnav-links .cb-badge {
+  position: absolute;
+  inset-block-start: calc(var(--cb-space-1) / 2);
+  inset-inline-start: calc(50% + var(--cb-icon-24) / 2);
+  max-width: calc(50% - var(--cb-icon-24) / 2);
+  color: inherit;
+  line-height: 1;
+}
+/* Type role: text-small for the names, so a word of seven letters fits under its icon with five places at 320 px. */
+.cb-bottomnav-name { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* bottomnav: here-tint, from [shape] in the rules. */
+/* Here as a tint: the current place's icon sits in a soft round pill on the tint, in the link colour, and its name is
+   bold in the text colour; the other places are muted. */
+.cb-bottomnav-links a { color: var(--cb-muted); }
+.cb-bottomnav-icon { padding: var(--cb-space-050) var(--cb-inset-1); border-radius: var(--cb-radius-full); }
+.cb-bottomnav-links a[aria-current="page"] { background: none; color: var(--cb-text); }
+.cb-bottomnav-links a[aria-current="page"] .cb-bottomnav-icon { background: var(--cb-tint); color: var(--cb-link, var(--cb-text)); }
+.cb-bottomnav-links a:focus-visible, .cb-bottomnav-links a.cb-is-focus { border-radius: var(--cb-radius); }
+.cb-bottomnav-links a[aria-current="page"]:focus-visible, .cb-bottomnav-links a[aria-current="page"].cb-is-focus { outline-color: var(--cb-focus, var(--cb-text)); }
+.cb-bottomnav-links .cb-badge { inset-block-start: calc(var(--cb-space-1) / 2); inset-inline-start: calc(50% + var(--cb-icon-24) / 2); }
+/* bottomnav: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the pointer fills the icon's pill, and a press fills it a step further; nothing underlines. */
+.cb-bottomnav-links a:hover .cb-bottomnav-name, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-name { text-decoration: none; }
+.cb-bottomnav-links a:hover .cb-bottomnav-icon, .cb-bottomnav-links a.cb-is-hover .cb-bottomnav-icon { background: var(--cb-hover-fill); }
+.cb-bottomnav-links a:active, .cb-bottomnav-links a.cb-is-press { background: none; color: var(--cb-text); }
+.cb-bottomnav-links a:active .cb-bottomnav-icon, .cb-bottomnav-links a.cb-is-press .cb-bottomnav-icon { background: var(--cb-press-fill); color: var(--cb-on-press); }

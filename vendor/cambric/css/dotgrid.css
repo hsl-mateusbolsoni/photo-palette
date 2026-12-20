@@ -1,0 +1,83 @@
+/* Cambric Daily dot grid, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Daily dot grid: one dot per day, filled when it was done, for a month or a year. A real ordered list of days: each
+   <li> holds its date and state as hidden text (.cb-hidden), so it reads as a list, and the dot is drawn by CSS.
+   A month (.cb-dotgrid-days) runs in rows of seven, Monday first, with the weekday heads above; set --cb-start on the
+   list to the first day's weekday (1 Monday … 7 Sunday). A year (.cb-dotgrid-year on the figure) runs down in columns
+   of seven, one column per week. A day is a box when it wasn't done, filled when it was (.cb-dotgrid-done), an
+   outline in ink for today, still open (.cb-dotgrid-open), and a dashed one when there is no record
+   (.cb-dotgrid-none), so it never reads as missed. A month's dots hold the date, in a <span aria-hidden="true">. Days still to come are left out. */
+.cb-dotgrid {
+  --cb-start: 1;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cb-dotgrid-head, .cb-dotgrid-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--cb-space-050) calc(var(--cb-line-width) * 3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-dotgrid-head { color: var(--cb-muted); text-align: center; overflow-wrap: normal; } /* a two-letter day may run into the gap beside its narrow column; never split it */
+.cb-dotgrid-head abbr { text-decoration: none; }
+.cb-dotgrid-days > li { position: relative; display: grid; place-items: center; min-width: 0; height: calc(var(--cb-line-height) * 1.5); color: var(--cb-text); }
+.cb-dotgrid-days > li > [aria-hidden] { position: relative; display: grid; place-items: center; width: min(100%, var(--cb-line-height) * 1.35); aspect-ratio: 1; border-radius: min(50%, var(--cb-radius) * 4); } /* the date, over its dot */
+.cb-dotgrid-days > .cb-dotgrid-done > [aria-hidden] { background: var(--cb-chart-ink); color: var(--cb-on-selected); }
+.cb-dotgrid-days > .cb-dotgrid-none { color: var(--cb-muted); }
+.cb-dotgrid-days > :first-child { grid-column-start: var(--cb-start); }
+.cb-dotgrid-days > li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100%, var(--cb-line-height) * 1.35);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: min(50%, var(--cb-radius) * 4);
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet);
+}
+.cb-dotgrid-days > .cb-dotgrid-done::before { background: var(--cb-chart-ink); box-shadow: none; }
+.cb-dotgrid-days > .cb-dotgrid-open::before { box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-chart-ink); }
+.cb-dotgrid-days > .cb-dotgrid-none::before { border: var(--cb-line-width) dashed var(--cb-chart-quiet); box-shadow: none; }
+/* A year: weeks across, weekdays down, sharing the width so 53 weeks fit a phone. */
+.cb-dotgrid-year .cb-dotgrid-days {
+  grid-template-columns: none;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--cb-line-width);
+}
+.cb-dotgrid-year .cb-dotgrid-days > li { display: block; height: auto; aspect-ratio: 1; }
+.cb-dotgrid-year .cb-dotgrid-days > .cb-dotgrid-none::before { inset: 40%; border: 0; background: var(--cb-chart-quiet); }
+.cb-dotgrid-year .cb-dotgrid-days > :first-child { grid-column-start: auto; grid-row-start: var(--cb-start); }
+.cb-dotgrid-year .cb-dotgrid-days > li::before { width: auto; margin: 0; }
+.cb-dotgrid-year .cb-dotgrid-days > li:not(.cb-dotgrid-none)::before { inset: 10%; }
+.cb-dotgrid-x { display: flex; justify-content: space-between; gap: var(--cb-inset-1); color: var(--cb-muted); }
+.cb-dotgrid > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* The key: the same dots in a row, each named. */
+.cb-dotgrid-key { display: flex; flex-wrap: wrap; gap: 0 var(--cb-inset-2); margin: var(--cb-space-1) 0 0; padding: 0; list-style: none; }
+.cb-dotgrid-key > li { display: inline-flex; align-items: center; gap: var(--cb-inset-1); }
+.cb-dotgrid-key > li::before {
+  content: "";
+  flex: none;
+  width: calc(var(--cb-line-height) * 0.6);
+  height: calc(var(--cb-line-height) * 0.6);
+  box-sizing: border-box;
+  border-radius: min(50%, var(--cb-radius) * 2);
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet);
+}
+.cb-dotgrid-key > .cb-dotgrid-done::before { background: var(--cb-chart-ink); box-shadow: none; }
+.cb-dotgrid-key > .cb-dotgrid-open::before { box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-chart-ink); }
+.cb-dotgrid-key > .cb-dotgrid-none::before { border: var(--cb-line-width) dashed var(--cb-chart-quiet); box-shadow: none; }
+/* In a .cb-chart-slide on a phone, a year's dots keep a size to see; on their own, every second month is left out. */
+@media (max-width: 599px) {
+  .cb-dotgrid-year .cb-chart-slide .cb-dotgrid-days { grid-auto-columns: minmax(var(--cb-icon-16), 1fr); }
+  .cb-dotgrid-year > .cb-dotgrid-x > :nth-child(even):not(:last-child) { display: none; }
+}
+/* dotgrid: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness.
+   Done is one series, so a done day takes the first chart colour. */
+.cb-dotgrid-days > .cb-dotgrid-done::before, .cb-dotgrid-key > .cb-dotgrid-done::before { background: var(--cb-chart-1); }
+.cb-dotgrid-days > .cb-dotgrid-done > [aria-hidden] { background: var(--cb-chart-1); }

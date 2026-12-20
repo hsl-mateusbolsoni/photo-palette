@@ -1,0 +1,70 @@
+/* Cambric Suggest menu, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Suggest menu: a small list that opens under the text caret when a trigger character is typed, such as "/" for
+   commands or "@" for a name, and filters as people go on typing. It is a listbox, not a dialog: focus stays in the
+   text, which points at the active option with aria-activedescendant. The look is the combobox list's: one single-line
+   box on the page colour, rows a target high; the option Enter would pick is inverse, hover underlines.
+   The list carries the hidden attribute; components.js places and opens it. Without scripts it never appears.
+   .cb-is-open lays the list in the flow, and .cb-is-* force states, for the docs' States grid. */
+.cb-suggest-host { --cb-suggest-layer: var(--cb-layer-dropdown); position: relative; display: block; width: 100%; min-width: 0; justify-self: stretch; }
+.cb-field > label + .cb-suggest-host { margin-top: var(--cb-gap-tight); }
+.cb-suggest {
+  position: absolute;
+  z-index: var(--cb-suggest-layer);
+  top: 0;
+  inset-inline-start: 0;
+  width: max-content;
+  min-width: min(100%, calc(var(--cb-measure) * 20));
+  max-width: min(100%, calc(var(--cb-measure) * 36));
+  max-height: calc(var(--cb-target) * 6 + var(--cb-line-width) * 2);
+  margin: var(--cb-line-width) 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-suggest.cb-is-open { position: static; margin-top: calc(var(--cb-focus-width) + var(--cb-focus-offset)); }
+.cb-suggest-option {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-2);
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  color: var(--cb-text);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-suggest-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-suggest-note { flex: none; color: var(--cb-muted); white-space: nowrap; }
+.cb-suggest-option:hover .cb-suggest-label, .cb-suggest-option.cb-is-hover .cb-suggest-label { text-decoration: underline; }
+.cb-suggest-option[aria-selected="true"] { background: var(--cb-selected); color: var(--cb-on-selected); }
+.cb-suggest-option[aria-selected="true"] .cb-suggest-note { color: var(--cb-on-selected); }
+@media (max-width: 760px) {
+  .cb-suggest-note { display: none; }
+}
+/* suggest: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": options fill on hover and the chosen one sits on the tint. */
+.cb-suggest-option { border-radius: var(--cb-radius); }
+.cb-suggest-option:hover, .cb-suggest-option.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-suggest-option:hover .cb-suggest-label, .cb-suggest-option.cb-is-hover .cb-suggest-label { text-decoration: none; }
+.cb-suggest-option[aria-selected="true"] { background: var(--cb-tint); color: var(--cb-text); }
+.cb-suggest-option[aria-selected="true"] .cb-suggest-note { color: var(--cb-muted); }
+.cb-suggest { padding: var(--cb-space-050); }
+/* suggest: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the list's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-suggest {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

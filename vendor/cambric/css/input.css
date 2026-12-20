@@ -1,0 +1,106 @@
+/* Cambric Input, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Input: one line of text. Invalid adds a solid bar down the left edge, never a colour of its own;
+   the field's error message says what is wrong. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-input {
+  width: 100%;
+  min-width: 0;
+  height: var(--cb-target);
+  padding: 0 var(--cb-pad-field);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  font: inherit;
+}
+.cb-input::placeholder { color: var(--cb-muted); opacity: 1; }
+.cb-input:focus-visible, .cb-input.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-input:hover, .cb-input.cb-is-hover { border-color: var(--cb-hover); }
+/* Invalid: a solid bar down the left edge, so it never looks like focus (an outline) or hover (a darker border). */
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-input:disabled, .cb-input.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+/* Read-only: the value is shown, can be selected and copied, and still takes focus, but can't be changed. The box goes,
+   leaving the value on a rule like a filled-in form, so it reads as an answer rather than a field. Text keeps full contrast;
+   a disabled field is the one that fades. */
+.cb-input[readonly], .cb-input.cb-is-readonly { background: transparent; border-color: transparent; border-bottom-color: var(--cb-line); border-radius: 0; padding-inline: 0; cursor: default; }
+.cb-input[readonly]:hover, .cb-input.cb-is-readonly:hover { border-color: transparent; border-bottom-color: var(--cb-line); }
+/* Affix: a fixed unit or currency inside the same one-line box as its input, before or after the value, such as
+   "€" or "MB". The wrapper draws the box, so there is one box, not a box in a box; the input inside has no border of
+   its own. The affix is plain text outside the input: it isn't part of the value, can't be selected or typed over,
+   and a press on it still lands in the input (the field's label wraps both). It is hidden from screen readers, so
+   say the unit in the label (in words, with .cb-hidden if the box already shows it). Any one-line input can take one.
+   The box takes the input's states: hover darkens the border, focus is the outline, invalid the left bar,
+   disabled the dashed line. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-input-affix {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--cb-target);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  cursor: text;
+}
+/* input.cb-input outranks the input's own focus and invalid rules. */
+.cb-input-affix > input, .cb-input-affix > input.cb-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  height: auto;
+  min-height: var(--cb-target);
+  margin-block: calc(var(--cb-line-width) * -1); /* over the border, so a touch has the whole height */
+  align-self: stretch;
+  padding: 0 var(--cb-inset-1);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+}
+.cb-input-affix-text { flex: none; color: var(--cb-muted); white-space: nowrap; user-select: none; -webkit-user-select: none; }
+.cb-input-affix-text:first-child { padding-inline-start: var(--cb-inset-1); }
+.cb-input-affix-text:last-child { padding-inline-end: var(--cb-inset-1); }
+.cb-input-affix:hover, .cb-input-affix.cb-is-hover { border-color: var(--cb-hover); }
+.cb-input-affix:has(input:focus-visible), .cb-input-affix:has(.cb-is-focus) {
+  outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text));
+  outline-offset: var(--cb-focus-offset);
+}
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-input-affix:has(:disabled) { border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+.cb-input-affix:has(:disabled) > input { color: var(--cb-disabled); cursor: not-allowed; }
+/* Read-only: as a read-only input, the box goes and the value with its unit sits on a rule; it can still be focused,
+   selected and copied. */
+.cb-input-affix:has(> input[readonly]), .cb-input-affix.cb-is-readonly { background: transparent; border-color: transparent; border-bottom-color: var(--cb-line); border-radius: 0; cursor: default; }
+.cb-input-affix:has(> input[readonly]) > :first-child { padding-inline-start: 0; }
+.cb-input-affix:has(> input[readonly]) > :last-child { padding-inline-end: 0; }
+/* Fixed words on the tint, such as the start of a web address: they read as already filled in. */
+.cb-input-affix-fixed { align-self: stretch; display: flex; align-items: center; max-width: 60%; padding-inline: var(--cb-inset-1); background: var(--cb-tint); color: var(--cb-text); overflow-wrap: anywhere; }
+.cb-input-affix-fixed:first-child { border-start-start-radius: calc(var(--cb-radius) - var(--cb-line-width)); border-end-start-radius: calc(var(--cb-radius) - var(--cb-line-width)); }
+/* An icon before the value says what kind it is, such as an envelope for an email address. */
+.cb-input-affix > .cb-icon { flex: none; margin-inline-start: var(--cb-inset-1); color: var(--cb-muted); pointer-events: none; }
+/* Clear, inside the box at its end. It starts hidden; input.js shows it while there is something to clear. */
+.cb-input-clear { flex: none; display: inline-flex; align-items: center; justify-content: center; align-self: stretch; width: var(--cb-target); margin: 0; padding: 0; background: none; color: var(--cb-text); border: 0; border-radius: var(--cb-radius); cursor: pointer; }
+.cb-input-clear[hidden] { display: none; }
+.cb-input-clear:hover, .cb-input-clear.cb-is-hover { background: var(--cb-tint); }
+/* A button joined to the end, for one short value sent on its own, such as a voucher. One box, split by a rule. */
+.cb-input-affix > .cb-button { flex: 0 1 auto; align-self: stretch; min-width: 0; max-width: 60%; overflow-wrap: anywhere; min-height: 0; height: auto; margin: 0; border: 0; border-inline-start: var(--cb-line-width) solid var(--cb-edge); border-radius: 0; border-start-end-radius: calc(var(--cb-radius) - var(--cb-line-width)); border-end-end-radius: calc(var(--cb-radius) - var(--cb-line-width)); }
+:is(.cb-input-clear, .cb-input-affix > .cb-button):is(:focus-visible, .cb-is-focus) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc((var(--cb-line-width) + var(--cb-focus-width) * 2) * -1); }
+/* The two fill the box inside its border; the border counts as part of the press, so each is still a whole target. */
+:is(.cb-input-clear, .cb-input-affix > .cb-button) { position: relative; }
+:is(.cb-input-clear, .cb-input-affix > .cb-button)::after { content: ""; position: absolute; inset-inline: 0; inset-block: calc(var(--cb-line-width) * -1); }
+/* input: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
+   carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
+/* input: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, instead of a bar
+   down its left edge; its message and icon still say it. A disabled one keeps a solid line and fades, so a dashed
+   line is free to mean "drop here". */
+.cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input:disabled, .cb-input.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+.cb-input-affix:has([aria-invalid="true"]), .cb-input-affix:has(.cb-is-invalid) { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-input-affix:has(> input:disabled) { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+.cb-input-affix > .cb-icon.cb-icon-16, .cb-input-clear .cb-icon.cb-icon-16 { width: var(--cb-icon-text); height: var(--cb-icon-text); }

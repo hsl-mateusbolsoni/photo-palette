@@ -1,0 +1,33 @@
+/* Cambric Avatar, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Avatar: a person, shown by their initials in a one-line box the target size, square or round as the rules draw it.
+   An optional picture covers the initials. Beside a name it's decoration (aria-hidden); alone it needs role="img"
+   and an aria-label with the name. A group overlaps avatars in a row, each with a ring in the page colour; the group
+   has no box of its own, and the ones left over are a muted count. */
+.cb-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--cb-size-avatar);
+  height: var(--cb-size-avatar);
+  overflow: hidden;
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.cb-avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A long group wraps onto a second row rather than widening the page. */
+.cb-avatars { display: flex; flex-wrap: wrap; flex-shrink: 0; max-width: 100%; align-items: center; row-gap: var(--cb-gap-tight); margin: 0; padding: 0; list-style: none; }
+.cb-avatars > li { display: flex; }
+.cb-avatars > li + li { margin-inline-start: calc(var(--cb-inset-1) * -1); }
+.cb-avatars .cb-avatar { box-shadow: 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-surface, var(--cb-page)); }
+.cb-avatars > .cb-avatars-more { margin-inline-start: 0; padding-inline-start: var(--cb-inset-1); color: var(--cb-muted); white-space: nowrap; }
+/* avatar: avatar-round, from [shape] in the rules. */
+/* Round avatars ([shape] avatar = "round"). Circles touch at one point,
+   so a group overlaps them by only the small step and the initials stay clear. */
+.cb-avatar { border-radius: 50%; }
+.cb-avatars > li + li { margin-inline-start: calc(var(--cb-gap-tight) * -1); }

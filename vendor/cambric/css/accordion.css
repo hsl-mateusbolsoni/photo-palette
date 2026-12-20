@@ -1,0 +1,28 @@
+/* Cambric Accordion, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Accordion: a group of sections that fold. Each is a native <details> with the disclosure look (class cb-disclosure),
+   split by single rules, with a rule above and below the group. No box, so it can sit in a panel.
+   Give every details the same name and only one stays open. */
+/* Half a row from whatever comes before it (a line of text, a row of buttons), so its top rule never touches them. */
+* + .cb-accordion { margin-top: var(--cb-space-1); }
+.cb-accordion { border-top: var(--cb-line-width) solid var(--cb-line); border-bottom: var(--cb-line-width) solid var(--cb-line); }
+.cb-accordion > details + details { border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-accordion > details > summary { padding: calc(var(--cb-space-1) / 2) var(--cb-inset-1); font-weight: 700; overflow-wrap: anywhere; }
+.cb-accordion > details > summary > .cb-icon { flex: none; }
+/* The body starts under the summary's first word. */
+.cb-accordion > details > :not(summary) { padding-block: 0; padding-inline: calc(var(--cb-inset-1) + var(--cb-inset-2) * 2) var(--cb-inset-1); }
+/* Focus is drawn inside the row, so it never covers the rules around it. */
+.cb-accordion > details > summary:focus-visible, .cb-accordion > details > summary.cb-is-focus { outline-offset: calc(var(--cb-focus-width) * -1); }
+/* Boxes: each section in a box of its own, a small gap apart, for sections that stand alone. Not inside a panel. */
+.cb-accordion-boxes { display: grid; gap: calc(var(--cb-space-1) / 2); border: 0; }
+.cb-accordion-boxes > details, .cb-accordion-boxes > details + details { border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius-outer); }
+.cb-accordion-boxes > details > summary { border-radius: var(--cb-radius-outer); }
+/* accordion: rows-ruled, from [shape] in the rules. */
+/* [shape] rows = "ruled": roomier rows, with the mark at the end, so the titles line up at the start and the content starts
+   right under them with no indent. */
+.cb-accordion > details > summary { min-height: calc(var(--cb-target) + var(--cb-space-1)); padding-block: var(--cb-space-1); padding-inline: 0; }
+.cb-accordion > details > summary::before { order: 1; margin-inline: auto var(--cb-space-050); }
+.cb-accordion > details > :not(summary) { padding-inline: 0; color: var(--cb-muted); }
+.cb-accordion > details[open] { padding-block-end: var(--cb-space-2); }
+.cb-accordion-boxes > details > summary { padding-inline: var(--cb-inset-2); }
+.cb-accordion-boxes > details > :not(summary) { padding-inline: var(--cb-inset-2); }
+.cb-accordion-boxes > details[open] { padding-block-end: var(--cb-inset-2); }

@@ -1,0 +1,98 @@
+/* Cambric Orbit, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Orbit: one value against a target, drawn as a circle. The dashed ring is the target; the solid orbit is the value,
+   its radius value / target of the ring's, up to 1.75 times. On target, ring and orbit meet.
+   Set --cb-value and --cb-max (the target) on .cb-orbit. The plot is a picture of the caption, so it's hidden from
+   screen readers and the caption says the value and the target in words.
+   .cb-orbit-ceiling: the target is a limit not to pass. Past it, the band between ring and orbit is shaded,
+   so going over never looks like a floor that was beaten. Without it, the target is a floor and past it stays a plain orbit.
+   .cb-orbit-none: nothing recorded; no orbit, and the caption says "–".
+   A small square marks the centre and another rides the orbit. It stays still; .cb-orbit-turn sets it turning slowly,
+   which stops under reduced motion and while hovered. Sizes are in 96ths of the plot, as the ring is 50 of 96. */
+.cb-orbit {
+  --cb-value: 0;
+  --cb-max: 100;
+  --cb-orbit-at: 0deg;
+  --cb-orbit-f: min(1.75, var(--cb-value) / var(--cb-max));
+  --cb-orbit-ring: calc(50% / 96 * 100);
+  margin: 0;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cb-orbit-plot {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: calc(var(--cb-line-height) * 8);
+  margin-inline: auto;
+  /* the centre square */
+  background: linear-gradient(var(--cb-chart-ink), var(--cb-chart-ink)) center / calc(600% / 96) calc(600% / 96) no-repeat;
+}
+.cb-orbit-plot::before, .cb-orbit-plot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.cb-orbit-plot::before { width: var(--cb-orbit-ring); border: var(--cb-line-width) dashed var(--cb-muted); }
+.cb-orbit-plot::after { width: calc(var(--cb-orbit-f) * var(--cb-orbit-ring)); min-width: var(--cb-line-width); border: var(--cb-line-width) solid var(--cb-chart-ink); }
+/* The layer that turns: the band past a ceiling (round, so turning doesn't change it) and the riding square. */
+.cb-orbit-plot > i {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--cb-orbit-at));
+}
+.cb-orbit-ceiling .cb-orbit-plot > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cb-chart-shade);
+  mask: radial-gradient(closest-side, transparent calc(var(--cb-orbit-ring)), var(--cb-text) 0 calc(var(--cb-orbit-f) * var(--cb-orbit-ring)), transparent 0);
+}
+.cb-orbit-plot > i::before {
+  content: "";
+  position: absolute;
+  width: calc(700% / 96);
+  aspect-ratio: 1;
+  top: calc(50% - 350% / 96);
+  left: calc(50% + var(--cb-orbit-f) * var(--cb-orbit-ring) / 2 - 350% / 96); /* physical: a point on the circle, placed by its geometry */
+  background: var(--cb-chart-ink);
+}
+.cb-orbit-none .cb-orbit-plot::after, .cb-orbit-none .cb-orbit-plot > i { display: none; }
+.cb-orbit-turn .cb-orbit-plot > i { animation: cb-orbit-turn 8s linear infinite; }
+.cb-orbit-turn:hover .cb-orbit-plot > i { animation-play-state: paused; }
+@keyframes cb-orbit-turn { from { transform: rotate(var(--cb-orbit-at)); } to { transform: rotate(calc(var(--cb-orbit-at) + 360deg)); } }
+@media (prefers-reduced-motion: reduce) { .cb-orbit-turn .cb-orbit-plot > i { animation: none; } }
+.cb-orbit > figcaption { margin-top: var(--cb-space-1); overflow-wrap: anywhere; text-align: center; }
+.cb-orbit-label { display: block; color: var(--cb-muted); }
+.cb-orbit-value { font-weight: 700; }
+.cb-orbit-target { color: var(--cb-muted); }
+/* Several in a row: four across, two on a narrow screen. Space alone separates them; no rules. */
+.cb-orbits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--cb-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-orbits > * { min-width: 0; }
+@media (max-width: 760px) {
+  .cb-orbits { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--cb-space-2); }
+}
+/* orbit: knob-round, from [shape] in the rules. */
+/* [shape] knob = "round": the centre and the riding mark are dots, like the round knob on a slider or switch.
+   A dot is drawn an eighth wider than the square it replaces, so it carries the same weight (7 and 8 of 96, not 6 and 7). */
+.cb-orbit-plot { background: radial-gradient(circle closest-side, var(--cb-chart-ink) calc(100% - var(--cb-line-width) / 2), transparent 100%) center / calc(700% / 96) calc(700% / 96) no-repeat; }
+.cb-orbit-plot > i::before {
+  width: calc(800% / 96);
+  top: calc(50% - 400% / 96);
+  left: calc(50% + var(--cb-orbit-f) * var(--cb-orbit-ring) / 2 - 400% / 96); /* physical: a point on the circle, placed by its geometry */
+  border-radius: 50%;
+}
+/* orbit: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-orbit { --cb-chart-ink: var(--cb-chart-1); }

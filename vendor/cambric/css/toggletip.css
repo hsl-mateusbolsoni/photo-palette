@@ -1,0 +1,90 @@
+/* Cambric Toggletip, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Toggletip: a small "?" button beside a label or a figure that opens a short note on a press, not on hover, so touch
+   and keyboard reach it. Native: a <span popover> opened by <button popovertarget>, so it opens, closes on Escape or a
+   press outside, and sets aria-expanded without script. The button is the target; the mark inside it is what is drawn,
+   so the target can grow on touch without the mark changing. The note opens centred under the button, sliding or
+   flipping to stay on screen; browsers without anchor positioning show it in the middle of the screen. One box on the overlay colour.
+   .cb-is-open (on a note without the popover attribute) lays it in the flow, for the docs' States grid. */
+.cb-toggletip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--cb-line-height) + var(--cb-line-width) * 2);
+  min-height: calc(var(--cb-line-height) + var(--cb-line-width) * 2);
+  margin: calc(var(--cb-line-width) * -1) 0;
+  padding: 0;
+  vertical-align: top;
+  background: none;
+  color: var(--cb-text);
+  border: 0;
+  border-radius: var(--cb-radius);
+  font: inherit;
+  font-weight: 400;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-toggletip-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius-full);
+  font-size: var(--cb-text-small);
+  line-height: 1;
+  font-weight: 700;
+}
+.cb-toggletip-button:hover .cb-toggletip-mark, .cb-toggletip-button.cb-is-hover .cb-toggletip-mark { border-color: var(--cb-hover); background: var(--cb-hover-fill); }
+.cb-toggletip-button:focus-visible, .cb-toggletip-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Open: the mark is inverse, as an open menu's button is. */
+.cb-toggletip-button:has(+ .cb-toggletip-note:popover-open) .cb-toggletip-mark,
+.cb-toggletip-button[aria-expanded="true"] .cb-toggletip-mark { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+/* On touch the button grows to the touch target round its mark; the margins keep the line it sits on the same height. */
+@media (pointer: coarse) {
+  .cb-toggletip-button { min-width: var(--cb-target); min-height: var(--cb-target); margin-block: calc((var(--cb-line-height) - var(--cb-target)) / 2); }
+}
+.cb-toggletip-note {
+  width: max-content;
+  max-width: min(var(--cb-width-popover), calc(100% - var(--cb-inset-2) * 2));
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey */
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+  font-weight: 400;
+  text-align: start;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.cb-toggletip-note > :first-child { margin-top: 0; }
+.cb-toggletip-note > :last-child { margin-bottom: 0; }
+@supports (position-area: block-end) {
+  .cb-toggletip-note[popover] {
+    inset: auto;
+    margin: var(--cb-gap-tight) var(--cb-inset-1) 0;
+    position-area: block-end;
+    position-try-fallbacks: flip-block;
+  }
+}
+.cb-toggletip-note.cb-is-open { display: block; width: auto; margin-top: var(--cb-gap-tight); }
+/* toggletip: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": open, the mark keeps the soft grey instead of turning inverse. */
+.cb-toggletip-button:has(+ .cb-toggletip-note:popover-open) .cb-toggletip-mark,
+.cb-toggletip-button[aria-expanded="true"] .cb-toggletip-mark { background: var(--cb-tint); color: var(--cb-text); border-color: var(--cb-edge); }
+/* toggletip: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the note's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-toggletip-note {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

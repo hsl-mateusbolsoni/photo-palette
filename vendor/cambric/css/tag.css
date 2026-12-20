@@ -1,0 +1,57 @@
+/* Cambric Tag, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Tag: a short label, one row high. Strong is inverse. A removable tag's x button reaches the full target height
+   through a pseudo-element, so the tag stays one row while the button is still big enough to touch. */
+.cb-tags { display: flex; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-inset-1); margin: 0; padding: 0; list-style: none; }
+.cb-tags > li { min-width: 0; max-width: 100%; }
+/* Removable tags' touch areas reach half a row past the tag, so give them that room above, below and between rows. */
+.cb-tags:has(.cb-tag-remove) { row-gap: var(--cb-space-2); margin-block: var(--cb-space-1); }
+.cb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  max-width: 100%;
+  height: var(--cb-line-height);
+  padding: 0 var(--cb-inset-1);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  line-height: calc(var(--cb-line-height) - var(--cb-line-width) * 2);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.cb-tag-label { overflow: hidden; text-overflow: ellipsis; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-tag-strong { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+.cb-tag-remove {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.cb-tag-remove::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%; /* physical: centred by translate(-50%), the same both ways */
+  width: var(--cb-target);
+  height: var(--cb-target);
+  transform: translate(-50%, -50%);
+}
+.cb-tag-remove:focus-visible { outline: none; }
+.cb-tag:has(.cb-tag-remove:hover) .cb-tag-label, .cb-tag:has(.cb-tag-remove.cb-is-hover) .cb-tag-label { text-decoration: underline; }
+.cb-tag:has(.cb-tag-remove:focus-visible), .cb-tag:has(.cb-tag-remove.cb-is-focus) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-tag:has(.cb-tag-remove:disabled), .cb-tag.cb-is-disabled {
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-disabled);
+  border: var(--cb-line-width) dashed var(--cb-disabled-line);
+}
+.cb-tag:has(.cb-tag-remove:disabled) .cb-tag-label { text-decoration: none; }
+.cb-tag-remove:disabled { cursor: not-allowed; }
+/* Whatever follows a row of tags starts a small step below it, so a label under the tags doesn't crowd them. */
+.cb-tags + * { margin-top: var(--cb-space-1); }
+/* tag: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": no underline. */
+.cb-tag:has(.cb-tag-remove:hover) .cb-tag-label, .cb-tag:has(.cb-tag-remove.cb-is-hover) .cb-tag-label { text-decoration: none; }

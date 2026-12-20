@@ -1,0 +1,141 @@
+/* Cambric Dialog, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Dialog: a modal question with a title, a line or two of text and its actions. A native <dialog>, opened by a
+   <button command="show-modal" commandfor="..."> and closed by the buttons of its <form method="dialog">, so no script.
+   One single-line box with its title in the top border, like a panel; no shadow. Behind it the page is dithered:
+   every other pixel takes the page colour.
+   .cb-is-open (with the open attribute) lays it in the flow instead of over the page, for the docs. */
+.cb-dialog {
+  width: min(var(--cb-width-dialog), calc(100% - var(--cb-inset-2) * 2));
+  max-width: none;
+  padding: var(--cb-space-2) var(--cb-inset-2) var(--cb-space-1);
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-high);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+  overflow: visible;
+}
+.cb-dialog::backdrop {
+  background: repeating-conic-gradient(var(--cb-page) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+}
+.cb-dialog.cb-is-open { position: relative; inset: auto; z-index: auto; margin: var(--cb-space-1) 0 0; }
+.cb-dialog-title {
+  position: absolute;
+  top: calc(var(--cb-line-height) / -2);
+  inset-inline-start: var(--cb-inset-1);
+  margin: 0;
+  padding: 0 var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  max-width: calc(100% - var(--cb-inset-1) * 2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* set in the border, so it keeps one line; the dialog's name, read in full, comes from it */
+  text-transform: var(--cb-title-case);
+  font-weight: 700;
+}
+.cb-dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--cb-space-1) var(--cb-inset-1);
+  margin: var(--cb-space-2) 0 0;
+}
+/* On a phone the answers fill the row, two side by side. Three, or two with long words, stack with the main one on top
+   and the safe one, first in the code, at the bottom; Tab follows what's seen where browsers have reading-flow. */
+@media (max-width: 599px) {
+  .cb-dialog-foot { flex-wrap: wrap-reverse; reading-flow: flex-visual; }
+  .cb-dialog-foot > .cb-button { flex: 1 1 40%; justify-content: center; text-align: center; }
+  .cb-dialog-foot:has(> :nth-child(3)) { flex-flow: column-reverse nowrap; }
+  .cb-dialog-foot:has(> :nth-child(3)) > .cb-button { flex: none; }
+  .cb-dialog-foot:has(> :nth-child(3)) > .cb-button:first-child:not(.cb-button-primary, .cb-button-danger) { border-color: transparent; }
+}
+/* Type role: text-title. */
+.cb-dialog-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* Full screen (.cb-dialog-full): for a long form or a long read that must still be answered before going on. One
+   <form method="dialog"> holds a head (the title and a close button), a body that scrolls, and the actions at the
+   foot, ruled apart, as in a sheet. On a wide screen it is a dialog that never grows past the window; on a small screen
+   (a phone) it fills the screen with no border or corners, so the form gets every pixel and only its body scrolls.
+   The title sits inside the head in every system. .cb-is-open lays it in the flow with a body a few rows high, for the docs. */
+.cb-dialog.cb-dialog-full { padding: 0; max-height: calc(100% - var(--cb-space-2) * 2); overflow: hidden; }
+.cb-dialog.cb-dialog-full[open] { display: flex; flex-direction: column; }
+.cb-dialog-form { display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 0; }
+.cb-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-2);
+  flex: none;
+  padding-block: var(--cb-space-1); padding-inline: var(--cb-inset-2) var(--cb-inset-1);
+  border-bottom: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-dialog.cb-dialog-full .cb-dialog-title { position: static; flex: 1; min-width: 0; max-width: none; margin: 0; padding: 0; background: none; overflow: visible; white-space: normal; }
+.cb-dialog-head .cb-button-icon { flex: none; }
+.cb-dialog-body { flex: 1; min-height: 0; padding: var(--cb-space-2) var(--cb-inset-2); overflow-y: auto; overscroll-behavior: contain; }
+.cb-dialog .cb-dialog-body > * + * { margin-top: var(--cb-space-2); }
+.cb-dialog.cb-dialog-full .cb-dialog-foot { flex: none; margin: 0; padding: var(--cb-space-1) var(--cb-inset-2); border-top: var(--cb-line-width) solid var(--cb-line); }
+@media (max-width: 599px) {
+  .cb-dialog.cb-dialog-full { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; }
+}
+.cb-dialog.cb-dialog-full.cb-is-open { height: auto; max-height: none; }
+.cb-dialog-full.cb-is-open .cb-dialog-body { max-height: calc(var(--cb-line-height) * 8); }
+/* From the bottom: on a phone a question rises from the bottom edge, the full width, so its answers are near the thumb.
+   The title sits inside, in every system, and text taller than the screen scrolls. dialog.js adds a handle that pulls it
+   down, which cancels it as Escape does. A full-screen dialog and a command menu keep their own shapes. */
+@media (max-width: 599px) {
+  .cb-dialog:not(.cb-dialog-full, .cb-command, .cb-is-open) {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 90dvh;
+    margin: 0;
+    padding: var(--cb-space-200) var(--cb-inset-2) calc(var(--cb-space-200) + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: var(--cb-line-width) solid var(--cb-line);
+    border-radius: 0;
+    border-start-start-radius: var(--cb-radius-outer); border-start-end-radius: var(--cb-radius-outer);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    transition: translate var(--cb-duration-fast) var(--cb-ease-exit);
+  }
+  .cb-dialog:not(.cb-dialog-full, .cb-command, .cb-is-open)[open] { animation: cb-dialog-rise var(--cb-duration-moderate) var(--cb-ease-enter); }
+  .cb-dialog:not(.cb-dialog-full, .cb-command, .cb-is-open):has(> .cb-dialog-pull) { padding-top: calc(var(--cb-space-1) / 2 + var(--cb-line-width) * 4 + var(--cb-icon-16)); } /* 16 px under the handle, in every system */
+  .cb-dialog:not(.cb-dialog-full, .cb-command, .cb-is-open) > .cb-dialog-title { position: static; max-width: none; margin: 0 0 var(--cb-space-1); padding: 0; background: none; overflow: visible; white-space: normal; }
+  .cb-dialog-head .cb-button-icon:not(:hover, .cb-is-hover) { border-color: transparent; }
+}
+@keyframes cb-dialog-rise { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .cb-dialog:not(.cb-dialog-full, .cb-command, .cb-is-open)[open] { animation: none; } }
+.cb-dialog-pull { display: none; }
+@media (max-width: 599px) {
+  .cb-dialog-pull { display: block; position: absolute; inset: 0 0 auto; height: calc(var(--cb-space-1) / 2 + var(--cb-line-width) * 4 + var(--cb-icon-16)); touch-action: none; user-select: none; }
+  .cb-dialog-pull::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--cb-space-1) / 2);
+    inset-inline: 0;
+    width: var(--cb-space-3);
+    margin-inline: auto;
+    border-top: calc(var(--cb-line-width) * 4) solid var(--cb-edge);
+    border-radius: var(--cb-radius);
+  }
+}
+/* dialog: panel-title-inside, from [shape] in the rules. */
+/* The title sits inside the box, like a panel's. */
+.cb-dialog { padding: var(--cb-inset-2); }
+.cb-dialog-title { position: static; max-width: none; padding: 0; margin-bottom: var(--cb-space-1); background: none; overflow: visible; white-space: normal; }
+/* dialog: fill-solid, from [shape] in the rules. */
+/* Solid: the page behind the dialog fades under a plain veil in the page colour. */
+.cb-dialog::backdrop { background: var(--cb-page); opacity: 0.8; }
+/* dialog: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the dialog's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-dialog {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

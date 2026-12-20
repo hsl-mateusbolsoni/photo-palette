@@ -1,0 +1,108 @@
+/* Cambric Card, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Card: one thing in one single-line box: an optional picture, a title, a line or two of text and one action.
+   Cards sit side by side in .cb-cards, a grid that fills the width and drops to one column when narrow.
+   A whole card can be the link (<a class="cb-card">): then it has no action of its own, and hover underlines its title.
+   Never put a card in a panel: that is a box in a box. */
+.cb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cb-inset-2) * 14)), 1fr));
+  gap: var(--cb-space-2) var(--cb-inset-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-cards > li { display: flex; min-width: 0; }
+.cb-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  max-width: calc(var(--cb-inset-2) * 24);
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+  box-shadow: var(--cb-shadow-low);
+  overflow: hidden;
+  text-decoration: none;
+}
+/* The picture runs to the box's edges, above everything else, on a quiet tint so a drawing has a ground to stand on. */
+.cb-card-image {
+  display: block;
+  width: calc(100% + var(--cb-inset-2) * 2);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  margin: calc(var(--cb-space-1) * -1) calc(var(--cb-inset-2) * -1) var(--cb-space-1);
+  background: var(--cb-tint);
+  color: var(--cb-text);
+}
+/* Something sold or counted: its name and a figure on one line. */
+.cb-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--cb-inset-1); }
+.cb-card-head > .cb-card-title { min-width: 0; }
+.cb-card-figure { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* A foot with a fact and a button: the fact at the start, the button at the end. */
+.cb-card-action:has(> .cb-button) { flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cb-space-050) var(--cb-inset-1); }
+.cb-card-action:has(> .cb-button) > * { min-width: 0; max-width: 100%; }
+.cb-card-action > .cb-button { overflow-wrap: anywhere; white-space: normal; }
+/* The picture, or an icon on a tint (.cb-card-icon), beside the words: short, for a column of cards. */
+.cb-card-side { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: var(--cb-inset-2); min-height: max(var(--cb-space-1) * 6, var(--cb-target) + var(--cb-space-1) * 2); }
+.cb-card-side > :not(.cb-card-image, .cb-card-icon) { grid-column: 2; }
+.cb-card-side > .cb-card-image { grid-area: 1 / 1 / span 4; width: calc(var(--cb-inset-2) * 6); height: calc(100% + var(--cb-space-1) * 2); min-height: 0; aspect-ratio: auto; margin: 0; margin-block: calc(var(--cb-space-1) * -1); margin-inline-start: calc(var(--cb-inset-2) * -1); }
+.cb-card-icon { grid-area: 1 / 1 / span 4; align-self: start; display: grid; place-items: center; width: var(--cb-target); height: var(--cb-target); margin-block-end: calc(var(--cb-target) * -1); background: var(--cb-tint); border-radius: var(--cb-radius); }
+.cb-card-title { margin: 0; font-weight: 700; text-underline-offset: calc(var(--cb-line-width) * 3); overflow-wrap: anywhere; }
+.cb-card-text {
+  margin: 0;
+  color: var(--cb-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+/* The one action sits at the foot, so actions line up across a row of cards of different lengths. */
+.cb-card-action { display: flex; margin-top: auto; padding-top: var(--cb-space-1); }
+a.cb-card:hover, a.cb-card.cb-is-hover { border-color: var(--cb-hover); }
+a.cb-card:hover .cb-card-title, a.cb-card.cb-is-hover .cb-card-title { text-decoration: underline; }
+a.cb-card:focus-visible, a.cb-card.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+a.cb-card:not([href]), .cb-card.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; cursor: not-allowed; }
+a.cb-card:not([href]) .cb-card-image, .cb-card.cb-is-disabled .cb-card-image { color: var(--cb-disabled); }
+/* A card with its own link (.cb-card-link on the <a> in its title): the whole card is one target, but the link's name
+   is only the title, not every line in the card, and the card can hold other things (a domain line, an icon, a text
+   box that edits in place). The link's ::after covers the card; anything else that takes a press sits above it with
+   .cb-card-over. Hover and focus show on the card, as they do on a card that is a link itself. */
+.cb-card:has(.cb-card-link) { position: relative; }
+.cb-card-link { color: inherit; text-decoration: none; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-card-link::after { content: ""; position: absolute; inset: 0; z-index: var(--cb-layer-raise); }
+.cb-card-link:focus-visible { outline: 0; }
+.cb-card-over { position: relative; z-index: var(--cb-layer-focus); }
+.cb-card:has(.cb-card-link:hover), .cb-card.cb-is-hover:has(.cb-card-link) { border-color: var(--cb-hover); }
+.cb-card:has(.cb-card-link:hover) .cb-card-link, .cb-card.cb-is-hover .cb-card-link { text-decoration: underline; }
+.cb-card:has(.cb-card-link:focus-visible), .cb-card.cb-is-focus:has(.cb-card-link) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Type role: text-title. */
+.cb-card-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* On a phone the button fills the foot, under the fact beside it. */
+@media (max-width: 599px) {
+  .cb-card-action:has(> .cb-button) { row-gap: var(--cb-space-1); }
+  .cb-card-action > .cb-button:not(.cb-button-icon) { flex: 1 1 100%; justify-content: center; }
+}
+/* A row that slides (.cb-cards-slide on .cb-cards): on a phone the cards stay side by side and go on past the screen's edge,
+   where the next one shows, so four don't take three screens. Wide, it is the grid as ever. */
+@media (max-width: 599px) {
+  .cb-cards-slide.cb-cards-slide.cb-cards-slide { display: flex; gap: var(--cb-space-150); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--cb-inset-2) * -1); padding: var(--cb-space-050) var(--cb-inset-2); scroll-padding-inline: var(--cb-inset-2); }
+  .cb-cards-slide::-webkit-scrollbar { display: none; }
+  .cb-cards-slide > li { flex: 0 0 42%; scroll-snap-align: start; }
+}
+/* card: panels-raised, from [shape] in the rules. */
+/* [shape] panels = "raised": cards sit on the raised layer, like panels. */
+.cb-card { --cb-surface: var(--cb-raised, var(--cb-page)); }
+/* card: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a card that is a link fills with the soft grey and darkens its outline, as a choice card, a list
+   row and a button do; its title stays plain. */
+a.cb-card:hover .cb-card-title, a.cb-card.cb-is-hover .cb-card-title { text-decoration: none; }
+a.cb-card[href]:hover, a.cb-card.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-card:has(.cb-card-link:hover) .cb-card-link, .cb-card.cb-is-hover .cb-card-link { text-decoration: none; }
+.cb-card:has(.cb-card-link:hover), .cb-card.cb-is-hover:has(.cb-card-link) { background: var(--cb-hover-fill); }
+a.cb-card[href]:hover > .cb-card-icon, .cb-card.cb-is-hover > .cb-card-icon, .cb-card:has(.cb-card-link:hover) > .cb-card-icon { background: var(--cb-surface, var(--cb-page)); }

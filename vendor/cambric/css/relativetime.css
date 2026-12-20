@@ -1,0 +1,6 @@
+/* Cambric Relative time, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Relative time: a moment written by its age, in the way the system writes times: a <time> whose datetime holds the
+   full moment and whose words are written by the server ("14:32", "Tue 14:32", "5 minutes ago"). With data-write set
+   (exact, day or words, as the system's Writing page says), relativetime.js rewrites the words once a minute as the
+   moment ages. Figures keep their width, so a clock that ticks doesn't shift its row. */
+.cb-relativetime { font-variant-numeric: tabular-nums; }

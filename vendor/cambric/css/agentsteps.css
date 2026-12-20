@@ -1,0 +1,65 @@
+/* Cambric Agent steps, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Agent steps: a log of what an agent, a script or a long job is doing: marks joined by a line, as in Steps. A done step's
+   mark is filled and holds a tick; a failed one holds a cross; the running one has a heavier mark, or the system's
+   spinner, and bold words; a waiting one is empty. Each state is also a word at the row's end: Failed and Running are
+   seen, the rest are .cb-hidden, still read out. The line is in the text colour up to the running step.
+   An <ol aria-live="polite">, so new steps and changed words are read once. */
+.cb-agentsteps {
+  --cb-agentsteps-size: calc(var(--cb-line-height) + var(--cb-space-1) / 2);
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-agentsteps-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cb-agentsteps-size) minmax(0, 1fr) auto;
+  column-gap: var(--cb-inset-1);
+  align-items: start;
+  padding-block-end: var(--cb-space-2);
+}
+.cb-agentsteps-step:last-child { padding-block-end: 0; }
+.cb-agentsteps-mark {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--cb-agentsteps-size);
+  height: var(--cb-agentsteps-size);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  background: var(--cb-surface, var(--cb-page));
+}
+.cb-agentsteps-text, .cb-agentsteps-state { padding-block: calc((var(--cb-agentsteps-size) - var(--cb-line-height)) / 2); }
+.cb-agentsteps-text { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
+.cb-agentsteps-state { grid-column: 3; color: var(--cb-muted); }
+/* A line under a step's words: what it found, or why it failed. */
+.cb-agentsteps-note { grid-column: 2 / -1; min-width: 0; margin: 0; color: var(--cb-muted); overflow-wrap: anywhere; }
+/* The line from a step's mark to the next one's. */
+.cb-agentsteps-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--cb-agentsteps-size) 0;
+  inset-inline-start: calc(var(--cb-agentsteps-size) / 2 - var(--cb-line-width));
+  width: calc(var(--cb-line-width) * 2);
+  background: var(--cb-line);
+}
+.cb-agentsteps-step:is(.cb-agentsteps-done, .cb-agentsteps-failed):not(:last-child)::after { background: var(--cb-text); }
+.cb-agentsteps-done > .cb-agentsteps-mark { border-color: var(--cb-selected); background: var(--cb-selected); color: var(--cb-on-selected); }
+.cb-agentsteps-failed > .cb-agentsteps-mark, .cb-agentsteps-running > .cb-agentsteps-mark { border: calc(var(--cb-line-width) * 2) solid var(--cb-text); }
+.cb-agentsteps-failed > .cb-agentsteps-state { color: var(--cb-text); font-weight: 700; }
+.cb-agentsteps-running > .cb-agentsteps-text { font-weight: 700; }
+/* A text system's moving mark sits after the running step's words, like a cursor. */
+.cb-agentsteps-text > [aria-hidden="true"] { margin-inline-start: var(--cb-inset-1); vertical-align: top; }
+.cb-agentsteps-waiting, .cb-agentsteps-skipped { color: var(--cb-muted); }
+.cb-agentsteps-skipped .cb-agentsteps-text { text-decoration: line-through; }
+/* agentsteps: avatar-round, from [shape] in the rules. */
+/* Marks are round where the system's avatars are. */
+.cb-agentsteps-mark { border-radius: var(--cb-radius-full); }
+/* agentsteps: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a failed step's mark fills with the danger colour; its cross and its word say it too. */
+.cb-agentsteps-failed > .cb-agentsteps-mark { border-color: var(--cb-danger); background: var(--cb-danger-tint); color: var(--cb-danger); }
+/* agentsteps: loaders-drawn, from [shape] in the rules. */
+/* [shape] loaders = "drawn": the running step's mark is the turning ring itself, as large as the other marks. */
+.cb-agentsteps-running > .cb-agentsteps-mark { border: 0; border-radius: 0; }
+.cb-agentsteps-mark > .cb-loading-spin { box-sizing: border-box; width: 100%; height: 100%; }

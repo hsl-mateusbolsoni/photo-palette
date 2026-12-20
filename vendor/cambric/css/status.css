@@ -1,0 +1,21 @@
+/* Cambric Status, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Status: the state of a thing, in words with a small icon before them: Done, Waiting, Failed. The word carries the
+   meaning and the icon backs it up, so it never depends on colour. The icon is hidden from screen readers.
+   Muted for states that don't ask anything of anyone (not started, cancelled). */
+.cb-status {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--cb-gap-icon);
+  max-width: 100%;
+  vertical-align: top;
+}
+/* The icon's box is one row high, so its drawing sits on the first line of text however the words wrap. */
+.cb-status > .cb-icon { height: var(--cb-line-height); }
+.cb-status-muted { color: var(--cb-muted); }
+/* status: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
+   carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
+.cb-status-danger > .cb-icon { color: var(--cb-danger); }
+.cb-status-warning > .cb-icon { color: var(--cb-warning); }
+.cb-status-success > .cb-icon { color: var(--cb-success); }
+.cb-status-info > .cb-icon { color: var(--cb-info); }

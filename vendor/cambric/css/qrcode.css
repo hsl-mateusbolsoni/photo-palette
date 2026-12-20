@@ -1,0 +1,40 @@
+/* Cambric QR code, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* QR code: a link or a short text drawn as a QR code, so a phone can pick it up from the screen or from paper. The
+   build draws it as SVG (generator/qr.py fills <svg class="cb-qrcode-code" data-qr="..."></svg>), so no script runs.
+   The text or link is always written beside it, so people who can't scan still have it, and screen readers read it.
+   The code is always dark on light, with its quiet zone of four modules, in every theme: scanners expect it, and a
+   light code on a dark page fails on some of them. Light and dark come from the system colours of a light scheme
+   (Canvas and CanvasText), so they are not the theme's greys and stay black on white; forced colours keep the
+   user's own pair. It grows to the width of its holder, never past --cb-qrcode-size. */
+.cb-qrcode { --cb-qrcode-size: calc(var(--cb-target) * 4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1) var(--cb-inset-2); max-width: 100%; margin: 0; }
+.cb-qrcode-code {
+  flex: none;
+  display: block;
+  width: min(100%, var(--cb-qrcode-size));
+  height: auto;
+  aspect-ratio: 1;
+  color-scheme: light;
+  background: Canvas;
+  color: CanvasText;
+  border-radius: var(--cb-radius-outer);
+  shape-rendering: crispEdges;
+}
+.cb-qrcode-text { flex: 1 1 calc(var(--cb-target) * 4); min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.cb-qrcode-text > * { margin: 0; }
+.cb-qrcode-text > * + * { margin-top: var(--cb-gap-tight); }
+.cb-qrcode-link { font-family: var(--cb-font-mono); }
+/* Stacked: the code over its text, centred, as on a receipt's foot or a printed sign. */
+.cb-qrcode-stack { flex-direction: column; text-align: center; }
+.cb-qrcode-stack .cb-qrcode-text { flex: none; }
+/* Large: for a code people scan from across a desk or a wall. */
+.cb-qrcode-large { --cb-qrcode-size: calc(var(--cb-target) * 6); }
+/* In forced colours the page and the code's light square become one colour, so a line marks where the code
+   and its quiet zone end. It sits outside the quiet zone, so scanning is unchanged. */
+@media (forced-colors: active) {
+  .cb-qrcode-code { outline: var(--cb-line-width) solid CanvasText; }
+}
+/* On a phone the text always goes under the code, so the two are centred, as when stacked. */
+@media (max-width: 599px) {
+  .cb-qrcode { flex-direction: column; text-align: center; }
+  .cb-qrcode-text { flex: none; max-width: 100%; }
+}

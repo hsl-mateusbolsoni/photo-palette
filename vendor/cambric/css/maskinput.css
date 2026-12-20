@@ -1,0 +1,9 @@
+/* Cambric Formatted input, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Formatted input: a text field that sets out a phone number, a code in groups or a postcode as people type, by
+   adding the spaces or dashes its data-mask names. It is an ordinary text input (.cb-input) with inputmode and a hint
+   that shows the format, so without scripts people type it as they like and the form tidies it. maskinput.js adds the
+   separators as they type or paste, never blocks a paste or a key, and keeps the caret where it was. Figures take
+   equal widths, so groups line up from one field to the next. */
+.cb-input[data-mask] { max-width: var(--cb-width-sm); font-variant-numeric: tabular-nums; }
+/* On a phone it fills the width like the fields round it. */
+@media (max-width: 599px) { .cb-input[data-mask] { max-width: none; } }

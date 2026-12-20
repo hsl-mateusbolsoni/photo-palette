@@ -1,0 +1,91 @@
+/* Cambric base, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Base: the page itself. Every value is a token; "cb-" becomes the system's prefix in the build. */
+*, *::before, *::after { box-sizing: border-box; }
+:where(html) {
+  background: var(--cb-page);
+  color: var(--cb-text);
+  font: var(--cb-font-size) / var(--cb-line-height) var(--cb-font);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+}
+:where(body, h1, h2, h3, p, dl, dd, table) { margin: 0; }
+/* A word wider than its box (a long name, an address, a word in another language) breaks onto the next line rather
+   than spilling out. Spaces still come first. A table cell keeps whole words, so columns don't squeeze letter by letter
+   (the table's wrap scrolls instead); a cell that must narrow past a word says overflow-wrap: anywhere itself. */
+:where(html) { overflow-wrap: anywhere; }
+:where(th, td) { overflow-wrap: break-word; }
+:where(h1, h2, h3, th, button, input) { font: inherit; color: inherit; }
+:where(b, strong) { font-weight: 700; }
+:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-muted { color: var(--cb-muted); }
+/* hidden means hidden, even on components that set their own display (buttons, tabs). */
+[hidden] { display: none !important; }
+/* Read by screen readers, not shown: words a sighted reader gets from an icon or the layout. */
+/* A chart's note: the value under the pointer, or the one the arrow keys picked, beside its mark. A chart's script adds it. */
+.cb-chart-read { position: relative; }
+.cb-chart-note {
+  position: absolute;
+  z-index: var(--cb-layer-tooltip);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(100%, var(--cb-width-menu));
+  padding: var(--cb-space-050) var(--cb-inset-1);
+  border-radius: var(--cb-radius);
+  background: var(--cb-selected);
+  color: var(--cb-on-selected);
+  border: var(--cb-line-width) solid var(--cb-selected);
+  pointer-events: none;
+}
+.cb-chart-note-above { inset-inline: 0; inset-block-end: 100%; display: flex; flex-wrap: wrap; gap: 0 var(--cb-inset-2); width: auto; max-width: none; padding: 0; border: 0; border-radius: 0; color: var(--cb-text); } /* under a finger: a line above the chart, so the finger doesn't hide it */
+.cb-chart-note-above strong { margin-inline-end: var(--cb-space-050); }
+@media (pointer: coarse) {
+  .cb-chart-read.cb-chart-read:not(.cb-linechart-small) { margin-top: var(--cb-line-height); } /* room for that line, so the title above stays in view */
+}
+.cb-chart-touch { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.cb-chart-note[hidden] { display: none; }
+.cb-chart-note strong { font-weight: 700; }
+.cb-chart-note span { display: block; }
+/* Many days on a phone: wrap the days and the labels under them in <div class="cb-chart-slide"><div>…</div></div>. Days keep
+   a size to see, the newest show first, and sliding brings the older ones; an edge with more past it fades. Wider, it does nothing. */
+.cb-chart-slide { min-width: 0; }
+@media (max-width: 599px) {
+  .cb-chart-slide { display: flex; flex-direction: row-reverse; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: calc(var(--cb-focus-width) + var(--cb-focus-offset)); margin: calc((var(--cb-focus-width) + var(--cb-focus-offset)) * -1); }
+  .cb-chart-slide::-webkit-scrollbar { display: none; }
+  .cb-chart-slide > * { flex: none; box-sizing: border-box; min-width: 100%; }
+  .cb-chart-slide .cb-chart-touch { touch-action: pan-x pan-y; }
+  @supports (animation-timeline: scroll()) and (mask-image: none) {
+    .cb-chart-slide { animation: cb-chart-more linear both; animation-timeline: scroll(self inline); }
+    .cb-chart-slide:dir(rtl) { animation-name: cb-chart-more-rtl; }
+  }
+}
+@keyframes cb-chart-more {
+  from, 1% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target)); } /* physical: a mask has no logical direction; right to left has its own below */
+  2%, 98% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target) calc(100% - var(--cb-target)), transparent); } /* physical: as above */
+  99%, to { mask-image: linear-gradient(to left, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above */
+}
+@keyframes cb-chart-more-rtl {
+  from, 1% { mask-image: linear-gradient(to left, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above, for right to left */
+  2%, 98% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target) calc(100% - var(--cb-target)), transparent); } /* physical: as above */
+  99%, to { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above */
+}
+.cb-hidden { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); margin: calc(var(--cb-line-width) * -1); padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the negative margin keeps its one line inside the page, so a live region at the end of the body adds no scroll */
+/* Print. Paper takes the first light theme (tokens.css). Browsers leave background colours out by default, and much of
+   the system is drawn with them: a tick on its filled box, the main button, the cursor row, chart fills. Left out, a
+   ticked box prints empty and the main button's words vanish, so every colour prints as shown. On a light theme the
+   page itself is white, so this costs no ink. A link can't be followed on paper, so an outside link prints its address. */
+@media print {
+  *, *::before, *::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  a[href^="http"]:not([class*="button"])::after { content: " (" attr(href) ")"; color: var(--cb-muted); overflow-wrap: anywhere; }
+}
+/* Motion: what a pointer changes (fill, border, colour, underline) eases in over the fast duration. A system with no
+   [motion] has durations of 0, so it changes at once; so does a device set to reduce motion. */
+:is(.cb-button, .cb-link, .cb-link-go, .cb-chip, .cb-menu-item, .cb-tabs label, .cb-tabs [role="tab"], .cb-segmented label, .cb-sidenav a, .cb-topnav a, .cb-pagination a, .cb-breadcrumbs a, .cb-input, .cb-select, .cb-textarea) {
+  transition-property: background-color, border-color, color, box-shadow, text-decoration-color, opacity;
+  transition-duration: var(--cb-duration-fast);
+  transition-timing-function: var(--cb-ease-standard);
+}
+/* An iPhone zooms the page in when a field with text under 16 px takes focus, so on a touch screen none is. */
+@media (pointer: coarse) {
+  :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"]) { font-size: var(--cb-font-size-field); }
+}

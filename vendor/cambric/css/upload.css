@@ -1,0 +1,145 @@
+/* Cambric Upload, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Upload: a drop area for files, with the chosen files listed below it. The area is a <label> holding a native
+   <input type="file">, stretched over the whole area and see-through, so clicking anywhere opens the picker and
+   files dropped anywhere on it are taken, both without scripts. upload.js lists the chosen files (name, size, a
+   remove button), marks the ones over the limit, and shows drag over; without it the files are still sent with the form.
+   The edge is a solid line, not the dashed one drop areas often use: here dashed means disabled, so a dashed area
+   would read as switched off. Solid in the edge colour (the 3:1 outline of a control you use, like an input) says
+   "you can use this"; drag over thickens it in the text colour, so the area answers before you let go.
+   The list is cb-list rows below the area, never inside it, so no box sits in another. */
+.cb-upload { justify-self: stretch; min-width: 0; }
+.cb-upload-drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cb-gap-tight);
+  min-height: calc(var(--cb-target) * 3);
+  padding: var(--cb-space-2) var(--cb-inset-2);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius-outer);
+  text-align: center;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-upload-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.cb-upload-title { overflow-wrap: anywhere; }
+.cb-upload-limits { color: var(--cb-muted); }
+.cb-upload-drop:hover, .cb-upload-drop.cb-is-hover { border-color: var(--cb-hover); }
+.cb-upload-drop:hover .cb-upload-title, .cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: underline; }
+.cb-upload-drop:has(:focus-visible), .cb-upload-drop.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Drag over: the edge thickens in the text colour, drawn inside so the area doesn't grow. */
+.cb-upload-drop.cb-is-over { border-color: var(--cb-text); box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-text); }
+.cb-upload-drop:has(:disabled), .cb-upload-drop.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+.cb-upload-drop:has(:disabled) .cb-upload-title { text-decoration: none; }
+.cb-upload-list { margin-top: var(--cb-space-1); }
+.cb-upload-list:empty { display: none; }
+/* Names and the reason a file failed wrap rather than cut: people need the whole of both. */
+.cb-upload-list :is(.cb-list-main, .cb-list-sub) { overflow-wrap: anywhere; white-space: normal; }
+/* A file over the limit is invalid: the solid bar down its left edge, and its second line says why. */
+.cb-upload-list > li.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-upload-list > li.cb-is-invalid .cb-list-sub { color: var(--cb-text); }
+/* One file, at once (.cb-upload-single): for a tool that opens one file as soon as it is chosen, such as a picture to
+   take colours from. The area is one row: icon, words and limits side by side, wrapping on a phone. No list: the
+   chosen file's name shows in .cb-upload-file, a live line under the area. With data-drop="page" on the input,
+   upload.js also takes a file dropped anywhere on the page, and the area shows drag over while a file is held over
+   the window. Without the script, clicking or dropping on the area still works; the page reads the input's change. */
+.cb-upload-single .cb-upload-drop {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: var(--cb-inset-1);
+  min-height: calc(var(--cb-target) * 1.5);
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  text-align: start;
+}
+.cb-upload-single .cb-upload-limits { flex-basis: 100%; padding-inline-start: calc(var(--cb-icon-24) + var(--cb-inset-1)); }
+.cb-upload-file { margin: var(--cb-gap-tight) 0 0; overflow-wrap: anywhere; }
+.cb-upload-file:empty { display: none; }
+/* Once files are listed, the area shrinks to one row like the single one's, so the list has the room. */
+.cb-upload:has(> .cb-upload-list > li):not(.cb-upload-single) .cb-upload-drop {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  justify-items: start;
+  column-gap: var(--cb-inset-1);
+  min-height: 0;
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  text-align: start;
+}
+.cb-upload:has(> .cb-upload-list > li):not(.cb-upload-single) .cb-upload-drop > .cb-icon { grid-row: span 2; }
+.cb-upload:has(> .cb-upload-list > li):not(.cb-upload-single) .cb-upload-drop > :is(.cb-upload-title, .cb-upload-limits) { grid-column: 2; }
+/* A small square before each file: the picture itself, or the file's icon. */
+.cb-upload-pic { flex: none; display: grid; place-items: center; overflow: hidden; width: var(--cb-target); height: var(--cb-target); background: var(--cb-tint); border-radius: var(--cb-radius); }
+.cb-upload-pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cb-upload-list > li { flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-inset-1); }
+.cb-upload-list > li > .cb-list-text { flex: 1 1 calc(var(--cb-target) * 2); }
+.cb-upload-actions { display: flex; flex-wrap: wrap; flex: 0 1 auto; justify-content: flex-end; min-width: 0; max-width: 100%; margin-inline-start: auto; }
+.cb-upload-actions > .cb-list-action { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.cb-upload-actions > .cb-list-action[hidden] { display: none; }
+/* On its way: a bar the width of the words, with how far along it is under it. Set --cb-value from 0 to 1. Its track and
+   fill are borders, so they show in forced colours too. */
+.cb-upload-bar { --cb-value: 0; position: relative; display: block; margin-block: var(--cb-gap-tight); border-block-start: var(--cb-space-050) solid var(--cb-line); border-radius: var(--cb-radius-full); }
+.cb-upload-bar::before { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: calc(var(--cb-value) * 100%); border-block-start: var(--cb-space-050) solid var(--cb-text); border-radius: inherit; }
+/* A picture over the words, where there's nothing chosen yet: the empty state's drawing (.cb-empty-art). */
+.cb-upload-art { width: calc(var(--cb-inset-2) * 10); max-width: 100%; margin-block-end: var(--cb-space-050); }
+.cb-upload:has(> .cb-upload-list > li) .cb-upload-art { display: none; }
+.cb-upload-short { display: none; }
+/* On a phone nothing can be dropped, so the area is a button that says so (.cb-upload-short, beside the words for a
+   wide screen), full width, with the limits under it. An area without those words stays an area. */
+@media (max-width: 599px) {
+  .cb-upload:has(.cb-upload-short):has(.cb-upload-short):has(.cb-upload-drop) .cb-upload-drop {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: var(--cb-space-050);
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    text-align: center;
+  }
+  .cb-upload-drop:has(.cb-upload-short) > .cb-icon, .cb-upload-title:has(.cb-upload-short) > .cb-upload-wide { display: none; }
+  .cb-upload-drop:has(.cb-upload-short) .cb-upload-title { text-decoration: none; }
+  .cb-upload-drop:has(.cb-upload-short) > .cb-upload-limits { padding: 0; }
+  .cb-upload-art { align-self: center; margin-block-start: var(--cb-space-050); }
+  .cb-upload-short {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cb-gap-icon);
+    min-height: var(--cb-target);
+    padding-inline: var(--cb-pad-control);
+    background: var(--cb-surface, var(--cb-page));
+    border: var(--cb-line-width) solid var(--cb-edge);
+    border-radius: var(--cb-radius);
+  }
+  .cb-upload-drop:hover .cb-upload-short { border-color: var(--cb-hover); }
+  .cb-upload-drop:is(:has(:focus-visible), .cb-is-focus) .cb-upload-short { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+  .cb-upload-drop:is(:has(:disabled), .cb-is-disabled) .cb-upload-short { border-color: var(--cb-disabled-line); border-style: dashed; }
+  /* Remove and Stop are their icon alone, with their name still read out, so a long file name keeps its room. */
+  .cb-upload-word { display: none; }
+  .cb-upload-actions > .cb-list-action:has(.cb-upload-word) { justify-content: center; min-width: var(--cb-target); padding-inline: 0; }
+}
+/* upload: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the drop area fills, no underline. */
+.cb-upload-drop:hover .cb-upload-title, .cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: none; }
+.cb-upload-drop:hover, .cb-upload-drop.cb-is-hover { background: var(--cb-hover-fill); }
+@media (max-width: 599px) {
+  .cb-upload-drop:hover .cb-upload-short { background: var(--cb-hover-fill); }
+}
+/* upload: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": the drop area has the dashed edge drop areas usually have (a disabled field no longer uses
+   dashes here); a file held over it turns the edge to the accent and fills it with the accent's tint. A file over
+   the limit takes the danger colour on its edge, and its second line still says why. */
+.cb-upload-drop { border-style: dashed; }
+.cb-upload-drop.cb-is-over { border-style: solid; border-color: var(--cb-accent, var(--cb-selected)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-accent, var(--cb-selected)); background: var(--cb-tint); }
+.cb-upload-drop:has(:disabled), .cb-upload-drop.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+.cb-upload-list > li.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 2) 0 0 var(--cb-danger); }
+.cb-upload-list > li.cb-is-invalid .cb-list-sub { color: var(--cb-danger); }
+.cb-upload-bar::before { border-color: var(--cb-accent, var(--cb-selected)); }
+@media (max-width: 599px) {
+  .cb-upload-drop:is(:has(:disabled), .cb-is-disabled) .cb-upload-short { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+}

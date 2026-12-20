@@ -1,0 +1,70 @@
+/* Cambric List, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* List: rows read down, split by single rules and no outer box, so it can sit in a panel.
+   A row has a main line, an optional muted second line and at most one action. The selected row is inverse. */
+.cb-list { margin: 0; padding: 0; list-style: none; }
+.cb-list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-2);
+  padding: var(--cb-space-1) var(--cb-inset-1);
+}
+/* In a panel, a dialog or a sheet the rows reach out by their own inset, into the box's padding, so the row text
+   lines up with the title and the text above and below it, while the cursor row keeps its room around the words. */
+:is(.cb-panel, .cb-panel > .cb-stack, .cb-dialog, .cb-sheet-body) > .cb-list { margin-inline: calc(var(--cb-inset-1) * -1); }
+.cb-list > li + li { border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-list-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cb-list-main, .cb-list-sub { overflow-wrap: anywhere; }
+/* A long name wraps, so the end that tells two rows apart (a number, an extension, who gets paid) is never cut.
+   .cb-list-clip keeps each line to one row, cut with an ellipsis, for dense lists where every name is short. */
+.cb-list-clip :is(.cb-list-main, .cb-list-sub) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
+.cb-list-sub { color: var(--cb-muted); }
+.cb-list > li[aria-current="true"] { background: var(--cb-selected); color: var(--cb-on-selected); border-radius: var(--cb-radius); }
+.cb-list > li[aria-current="true"] .cb-list-sub { color: var(--cb-on-selected); }
+/* The action fills the target height but takes no extra room: the row's own padding is its overflow. */
+.cb-list-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  flex: none;
+  max-width: 50%;
+  min-height: var(--cb-target);
+  margin: calc(var(--cb-space-1) * -1) 0;
+  padding: 0 var(--cb-inset-1);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: underline; }
+.cb-list-action:focus-visible, .cb-list-action.cb-is-focus { outline: var(--cb-line-width) solid currentColor; outline-offset: calc(var(--cb-line-width) * -1); }
+.cb-list-action:disabled, .cb-list-action.cb-is-disabled {
+  color: var(--cb-disabled);
+  text-decoration: underline dashed;
+  cursor: not-allowed;
+}
+.cb-list-action:active:not(:disabled), .cb-list-action.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-list { font-variant-numeric: tabular-nums; }
+/* Compact: data-density="compact" on the list or round it. Rows lose their padding down to what is left of the compact
+   target round one line, and the action comes down to the compact target. On touch the action is the touch size
+   again, so a row with an action grows to it; a row without one stays tight. */
+.cb-list > li:is([data-density="compact"] *) { padding-block: var(--cb-pad-compact); }
+.cb-list-action:is([data-density="compact"] *) { min-height: var(--cb-target-compact); margin-block: calc(var(--cb-pad-compact) * -1); }
+/* On touch, an action that is only an icon is still a whole target wide. */
+@media (pointer: coarse) {
+  .cb-list-action { min-width: var(--cb-target); justify-content: center; }
+}
+/* The word someone searched for, marked in the rows it found. */
+.cb-list mark { border-radius: var(--cb-radius); background: var(--cb-tint); color: inherit; font-weight: 700; }
+/* A small picture before the words (.cb-list-image), and one short value at the row's end (.cb-list-value), such as a price. */
+.cb-list-image { display: block; flex: none; box-sizing: border-box; width: calc(var(--cb-target) * 1.25); height: calc(var(--cb-target) * 1.25); border-radius: var(--cb-radius); background: var(--cb-tint); color: var(--cb-text); object-fit: contain; }
+.cb-list > li:has(.cb-list-image), .cb-split-row:has(.cb-list-image) { gap: var(--cb-inset-1); }
+.cb-list-value { flex: none; text-align: end; }
+/* list: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": an action fills, no underline; the current row sits on the tint, not inverse. */
+.cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-list > li[aria-current="true"] { background: var(--cb-tint); color: var(--cb-text); }
+.cb-list > li[aria-current="true"] .cb-list-sub { color: var(--cb-muted); }

@@ -1,0 +1,17 @@
+/* Cambric Finding, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Finding: one written finding first, in large type, then the small chart that backs it, then where the number comes
+   from. It reads as a sentence whether or not the chart draws. Put it inside a panel, or alone at the top of a page;
+   the chart is any chart part, kept small. An optional <strong> in the sentence holds the number that matters. */
+.cb-finding { display: flex; flex-direction: column; gap: var(--cb-space-1); margin: 0; min-width: 0; }
+.cb-finding-label { margin: 0; color: var(--cb-muted); }
+.cb-finding-text {
+  margin: 0;
+  max-width: var(--cb-width-lg);  /* a reading width: the measure alone is one character */
+  font-size: var(--cb-text-xl);
+  line-height: var(--cb-text-xl-line);
+  font-weight: 700;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.cb-finding-chart { margin: var(--cb-gap-tight) 0 0; min-width: 0; }
+.cb-finding-source { margin: 0; color: var(--cb-muted); }

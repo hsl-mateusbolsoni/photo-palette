@@ -1,0 +1,94 @@
+/* Cambric Colour tile, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Colour tile: shows a colour that is content, such as a picture's palette or a book's cover, never a system colour.
+   The page sets it inline on the fill, style="--cb-value-colour:#3A6E8F"; this is the one place a raw colour is
+   allowed, because it is the thing being shown. The name and value sit beside the fill on the page, never on the
+   colour, so they stay readable whatever it is. The fill keeps an edge, so a colour close to the page still shows.
+   Tiles (.cb-colours): each fill is a native button that copies the value. It starts disabled; palette.js enables it
+   and says "Copied" in the tile's live region. Without the script the value is plain text to select.
+   Matrix (.cb-colour-matrix): a table of ramps, one per row, steps across. A key cell (.cb-colour-key) has a heavy
+   frame in the text colour, ringed in the page colour so it reads on any fill, and a bold value: never colour alone.
+   Forced-state classes (.cb-is-*) are for the docs. */
+:where(.cb-colour-fill) { --cb-value-colour: var(--cb-page); --cb-value-ink: var(--cb-text); }
+.cb-colours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cb-target) * 4)), 1fr));
+  gap: var(--cb-space-1) var(--cb-inset-2);
+  justify-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-colour {
+  display: grid;
+  grid-template-columns: var(--cb-target) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--cb-inset-1);
+  min-width: 0;
+}
+.cb-colour-fill {
+  display: block;
+  width: var(--cb-target);
+  height: var(--cb-target);
+  margin: 0;
+  padding: 0;
+  background: var(--cb-value-colour);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  font: inherit;
+}
+button.cb-colour-fill:enabled { cursor: copy; }
+.cb-colour-text { display: grid; min-width: 0; }
+.cb-colour-name { overflow-wrap: anywhere; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-colour-value { font: inherit; font-family: var(--cb-font-mono); font-variant-numeric: tabular-nums; }
+.cb-colour-said { color: var(--cb-muted); }
+.cb-colour-said:not(:empty) { margin-inline-start: var(--cb-inset-1); }
+.cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name, .cb-colour.cb-is-hover .cb-colour-name { text-decoration: underline; }
+button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { border-color: var(--cb-hover); }
+.cb-colour-fill:focus-visible, .cb-colour.cb-is-focus .cb-colour-fill { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Text on the colour (.cb-colour-sample, on a tile or on the matrix): for a tool whose point is how text reads on a
+   colour, the value sits on the fill, in the ink the page sets beside the colour, style="--cb-value-ink:#FFFFFF".
+   The page picks black or white by contrast and can say which test it passes in a second line on the fill
+   (.cb-colour-pass, in words such as "AA 5.9:1"), so the result never rests on how the colour looks. The ink is
+   content, like the colour, and the only other raw colour allowed. */
+.cb-colour-sample { grid-template-columns: minmax(0, 1fr); }
+.cb-colour-sample .cb-colour-fill {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  height: auto;
+  min-height: calc(var(--cb-target) * 2);
+  padding: var(--cb-gap-tight) var(--cb-inset-1);
+  color: var(--cb-value-ink);
+  text-align: start;
+}
+.cb-colour-sample .cb-colour-fill .cb-colour-value { font-weight: 700; }
+.cb-colour-pass { overflow-wrap: anywhere; }
+.cb-colour-matrix.cb-colour-sample td .cb-colour-fill { min-height: var(--cb-target); min-width: calc(var(--cb-target) * 2); }
+/* Matrix: a ramp per row, its steps across. Wrap it in .cb-table-wrap so a wide one scrolls inside, not the page;
+   name it with aria-label and say what the key marks in a line of text above, outside the part that scrolls. */
+.cb-colour-matrix { border-collapse: collapse; }
+/* After a line of text, a half-row gap before the matrix. */
+* + .cb-table-wrap:has(> .cb-colour-matrix) { margin-top: var(--cb-space-1); }
+.cb-colour-matrix th { font-weight: 400; text-align: start; white-space: nowrap; }
+.cb-colour-matrix thead th { color: var(--cb-muted); }
+.cb-colour-matrix th, .cb-colour-matrix td { padding-block: 0 var(--cb-space-1); padding-inline: 0 var(--cb-inset-1); vertical-align: top; }
+.cb-colour-matrix th:last-child, .cb-colour-matrix td:last-child { padding-inline-end: 0; }
+.cb-colour-matrix tbody th { line-height: var(--cb-target); }
+.cb-colour-matrix td .cb-colour-fill { width: 100%; min-width: calc(var(--cb-target) * 1.5); }
+.cb-colour-matrix td .cb-colour-value { display: block; white-space: nowrap; }
+.cb-colour-key .cb-colour-fill {
+  border: calc(var(--cb-line-width) * 2) solid var(--cb-text);
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-surface, var(--cb-page));
+}
+.cb-colour-key .cb-colour-value { font-weight: 700; }
+/* Holds the hidden words that say "key", so they scroll with the table instead of widening the page. */
+.cb-colour-key { position: relative; }
+/* After a line of text, the same half-row gap as a matrix has. */
+* + .cb-colours { margin-top: var(--cb-space-1); }
+/* On a phone, two tiles a row, so a set of sixteen doesn't take sixteen rows. */
+@media (max-width: 599px) {
+  .cb-colours { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cb-space-1) var(--cb-inset-1); }
+}
+/* palette: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the name stays plain. */
+.cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name, .cb-colour.cb-is-hover .cb-colour-name { text-decoration: none; }

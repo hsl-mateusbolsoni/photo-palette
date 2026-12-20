@@ -1,0 +1,33 @@
+/* Cambric Empty state, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Empty: what shows where there's nothing yet: a picture, a title, a line and one action, centred in the space the content
+   will take. The picture is faint cards like the rows to come (.cb-empty-art with .cb-empty-card, -line and -badge), or
+   a small drawing of the subject (-ink, -fill and -gone). Both are aria-hidden: the words carry the meaning. */
+.cb-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cb-space-1);
+  padding: var(--cb-space-3) var(--cb-inset-2);
+  text-align: center;
+}
+.cb-empty > p { max-width: calc(var(--cb-inset-2) * 20); margin: 0; text-wrap: balance; }
+.cb-empty > .cb-empty-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); font-weight: 700; }
+/* A title and its line sit right together; the button stands a little apart. */
+.cb-empty > .cb-empty-title + p { margin-block-start: calc(var(--cb-space-1) * -1 + var(--cb-space-025)); color: var(--cb-muted); }
+.cb-empty > .cb-empty-title ~ :is(.cb-button, a) { margin-block-start: var(--cb-space-050); }
+.cb-empty-icon { color: var(--cb-muted); }
+.cb-empty-art { display: block; width: calc(var(--cb-inset-2) * 12); max-width: 100%; height: auto; overflow: visible; fill: none; }
+.cb-empty-card { fill: var(--cb-surface, var(--cb-page)); stroke: var(--cb-line); rx: var(--cb-radius-outer); }
+.cb-empty-line { fill: var(--cb-tint); }
+.cb-empty-line:is(rect) { rx: var(--cb-radius); }
+.cb-empty-badge { fill: var(--cb-accent, var(--cb-selected)); stroke: var(--cb-surface, var(--cb-page)); stroke-width: 4; }
+.cb-empty-badge + use { color: var(--cb-on-accent, var(--cb-on-selected)); fill: currentcolor; }
+/* A drawing: solid lines for what's there, the accent for the one thing in it, dashes for what's missing. */
+.cb-empty-ink { stroke: var(--cb-text); stroke-width: 2; }
+.cb-empty-fill { fill: var(--cb-accent, var(--cb-selected)); }
+.cb-empty-gone { stroke: var(--cb-edge); stroke-width: 1.5; stroke-dasharray: 4 5; }
+/* On a phone the action fills the width. */
+@media (max-width: 599px) { .cb-empty > .cb-button:not(.cb-button-icon) { align-self: stretch; justify-content: center; text-align: center; } }
+/* empty: avatar-round, from [shape] in the rules. */
+/* The badge on the cards is round where the system's avatars are. */
+.cb-empty-badge { rx: var(--cb-radius-full); }

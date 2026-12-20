@@ -1,0 +1,64 @@
+/* Cambric Stacked bar chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Stacked bar chart: one bar split into the parts of a whole, with the total in words above it and each part named with its
+   value in a row below, in the bar's order. Set each part's amount with --cb-value on its span and the same order in the
+   list: the n-th swatch takes the n-th part's fill, so the words sit beside a sample of their part, not in a legend.
+   Parts differ by pattern, not colour, in the system's pattern order (by default solid ink, a hatch, the quiet fill,
+   level lines); a "rest" part (free space, the
+   unsold, the unused) is an empty box. Up to four parts and a rest. The bar is decoration (aria-hidden): the list and
+   the total carry every number, so it reads without the picture. Plain HTML and CSS; widths come from flex-grow. */
+.cb-stackbar { margin: 0; }
+.cb-stackbar-total { margin: 0 0 var(--cb-gap-tight); }
+.cb-stackbar-total strong { font-weight: 700; }
+.cb-stackbar-bar { display: flex; gap: calc(var(--cb-line-width) * 2); height: var(--cb-line-height); }
+.cb-stackbar-bar > span {
+  --cb-value: 0;
+  flex: var(--cb-value) 1 0;
+  min-width: calc(var(--cb-line-width) * 2);
+  border-radius: var(--cb-radius);
+}
+/* The four fills, in the system's pattern order (--cb-chart-pattern-1 to -4, from [charts] patterns in the rules), on the
+   bar's parts and on the list's swatches alike. Drawn patterns carry an outline in ink (--cb-chart-pattern-edge-N). */
+.cb-stackbar-bar > :nth-child(1), .cb-stackbar-parts > :nth-child(1)::before { background: var(--cb-chart-pattern-1), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-1); }
+.cb-stackbar-bar > :nth-child(2), .cb-stackbar-parts > :nth-child(2)::before { background: var(--cb-chart-pattern-2), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-2); }
+.cb-stackbar-bar > :nth-child(3), .cb-stackbar-parts > :nth-child(3)::before { background: var(--cb-chart-pattern-3), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-3); }
+.cb-stackbar-bar > :nth-child(4), .cb-stackbar-parts > :nth-child(4)::before { background: var(--cb-chart-pattern-4), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-4); }
+.cb-stackbar-bar > .cb-stackbar-rest, .cb-stackbar-parts > .cb-stackbar-rest::before {
+  background: none;
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet);
+}
+.cb-stackbar-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--cb-inset-2);
+  margin: var(--cb-gap-tight) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-stackbar-parts li { display: inline-flex; align-items: baseline; gap: 0 var(--cb-inset-1); flex-wrap: wrap; }
+.cb-stackbar-parts li::before { align-self: center; }
+.cb-stackbar-parts li::before {
+  content: "";
+  flex: none;
+  width: var(--cb-line-height);
+  height: calc(var(--cb-line-height) / 2);
+  border-radius: var(--cb-radius);
+}
+.cb-stackbar-parts strong { font-weight: 700; }
+.cb-stackbar-share { color: var(--cb-muted); }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-stackbar { font-variant-numeric: tabular-nums; }
+/* stackbar: fill-solid, from [shape] in the rules. */
+/* Solid: the fourth part keeps its hatch the other way, in the quiet colour, as before level lines came in. */
+.cb-stackbar-bar > :nth-child(4):not(.cb-stackbar-rest), .cb-stackbar-parts > :nth-child(4):not(.cb-stackbar-rest)::before {
+  background: repeating-linear-gradient(-45deg, var(--cb-chart-quiet) 0 var(--cb-line-width), transparent 0 calc(var(--cb-line-width) * 3));
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet);
+}
+/* stackbar: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-stackbar-bar > :is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(4)), .cb-stackbar-parts > :is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(4))::before { box-shadow: none; }
+.cb-stackbar-bar > :nth-child(1), .cb-stackbar-parts > :nth-child(1)::before { background: var(--cb-chart-1); }
+.cb-stackbar-bar > :nth-child(2), .cb-stackbar-parts > :nth-child(2)::before { background: var(--cb-chart-2); }
+.cb-stackbar-bar > :nth-child(3), .cb-stackbar-parts > :nth-child(3)::before { background: var(--cb-chart-3); }
+.cb-stackbar-bar > :nth-child(4):not(.cb-stackbar-rest), .cb-stackbar-parts > :nth-child(4):not(.cb-stackbar-rest)::before { background: var(--cb-chart-4); box-shadow: none; }
+.cb-stackbar-bar > .cb-stackbar-rest, .cb-stackbar-parts > .cb-stackbar-rest::before { background: none; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet); }

@@ -1,0 +1,90 @@
+/* Cambric Scatter chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Scatter chart: how two numbers go together across many things, one dot a thing, such as each program's size on disk
+   against the seconds it takes to load. Set the scale's ends on the figure (--cb-xmin, --cb-xmax, --cb-ymin,
+   --cb-ymax) and each dot's two numbers on its <i> (--cb-x, --cb-y), in their own units. Up to three groups: a plain dot
+   is the first, .cb-scatter-2 and .cb-scatter-3 the second and third, in the system's pattern order, named in a chart
+   key. Dots are boxes placed in the plot, not drawn in a stretched picture, so at any width they stay the same size and
+   shape, and right to left the x scale runs from the right like the labels. The plot is a picture with a finding; every
+   dot is a row of the table under it. Plain HTML and CSS. */
+.cb-scatter {
+  --cb-xmin: 0;
+  --cb-xmax: 100;
+  --cb-ymin: 0;
+  --cb-ymax: 100;
+  --cb-rows: 8;
+  --cb-dot: calc(var(--cb-line-height) / 2);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--cb-inset-1);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+/* The name of each scale, in words: the y scale's above the plot, the x scale's under its labels. */
+.cb-scatter-ytitle { grid-column: 1 / -1; margin: 0 0 calc(var(--cb-line-height) / 2); color: var(--cb-muted); }
+.cb-scatter-xtitle { grid-column: 2; margin: 0; color: var(--cb-muted); text-align: center; }
+.cb-scatter-y { display: flex; flex-direction: column; justify-content: space-between; text-align: end; color: var(--cb-muted); }
+.cb-scatter-y > * { margin: calc(var(--cb-line-height) / -2) 0; }
+.cb-scatter-plot {
+  position: relative;
+  height: calc(var(--cb-rows) * var(--cb-line-height));
+  margin-inline-end: calc(var(--cb-dot) / 2);
+  background:
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 0 / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 50% / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 100% / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 0 / var(--cb-line-width) 100% no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 50% 0 / var(--cb-line-width) 100% no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 100% 0 / var(--cb-line-width) 100% no-repeat;
+}
+/* A dot: centred on its point, with a ring of page round it so dots that overlap stay apart. Its corners follow the
+   system's: square where corners are square (DOS draws a cell), round where they are soft. */
+.cb-scatter-plot > i {
+  --cb-x: 0;
+  --cb-y: 0;
+  position: absolute;
+  inset-inline-start: calc((var(--cb-x) - var(--cb-xmin)) / (var(--cb-xmax) - var(--cb-xmin)) * 100%);
+  bottom: calc((var(--cb-y) - var(--cb-ymin)) / (var(--cb-ymax) - var(--cb-ymin)) * 100%);
+  box-sizing: border-box;
+  width: var(--cb-dot);
+  height: var(--cb-dot);
+  margin-inline-start: calc(var(--cb-dot) / -2);
+  margin-bottom: calc(var(--cb-dot) / -2);
+  border-radius: calc(var(--cb-radius) * 100);
+  background: var(--cb-chart-pattern-1), var(--cb-surface, var(--cb-page));
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-1), 0 0 0 var(--cb-line-width) var(--cb-surface, var(--cb-page));
+}
+/* Groups two and three: larger, so their pattern shows inside the dot. */
+.cb-scatter-plot > :is(.cb-scatter-2, .cb-scatter-3) {
+  width: calc(var(--cb-dot) * 1.5);
+  height: calc(var(--cb-dot) * 1.5);
+  margin-inline-start: calc(var(--cb-dot) * -0.75);
+  margin-bottom: calc(var(--cb-dot) * -0.75);
+}
+.cb-scatter-plot > .cb-scatter-2 { background: var(--cb-chart-pattern-2), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-2), 0 0 0 var(--cb-line-width) var(--cb-surface, var(--cb-page)); }
+.cb-scatter-plot > .cb-scatter-3 { background: var(--cb-chart-pattern-3), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-3), 0 0 0 var(--cb-line-width) var(--cb-surface, var(--cb-page)); }
+/* The x labels: each a point at its place on the scale (first, middle, last), its words centred on it; the first and
+   last keep to the plot's ends. */
+.cb-scatter-x { grid-column: 2; display: flex; justify-content: space-between; margin-inline-end: calc(var(--cb-dot) / 2); color: var(--cb-muted); }
+.cb-scatter-x > * { display: flex; justify-content: center; width: 0; white-space: nowrap; }
+.cb-scatter-x > :first-child { justify-content: flex-start; }
+.cb-scatter-x > :last-child { justify-content: flex-end; }
+.cb-scatter > figcaption, .cb-scatter > details { grid-column: 1 / -1; }
+.cb-scatter > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* Reading a value (scatter.js): the other dots fade. */
+.cb-scatter-plot { touch-action: pan-y; }
+.cb-scatter.cb-is-reading .cb-scatter-plot > i:not(.cb-is-picked) { opacity: 0.35; }
+.cb-scatter-plot > i.cb-is-picked { z-index: 1; }
+.cb-scatter-plot:focus-visible, .cb-scatter-plot.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* scatter: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness.
+   Every group keeps one dot size here: colour, not a pattern, tells them apart. */
+.cb-scatter-plot > i { background: var(--cb-chart-1); box-shadow: 0 0 0 var(--cb-line-width) var(--cb-surface, var(--cb-page)); }
+.cb-scatter-plot > .cb-scatter-2 { background: var(--cb-chart-2); box-shadow: 0 0 0 var(--cb-line-width) var(--cb-surface, var(--cb-page)); }
+.cb-scatter-plot > .cb-scatter-3 { background: var(--cb-chart-3); box-shadow: 0 0 0 var(--cb-line-width) var(--cb-surface, var(--cb-page)); }
+.cb-scatter-plot > :is(.cb-scatter-2, .cb-scatter-3) {
+  width: var(--cb-dot);
+  height: var(--cb-dot);
+  margin-inline-start: calc(var(--cb-dot) / -2);
+  margin-bottom: calc(var(--cb-dot) / -2);
+}

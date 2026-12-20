@@ -1,0 +1,23 @@
+/* Cambric Swarm plot, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Swarm plot: every single thing as a dot along one scale, pushed apart where they would overlap, so the crowd and the odd
+   ones both show. One SVG, viewBox "0 0 280 120": a <circle> a thing, centred on the line through the middle; the odd ones
+   have .cb-swarm-odd. The middle value is a dashed line, named above it. Names sit over the drawing as text in
+   .cb-swarm-name, placed by --cb-x (percent of the width) and --cb-y (percent of the height). The table under it counts
+   the things at each step. */
+.cb-swarm { margin: 0; font-variant-numeric: tabular-nums; }
+.cb-swarm-plot { position: relative; max-width: calc(var(--cb-line-height) * 20); padding-top: var(--cb-line-height); }
+.cb-swarm-plot > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cb-swarm-plot > svg:dir(rtl) { scale: -1 1; }
+.cb-swarm-plot circle { fill: var(--cb-chart-quiet); }
+.cb-swarm-plot .cb-swarm-odd { fill: var(--cb-chart-ink); }
+.cb-swarm-plot path { fill: none; stroke: var(--cb-chart-grid); stroke-width: var(--cb-line-width); vector-effect: non-scaling-stroke; }
+.cb-swarm-plot .cb-swarm-middle { stroke: var(--cb-chart-ink); stroke-dasharray: var(--cb-chart-dash); }
+.cb-swarm-name { --cb-x: 50; --cb-y: 0; position: absolute; inset-inline-start: calc(var(--cb-x) * 1%); top: calc(var(--cb-line-height) + (100% - var(--cb-line-height)) * var(--cb-y) / 100); display: flex; justify-content: center; width: 0; white-space: nowrap; }
+.cb-swarm-name:first-of-type { top: 0; }
+.cb-swarm-end { justify-content: flex-end; font-weight: 700; }
+.cb-swarm-x { display: flex; justify-content: space-between; max-width: calc(var(--cb-line-height) * 20); color: var(--cb-muted); }
+.cb-swarm > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* swarm: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": the crowd takes a soft step of the first chart colour, the odd ones all of it. */
+.cb-swarm-plot circle { fill: color-mix(in srgb, var(--cb-chart-1) 55%, var(--cb-surface, var(--cb-page))); }
+.cb-swarm-plot .cb-swarm-odd { fill: var(--cb-chart-1); }

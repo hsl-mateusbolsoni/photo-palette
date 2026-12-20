@@ -1,0 +1,87 @@
+/* Cambric Command menu, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Command menu: a dialog (class cb-dialog cb-command) with a list of commands and their keys, opened by a button.
+   Without scripts it is a plain list: each command is a button in a <form method="dialog">, so pressing one closes it,
+   or a link. components.js shows the search box (hidden until then), filters as you type, moves with Up and Down,
+   and runs the first match on Enter. That match is inverse: what Enter would run. */
+.cb-command-search { display: block; margin: 0 0 var(--cb-space-1); }
+.cb-command-search[hidden] { display: none; }
+.cb-command-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: calc(var(--cb-target) * 7);
+  overflow-y: auto;
+}
+.cb-command-list > li[hidden] { display: none; }
+.cb-command-item {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-2);
+  width: 100%;
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: 0;
+  border-radius: var(--cb-radius-outer);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-command-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* Shortcuts use the kbd component (.cb-kbd .cb-kbd-end). .cb-command-key is the older name; it still works until 2.0.0. */
+.cb-command-key { flex: none; font: inherit; color: var(--cb-muted); white-space: nowrap; }
+.cb-command-item:hover .cb-command-label, .cb-command-item.cb-is-hover .cb-command-label { text-decoration: underline; }
+.cb-command-item:focus-visible, .cb-command-item.cb-is-focus { outline: var(--cb-line-width) solid var(--cb-text); outline-offset: calc(var(--cb-line-width) * -3); }
+.cb-command-item.cb-is-chosen { background: var(--cb-selected); color: var(--cb-on-selected); }
+.cb-command-item.cb-is-chosen .cb-command-key { color: var(--cb-on-selected); }
+.cb-command-item.cb-is-chosen:focus-visible, .cb-command-item.cb-is-chosen.cb-is-focus { outline-color: var(--cb-on-selected); }
+.cb-command-item:disabled, .cb-command-item.cb-is-disabled { color: var(--cb-disabled); cursor: not-allowed; }
+.cb-command-item:disabled .cb-command-label { text-decoration: none; }
+.cb-command-empty { display: flex; align-items: center; min-height: var(--cb-target); padding: 0 var(--cb-inset-1); color: var(--cb-muted); }
+.cb-command-empty[hidden] { display: none; }
+.cb-command-item:active:not(:disabled), .cb-command-item.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* On a phone it fills the screen: the search at the top, clear of the keyboard, the list under it, and a Close button,
+   since there's no Escape (.cb-command-close; a menu without one stays a box). Only while it is open over the page (:modal): one drawn in
+   the page stays as tall as its list. Keys are left out on a touch screen. */
+.cb-command-close { display: none; }
+@media (pointer: coarse) { .cb-command-item > .cb-kbd, .cb-command-key { display: none; } }
+@media (max-width: 599px) {
+  .cb-command[open]:modal:has(> .cb-command-close) {
+    inset: 0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: var(--cb-space-1) var(--cb-inset-2) env(safe-area-inset-bottom);
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .cb-command[open]:modal:has(> .cb-command-close) > .cb-dialog-title { position: static; margin: 0; padding: 0; background: none; }
+  .cb-command[open]:modal > .cb-command-close { display: inline-flex; }
+  .cb-command[open]:modal:has(> .cb-command-close) > :is(.cb-command-search, form) { grid-column: 1 / -1; }
+  .cb-command[open]:modal:has(> .cb-command-close) > .cb-command-search { margin-top: var(--cb-space-1); }
+  .cb-command[open]:modal:has(> .cb-command-close) > form { align-self: stretch; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .cb-command[open]:modal:has(> .cb-command-close) .cb-command-list { max-height: none; }
+}
+/* command: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": rounded items; they fill on hover and the chosen one sits on the tint. */
+.cb-command-list { padding: var(--cb-space-050); }
+.cb-command-item { border-radius: var(--cb-radius); }
+.cb-command-item:hover, .cb-command-item.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-command-item:hover .cb-command-label, .cb-command-item.cb-is-hover .cb-command-label { text-decoration: none; }
+.cb-command-item.cb-is-chosen { background: var(--cb-tint); color: var(--cb-text); }
+.cb-command-item.cb-is-chosen .cb-command-key { color: var(--cb-muted); }
+.cb-command-item.cb-is-chosen:focus-visible, .cb-command-item.cb-is-chosen.cb-is-focus { outline-color: var(--cb-text); }
+/* command: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the command menu is a dialog, which is frosted; its rows let the frost
+   show, and the chosen and pressed rows still fill. */
+.cb-command-item { background: transparent; }

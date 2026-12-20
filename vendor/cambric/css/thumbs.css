@@ -1,0 +1,79 @@
+/* Cambric Thumbnail picker, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Thumbnail picker: one picture from a few, such as a label or a cover. Native radios inside their labels, grouped in
+   a fieldset, so arrow keys move between them and it works without scripts. The chosen picture has a heavy ring a step
+   away from it, and its caption turns bold, so it never relies on the picture. The radio itself is hidden, not removed:
+   the whole tile is the target. Add .cb-thumbs-marked to the group to show the radio too, in the picture's corner. The
+   caption is optional: without one, give the radio an aria-label. Pictures are an <img> or an inline <svg> with class
+   .cb-thumb-pic; their shape sets the height. Forced-state classes (.cb-is-*) on a label are for the docs. */
+.cb-thumbs {
+  --cb-thumb-ring: calc(var(--cb-line-width) * 3);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--cb-target) * 2.25), 1fr));
+  gap: var(--cb-space-2) var(--cb-inset-2);
+  justify-self: stretch;
+  align-items: start;
+  margin-block: calc(var(--cb-thumb-ring) * 2); /* the ring stays clear of the question and the help */
+}
+.cb-thumb {
+  position: relative;
+  display: grid;
+  gap: var(--cb-inset-1);
+  min-width: 0;
+  max-width: calc(var(--cb-target) * 5);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-thumb-pic {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+}
+.cb-thumb-label { display: block; text-align: center; overflow-wrap: anywhere; }
+.cb-thumb-label:not(:has(> :not(input))) { display: contents; }
+.cb-thumb input { appearance: none; position: absolute; inset-block-start: 0; inset-inline-start: 0; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; opacity: 0; cursor: inherit; }
+.cb-thumb:has(:checked) .cb-thumb-label { font-weight: 700; }
+.cb-thumb:has(:checked) .cb-thumb-pic { outline: var(--cb-thumb-ring) solid var(--cb-text); outline-offset: var(--cb-thumb-ring); }
+.cb-thumb:hover .cb-thumb-label, .cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: underline; }
+.cb-thumb:hover .cb-thumb-pic, .cb-thumb.cb-is-hover .cb-thumb-pic { border-color: var(--cb-hover); }
+/* The focus ring goes round the whole tile, clear of the ring that says chosen. */
+.cb-thumb input:focus-visible { outline: 0; }
+.cb-thumb:has(:focus-visible), .cb-thumb.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-thumb-ring) * 2 + var(--cb-focus-offset)); border-radius: var(--cb-radius); }
+.cb-thumb:has(:disabled), .cb-thumb.cb-is-disabled { color: var(--cb-disabled); cursor: not-allowed; }
+.cb-thumb:has(:disabled) .cb-thumb-label { text-decoration: none; font-weight: 400; }
+.cb-thumb:has(:disabled) .cb-thumb-pic { border: var(--cb-line-width) dashed var(--cb-disabled-line); opacity: 0.5; }
+/* Marked: the radio shows in the picture's corner, the system's own radio on the page colour, so it reads on any picture. */
+.cb-thumbs-marked .cb-thumb input {
+  inset-block-start: var(--cb-space-1);
+  inset-inline-start: var(--cb-space-1);
+  width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  opacity: 1;
+}
+.cb-thumbs-marked .cb-thumb input:checked { box-shadow: inset 0 0 0 calc(var(--cb-line-height) / 4) var(--cb-surface, var(--cb-page)); background: var(--cb-text); }
+.cb-thumbs-marked .cb-thumb input:disabled { border: var(--cb-line-width) dashed var(--cb-disabled); }
+/* Pressed buttons (button.cb-thumb with aria-pressed): for pictures that act at once, such as loading a sample, where
+   arrow keys moving a radio would act on every press. Each is its own Tab stop with no caption: the picture's
+   alt text, or an aria-label, names it. The pressed one takes the chosen look (the ring), and the page keeps one
+   pressed at a time. Put them in a div with role="group" and an aria-label. */
+button.cb-thumb { margin: 0; padding: 0; background: none; border: 0; border-radius: var(--cb-radius); color: inherit; font: inherit; text-align: inherit; }
+button.cb-thumb[aria-pressed="true"] .cb-thumb-pic, button.cb-thumb.cb-is-press .cb-thumb-pic { outline: var(--cb-thumb-ring) solid var(--cb-text); outline-offset: var(--cb-thumb-ring); }
+button.cb-thumb:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-thumb-ring) * 2 + var(--cb-focus-offset)); }
+button.cb-thumb:disabled { color: var(--cb-disabled); cursor: not-allowed; }
+button.cb-thumb:disabled .cb-thumb-pic { border: var(--cb-line-width) dashed var(--cb-disabled-line); opacity: 0.5; }
+/* On a phone four pictures sit two by two, not three and one alone. */
+@media (max-width: 599px) {
+  .cb-thumbs:has(> .cb-thumb:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, calc(var(--cb-target) * 3))); }
+}
+/* thumbs: radio-round, from [shape] in the rules. */
+/* Round: the mark in the corner is a circle, like the system's radios. */
+.cb-thumbs-marked .cb-thumb input { border-radius: var(--cb-radius-full); }
+/* thumbs: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the caption stays plain. */
+.cb-thumb:hover .cb-thumb-label, .cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: none; }

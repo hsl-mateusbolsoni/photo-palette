@@ -1,0 +1,62 @@
+/* Cambric Stat, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Stat: one key figure, its label above it and the change since before below it, in words with an arrow.
+   Stats sit in a row (.cb-stats, a <dl>) that wraps when narrow; each stands on a rule, with no box.
+   The figure is twice the type size on two rows. The arrow is decoration: the words say up or down. */
+.cb-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cb-inset-2) * 12)), 1fr));
+  gap: var(--cb-space-2) var(--cb-inset-2);
+  margin: 0;
+}
+.cb-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: var(--cb-space-1);
+  border-top: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-stat-label { color: var(--cb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-stat-value {
+  margin: 0;
+  font-size: var(--cb-text-display);
+  line-height: var(--cb-text-display-line);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cb-stat-change { display: flex; align-items: flex-start; gap: var(--cb-inset-1); margin: 0; }
+.cb-stat-change > .cb-icon { flex: none; margin-top: calc((var(--cb-line-height) - var(--cb-icon-16)) / 2); }
+/* A note under the figure that isn't a change, such as the same figure per month: plain muted words, no arrow. */
+.cb-stat-note { margin: 0; color: var(--cb-muted); overflow-wrap: anywhere; }
+/* Column counts: cb-stats-2, -3 or -4 keep a block of stats in even rows on a wide screen, so six stats never leave
+   one alone on a row. On a narrow screen they go back to as many as fit, and on a phone two a row. */
+@media (min-width: 761px) {
+  .cb-stats-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cb-stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cb-stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Compact (cb-stats-compact): on a narrow screen, two stats a row and each figure at the title size, still bold, so a
+   block of six or eight fits a phone without a page of single rows. A wide screen is unchanged. */
+@media (max-width: 760px) {
+  .cb-stats-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cb-space-1) var(--cb-inset-2); }
+  .cb-stats-compact .cb-stat-value { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+}
+/* On a phone, two stats a row with their figures still big. A long label takes a second line, since a phone can't show
+   the rest of a cut one, and the figures beside each other stay level. */
+@media (max-width: 599px) {
+  .cb-stats:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+  .cb-stats:has(> :nth-child(2)) > .cb-stat { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .cb-stats > .cb-stat:nth-child(n + 3) { margin-block-start: var(--cb-space-2); }
+  .cb-stats-compact > .cb-stat:nth-child(n + 3) { margin-block-start: var(--cb-space-1); }
+  .cb-stat-label { white-space: normal; overflow-wrap: anywhere; }
+}
+/* As a list (cb-stats-list): on a phone each stat is a row, its words at the start and its figure at the end, so the figures
+   line up down one edge and an odd one is never left alone. The words say up or down; the arrow stays off. */
+@media (max-width: 599px) {
+  .cb-stats-list.cb-stats-list { display: block; }
+  .cb-stats-list.cb-stats-list > .cb-stat { display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-content: center; column-gap: var(--cb-inset-2); margin: 0; padding-block: var(--cb-space-1); }
+  .cb-stats-list.cb-stats-list > .cb-stat > .cb-stat-label { color: var(--cb-text); }
+  .cb-stats-list.cb-stats-list > .cb-stat > .cb-stat-value { grid-area: 1 / 2 / span 2; align-self: center; text-align: end; font-size: var(--cb-text-display); line-height: var(--cb-text-display-line); }
+  .cb-stats-list.cb-stats-list > .cb-stat > :is(.cb-stat-change, .cb-stat-note) { grid-area: 2 / 1; color: var(--cb-muted); }
+  .cb-stats-list .cb-stat-change > .cb-icon { display: none; }
+}

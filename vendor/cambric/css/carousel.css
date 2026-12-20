@@ -1,0 +1,74 @@
+/* Cambric Carousel, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Carousel: a row of slides (cards, pictures) that scrolls sideways, each slide snapping to the start. It is a list
+   people scroll, so every slide is reachable without scripts: by swipe, trackpad, the scroll bar, or the arrow keys
+   once the row has focus; Tab into a slide's link brings it into view. It never moves on its own. A "Show all" link
+   beside the title leads to the same things as a plain list. Previous and Next buttons start hidden; carousel.js shows
+   them, scrolls the row a page at a time, marks a button unavailable at its end and says which slides are in view.
+   Forced-state classes (.cb-is-*) are for the docs. */
+.cb-carousel { --cb-carousel-slide: min(85%, calc(var(--cb-inset-2) * 14)); display: grid; gap: var(--cb-space-1); min-width: 0; }
+.cb-carousel-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1) var(--cb-inset-2); }
+.cb-carousel-title { flex: 1 1 auto; min-width: 0; margin: 0; font-weight: 700; text-transform: var(--cb-title-case); overflow-wrap: anywhere; }
+.cb-carousel-nav { display: flex; align-items: center; gap: var(--cb-inset-1); }
+.cb-carousel-nav[hidden] { display: none; }
+.cb-carousel-said { color: var(--cb-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Points left in either direction: the icons turn round right to left, as the row does. */
+.cb-carousel-nav .cb-icon:dir(rtl) { transform: scaleX(-1); }
+/* Positioned, so hidden words inside a slide (.cb-hidden) scroll with it instead of widening the page. */
+.cb-carousel-list {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cb-carousel-slide);
+  gap: var(--cb-inset-2);
+  margin: 0;
+  padding: 0 0 var(--cb-space-1);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+.cb-carousel-list:focus-visible, .cb-carousel-list.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-carousel-list > li { display: flex; min-width: 0; scroll-snap-align: start; }
+.cb-carousel-list > li > * { flex: 1; min-width: 0; max-width: none; }
+/* Where the row goes on, its edge fades, so a card cut short reads as more to come (carousel.js says which edges). The fade
+   goes while the row has the focus, so its outline shows whole. */
+.cb-carousel-list { --cb-carousel-fade: calc(var(--cb-inset-2) * 3); }
+.cb-carousel-more-end:not(:focus-visible) { mask-image: linear-gradient(to right, var(--cb-text) calc(100% - var(--cb-carousel-fade)), transparent); /* physical: turned below */ }
+.cb-carousel-more-start:not(:focus-visible) { mask-image: linear-gradient(to left, var(--cb-text) calc(100% - var(--cb-carousel-fade)), transparent); /* physical: turned below */ }
+.cb-carousel-more-start.cb-carousel-more-end:not(:focus-visible) { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-carousel-fade), var(--cb-text) calc(100% - var(--cb-carousel-fade)), transparent); /* physical: the same both ways */ }
+.cb-carousel-more-end:not(.cb-carousel-more-start, :focus-visible):dir(rtl) { mask-image: linear-gradient(to left, var(--cb-text) calc(100% - var(--cb-carousel-fade)), transparent); /* physical: right to left */ }
+.cb-carousel-more-start:not(.cb-carousel-more-end, :focus-visible):dir(rtl) { mask-image: linear-gradient(to right, var(--cb-text) calc(100% - var(--cb-carousel-fade)), transparent); /* physical: right to left */ }
+/* One at a time: each slide fills the row. Its buttons sit under it, round a dot for each slide. */
+.cb-carousel-one { --cb-carousel-slide: 100%; }
+.cb-carousel-one > .cb-carousel-list { scrollbar-width: none; padding-bottom: 0; }
+.cb-carousel-one > .cb-carousel-list:not(:focus-visible) { mask-image: none; }
+.cb-carousel-under { justify-content: center; }
+.cb-carousel-dots { display: flex; align-items: center; gap: var(--cb-space-050); }
+.cb-carousel-dots > span { width: var(--cb-space-050); height: var(--cb-space-050); background: var(--cb-edge); border: calc(var(--cb-space-050) / 2) solid var(--cb-edge); border-radius: var(--cb-radius); }
+.cb-carousel-dots > .cb-is-on { width: calc(var(--cb-space-050) * 3); background: var(--cb-text); border-color: var(--cb-text); }
+.cb-carousel-picture { display: block; width: 100%; height: auto; background: var(--cb-tint); color: var(--cb-text); border-radius: var(--cb-radius-outer); }
+/* Small pictures under it, each a link to its slide, so they work without scripts too. */
+.cb-carousel-picks { display: flex; gap: var(--cb-inset-1); margin: 0; padding: 0; list-style: none; }
+.cb-carousel-picks > li { flex: 1 1 0; min-width: 0; max-width: calc(var(--cb-inset-2) * 6); }
+.cb-carousel-picks a { display: block; min-height: var(--cb-target); border: calc(var(--cb-line-width) * 2) solid transparent; border-radius: var(--cb-radius); overflow: hidden; }
+.cb-carousel-picks .cb-carousel-picture { border-radius: 0; height: 100%; min-height: var(--cb-target); }
+.cb-carousel-picks a:hover, .cb-carousel-picks a.cb-is-hover { border-color: var(--cb-edge); }
+.cb-carousel-picks a[aria-current] { border-color: var(--cb-text); }
+.cb-carousel-picks a:focus-visible, .cb-carousel-picks a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+@media (prefers-reduced-motion: reduce) { .cb-carousel-list { scroll-behavior: auto; } }
+/* Type role: text-title. */
+.cb-carousel-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* On a phone people swipe, so the arrows go and dots under the row say how many slides there are and where you are.
+   carousel.js adds the dots to a row that has none (.cb-carousel-swipe); past eight slides it writes the count instead.
+   What the count says is still read out. */
+.cb-carousel-swipe { display: none; }
+@media (max-width: 599px) {
+  .cb-carousel-swipe { display: flex; justify-content: center; color: var(--cb-muted); font-variant-numeric: tabular-nums; }
+  .cb-carousel-dots { gap: calc(var(--cb-line-width) * 6); }
+  .cb-carousel-dots > span { width: 0; height: 0; border-width: calc(var(--cb-line-width) * 3); }
+  .cb-carousel-dots > .cb-is-on { width: var(--cb-space-1); }
+  .cb-carousel-nav :is(.cb-carousel-prev, .cb-carousel-next) { display: none; }
+  .cb-carousel-head > .cb-carousel-nav { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); overflow: hidden; clip-path: inset(50%); }
+  .cb-carousel:has(> .cb-carousel-swipe) > .cb-carousel-list { scrollbar-width: none; padding-bottom: 0; }
+}

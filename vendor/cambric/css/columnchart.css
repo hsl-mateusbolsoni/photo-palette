@@ -1,0 +1,130 @@
+/* Cambric Stacked column chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Stacked column chart: one column per month (or week), each stacked from two to four parts, first part at the bottom.
+   Set --cb-max on the figure (the top of the plot) and --cb-value on each part's span: a part is exactly value / max of
+   the plot tall. Parts differ by the stacked bar's fills, in the same order: solid ink, a hatch, the quiet fill, the shade.
+   The key is the stacked bar's list (.cb-stackbar-parts), so its swatches match. An optional trend line runs over the
+   columns: an SVG drawn like the line chart's, with x = 0.5, 1.5, 2.5… (the middle of each column) and y = minus the
+   value, in a viewBox from 0 to the number of columns. The plot is a picture; every number is in the table under it. */
+.cb-columnchart {
+  --cb-max: 100;
+  --cb-rows: 8;
+  --cb-gap: var(--cb-inset-1);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--cb-inset-1);
+  margin: 0;
+  padding-top: calc(var(--cb-line-height) / 2);
+}
+.cb-columnchart-y { display: flex; flex-direction: column; justify-content: space-between; text-align: end; color: var(--cb-muted); }
+.cb-columnchart-y > * { margin: calc(var(--cb-line-height) / -2) 0; }
+.cb-columnchart-plot {
+  position: relative;
+  display: flex;
+  gap: var(--cb-gap);
+  height: calc(var(--cb-rows) * var(--cb-line-height));
+  background:
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 0 / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 50% / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 100% / 100% var(--cb-line-width) no-repeat;
+}
+.cb-columnchart-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column-reverse; }
+.cb-columnchart-col > span {
+  --cb-value: 0;
+  flex: none;
+  box-sizing: border-box;
+  height: calc(min(var(--cb-value) / var(--cb-max), 1) * 100%);
+  background-clip: padding-box;
+}
+/* A thin gap of page between stacked parts, taken out of the upper part so heights stay exact. */
+.cb-columnchart-col > span + span { border-bottom: calc(var(--cb-line-width) * 2) solid var(--cb-surface, var(--cb-page)); }
+.cb-columnchart-col > :last-child { border-start-start-radius: var(--cb-radius); border-start-end-radius: var(--cb-radius); }
+/* The stacked bar's four fills, in the system's pattern order (--cb-chart-pattern-N). */
+.cb-columnchart-col > :nth-child(1) { background: var(--cb-chart-pattern-1), var(--cb-surface, var(--cb-page)); background-clip: padding-box; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-1); }
+.cb-columnchart-col > :nth-child(2) { background: var(--cb-chart-pattern-2), var(--cb-surface, var(--cb-page)); background-clip: padding-box; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-2); }
+.cb-columnchart-col > :nth-child(3) { background: var(--cb-chart-pattern-3), var(--cb-surface, var(--cb-page)); background-clip: padding-box; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-3); }
+.cb-columnchart-col > :nth-child(4) { background: var(--cb-chart-pattern-4), var(--cb-surface, var(--cb-page)); background-clip: padding-box; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-4); }
+/* A period still running, such as this month (.cb-columnchart-open on the column): its parts are outlines with no
+   fill, as the day strip draws today, so it reads as neither short nor done. Its key entry is .cb-columnchart-open. */
+.cb-columnchart-col.cb-columnchart-open > span {
+  background: none;
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-ink);
+}
+.cb-columnchart > .cb-stackbar-parts > li.cb-columnchart-open::before { background: none; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-ink); }
+/* The trend line, set off from the columns by a band of page above and below it, so it reads over solid ink too. */
+.cb-columnchart-trend {
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(var(--cb-gap) / -2);
+  width: calc(100% + var(--cb-gap));
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(var(--cb-line-width) * 2) 0 var(--cb-surface, var(--cb-page))) drop-shadow(0 calc(var(--cb-line-width) * -2) 0 var(--cb-surface, var(--cb-page)));
+}
+/* Right to left, the columns run from the right, so the trend line is mirrored to match. */
+.cb-columnchart-trend:dir(rtl) { scale: -1 1; }
+.cb-columnchart-trend polyline {
+  fill: none;
+  stroke: var(--cb-chart-ink);
+  stroke-width: calc(var(--cb-line-width) * 2);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.cb-columnchart-x { grid-column: 2; display: flex; gap: var(--cb-gap); color: var(--cb-muted); }
+.cb-columnchart-x > * { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; white-space: nowrap; }
+/* The key: the stacked bar's list, plus the trend line's swatch. */
+.cb-columnchart > .cb-stackbar-parts { grid-column: 1 / -1; margin-top: var(--cb-space-1); }
+.cb-columnchart > .cb-stackbar-parts > li.cb-columnchart-line::before {
+  height: calc(var(--cb-line-width) * 2);
+  background: var(--cb-chart-ink);
+  box-shadow: none;
+}
+.cb-columnchart > figcaption, .cb-columnchart > details { grid-column: 1 / -1; }
+.cb-columnchart > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* On a narrow screen the columns sit closer, and only every third label shows, so the labels never run together. */
+@media (max-width: 760px) {
+  .cb-columnchart { --cb-gap: calc(var(--cb-line-width) * 4); }
+  .cb-columnchart-x > :not(:nth-child(3n+1)) { visibility: hidden; }
+}
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-columnchart { font-variant-numeric: tabular-nums; }
+/* Picking a column (.cb-columnchart-pick on the figure): with columnchart.js the pointer or the arrow keys pick a column,
+   a caret under it marks it (.cb-is-picked), and its data-label is written into the figure's own
+   <output class="cb-columnchart-value">, or else the panel's value. Without the script, mark one column cb-is-picked in
+   the markup and write its value in the output yourself; the table still has every column. */
+.cb-columnchart-col { position: relative; }
+.cb-columnchart-pick .cb-columnchart-plot { touch-action: pan-y; }
+.cb-columnchart-plot:focus-visible, .cb-columnchart-plot.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-columnchart-pick .cb-columnchart-x { padding-top: calc(var(--cb-line-height) / 4 + var(--cb-line-width) * 2); }
+.cb-columnchart-col.cb-is-picked::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + var(--cb-line-width) * 2);
+  left: 50%; /* physical: centred by translate(-50%), the same both ways */
+  width: var(--cb-inset-1);
+  height: calc(var(--cb-line-height) / 4);
+  transform: translateX(-50%);
+  background: var(--cb-text);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.cb-columnchart > .cb-columnchart-value { grid-column: 1 / -1; order: -1; margin-bottom: var(--cb-space-1); font-weight: 700; }
+/* Reading a value in a note (columnchart.js): the other columns fade, and no caret is needed. */
+.cb-columnchart-plot { touch-action: pan-y; }
+.cb-columnchart.cb-is-reading .cb-columnchart-col:not(.cb-is-picked) { opacity: 0.4; }
+.cb-columnchart:not(.cb-columnchart-pick) .cb-columnchart-col.cb-is-picked::after { content: none; }
+/* columnchart: fill-solid, from [shape] in the rules. */
+/* Solid: as in the stacked bar, the fourth part keeps its hatch the other way, in the quiet colour. */
+.cb-columnchart-col > :nth-child(4) {
+  background: repeating-linear-gradient(-45deg, var(--cb-chart-quiet) 0 var(--cb-line-width), transparent 0 calc(var(--cb-line-width) * 3));
+  background-color: var(--cb-surface, var(--cb-page));
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet);
+}
+/* columnchart: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-columnchart-col > :nth-child(1) { background: var(--cb-chart-1); box-shadow: none; }
+.cb-columnchart-col > :nth-child(2) { background: var(--cb-chart-2); box-shadow: none; }
+.cb-columnchart-col > :nth-child(3) { background: var(--cb-chart-3); box-shadow: none; }
+.cb-columnchart .cb-columnchart-col > :nth-child(4) { background: var(--cb-chart-4); box-shadow: none; }
+.cb-columnchart-col.cb-columnchart-open > :is(span, :nth-child(n)) { background: none; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet); }

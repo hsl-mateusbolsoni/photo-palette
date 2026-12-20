@@ -1,0 +1,98 @@
+/* Cambric Action footer, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Action footer: the bar at the bottom of a screen that holds what people do last, such as Save. It sticks to the
+   bottom while the page scrolls, keeps clear of a phone's home indicator, and with footbar.js rises above the
+   on-screen keyboard. A status on the left and at most three actions on the right; a toolbar may sit on its own row
+   above them. It is a rule across the screen, not a box. */
+.cb-footbar {
+  --cb-keyboard: 0;
+  position: sticky;
+  bottom: var(--cb-keyboard);
+  z-index: var(--cb-layer-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--cb-inset-2);
+  min-height: var(--cb-target);
+  margin-top: var(--cb-space-2);
+  padding-block: 0 env(safe-area-inset-bottom); padding-inline: var(--cb-inset-2) 0;
+  background: var(--cb-surface, var(--cb-page));
+  border-top: var(--cb-line-width) solid var(--cb-line);
+}
+/* Whatever scrolls the bar (the page or a box) keeps what takes focus clear of it when it scrolls into view, never under it (WCAG 2.4.11). */
+:where(:has(.cb-footbar)) { scroll-padding-bottom: calc(var(--cb-target) * 2); }
+.cb-footbar-status {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: normal; /* narrows past a word, which is then cut off; never split letter by letter */
+  color: var(--cb-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A question in the status's place, before an action that loses something: it wraps rather than be cut, since people
+   decide by it, and on a phone it takes a line of its own. The page swaps the status and actions for it, and back. */
+.cb-footbar-ask { flex: 1 1 calc(var(--cb-target) * 4); min-width: 0; margin: 0; padding-block: var(--cb-space-050); font-weight: 700; }
+.cb-footbar-actions { display: flex; align-self: stretch; margin-inline-start: auto; }
+.cb-footbar-actions .cb-button { border-top: 0; border-bottom: 0; border-inline-end: 0; border-radius: 0; }
+/* A toolbar takes the whole first row, the status and actions sit under it. */
+.cb-footbar > .cb-toolbar {
+  flex: 1 0 100%;
+  margin: 0;
+  padding-block: var(--cb-space-1); padding-inline: 0 var(--cb-inset-2);
+  border-bottom: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-footbar > .cb-toolbar + * { margin-top: 0; } /* the status lines up with the buttons beside it */
+/* On a phone the actions take their own row under the status and fill it: one the whole width, two side by side, three
+   stacked with the main one on top, as in a dialog. Tab follows what's seen where browsers have reading-flow. */
+@media (max-width: 599px) {
+  .cb-footbar:has(> .cb-footbar-actions) { gap: var(--cb-space-100) 0; padding-block: var(--cb-space-100) calc(var(--cb-space-150) + env(safe-area-inset-bottom)); padding-inline: var(--cb-inset-2); }
+  .cb-footbar:has(> .cb-footbar-actions) > .cb-footbar-status { flex: 1 0 100%; }
+  .cb-footbar:has(> .cb-footbar-actions) > .cb-footbar-ask { padding-block: 0; }
+  .cb-footbar > .cb-footbar-actions { flex: 1 0 100%; flex-wrap: nowrap; gap: var(--cb-space-100); margin: 0; }
+  .cb-footbar > .cb-footbar-actions > .cb-button { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius); }
+  .cb-footbar > .cb-footbar-actions > .cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+  .cb-footbar > .cb-footbar-actions:has(> :nth-child(3)) { flex-direction: column-reverse; reading-flow: flex-visual; }
+  .cb-footbar > .cb-footbar-actions:has(> :nth-child(3)) > .cb-button { flex: none; width: 100%; }
+  :where(:has(.cb-footbar-actions)) { scroll-padding-bottom: calc(var(--cb-target) * 3); }
+  :where(:has(.cb-footbar-actions > :nth-child(3))) { scroll-padding-bottom: calc(var(--cb-target) * 5); }
+}
+/* Buying (.cb-buybar): the price on top of the button that adds the thing, said once on the page, with a note such as how
+   many are left. Wide, they sit in the page where they're written, the note beside the button. On a phone they stay across
+   the foot of the screen, so people can buy from anywhere on it: the price and the note share a line, and the button fills
+   the width under them. */
+.cb-buybar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--cb-space-100) var(--cb-inset-2); }
+.cb-buybar-price { grid-column: 1 / -1; margin: 0; font-size: var(--cb-text-display); line-height: var(--cb-text-display-line); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cb-buybar-note { color: var(--cb-muted); }
+@media (max-width: 599px) {
+  .cb-buybar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--cb-layer-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    padding: var(--cb-space-150) var(--cb-inset-2) calc(var(--cb-space-150) + env(safe-area-inset-bottom));
+    background: var(--cb-surface, var(--cb-page));
+    border-top: var(--cb-line-width) solid var(--cb-line);
+  }
+  .cb-buybar > .cb-buybar-price { flex: 0 1 auto; min-width: 0; font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+  .cb-buybar > .cb-buybar-note { flex: 1 1 auto; order: 1; min-width: 0; text-align: end; overflow-wrap: anywhere; }
+  .cb-buybar > .cb-button { flex: 1 1 100%; order: 2; min-width: 0; justify-content: center; text-align: center; }
+  body:has(.cb-buybar) { padding-block-end: calc(var(--cb-target) + var(--cb-text-title-line) + var(--cb-space-150) * 2 + var(--cb-space-100) + var(--cb-line-width) * 2 + env(safe-area-inset-bottom)); }
+  :where(:has(.cb-buybar)) { scroll-padding-bottom: calc(var(--cb-target) * 3); }
+}
+/* footbar: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the bar holds its buttons as whole rounded buttons, apart from each other and from its edges, instead of joined to it. */
+.cb-footbar { padding: var(--cb-gap-tight) var(--cb-inset-2) calc(var(--cb-gap-tight) + env(safe-area-inset-bottom)); }
+.cb-footbar-actions { align-self: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--cb-space-100) var(--cb-inset-1); } /* on a small phone a third button takes a row of its own, rather than split its word */
+.cb-footbar-actions .cb-button { border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius); }
+.cb-footbar-actions .cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+.cb-footbar-actions .cb-button-tertiary { border-color: transparent; }
+.cb-footbar > .cb-toolbar { padding-inline-end: 0; }
+/* The status wraps to a second line rather than being cut, since the spaced buttons take more room on a phone. When even
+   that leaves it under three targets wide, the buttons move to a row of their own below it, so words never split letter by letter. */
+.cb-footbar-status { flex-basis: calc(var(--cb-target) * 3); white-space: normal; text-overflow: clip; overflow-wrap: break-word; }
+/* Under a toolbar, the status and buttons keep their distance from its rule. */
+.cb-footbar:has(> .cb-toolbar) { row-gap: var(--cb-space-100); }

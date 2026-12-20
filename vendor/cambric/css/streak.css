@@ -1,0 +1,54 @@
+/* Cambric Streak tiles, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Streak tiles: runs of days in a row, such as the current streak and the longest, each as a tile with its label,
+   the number of days large, and under it the run itself as a row of small day squares: filled for a day done, an
+   empty box for a day missed (.cb-streak-miss), an outline in ink for today, still open (.cb-streak-open). Tiles sit
+   in a row (.cb-streak, a <dl>), three across, that wraps when narrow, with no box. The squares
+   are decoration (aria-hidden): the number and the note say it in words. */
+.cb-streak {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cb-inset-2) * 8)), 1fr));
+  gap: var(--cb-space-2) var(--cb-inset-2);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cb-streak-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cb-streak dt { color: var(--cb-muted); overflow-wrap: anywhere; }
+.cb-streak dd { margin: 0; }
+.cb-streak-value { overflow-wrap: anywhere; }
+.cb-streak-value strong {
+  font-size: var(--cb-text-display);
+  line-height: var(--cb-text-display-line);
+  font-weight: 700;
+}
+.cb-streak-note { color: var(--cb-muted); }
+.cb-streak-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cb-line-width) * 3);
+  padding-block: var(--cb-space-1);
+}
+.cb-streak-days > i {
+  flex: none;
+  width: calc(var(--cb-line-height) / 2);
+  height: calc(var(--cb-line-height) / 2);
+  box-sizing: border-box;
+  border-radius: min(50%, var(--cb-radius));
+  background: var(--cb-chart-ink);
+}
+.cb-streak-days > .cb-streak-miss { background: none; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet); }
+.cb-streak-days > .cb-streak-open { background: none; box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-chart-ink); }
+/* On a phone, two across at most, and an odd last tile fills its row. */
+@media (max-width: 599px) {
+  .cb-streak { grid-template-columns: repeat(auto-fill, minmax(min(100%, max(40%, var(--cb-inset-2) * 8)), 1fr)); }
+  .cb-streak-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* streak: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness.
+   A run is one series, so its days take the first chart colour. */
+.cb-streak-days > i:not(.cb-streak-miss, .cb-streak-open) { background: var(--cb-chart-1); }
+.cb-streak-days > .cb-streak-open { box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-chart-1); }

@@ -1,0 +1,132 @@
+/* Cambric Site menu, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Site menu: a top nav whose items can open a panel of links, the disclosure navigation pattern, not a menu. It is the
+   top nav's own markup (cb-topnav, its Menu fold and its links) with cb-sitemenu added; an item with a panel is a
+   <details> (cb-sitemenu-group) whose <summary> reads like the other links and whose panel lists links, each with a
+   short line saying what is there. Groups that share a name="" open one at a time without scripts; sitemenu.js adds
+   Escape, a press outside and Tab leaving the panel to close it. The group that holds the current page is "here", as a
+   current link is. On a narrow screen the whole row folds behind the Menu button, as the top nav does, and each panel
+   opens in place in the column, under its word.
+   .cb-is-open lays an open panel in the flow, for the docs' States grid. */
+.cb-sitemenu-item { position: relative; }
+.cb-sitemenu-group > summary { list-style: none; }
+.cb-sitemenu-group > summary::-webkit-details-marker { display: none; }
+.cb-sitemenu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-gap-icon);
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-sitemenu-button::before { content: var(--cb-mark-here-before) / ""; margin-inline-end: calc(var(--cb-gap-icon) * -1); color: transparent; }
+.cb-sitemenu-button::after { content: var(--cb-mark-here-after) / ""; margin-inline-start: calc(var(--cb-gap-icon) * -1); color: transparent; }
+.cb-sitemenu-button .cb-icon { flex: none; }
+.cb-sitemenu-group[open] > .cb-sitemenu-button .cb-icon { transform: scaleY(-1); }
+.cb-sitemenu-button:hover, .cb-sitemenu-button.cb-is-hover { text-decoration: underline; }
+.cb-sitemenu-button:focus-visible, .cb-sitemenu-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+/* Here: the group that holds the current page is bold between the here marks, as the current link is. */
+.cb-sitemenu-group:has(.cb-sitemenu-link[aria-current="page"]) > .cb-sitemenu-button { font-weight: 700; }
+.cb-sitemenu-group:has(.cb-sitemenu-link[aria-current="page"]) > .cb-sitemenu-button::before,
+.cb-sitemenu-group:has(.cb-sitemenu-link[aria-current="page"]) > .cb-sitemenu-button::after { color: inherit; }
+/* Open, the word is inverse, like an open menu's button. */
+.cb-sitemenu-group[open] > .cb-sitemenu-button { background: var(--cb-selected); color: var(--cb-on-selected); text-decoration: none; }
+.cb-sitemenu-group[open] > .cb-sitemenu-button:is(:focus-visible, .cb-is-focus) { outline-color: var(--cb-on-selected); }
+/* The panel: one box under its word, on the overlay layer. cb-sitemenu-end on an item near the end of the row opens it
+   toward the start, so it stays on screen. */
+.cb-sitemenu-panel {
+  position: absolute;
+  z-index: var(--cb-layer-dropdown);
+  top: 100%;
+  inset-inline-start: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: var(--cb-width-popover);
+  padding: var(--cb-space-050) 0;
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-sitemenu-end > .cb-sitemenu-group > .cb-sitemenu-panel { inset-inline-start: auto; inset-inline-end: 0; }
+.cb-sitemenu-group:not([open]) > .cb-sitemenu-panel { display: none; }
+.cb-sitemenu-links { margin: 0; padding: 0; list-style: none; }
+/* Three classes, so the top nav's own link rules (its here marks and padding) never reach these. */
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: var(--cb-target);
+  padding: var(--cb-space-050) var(--cb-pad-control);
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link::before, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link::after { content: none; }
+.cb-sitemenu-title { text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-sitemenu-note { color: var(--cb-muted); }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover .cb-sitemenu-title, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover .cb-sitemenu-title { text-decoration: underline; }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link:focus-visible, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+/* The current page in a panel: its title bold, and said as the current page. */
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link[aria-current="page"] .cb-sitemenu-title { font-weight: 700; }
+/* Type role: text-small for the line under a link's title. */
+.cb-sitemenu-note { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* The docs' open state: the panel in the flow, under the row. */
+.cb-sitemenu-group.cb-is-open > .cb-sitemenu-panel { position: static; margin-top: calc(var(--cb-line-width) * -1); }
+.cb-sitemenu.cb-is-open .cb-topnav-links { align-items: flex-start; }
+/* Folded: the panel opens in place in the column, one step in under its word, with no box of its own. */
+.cb-topnav.cb-is-folded .cb-sitemenu-button { display: flex; width: 100%; }
+.cb-topnav.cb-is-folded .cb-sitemenu-button .cb-icon { margin-inline-start: auto; }
+.cb-topnav.cb-is-folded .cb-sitemenu-panel { position: static; width: auto; min-width: 0; max-width: none; margin: 0; padding: 0 0 var(--cb-space-050); --cb-surface: inherit; box-shadow: none; background: none; border: 0; border-radius: 0; }
+.cb-topnav.cb-is-folded .cb-sitemenu-links .cb-sitemenu-link { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
+@media (max-width: 760px) {
+  .cb-topnav .cb-sitemenu-button { display: flex; width: 100%; }
+  .cb-topnav .cb-sitemenu-button .cb-icon { margin-inline-start: auto; }
+  .cb-topnav .cb-sitemenu-panel { position: static; width: auto; min-width: 0; max-width: none; margin: 0; padding: 0 0 var(--cb-space-050); --cb-surface: inherit; box-shadow: none; background: none; border: 0; border-radius: 0; }
+  .cb-topnav .cb-sitemenu-links .cb-sitemenu-link { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
+}
+/* sitemenu: here-tint, from [shape] in the rules. */
+/* Here as a tint: the group that holds the current page is a rounded box on the tint, as the current link is. */
+.cb-sitemenu-button::before, .cb-sitemenu-button::after { display: none; }
+.cb-sitemenu-button { padding: 0 var(--cb-inset-2); border-radius: var(--cb-radius); }
+.cb-sitemenu-group:has(.cb-sitemenu-link[aria-current="page"]) > .cb-sitemenu-button { background: var(--cb-tint); }
+/* sitemenu: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a group's word fills on hover; the open one sits on the tint, not inverse. The panel has a
+   small inset, so each link fills as its own rounded row. */
+.cb-sitemenu-button:hover, .cb-sitemenu-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+.cb-sitemenu-group[open] > .cb-sitemenu-button { background: var(--cb-tint); color: var(--cb-text); }
+.cb-sitemenu-button:focus-visible, .cb-sitemenu-button.cb-is-focus { outline-offset: 0; }
+.cb-sitemenu-group[open] > .cb-sitemenu-button:is(:focus-visible, .cb-is-focus) { outline-color: var(--cb-focus, var(--cb-text)); }
+.cb-sitemenu-panel { padding: var(--cb-space-050); margin-top: var(--cb-space-050); }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link { border-radius: var(--cb-radius); }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover .cb-sitemenu-title, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover .cb-sitemenu-title { text-decoration: none; }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link:focus-visible, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-focus { outline-offset: 0; }
+/* sitemenu: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the panel's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. Folded on a narrow screen the
+   panel is part of the column, not over the page, so it takes no frost there. */
+.cb-sitemenu-panel {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}
+.cb-topnav.cb-is-folded .cb-sitemenu-panel { --cb-text: inherit; --cb-muted: inherit; --cb-quiet: inherit; --cb-link: inherit; --cb-danger: inherit; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 760px) {
+  .cb-topnav .cb-sitemenu-panel { --cb-text: inherit; --cb-muted: inherit; --cb-quiet: inherit; --cb-link: inherit; --cb-danger: inherit; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

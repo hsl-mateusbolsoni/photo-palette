@@ -1,0 +1,58 @@
+/* Cambric Histogram, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Histogram: how the values of one measure spread out, such as files by size. The range is cut into equal bins, and
+   each bin's column is as tall as the count that falls in it (--cb-value on its <i>; --cb-max on the figure). The
+   scale always starts at zero, on a solid baseline, since a column's height is its count. Columns touch but for a
+   hairline of page, so the bins read as one range cut up, not as separate things. The labels under the plot sit on the
+   edges between bins, not under their middles, with the unit on the last. The plot is a picture with a finding; the
+   table under it lists each bin and its count. Plain HTML and CSS. */
+.cb-histogram {
+  --cb-max: 100;
+  --cb-rows: 6;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--cb-inset-1);
+  margin: 0;
+  padding-top: calc(var(--cb-line-height) / 2);
+  font-variant-numeric: tabular-nums;
+}
+.cb-histogram-y { display: flex; flex-direction: column; justify-content: space-between; text-align: end; color: var(--cb-muted); }
+.cb-histogram-y > * { margin: calc(var(--cb-line-height) / -2) 0; }
+.cb-histogram-plot {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--cb-line-width) * 2);
+  height: calc(var(--cb-rows) * var(--cb-line-height));
+  border-bottom: calc(var(--cb-line-width) * 2) solid var(--cb-chart-ink);
+  background:
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 0 / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 50% / 100% var(--cb-line-width) no-repeat;
+}
+.cb-histogram-plot > i {
+  --cb-value: 0;
+  flex: 1 1 0;
+  min-width: 0;
+  height: calc(min(var(--cb-value) / var(--cb-max), 1) * 100%);
+  border-start-start-radius: var(--cb-radius);
+  border-start-end-radius: var(--cb-radius);
+  background: var(--cb-chart-ink);
+}
+/* Bin edges: one label more than there are bins, each a point with its words centred on it; the first and last keep to
+   the plot's ends, so nothing hangs past the chart. */
+.cb-histogram-x { grid-column: 2; display: flex; justify-content: space-between; color: var(--cb-muted); }
+.cb-histogram-x > * { display: flex; justify-content: center; width: 0; white-space: nowrap; }
+.cb-histogram-x > :first-child { justify-content: flex-start; }
+.cb-histogram-x > :last-child { justify-content: flex-end; }
+.cb-histogram > figcaption, .cb-histogram > details { grid-column: 1 / -1; }
+.cb-histogram > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* On a narrow screen every other edge keeps its label (the first and last always), so the labels never run together. */
+@media (max-width: 760px) {
+  .cb-histogram-x > :nth-child(even):not(:last-child) { visibility: hidden; }
+  .cb-histogram-x:has(> :nth-child(11)) > :nth-child(4n + 3):not(:last-child) { visibility: hidden; }
+}
+/* Reading a value (histogram.js): the other bins fade. */
+.cb-histogram-plot { touch-action: pan-y; }
+.cb-histogram.cb-is-reading .cb-histogram-plot > i:not(.cb-is-picked) { opacity: 0.4; }
+.cb-histogram-plot:focus-visible, .cb-histogram-plot.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* histogram: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": one series, so the columns take the first chart colour; the baseline stays the ink. */
+.cb-histogram-plot > i { background: var(--cb-chart-1); }

@@ -1,0 +1,24 @@
+/* Cambric Date range, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Date range: a start and an end date picked together. One fieldset whose legend asks the question, two native
+   date inputs (the date component's look) with "to" between them, side by side wherever
+   they fit, then a few presets as outlined buttons in line with the boxes.
+   Each input has its own hidden label, From and To, so a screen reader says which end it is.
+   An end before the start marks the To box invalid and shows the field's error message.
+   Presets are submit buttons, so without scripts the server fills the dates; the script fills them in place. */
+.cb-daterange-dates { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-gap-tight) var(--cb-inset-1); justify-self: stretch; }
+.cb-daterange-dates > label { display: flex; min-width: 0; max-width: 100%; }
+.cb-daterange-to { color: var(--cb-muted); }
+.cb-daterange-presets { display: flex; flex-wrap: wrap; gap: var(--cb-gap-tight); margin-block-start: var(--cb-space-1); }
+/* On a phone both dates share one row, so they read as one range; a press anywhere on a box opens the calendar, so the
+   icon goes. The presets share the row under them, and slide sideways when they don't fit. */
+@media (max-width: 599px) {
+  .cb-daterange-dates > label { flex: 1 1 auto; }
+  .cb-field .cb-daterange-dates .cb-input.cb-date { flex: 1; width: auto; min-width: 0; padding-inline: var(--cb-inset-1); }
+  .cb-daterange-dates .cb-date::-webkit-calendar-picker-indicator { display: none; }
+  .cb-daterange-presets { --cb-ring: calc(var(--cb-focus-width) + var(--cb-focus-offset)); flex-wrap: nowrap; justify-self: stretch; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--cb-ring); margin-inline: calc(var(--cb-ring) * -1); margin-block: calc(var(--cb-space-1) - var(--cb-ring)) calc(var(--cb-ring) * -1); }
+  .cb-daterange-presets::-webkit-scrollbar { display: none; }
+  .cb-daterange-presets > .cb-button { flex: 1 0 auto; justify-content: center; }
+}
+/* Presets as words alone: the words line up with the boxes above, so a tertiary button's own inset is pulled back. */
+.cb-daterange-presets:has(> .cb-button-tertiary) { margin-inline-start: calc(var(--cb-inset-1) * -1); }
+.cb-daterange:disabled legend, .cb-daterange:disabled .cb-daterange-to { color: var(--cb-disabled); }

@@ -1,0 +1,45 @@
+/* Cambric Stack, row and columns, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Stack, row and columns: three layout classes on the system's space steps, so a screen can be laid out without CSS
+   of its own. They add no meaning and take no keys. A stack puts its children one under another; a row puts them side
+   by side and wraps; columns are a grid of equal columns that fit as many as the width allows. Children lose their
+   own outer margins, so the gap is the only space between them.
+   Gaps: .cb-gap-1 (related lines), .cb-gap-2 (blocks, the default) and .cb-gap-3 (sections); each sets the down step
+   from [space] rows and the matching across step from [space] cells. */
+.cb-stack, .cb-row, .cb-columns { --cb-stack-down: var(--cb-space-2); --cb-stack-across: var(--cb-inset-2); }
+.cb-row { --cb-stack-down: var(--cb-space-1); --cb-stack-across: var(--cb-inset-1); }
+.cb-stack.cb-gap-1, .cb-row.cb-gap-1, .cb-columns.cb-gap-1 { --cb-stack-down: var(--cb-space-1); --cb-stack-across: var(--cb-inset-1); }
+.cb-stack.cb-gap-2, .cb-row.cb-gap-2, .cb-columns.cb-gap-2 { --cb-stack-down: var(--cb-space-2); --cb-stack-across: var(--cb-inset-2); }
+.cb-stack.cb-gap-3, .cb-row.cb-gap-3, .cb-columns.cb-gap-3 { --cb-stack-down: var(--cb-space-3); --cb-stack-across: calc(var(--cb-inset-2) * 2); }
+/* The class is doubled for weight, so it beats a box's own step of margin (a panel's, a card's), like cb-gapped. */
+.cb-stack.cb-stack > *, .cb-row.cb-row > *, .cb-columns.cb-columns > * { min-width: 0; margin: 0; }
+.cb-stack { display: flex; flex-direction: column; gap: var(--cb-stack-down); }
+/* Row: centred on one line; .cb-row-end pushes it to the end, .cb-row-apart spreads it to both ends. */
+.cb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-stack-down) var(--cb-stack-across); }
+.cb-row-end { justify-content: flex-end; }
+.cb-row-apart { justify-content: space-between; }
+.cb-row-top { align-items: flex-start; }
+/* .cb-row-stack: a row that turns into a stack on a small screen, its children full width. */
+@media (max-width: 599px) {
+  .cb-row.cb-row-stack { flex-direction: column; align-items: stretch; row-gap: var(--cb-space-1); }
+  .cb-row.cb-row-stack:has(> .cb-button-primary:last-child) { flex-direction: column-reverse; reading-flow: flex-visual; } /* the main button on top */
+}
+/* Columns: each at least 20 characters wide, or the whole width when that is less; .cb-columns-wide keeps each at least
+   32, for blocks that hold a chart or a table. */
+.cb-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cb-width-xs)), 1fr));
+  align-items: start;
+  gap: var(--cb-stack-down) var(--cb-stack-across);
+}
+/* On a phone the columns sit one under the other, so a section's gap between them is a block's. */
+@media (max-width: 599px) {
+  .cb-columns.cb-gap-3 { --cb-stack-down: var(--cb-space-2); }
+}
+.cb-columns-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cb-width-sm)), 1fr)); }
+/* Small: for short things, such as two times or a figure and its facts. */
+.cb-columns-small { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--cb-width-xs) * .7)), 1fr)); }
+@media (max-width: 760px) {
+  .cb-columns-small { grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cb-width-xs)), 1fr)); }
+}
+/* Even: columns that stretch, so boxes side by side end on one line. */
+.cb-columns-even { align-items: stretch; }

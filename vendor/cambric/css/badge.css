@@ -1,0 +1,32 @@
+/* Cambric Badge, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Badge: a small count or word beside a label, such as the number of files waiting on a side nav item or a button.
+   It counts or flags; it doesn't label a thing (that's a tag). No box of its own, so it can sit inside a button or a
+   row without nesting boxes. Plain is muted; strong, for what needs a look, is in the text colour with a solid dot,
+   so it reads without colour. Hidden words (.cb-hidden) say what the number counts. */
+.cb-badge {
+  display: inline-block;
+  color: var(--cb-muted);
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.cb-badge-strong { color: var(--cb-text); }
+.cb-badge-strong::before {
+  content: "";
+  display: inline-block;
+  width: calc(var(--cb-line-width) * 6);
+  height: calc(var(--cb-line-width) * 6);
+  margin-inline-end: calc(var(--cb-line-width) * 4);
+  border-radius: 0; /* square by default; round where radios are round */
+  background: currentColor;
+  vertical-align: middle;
+}
+/* On an inverse surface (the primary button, the selected row) the badge takes that surface's text colour. */
+:is(.cb-button-primary, [aria-current="true"]) .cb-badge { color: inherit; }
+/* Disabled: the badge goes muted with its control. */
+:is(:disabled, .cb-is-disabled) .cb-badge { color: inherit; }
+/* In a side nav the count sits at the far end of the row. */
+.cb-sidenav a .cb-badge { margin-inline-start: auto; padding-inline-start: var(--cb-inset-1); }
+/* badge: radio-round, from [shape] in the rules. */
+/* Round: the strong badge's dot is round, like the system's radios. */
+.cb-badge-strong::before { border-radius: 50%; }

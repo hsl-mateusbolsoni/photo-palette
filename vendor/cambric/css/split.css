@@ -1,0 +1,141 @@
+/* Cambric Split, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Split: a list on the left and the chosen item's details on the right, divided by one rule and no boxes.
+   The list rows are links to the item's details; the chosen row is the list's selected row (inverse).
+   Each item's details sit in a .cb-split-pane with an id; the row links to it, so :target shows it with no script.
+   With no pane targeted, the first pane shows. A page that draws one item per address (no :target) renders one pane,
+   marks its row aria-current, and adds .cb-split-open when an item was asked for.
+   On a narrow screen one side shows at a time: the list, or the details with a Back to list link.
+   .cb-is-narrow shows the narrow look anywhere, for the docs. */
+.cb-split {
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--cb-measure) * 28)) minmax(0, 1fr);
+}
+.cb-split-list .cb-list > li { padding: 0; }
+.cb-split-row {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: var(--cb-target);
+  align-items: center;
+  padding: var(--cb-space-1) var(--cb-inset-1);
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-split-row:has(> .cb-icon) { gap: var(--cb-inset-1); }
+.cb-split-row:hover .cb-list-main, .cb-split-row.cb-is-hover .cb-list-main { text-decoration: underline; }
+.cb-split-row:focus-visible, .cb-split-row.cb-is-focus { outline: var(--cb-focus-width) solid currentColor; outline-offset: calc(var(--cb-focus-width) * -1); }
+/* An arrow at a row's end (.cb-split-go), on a narrow screen only: there the row opens a page of its own. */
+.cb-split-go { display: none; flex: none; color: var(--cb-muted); }
+.cb-split-go:dir(rtl) { transform: scaleX(-1); }
+.cb-split-detail {
+  min-width: 0;
+  padding-block: var(--cb-space-1) 0; padding-inline: var(--cb-inset-2) 0;
+  margin-inline-start: var(--cb-inset-2);
+  border-inline-start: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-split-pane { display: none; }
+.cb-split-pane:target, .cb-split-detail:not(:has(.cb-split-pane:target)) > .cb-split-pane:first-child { display: block; }
+.cb-split-pane > h2, .cb-split-pane > h3 { font-weight: 700; text-transform: var(--cb-title-case); }
+.cb-split-pane > * + * { margin-top: var(--cb-space-1); }
+.cb-split-empty { color: var(--cb-muted); }
+/* Back to list: only on a narrow screen, where the list is out of view. */
+.cb-split-back {
+  display: none;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-split-back:hover, .cb-split-back.cb-is-hover { text-decoration: underline; }
+.cb-split-pane > .cb-split-back + * { margin-top: 0; }
+/* Narrow: the list alone, until an item is chosen; then its details alone. */
+.cb-split.cb-is-narrow { grid-template-columns: minmax(0, 1fr); }
+.cb-split.cb-is-narrow .cb-split-detail { margin: 0; padding: 0; border: 0; }
+.cb-split.cb-is-narrow .cb-split-back { display: inline-flex; }
+.cb-split.cb-is-narrow:not(.cb-split-open):not(:has(.cb-split-pane:target)) .cb-split-detail { display: none; }
+.cb-split.cb-is-narrow.cb-split-open .cb-split-list, .cb-split.cb-is-narrow:has(.cb-split-pane:target) .cb-split-list { display: none; }
+@media (max-width: 760px) {
+  .cb-split { grid-template-columns: minmax(0, 1fr); }
+  .cb-split .cb-split-detail { margin: 0; padding: 0; border: 0; }
+  .cb-split .cb-split-back { display: inline-flex; }
+  .cb-split:not(.cb-split-open):not(:has(.cb-split-pane:target)) .cb-split-detail { display: none; }
+  .cb-split.cb-split-open .cb-split-list, .cb-split:has(.cb-split-pane:target) .cb-split-list { display: none; }
+}
+/* Resizable: a split with .cb-split-resize gets a handle between its sides from split.js, a separator that a pointer
+   drags and the arrow keys move; the list's width is remembered on the device. Without the script it is a plain split.
+   The handle's line is the split's rule, with a short grip near the top in the outline colour. */
+.cb-split:has(> .cb-split-handle) {
+  --cb-split-at: calc(var(--cb-measure) * 28); /* split.js sets the list's share here, on the split itself */
+  grid-template-columns: minmax(0, var(--cb-split-at)) var(--cb-target-compact) minmax(0, 1fr);
+}
+.cb-split-handle + .cb-split-detail { margin: 0; padding-inline-start: var(--cb-inset-1); border: 0; }
+.cb-split-handle {
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+.cb-split-handle::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - var(--cb-line-width) / 2);
+  width: var(--cb-line-width);
+  background: var(--cb-line);
+}
+.cb-split-handle::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--cb-space-1);
+  inset-inline-start: calc(50% - var(--cb-line-width) * 1.5);
+  width: calc(var(--cb-line-width) * 3);
+  height: var(--cb-target);
+  border-radius: var(--cb-radius);
+  background: var(--cb-edge);
+}
+.cb-split-handle:hover::before, .cb-split-handle.cb-is-hover::before, .cb-split-handle.cb-is-press::before { inset-inline-start: calc(50% - var(--cb-line-width) * 1.5); width: calc(var(--cb-line-width) * 3); background: var(--cb-hover); }
+.cb-split-handle:hover::after, .cb-split-handle.cb-is-hover::after { background: var(--cb-hover); }
+.cb-split-handle.cb-is-press::before, .cb-split-handle.cb-is-press::after { background: var(--cb-text); }
+.cb-split-handle:focus-visible, .cb-split-handle.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); border-radius: var(--cb-radius); }
+.cb-split.cb-is-narrow > .cb-split-handle { display: none; }
+.cb-split.cb-is-narrow:has(> .cb-split-handle) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .cb-split > .cb-split-handle { display: none; }
+  .cb-split:has(> .cb-split-handle) { grid-template-columns: minmax(0, 1fr); }
+}
+/* Type role: text-title, as a panel's title. */
+.cb-split-pane > h2 { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* Actions on the open item (.cb-split-actions): a row after its details. On a narrow screen they are a bar across the
+   foot of the screen, within a thumb's reach; an app frame's pages at the foot give way to it, so there is one bar only.
+   A picture that opens the details starts level with the list. */
+.cb-split-actions { display: flex; flex-wrap: wrap; gap: var(--cb-space-050) var(--cb-inset-1); }
+.cb-split-detail:has(> .cb-split-pane > .cb-split-back + .cb-image) { padding-block-start: 0; }
+.cb-split-pane > .cb-facts { max-width: none; }
+@media (max-width: 760px) {
+  .cb-split-row { padding-inline: var(--cb-inset-2); }  /* the list runs to the screen's edges, so its words keep clear of them */
+  .cb-appframe-main .cb-split-row { padding-inline: 0; }  /* an app frame keeps that room itself: the rows start where the title does */
+  .cb-split-go { display: block; }
+  .cb-split .cb-split-list .cb-list > li[aria-current="true"] { background: none; color: inherit; }
+  .cb-split .cb-split-list .cb-list > li[aria-current="true"] .cb-list-sub { color: var(--cb-muted); }
+  .cb-split-pane:has(> .cb-split-actions) { padding-block-end: calc(var(--cb-target) + var(--cb-space-2)); }
+  .cb-split-actions {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--cb-layer-sticky);
+    flex-wrap: nowrap;
+    padding: var(--cb-space-1) var(--cb-inset-2) calc(var(--cb-space-1) + env(safe-area-inset-bottom));
+    background: var(--cb-surface, var(--cb-page));
+    border-top: var(--cb-line-width) solid var(--cb-line);
+  }
+  .cb-split-actions > .cb-button { flex: 1 1 0; }
+  :where(:has(.cb-split-pane:target > .cb-split-actions)) { scroll-padding-bottom: calc(var(--cb-target) * 2); }
+}
+/* split: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a row fills on hover, no underline. */
+.cb-split-row:hover .cb-list-main, .cb-split-row.cb-is-hover .cb-list-main { text-decoration: none; }
+.cb-split-row:hover, .cb-split-row.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-split-back:hover, .cb-split-back.cb-is-hover { text-decoration: none; color: var(--cb-text); }

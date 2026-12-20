@@ -1,0 +1,31 @@
+/* Cambric Day dial, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Day dial: how much happened in each hour, round a 24-hour clock with midnight at the top. One square SVG, viewBox
+   "0 0 200 200": a <path> an hour, from the inner ring (radius 40) out by how much; the busiest has .cb-dial-most. The
+   hours 0, 6, 12 and 18 stand round it and the total in its middle, as text. The clock runs the same way in every
+   language. Say the busiest hour in the caption; the table under it has all 24. */
+.cb-dial { margin: 0; font-variant-numeric: tabular-nums; }
+.cb-dial-plot {
+  direction: ltr;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(min-content, 1fr) minmax(0, calc(var(--cb-line-height) * 10)) minmax(min-content, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 0 var(--cb-inset-1);
+  color: var(--cb-muted);
+  white-space: nowrap;
+}
+.cb-dial-plot > svg { grid-area: 2 / 2; display: block; width: 100%; height: auto; }
+.cb-dial-plot circle { fill: none; stroke: var(--cb-chart-grid); stroke-width: var(--cb-line-width); vector-effect: non-scaling-stroke; }
+.cb-dial-plot path { fill: var(--cb-chart-quiet); }
+.cb-dial-plot .cb-dial-most { fill: var(--cb-chart-ink); }
+.cb-dial-total { grid-area: 2 / 2; color: var(--cb-text); font-weight: 700; }
+.cb-dial-plot > :nth-child(3) { grid-area: 1 / 2; }
+.cb-dial-plot > :nth-child(4) { grid-area: 2 / 3; justify-self: start; }
+.cb-dial-plot > :nth-child(5) { grid-area: 3 / 2; }
+.cb-dial-plot > :nth-child(6) { grid-area: 2 / 1; justify-self: end; }
+.cb-dial.cb-is-reading path:not(.cb-is-picked) { opacity: 0.35; }
+.cb-dial > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* dial: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": the hours take a soft step of the first chart colour, the busiest all of it. */
+.cb-dial-plot path { fill: color-mix(in srgb, var(--cb-chart-1) 55%, var(--cb-surface, var(--cb-page))); }
+.cb-dial-plot .cb-dial-most { fill: var(--cb-chart-1); }

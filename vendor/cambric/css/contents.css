@@ -1,0 +1,106 @@
+/* Cambric Page contents, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Page contents: links to the sections of one long page, in the order they come, beside it or at its top. A list of
+   plain links in a <nav>, so it works without scripts; js/contents.js marks the section being read with
+   aria-current="location". The links are muted and the one being read is in the text colour and bold, with the current
+   mark in the gutter, like the side nav's current page. One level of sub-sections sits a step in.
+   Forced-state classes (.cb-is-*) on a link are for the docs' States grid. */
+.cb-contents { max-width: var(--cb-width-nav); }
+.cb-contents-title {
+  margin: 0 0 var(--cb-gap-tight);
+  padding-inline: calc(var(--cb-inset-1) + var(--cb-inset-2)) var(--cb-inset-1);
+  color: var(--cb-muted);
+  font: inherit;
+  font-weight: 700;
+  text-transform: var(--cb-title-case);
+}
+.cb-contents ul { list-style: none; margin: 0; padding: 0; }
+.cb-contents a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 4);
+  padding-inline: calc(var(--cb-inset-1) + var(--cb-inset-2)) var(--cb-inset-1);
+  color: var(--cb-muted);
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-contents ul ul a { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2) * 2); }
+.cb-contents a:hover, .cb-contents a.cb-is-hover { color: var(--cb-text); text-decoration: underline; }
+.cb-contents a[aria-current="location"] { color: var(--cb-text); font-weight: 700; }
+/* The mark sits in the gutter, out of the flow, so the hover underline stays under the words only. */
+.cb-contents a[aria-current="location"]::before {
+  content: var(--cb-mark-current) / "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--cb-inset-1);
+  display: flex;
+  align-items: center;
+}
+.cb-contents ul ul a[aria-current="location"]::before { inset-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
+.cb-contents a:focus-visible, .cb-contents a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); z-index: var(--cb-layer-raise); }
+/* Type role: text-small for the title. */
+.cb-contents-title { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* Beside the page: a wrapper holding the contents, then the page's text. From the roomy width the contents sit beside
+   the text, at its end, and stay in view as it scrolls, --cb-contents-top below the window's top (set it to clear a
+   sticky header); below that width they come before the text. In the page's order either way, so Tab meets them first. */
+.cb-contents-beside { --cb-contents-top: var(--cb-space-2); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cb-space-2) var(--cb-inset-2); }
+@media (min-width: 1100px) {
+  .cb-contents-beside { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .cb-contents-beside > .cb-contents { grid-column: 2; grid-row: 1; position: sticky; top: var(--cb-contents-top); }
+  .cb-contents-beside > :not(.cb-contents) { grid-column: 1; grid-row: 1; }
+}
+/* On a phone the list fills the width. With contents.js it folds into one button that names the section being read and
+   stays at the top of the screen; a press brings the list up from the bottom. Without the script the list shows whole. */
+.cb-contents-fold { display: none; }
+@media (max-width: 599px) {
+  .cb-contents { max-width: none; }
+  .cb-contents-folds > :is(.cb-contents-title, ul) { display: none; }
+  .cb-contents-fold {
+    --cb-rises: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--cb-gap-icon);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--cb-target);
+    padding: var(--cb-gap-tight) var(--cb-pad-control);
+    background: var(--cb-surface, var(--cb-page));
+    color: var(--cb-text);
+    border: var(--cb-line-width) solid var(--cb-edge);
+    border-radius: var(--cb-radius);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .cb-contents-fold:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+  .cb-contents-fold > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cb-contents-fold i { color: var(--cb-muted); font-style: normal; }
+  .cb-contents-fold::after {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    width: calc(var(--cb-font-size) * 0.5);
+    height: calc(var(--cb-font-size) * 0.5);
+    margin-inline: auto var(--cb-space-050);
+    border: solid currentColor;
+    border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: both sides are drawn the same once turned */
+    rotate: 45deg;
+    translate: 0 calc(var(--cb-line-width) * -2);
+  }
+  .cb-contents-beside { --cb-contents-top: 0; }
+  .cb-contents-beside > .cb-contents-folds { position: sticky; top: var(--cb-contents-top); z-index: var(--cb-layer-sticky); padding-block: var(--cb-space-050); background: var(--cb-page); }
+  /* What a link or the Tab key brings into view stops clear of the button (WCAG 2.4.11). */
+  .cb-contents-beside:has(> .cb-contents-folds) > :not(.cb-contents) :is([id], a, button, input, select, textarea, summary) { scroll-margin-top: calc(var(--cb-contents-top) + var(--cb-target) + var(--cb-space-2)); }
+}
+/* contents: here-tint, from [shape] in the rules. */
+/* Here as a tint: the section being read is a rounded row on the tint, the way a soft system marks where you are; no
+   gutter mark. */
+.cb-contents-title { padding-inline-start: var(--cb-inset-1); }
+.cb-contents a { padding-inline-start: var(--cb-inset-1); border-radius: var(--cb-radius); }
+.cb-contents ul ul a { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
+.cb-contents a[aria-current="location"] { background: var(--cb-tint); }
+.cb-contents a[aria-current="location"]::before { content: none; }
+/* contents: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": links fill as rounded rows on hover, as the side nav's do. */
+.cb-contents a:hover, .cb-contents a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }

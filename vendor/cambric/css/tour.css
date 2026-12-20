@@ -1,0 +1,156 @@
+/* Cambric Tour, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Tour: a few hints that point at parts of a screen, shown one at a time, for the first run of something new.
+   Without scripts each hint is a plain box in the page, beside the thing it's about: it reads as an inline hint and
+   nothing is hidden. Dots show how far along the tour is, the count ("2 of 3") is read out, and a hint can start with a
+   small drawing of the thing (.cb-tour-art). tour.js turns the hints that share a data-tour name into a tour, started by a
+   button with data-tour-start: one hint floats beside its target (a manual popover tied to it by CSS anchor
+   positioning, so browsers without it show the hint in the middle of the screen), and the target gets a ring in the
+   accent colour. There is no dimmed page and no focus trap: the page stays usable, Tab leaves the hint, and Escape or
+   the end button ends the tour. .cb-is-open (on a hint without the popover attribute) draws the floating look in the
+   flow, for the docs' States grid. */
+.cb-tour {
+  --cb-tour-pad: var(--cb-space-1);
+  --cb-tour-at: 50%; /* where the pointer sits; tour.js sets it */
+  max-width: min(var(--cb-width-popover), 100%);
+  margin: var(--cb-space-1) 0;
+  padding: var(--cb-tour-pad) var(--cb-inset-2);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+  overflow-wrap: anywhere;
+}
+.cb-tour:has(> .cb-tour-foot:not([hidden])) { padding-bottom: var(--cb-space-2); }
+.cb-tour:focus { outline: 0; }
+.cb-tour:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-tour > p { margin: 0; }
+.cb-tour-head { display: flex; align-items: center; gap: var(--cb-inset-1); min-height: var(--cb-line-height); margin-inline-end: calc(var(--cb-inset-1) * -1); }
+.cb-tour-count { flex: 1; min-width: 0; margin: 0; color: var(--cb-muted); font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); font-variant-numeric: tabular-nums; }
+.cb-tour-head .cb-button-icon { flex: none; border-color: transparent; }
+.cb-tour-head .cb-button-icon:hover, .cb-tour-head .cb-button-icon.cb-is-hover { border-color: var(--cb-hover); }
+.cb-tour-title { margin: 0; font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); font-weight: 700; text-transform: var(--cb-title-case); }
+.cb-tour-head > .cb-tour-title { flex: 1; min-width: 0; }
+.cb-tour-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--cb-space-1) var(--cb-inset-1); margin-top: var(--cb-space-2); }
+.cb-tour-foot[hidden], .cb-tour-head [hidden] { display: none; }
+/* A dot a hint, the current one long. */
+.cb-tour-dots { display: flex; align-items: center; gap: var(--cb-space-075); margin-inline-end: auto; }
+.cb-tour-dots > span { border: calc(var(--cb-line-width) * 3) solid var(--cb-edge); border-radius: var(--cb-radius); }
+.cb-tour-dots > .cb-is-on { width: var(--cb-space-1); border-color: var(--cb-text); }
+/* A small drawing of the thing, edge to edge over the words. */
+.cb-tour:has(> .cb-tour-art) { overflow: hidden; }
+.cb-tour-art {
+  display: block;
+  width: calc(100% + var(--cb-inset-2) * 2);
+  max-width: none;
+  height: auto;
+  margin: calc(var(--cb-tour-pad) * -1) calc(var(--cb-inset-2) * -1) var(--cb-space-1);
+  background: var(--cb-tint);
+  color: var(--cb-text);
+}
+/* Floating: an overlay beside its target, flipping to stay on screen. */
+.cb-tour:popover-open, .cb-tour.cb-is-open {
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey */
+  width: max-content;
+  max-width: min(var(--cb-width-popover), calc(100% - var(--cb-inset-2) * 2));
+  background: var(--cb-surface, var(--cb-page));
+  box-shadow: var(--cb-shadow-mid);
+}
+.cb-tour:popover-open { inset: auto; margin: var(--cb-space-1); max-height: calc(100% - var(--cb-space-2) * 2); overflow: auto; }
+@supports (position-area: block-end) {
+  .cb-tour:popover-open {
+    position-anchor: --cb-tour-target;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, block-start, inline-end;
+  }
+}
+/* Browsers without anchor positioning keep the popover's own place, the middle of the screen. */
+@supports not (position-area: block-end) {
+  .cb-tour:popover-open { inset: 0; margin: auto; height: max-content; }
+}
+/* The ring: a thick line in the accent colour, standing clear of the target, so it never reads as the focus ring. */
+.cb-tour-target {
+  anchor-name: --cb-tour-target;
+  outline: calc(var(--cb-focus-width) * 2) solid var(--cb-accent, var(--cb-selected));
+  outline-offset: calc(var(--cb-focus-offset) + var(--cb-focus-width) * 2);
+  scroll-margin: var(--cb-space-3);
+}
+/* On a phone the page dims and only the thing the hint is about stays lit, with the hint right under it at the full width
+   and a small pointer between them. The drawing goes, since the thing itself is in view, and the buttons keep their own
+   size, so the dots have room. tour.js adds the light (.cb-tour-light): a clear box over the target whose shadow dims the
+   rest. It takes no presses, so the page stays usable. Without anchor positioning there is no light. */
+.cb-tour-light { display: none; }
+.cb-tour-point { display: none; }
+@media (max-width: 599px) {
+  .cb-tour { --cb-tour-dims: 1; } /* tour.js reads this: the page scrolls the part to the middle, so the hint has room */
+  .cb-tour-foot > .cb-button:not(.cb-button-icon) { flex: 0 1 auto; min-width: 0; }
+  .cb-tour-dots { gap: var(--cb-space-100); }
+  @supports (position-area: block-end) {
+    .cb-tour-light:popover-open {
+      --cb-tour-clear: calc(var(--cb-focus-offset) + var(--cb-focus-width) * 4);
+      display: block;
+      position: fixed;
+      position-anchor: --cb-tour-target;
+      inset-block: calc(anchor(start) - var(--cb-tour-clear)) calc(anchor(end) - var(--cb-tour-clear));
+      inset-inline: calc(anchor(start) - var(--cb-tour-clear)) calc(anchor(end) - var(--cb-tour-clear));
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: calc(var(--cb-radius) + var(--cb-tour-clear));
+      background: none;
+      box-shadow: 0 0 0 calc(var(--cb-width-xl) * 4) color-mix(in srgb, var(--cb-page) 80%, transparent);
+      overflow: visible;
+      pointer-events: none;
+    }
+    .cb-tour:popover-open {
+      position-area: block-end span-all;
+      position-try-fallbacks: flip-block, --cb-tour-foot-of-screen;
+      width: auto;
+      max-width: none;
+      max-height: none; /* so it flips above rather than shrinking */
+      margin: var(--cb-space-2) var(--cb-inset-2);
+      justify-self: stretch;
+      overflow: visible;
+    }
+    .cb-tour:popover-open > .cb-tour-art { display: none; }
+    .cb-tour:popover-open > .cb-tour-point {
+      display: block;
+      position: absolute;
+      inset-block-start: calc(var(--cb-space-1) / -2);
+      left: var(--cb-tour-at); /* physical: tour.js measures from the left */
+      width: var(--cb-space-1);
+      height: var(--cb-space-1);
+      background: inherit;
+      border: var(--cb-line-width) solid var(--cb-line);
+      border-inline-end: 0;
+      border-block-end: 0;
+      transform: translateX(-50%) rotate(45deg);
+      pointer-events: none;
+    }
+    .cb-tour.cb-tour-above:popover-open > .cb-tour-point { inset-block: auto calc(var(--cb-space-1) / -2); transform: translateX(-50%) rotate(225deg); }
+    .cb-tour.cb-tour-off:popover-open > .cb-tour-point { display: none; }
+  }
+}
+@position-try --cb-tour-foot-of-screen { position-area: none; inset: auto 0 0; }
+/* tour: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": even room above and below the hint's words. */
+.cb-tour { --cb-tour-pad: var(--cb-space-200); }
+.cb-tour:has(> .cb-tour-foot:not([hidden])) { padding-bottom: var(--cb-space-200); }
+/* The close button adds next to no height to the title's line. */
+.cb-tour-head .cb-button-icon { margin-block: calc((var(--cb-line-height) - var(--cb-target)) / 2 + var(--cb-space-050)); }
+/* tour: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: a floating hint's fill lets a little of the page through, blurred, and
+   the text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   An inline hint (no script) sits on the page and stays solid. The tokens turn solid for less transparency, more
+   contrast, forced colours and print. */
+.cb-tour:popover-open, .cb-tour.cb-is-open {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

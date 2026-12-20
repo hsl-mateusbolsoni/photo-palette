@@ -1,0 +1,97 @@
+/* Cambric Checklist, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Checklist: the first things to do with a new program or site, in order, with how many are done.
+   A <details> whose summary holds the title, "3 of 5 done" and a progress bar, so it reads the same folded or open.
+   Done items carry a tick, muted struck-through words and a hidden ", done"; the current item is "here"
+   (bold with the here mark) with aria-current="step"; items to do show their number. Each item still to do
+   has one action: the current one a primary button, the rest tertiary. */
+.cb-checklist > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--cb-inset-2);
+  min-height: var(--cb-target);
+  padding: var(--cb-space-050) var(--cb-inset-1);
+  list-style: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+  box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 var(--cb-text);
+}
+.cb-checklist > summary::-webkit-details-marker { display: none; }
+.cb-checklist > summary::before { content: var(--cb-mark-closed) / ""; color: var(--cb-muted); margin-inline-end: calc(var(--cb-inset-1) - var(--cb-inset-2)); }
+.cb-checklist[open] > summary::before { content: var(--cb-mark-open) / ""; }
+.cb-checklist > summary:hover .cb-checklist-title, .cb-checklist > summary.cb-is-hover .cb-checklist-title { text-decoration: underline; }
+.cb-checklist > summary:focus-visible, .cb-checklist > summary.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-checklist-title { flex: 1 1 calc(var(--cb-measure) * 14); min-width: 0; margin: 0; font-weight: 700; text-transform: var(--cb-title-case); }
+.cb-checklist-count { display: inline-flex; align-items: center; gap: var(--cb-gap-icon); margin-inline-start: auto; }
+.cb-checklist-items { margin: 0; padding: 0; list-style: none; counter-reset: cb-checklist; }
+.cb-checklist-items > li {
+  counter-increment: cb-checklist;
+  display: grid;
+  grid-template-columns: calc(var(--cb-inset-1) * 2) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+}
+/* Rules between rows are borders, not shadows, so a full-height action never paints over them. */
+.cb-checklist-items > li + li { border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-checklist-items { border-bottom: var(--cb-line-width) solid var(--cb-line); }
+/* The number, or the tick in its place, sits in a column two characters wide, so every label starts in line. */
+.cb-checklist-items > li::before { content: counter(cb-checklist) "." / ""; }
+.cb-checklist-items > li.cb-checklist-done::before { content: none; }
+.cb-checklist-label { grid-column: 2; min-width: 0; overflow-wrap: anywhere; padding: var(--cb-gap-tight) 0; }
+/* Every label keeps room for the here mark, so nothing moves when the current item changes.
+   Inline blocks, so a done item's strike-through stops at its words. */
+.cb-checklist-label::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
+.cb-checklist-label::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
+.cb-checklist-done .cb-checklist-label { color: var(--cb-muted); text-decoration: line-through; text-decoration-thickness: var(--cb-line-width); }
+.cb-checklist-items > li[aria-current="step"] .cb-checklist-label { font-weight: 700; }
+.cb-checklist-items > li[aria-current="step"] .cb-checklist-label::before,
+.cb-checklist-items > li[aria-current="step"] .cb-checklist-label::after { color: inherit; }
+/* On a narrow screen the action drops under its label, lined up with it. */
+@media (max-width: 760px) {
+  .cb-checklist-items > li { padding-bottom: var(--cb-gap-tight); }
+  .cb-checklist-items > li > .cb-button { grid-column: 2; justify-self: start; }
+  .cb-checklist-items > li > .cb-button-primary { justify-self: stretch; justify-content: center; text-align: center; }
+  /* A tertiary action's words line up with the label above. */
+  .cb-checklist-items > li > .cb-button-tertiary { margin-inline-start: calc(var(--cb-pad-control) * -1 - var(--cb-line-width)); }
+}
+/* Type role: text-title. */
+.cb-checklist-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* A line under the items, such as Not now, starts its words where the items' names start. */
+.cb-checklist > p { margin: var(--cb-space-1) 0 0; padding-inline-start: calc(var(--cb-inset-1) * 4 - var(--cb-pad-control) - var(--cb-line-width)); }
+.cb-checklist > p::before { content: var(--cb-mark-here-before) / ""; color: transparent; }
+/* The current item has room round its button. */
+.cb-checklist-items > li[aria-current="step"] { padding-block: var(--cb-space-1); }
+/* On a phone the count and its bar start where the title does and fill the row. */
+@media (max-width: 599px) {
+  .cb-checklist > summary { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .cb-checklist-count { grid-column: 2; margin: 0; padding-bottom: var(--cb-space-1); }
+  .cb-checklist-count > .cb-progress { flex: 1; width: auto; max-width: none; }
+}
+/* checklist: here-tint, from [shape] in the rules. */
+/* Here as a tint: the current item is a rounded row on the tint. */
+.cb-checklist-label::before, .cb-checklist-label::after { display: none; }
+.cb-checklist-items > li[aria-current="step"] { background: var(--cb-tint); border-radius: var(--cb-radius); }
+/* checklist: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the summary fills, no underline. */
+.cb-checklist > summary:hover .cb-checklist-title, .cb-checklist > summary.cb-is-hover .cb-checklist-title { text-decoration: none; }
+.cb-checklist > summary:hover, .cb-checklist > summary.cb-is-hover { background: var(--cb-hover-fill); }
+/* The summary sits on a grey rule, not a black one; it fills on hover and its focus follows the rounded corners. */
+.cb-checklist > summary { box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 var(--cb-line); border-radius: var(--cb-radius) var(--cb-radius) 0 0; }
+.cb-checklist > summary:focus-visible, .cb-checklist > summary.cb-is-focus { border-radius: var(--cb-radius); }
+/* checklist: folds-chevron, from [shape] in the rules. */
+/* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
+   beside it never moves. */
+.cb-checklist > summary::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cb-font-size) * 0.5);
+  height: calc(var(--cb-font-size) * 0.5);
+  border: solid currentColor;
+  border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+  rotate: -45deg;
+}
+.cb-checklist > summary:dir(rtl)::before { rotate: 135deg; }
+.cb-checklist[open] > summary::before, .cb-checklist[open] > summary:dir(rtl)::before { content: ""; rotate: 45deg; translate: 0 calc(var(--cb-line-width) * -1); }

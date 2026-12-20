@@ -1,0 +1,75 @@
+/* Cambric Swatch, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Swatch: one fill or pattern from a few, each shown as a square you can press. Native radios inside their labels,
+   grouped in a fieldset, so arrow keys move between them and it works without scripts. The radio itself is the square,
+   filled from a chart token or a surface role (.cb-swatch-ink, -quiet, -grid, -shade, -goal, -page, -tint), never a
+   colour of its own. The chosen one carries the radio's "on" mark in its middle, a solid square ringed in the page
+   colour, so it reads on any fill and never by colour alone.
+   Names sit beside each square. In .cb-swatches-compact the names are hidden and only the chosen one shows, under
+   the row, with no script: screen readers still hear every name. Forced-state classes (.cb-is-*) are for the docs. */
+.cb-swatches { display: flex; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-inset-2); justify-self: stretch; }
+.cb-swatch {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-swatch input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--cb-target);
+  height: var(--cb-target);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  cursor: inherit;
+}
+.cb-swatch input:checked::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%; /* physical: centred by translate(-50%), the same both ways */
+  width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  transform: translate(-50%, -50%);
+  background: var(--cb-text);
+  box-shadow: inset 0 0 0 calc(var(--cb-line-height) / 4) var(--cb-surface, var(--cb-page));
+  border-radius: var(--cb-radius);
+}
+.cb-swatch:has(:checked) .cb-swatch-name { font-weight: 700; }
+.cb-swatch:hover .cb-swatch-name, .cb-swatch.cb-is-hover .cb-swatch-name { text-decoration: underline; }
+.cb-swatch:hover input, .cb-swatch.cb-is-hover input { border-color: var(--cb-hover); }
+.cb-swatch input:focus-visible, .cb-swatch.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-swatch:has(:disabled), .cb-swatch.cb-is-disabled { color: var(--cb-disabled); cursor: not-allowed; }
+.cb-swatch:has(:disabled) .cb-swatch-name { text-decoration: none; }
+.cb-swatch input:disabled, .cb-swatch.cb-is-disabled input { border: var(--cb-line-width) dashed var(--cb-disabled-line); }
+.cb-swatch input:disabled:checked::before { background: var(--cb-disabled); }
+/* Fills: chart tokens for a chart's series, surface roles for a quiet background. */
+.cb-swatch-ink input { background: var(--cb-chart-ink); }
+.cb-swatch-quiet input { background: var(--cb-chart-quiet); }
+.cb-swatch-grid input { background: var(--cb-chart-grid); }
+.cb-swatch-shade input { background: var(--cb-chart-shade); background-color: var(--cb-surface, var(--cb-page)); }
+.cb-swatch-goal input { background: var(--cb-chart-goal); background-color: var(--cb-surface, var(--cb-page)); }
+.cb-swatch-page input { background: var(--cb-surface, var(--cb-page)); }
+.cb-swatch-tint input { background: var(--cb-tint); }
+/* Compact: squares only. Each name is in its label but hidden; the chosen one's name shows on the row under the squares. */
+.cb-swatches-compact { position: relative; gap: var(--cb-inset-1); padding-bottom: calc(var(--cb-line-height) + var(--cb-gap-tight)); }
+.cb-swatches-compact .cb-swatch-name {
+  position: absolute;
+  width: var(--cb-line-width);
+  height: var(--cb-line-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cb-swatches-compact .cb-swatch:has(:checked) .cb-swatch-name { inset-inline-start: 0; bottom: 0; width: auto; max-width: 100%; height: auto; text-overflow: ellipsis; clip-path: none; }
+/* swatch: radio-round, from [shape] in the rules. */
+/* Round: round squares and a round mark, like the round radio. A radius of a row or a target is always at least half the size. */
+.cb-swatch input { border-radius: var(--cb-radius-full); }
+.cb-swatch input:checked::before { border-radius: var(--cb-radius-full); }
+/* swatch: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the name stays plain. */
+.cb-swatch:hover .cb-swatch-name, .cb-swatch.cb-is-hover .cb-swatch-name { text-decoration: none; }

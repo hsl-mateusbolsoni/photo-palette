@@ -1,0 +1,70 @@
+/* Cambric Editable grid, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Editable grid: a table whose cells are text boxes, like a small spreadsheet. Cells are split by single lines, one
+   grid of them, so it is its own box: never put it inside a panel. Each cell's box fills it with no border of its own.
+   Without scripts it is a plain table of inputs: Tab moves through them, and the form sends them.
+   components.js makes it a grid: one cell takes Tab, arrows move between cells, Enter (or typing) edits and Enter
+   again keeps it, Escape undoes, and the Add row and Add column buttons (hidden until then) work.
+   The active cell has the focus outline, drawn just inside the cell so the lines stay single and it never looks like hover; a cell being edited sits on the
+   quiet tint and shows its caret. Hover darkens the cell's edge. .cb-is-* force states, for the docs' States grid. */
+.cb-grid-wrap { overflow-x: auto; }
+.cb-grid { border-collapse: collapse; width: 100%; }
+.cb-grid caption { padding: 0 0 var(--cb-space-1); font-weight: 700; text-align: start; }
+.cb-grid th, .cb-grid td { padding: 0; border: var(--cb-line-width) solid var(--cb-line); vertical-align: bottom; }
+.cb-grid thead th {
+  padding: var(--cb-gap-tight) var(--cb-inset-1);
+  color: var(--cb-muted);
+  font-weight: 400;
+  text-align: start;
+  white-space: nowrap;
+}
+.cb-grid thead th.cb-num { text-align: end; }
+/* Number columns take only the room they need; the words columns share the rest. */
+.cb-grid .cb-num { width: 0; }
+.cb-grid-cell {
+  display: block;
+  width: 100%;
+  min-width: calc(var(--cb-inset-1) * 8);
+  height: var(--cb-target);
+  margin: 0;
+  padding: 0 var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+}
+.cb-grid .cb-num .cb-grid-cell { text-align: end; font-variant-numeric: tabular-nums; }
+.cb-grid-cell::placeholder { color: var(--cb-muted); opacity: 1; }
+.cb-grid-cell:hover, .cb-grid-cell.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-grid-cell:focus-visible, .cb-grid-cell:focus, .cb-grid-cell.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc((var(--cb-focus-width) + var(--cb-focus-offset)) * -1); }
+/* Moving between cells shows no caret; editing does, on the tint. */
+.cb-grid[role="grid"] .cb-grid-cell:not(.cb-is-editing) { caret-color: transparent; }
+.cb-grid-cell.cb-is-editing { background: var(--cb-tint); caret-color: var(--cb-text); }
+/* Invalid: the solid bar down the left edge, as on every text box. */
+.cb-grid-cell[aria-invalid="true"], .cb-grid-cell.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-grid-cell[aria-invalid="true"]:hover, .cb-grid-cell.cb-is-invalid.cb-is-hover {
+  box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-hover), inset 0 0 0 var(--cb-line-width) var(--cb-hover);
+}
+/* Disabled: muted, with a dashed line under the value. The cell's own lines are shared with its neighbours, so they stay solid. */
+.cb-grid-cell:disabled, .cb-grid-cell.cb-is-disabled {
+  color: var(--cb-disabled);
+  text-decoration: underline dashed;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.cb-grid-actions { display: flex; flex-wrap: wrap; gap: 0 var(--cb-inset-1); margin-top: var(--cb-gap-tight); }
+/* Compact: data-density="compact" on the grid or round it brings each cell down to the compact target and the column
+   headers to one line. On touch the cells are the touch size again; the headers, which aren't targets, stay tight. */
+.cb-grid-cell:is([data-density="compact"] *) { height: var(--cb-target-compact); }
+.cb-grid thead th:is([data-density="compact"] *) { padding-block: var(--cb-pad-compact); }
+/* The first column names its row, so it stays in view while the rest slides under it, with a line of its own at its edge. */
+.cb-grid tr > :first-child { position: sticky; inset-inline-start: 0; z-index: var(--cb-layer-raise); background: var(--cb-surface, var(--cb-page)); }
+.cb-grid tr > :first-child::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: calc(var(--cb-line-width) * -1); border-inline-end: var(--cb-line-width) solid var(--cb-line); pointer-events: none; }
+@media (max-width: 599px) {
+  .cb-grid td:first-child > .cb-grid-cell { min-width: calc(var(--cb-inset-2) * 8); }
+}
+/* grid: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a wrong cell takes the danger colour, as a border all round it and a tint behind its value. */
+.cb-grid-cell[aria-invalid="true"], .cb-grid-cell.cb-is-invalid { background: var(--cb-danger-tint); box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-danger); }
+.cb-grid-cell[aria-invalid="true"]:hover, .cb-grid-cell.cb-is-invalid.cb-is-hover { box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-danger); }

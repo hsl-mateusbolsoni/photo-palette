@@ -1,0 +1,48 @@
+/* Cambric Code block, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Code block: code set as written, in one single-line box. A head row names the language on the left and holds a
+   Copy button on the right; long lines scroll inside the box, never the page. A <figure> with a <figcaption> and a <pre>.
+   The Copy button starts hidden and code.js shows it; without the script the text is there to select and copy.
+   Give the <pre> tabindex="0" so people can scroll it with the keyboard. */
+.cb-code {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--cb-inset-2);
+  min-height: var(--cb-target);
+  padding-inline-start: var(--cb-inset-2);
+  border-bottom: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-code-lang { min-width: 0; color: var(--cb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The Copy button is only its icon, with no box, always at the end of the head row. Copied, the icon turns into a check. */
+.cb-code-copy { flex: 0 1 auto; min-width: 0; overflow-wrap: break-word; margin-inline-start: auto; align-self: stretch; border: 0; border-radius: 0; border-start-end-radius: calc(var(--cb-radius-outer) - var(--cb-line-width)); background: none; box-shadow: none; }
+.cb-code-copy > * { min-width: 0; }
+.cb-code-copy[hidden] { display: none; }
+.cb-code-copy:focus-visible, .cb-code-copy.cb-is-focus { outline-offset: calc(var(--cb-focus-width) * -1); }
+.cb-code pre {
+  margin: 0;
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  overflow-x: auto;
+  white-space: pre;
+  font: inherit;
+  font-family: var(--cb-font-mono);
+  font-variant-numeric: tabular-nums;
+  tab-size: 2;
+}
+.cb-code pre:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+.cb-code code { font: inherit; }
+/* After a line of text, a half-row gap before the box. */
+* + .cb-code { margin-top: var(--cb-space-1); }
+/* code: dividers-none, from [shape] in the rules. */
+/* No divider before the Copy button: a plain button at the end of the head row. */
+.cb-code-copy { border-inline-start: 0; }
+/* code: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the copy button's hover fill has round corners and stays inside the header. */
+.cb-code-copy { align-self: center; border-radius: var(--cb-radius); border-start-end-radius: calc(var(--cb-radius-outer) - var(--cb-line-width)); } /* it fills the block's corner, so it turns with it */

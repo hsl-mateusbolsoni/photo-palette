@@ -1,0 +1,69 @@
+/* Cambric Notice, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Notice: a message about the page, in one single-line box. Kinds differ by icon and a leading word
+   (Note:, Warning:, Error:, Done:), never by colour. Error notices carry role="alert".
+   A longer one has .cb-notice-body: a title, a line and its buttons; the kind's word is then hidden in the title.
+   .cb-notice-close lets people close it; notice.js hides the notice and moves focus on. */
+.cb-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cb-gap-icon);
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-notice > p { margin: 0; min-width: 0; }
+.cb-notice > .cb-icon { margin-top: calc((var(--cb-line-height) - var(--cb-icon-text)) / 2); } /* centred on the first line */
+/* An error weighs more than a note or a warning: its box is drawn in the text colour with a line twice as thick, all
+   the way round, so it stands out before it is read, even without colour. Its icon, its word and role="alert" still say
+   what it is. */
+.cb-notice-danger { border-color: var(--cb-text); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-text); }
+.cb-notice > .cb-icon { flex: none; }
+/* Title, line and buttons: the title and its line sit together, the buttons stand apart. */
+.cb-notice:has(> .cb-notice-body) { padding-block: var(--cb-space-200); }
+.cb-notice-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cb-notice-body > p { margin: 0; }
+.cb-notice-title { font-weight: 700; }
+.cb-notice-actions { display: flex; flex-wrap: wrap; gap: var(--cb-space-050); margin-block-start: var(--cb-space-200); }
+.cb-notice-actions > .cb-button-tertiary { background: transparent; padding-inline: var(--cb-space-100); }
+/* The close button is a full target, centred on the first line without making the notice taller. */
+.cb-notice > p:not(:last-child) { flex: 1; }
+.cb-notice-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cb-target);
+  height: var(--cb-target);
+  margin-block: calc((var(--cb-line-height) - var(--cb-target)) / 2);
+  margin-inline: auto calc((var(--cb-line-height) - var(--cb-target)) / 2);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: var(--cb-radius);
+  cursor: pointer;
+}
+.cb-notice-close:hover, .cb-notice-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-notice-close:focus-visible, .cb-notice-close.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+/* A gap between notices that show; a hidden one between two doesn't add its own. */
+.cb-notice:not([hidden]) + .cb-notice, .cb-notice:not([hidden]) + .cb-notice[hidden] + .cb-notice { margin-top: var(--cb-space-1); }
+/* On a phone its buttons share the row and fill it. */
+@media (max-width: 599px) {
+  .cb-notice-actions > .cb-button { flex: 1 1 auto; justify-content: center; text-align: center; }
+}
+/* notice: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
+   carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
+.cb-notice-danger { background: var(--cb-danger-tint); border-color: color-mix(in oklab, var(--cb-danger) 35%, var(--cb-danger-tint)); }
+/* An error's red background and border do the work: no heavier line. */
+.cb-notice-danger { box-shadow: none; }
+.cb-notice-danger > .cb-icon { color: var(--cb-danger); }
+.cb-notice-warning { background: var(--cb-warning-tint); border-color: color-mix(in oklab, var(--cb-warning) 35%, var(--cb-warning-tint)); }
+.cb-notice-warning > .cb-icon { color: var(--cb-warning); }
+.cb-notice-success { background: var(--cb-success-tint); border-color: color-mix(in oklab, var(--cb-success) 35%, var(--cb-success-tint)); }
+.cb-notice-success > .cb-icon { color: var(--cb-success); }
+.cb-notice-info { background: var(--cb-info-tint); border-color: color-mix(in oklab, var(--cb-info) 35%, var(--cb-info-tint)); }
+.cb-notice-info > .cb-icon { color: var(--cb-info); }
+/* notice: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the close button fills with the softer grey on hover, as in the banner and toast. */
+.cb-notice-close:hover, .cb-notice-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }

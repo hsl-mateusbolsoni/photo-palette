@@ -1,0 +1,190 @@
+/* Cambric Steps, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Steps: the steps of one task, in order. An <ol> of numbered marks joined by a line. A done step's mark is filled and
+   holds a tick, with a hidden word for screen readers; the current step (aria-current="step") has a heavier mark and bold
+   words; steps to come are muted. The line is in the text colour up to the current step, so it shows how far along you are.
+   Across where there's room, names centred under their marks; .cb-steps-start lines them up with the mark's start;
+   .cb-steps-down goes down at every width, and a step can then hold more (.cb-steps-body). On a small screen all go down.
+   .cb-steps-bars is the quieter kind: a bar a step, with a small number or tick beside the name. */
+.cb-steps {
+  --cb-steps-size: calc(var(--cb-line-height) + var(--cb-space-1));
+  --cb-steps-word: "Step ";
+  --cb-steps-of: " of ";
+  --cb-steps-all: 1;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cb-step;
+}
+.cb-steps > li {
+  counter-increment: cb-step;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--cb-steps-size) minmax(0, 1fr);
+  column-gap: var(--cb-inset-1);
+  align-items: start;
+  min-width: 0;
+  padding-block-end: var(--cb-space-1);
+  color: var(--cb-muted);
+}
+.cb-steps > li:last-child { padding-block-end: 0; }
+.cb-panel > .cb-steps + * { margin-block-start: var(--cb-space-1); }
+.cb-steps > li.cb-steps-done, .cb-steps > li[aria-current="step"] { color: var(--cb-text); }
+.cb-steps > li::before, .cb-steps > li > .cb-icon {
+  content: counter(cb-step) / "";
+  display: grid;
+  place-items: center;
+  width: var(--cb-steps-size);
+  height: var(--cb-steps-size);
+  margin-block: calc((var(--cb-target) - var(--cb-steps-size)) / 2);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  font-variant-numeric: tabular-nums;
+}
+.cb-steps > li[aria-current="step"]::before { border: calc(var(--cb-line-width) * 2) solid var(--cb-text); }
+/* A done step shows its tick in place of its number, on a filled mark. */
+.cb-steps > li.cb-steps-done::before { content: none; }
+.cb-steps > li > .cb-icon {
+  padding: calc((var(--cb-steps-size) - var(--cb-icon-16)) / 2 - var(--cb-line-width));
+  border-color: var(--cb-selected);
+  background: var(--cb-selected);
+  color: var(--cb-on-selected);
+}
+/* The line from a step's mark to the next one's. */
+.cb-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: calc((var(--cb-target) + var(--cb-steps-size)) / 2) calc((var(--cb-target) - var(--cb-steps-size)) / -2);
+  inset-inline-start: calc(var(--cb-steps-size) / 2 - var(--cb-line-width));
+  width: calc(var(--cb-line-width) * 2);
+  background: var(--cb-line);
+}
+.cb-steps > li.cb-steps-done::after { background: var(--cb-text); }
+/* A name is as tall as a target, so a link to a done step is one too, and every name starts level. */
+.cb-steps-label {
+  grid-column: 2;
+  min-width: 0;
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2);
+  overflow-wrap: anywhere;
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-steps > li[aria-current="step"] > .cb-steps-label, .cb-steps > li[aria-current="step"]::before { font-weight: 700; }
+/* What a step holds, under its name: a few words, a field, its button. */
+.cb-steps-body { grid-column: 2; min-width: 0; padding-block-end: var(--cb-space-2); }
+.cb-steps-body > * + * { margin-block-start: var(--cb-space-1); }
+/* Every label keeps room for the here mark, so nothing moves when the step changes. */
+.cb-steps-label::before { content: var(--cb-mark-here-before) / ""; color: transparent; }
+.cb-steps-label::after { content: var(--cb-mark-here-after) / ""; color: transparent; }
+.cb-steps > li[aria-current="step"] .cb-steps-label::before, .cb-steps > li[aria-current="step"] .cb-steps-label::after { color: inherit; }
+a.cb-steps-label:hover, a.cb-steps-label.cb-is-hover { text-decoration: underline; }
+a.cb-steps-label:focus-visible, a.cb-steps-label.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Across, from a tablet up. */
+@media (not (max-width: 599px)) {
+  .cb-steps:not(.cb-steps-down) { display: flex; }
+  .cb-steps:not(.cb-steps-down) > li {
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    padding-block: 0;
+    padding-inline: var(--cb-space-050);
+  }
+  .cb-steps:not(.cb-steps-down) > li::before, .cb-steps:not(.cb-steps-down) > li > .cb-icon { margin-block: 0; }
+  .cb-steps:not(.cb-steps-down) > li > :is(.cb-steps-label, .cb-steps-body) { grid-column: 1; }
+  .cb-steps:not(.cb-steps-down) > li:not(:last-child)::after {
+    inset-block: calc(var(--cb-steps-size) / 2 - var(--cb-line-width)) auto;
+    inset-inline: calc(50% + var(--cb-steps-size) / 2) calc(-50% + var(--cb-steps-size) / 2);
+    width: auto;
+    height: calc(var(--cb-line-width) * 2);
+  }
+  .cb-steps.cb-steps-start:not(.cb-steps-down) > li { justify-items: start; text-align: start; padding-inline: 0 var(--cb-inset-1); }
+  .cb-steps.cb-steps-start:not(.cb-steps-down) > li:not(:last-child)::after { inset-inline: var(--cb-steps-size) 0; }
+}
+/* Bars: a bar a step, filled up to the current one, over a small number or tick and the name. */
+.cb-steps.cb-steps-bars { display: grid; gap: var(--cb-space-050) var(--cb-inset-1); }
+.cb-steps.cb-steps-bars > li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--cb-gap-icon);
+  padding: 0;
+  padding-inline-start: var(--cb-inset-1);
+  text-align: start;
+}
+.cb-steps.cb-steps-bars > li::before, .cb-steps.cb-steps-bars > li > .cb-icon { flex: none; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+.cb-steps.cb-steps-bars > li > .cb-icon { width: var(--cb-icon-16); height: var(--cb-icon-16); }
+.cb-steps.cb-steps-bars > li::before { content: counter(cb-step) "." / ""; }
+.cb-steps.cb-steps-bars > li.cb-steps-done::before { content: none; }
+.cb-steps.cb-steps-bars > li > .cb-icon { align-self: center; }
+.cb-steps.cb-steps-bars > li::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  width: calc(var(--cb-line-width) * 3);
+  height: auto;
+  background: var(--cb-line);
+}
+.cb-steps.cb-steps-bars > li:is(.cb-steps-done, [aria-current="step"])::after { background: var(--cb-text); }
+@media (not (max-width: 599px)) {
+  .cb-steps.cb-steps-bars { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .cb-steps.cb-steps-bars > li { padding-inline-start: 0; padding-block-start: var(--cb-space-050); }
+  .cb-steps.cb-steps-bars > li::after, .cb-steps.cb-steps-bars > li:not(:last-child)::after {
+    inset-block: 0 auto;
+    inset-inline: 0;
+    width: auto;
+    height: calc(var(--cb-line-width) * 3);
+  }
+}
+/* On a phone the steps that go across elsewhere are one bar cut into steps, over "Step 3 of 4" and the name of the current
+   one, so the task itself starts near the top. The other names stay for screen readers, and a done step's link covers
+   its piece of the bar. In another language set --cb-steps-word and --cb-steps-of. */
+@media (max-width: 599px) {
+  .cb-steps:has(> :nth-child(2 of :not([hidden]))) { --cb-steps-all: 2; }
+  .cb-steps:has(> :nth-child(3 of :not([hidden]))) { --cb-steps-all: 3; }
+  .cb-steps:has(> :nth-child(4 of :not([hidden]))) { --cb-steps-all: 4; }
+  .cb-steps:has(> :nth-child(5 of :not([hidden]))) { --cb-steps-all: 5; }
+  .cb-steps:has(> :nth-child(6 of :not([hidden]))) { --cb-steps-all: 6; }
+  .cb-steps:has(> :nth-child(7 of :not([hidden]))) { --cb-steps-all: 7; }
+  .cb-steps:has(> :nth-child(8 of :not([hidden]))) { --cb-steps-all: 8; }
+  .cb-steps:has(> :nth-child(9 of :not([hidden]))) { --cb-steps-all: 9; }
+  .cb-steps:not(.cb-steps-down):has(> [aria-current="step"]) { display: grid; grid-template-columns: repeat(var(--cb-steps-all), minmax(0, 1fr)); counter-reset: cb-step cb-steps-all var(--cb-steps-all); gap: 0 var(--cb-space-050); padding-block-start: var(--cb-space-1); }
+  .cb-steps:not(.cb-steps-down):has(> [aria-current="step"]) > li { display: block; grid-row: 1; padding: 0; }
+  .cb-steps:not(.cb-steps-down):has(> [aria-current="step"]) > li:nth-child(n)::after { content: ""; position: static; display: block; grid-row: 1; width: auto; height: calc(var(--cb-line-width) * 4); border-radius: var(--cb-radius); background: var(--cb-line); }
+  .cb-steps:not(.cb-steps-down):has(> [aria-current="step"]) > li:is(.cb-steps-done, [aria-current="step"])::after { background: var(--cb-text); }
+  .cb-steps:not(.cb-steps-down):has(> [aria-current="step"]) > li:not([aria-current="step"])::before,
+  .cb-steps:not(.cb-steps-down):has(> [aria-current="step"]) > li > .cb-icon,
+  .cb-steps:not(.cb-steps-down) > [aria-current="step"] > .cb-steps-label::before,
+  .cb-steps:not(.cb-steps-down) > [aria-current="step"] > .cb-steps-label::after { display: none; }
+  .cb-steps:not(.cb-steps-down):has(> [aria-current="step"]) > li:not([aria-current="step"]) > .cb-steps-label { position: absolute; inset-block: calc((var(--cb-line-width) * 4 - var(--cb-target)) / 2) auto; inset-inline: 0; height: var(--cb-target); padding: 0; overflow: hidden; text-indent: 100%; white-space: nowrap; box-shadow: none; background: none; outline: none; }
+  .cb-steps:not(.cb-steps-down):has(> [aria-current="step"]) > li:has(> a.cb-steps-label:is(:focus-visible, .cb-is-focus)):not([aria-current="step"]) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); border-radius: var(--cb-radius); }
+  .cb-steps:not(.cb-steps-down) > li[aria-current="step"] { display: contents; counter-increment: none; } /* its ::before counts it: browsers differ on counting an element without a box */
+  .cb-steps:not(.cb-steps-down) > li[aria-current="step"]::before {
+    content: var(--cb-steps-word) counter(cb-step) var(--cb-steps-of) counter(cb-steps-all) / "";
+    counter-increment: cb-step;
+    display: block;
+    grid-area: 2 / 1 / auto / -1;
+    width: auto;
+    height: auto;
+    margin: var(--cb-space-1) 0 0;
+    border: 0;
+    color: var(--cb-muted);
+    font-size: var(--cb-text-small);
+    font-weight: 400;
+    line-height: var(--cb-text-small-line);
+  }
+  .cb-steps:not(.cb-steps-down) > [aria-current="step"] > .cb-steps-label { grid-area: 3 / 1 / auto / -1; padding: 0; }
+  /* A step's main button fills the width, as every main button does on a phone. */
+  .cb-steps-body .cb-button-primary { width: 100%; justify-content: center; text-align: center; }
+}
+/* steps: here-tint, from [shape] in the rules. */
+/* The heavier mark and bold words say which step you are on, so the here marks go. */
+.cb-steps-label::before, .cb-steps-label::after { display: none; }
+/* steps: avatar-round, from [shape] in the rules. */
+/* Marks are round where the system's avatars are. */
+.cb-steps > li::before, .cb-steps > li > .cb-icon { border-radius: var(--cb-radius-full); }
+/* steps: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a done step's link fills, no underline. */
+a.cb-steps-label { border-radius: var(--cb-radius); }
+a.cb-steps-label:hover, a.cb-steps-label.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); box-shadow: calc(var(--cb-space-050) * -1) 0 0 var(--cb-hover-fill), var(--cb-space-050) 0 0 var(--cb-hover-fill); }

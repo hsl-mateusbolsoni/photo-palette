@@ -1,0 +1,58 @@
+/* Cambric Pagination, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Pagination: moving through a long list a page at a time. Joined boxes, like tabs; the current page is bold with the here mark ("here"), not inverse. */
+.cb-pagination ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.cb-pagination li + li { margin-inline-start: calc(var(--cb-line-width) * -1); }
+.cb-pagination a, .cb-pagination li > span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cb-target);
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  color: inherit;
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-pagination li > span { min-width: 0; color: var(--cb-muted); } /* a gap: not pressable, so only as wide as its character */
+.cb-pagination a:hover, .cb-pagination a.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+.cb-pagination a[aria-current="page"] { font-weight: 700; }
+.cb-pagination a:not([aria-label])::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
+.cb-pagination a:not([aria-label])::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
+.cb-pagination a[aria-current="page"]::before, .cb-pagination a[aria-current="page"]::after { color: inherit; }
+.cb-pagination a:focus-visible, .cb-pagination a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); z-index: var(--cb-layer-focus); }
+.cb-pagination a:not([href]):not([aria-current]), .cb-pagination a.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; text-decoration: none; cursor: not-allowed; }
+.cb-pagination a:active, .cb-pagination a.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-pagination { font-variant-numeric: tabular-nums; }
+/* Short: where you are in words between the two arrows, for a phone or a narrow column. */
+.cb-pagination li > span.cb-pagination-now { border-color: transparent; color: inherit; padding-inline: var(--cb-inset-1); }
+/* With a count: how many there are on one side, the pages on the other; they stack when they don't fit. */
+.cb-pagination-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cb-space-050) var(--cb-inset-2); }
+/* On a phone: two arrows a thumb can hit, at the two edges, and where you are in words between them. The words are in the
+   page beside the numbers (cb-pagination-now), and only one of the two shows. Without them the numbers stay. */
+.cb-pagination ul:has(a[aria-current="page"]) > li:has(> .cb-pagination-now) { display: none; }
+@media (max-width: 599px) {
+  .cb-pagination:has(.cb-pagination-now) { width: 100%; }
+  .cb-pagination ul:has(.cb-pagination-now) { flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--cb-inset-1); }
+  .cb-pagination ul:has(.cb-pagination-now) > li { margin: 0; }
+  .cb-pagination ul:has(.cb-pagination-now) > li:not(:first-child, :last-child) { display: none; }
+  .cb-pagination ul:has(.cb-pagination-now) > li:nth-child(n):has(> .cb-pagination-now) { display: block; min-width: 0; text-align: center; }
+  .cb-pagination ul:has(.cb-pagination-now) a { min-width: calc(var(--cb-target) * 1.5); border-color: var(--cb-line); }
+}
+/* pagination: here-tint, from [shape] in the rules. */
+/* Here as a tint: the current page sits on the tint. */
+.cb-pagination a:not([aria-label])::before, .cb-pagination a:not([aria-label])::after { display: none; }
+.cb-pagination a[aria-current="page"] { background: var(--cb-tint); }
+/* pagination: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a page fills, no underline. */
+.cb-pagination a:hover, .cb-pagination a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+/* pagination: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": each page is a whole rounded button, a little apart from the next. */
+.cb-pagination ul { gap: var(--cb-space-050); }
+.cb-pagination li + li { margin-inline-start: 0; }
+.cb-pagination a { border-color: transparent; }
+/* A gap (…) is text, not a page: no box around it. */
+.cb-pagination li > span { border-color: transparent; }

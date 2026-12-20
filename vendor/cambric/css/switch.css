@@ -1,0 +1,61 @@
+/* Cambric Switch, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Switch: a setting that takes effect at once, on or off. A native checkbox with role="switch" inside its label.
+   On is a solid knob at the right; off is a hollow knob at the left, so position and fill both say it ("on", not inverse).
+   Forced-state classes (.cb-is-*) on the label are for the docs' States grid. */
+.cb-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cb-inset-2);
+  justify-self: stretch; /* at the end of the row in a field too */
+  min-height: var(--cb-target);
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-switch input {
+  --cb-switch-gap: calc(var(--cb-line-width) * 3);
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: calc(var(--cb-line-height) * 2);
+  height: var(--cb-line-height);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  cursor: inherit;
+}
+.cb-switch input::before {
+  content: "";
+  position: absolute;
+  top: var(--cb-switch-gap);
+  inset-inline-start: var(--cb-switch-gap);
+  width: calc(var(--cb-line-height) - var(--cb-switch-gap) * 2 - var(--cb-line-width) * 2);
+  height: calc(var(--cb-line-height) - var(--cb-switch-gap) * 2 - var(--cb-line-width) * 2);
+  border: var(--cb-line-width) solid var(--cb-text);
+}
+.cb-switch input:checked::before { inset-inline-start: auto; inset-inline-end: var(--cb-switch-gap); background: var(--cb-text); }
+.cb-switch:hover, .cb-switch.cb-is-hover { text-decoration: underline; }
+.cb-switch input:focus-visible, .cb-switch.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-switch:has(:disabled), .cb-switch.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
+.cb-switch input:disabled, .cb-switch.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); }
+.cb-switch input:disabled::before, .cb-switch.cb-is-disabled input::before { border-color: var(--cb-disabled); }
+.cb-switch input:disabled:checked::before, .cb-switch.cb-is-disabled input:checked::before { background: var(--cb-disabled); }
+/* switch: knob-round, from [shape] in the rules. */
+/* Round: a pill-shaped track and a round knob. */
+.cb-switch input, .cb-switch input::before { border-radius: var(--cb-radius-full); }
+/* switch: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": no underline. */
+.cb-switch:hover, .cb-switch.cb-is-hover { text-decoration: none; }
+/* switch: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": on fills the track with the text colour and the knob turns the surface colour, as the
+   checkbox fills when ticked; off is a grey track with a white knob. Position still says it as well as fill. */
+.cb-switch input { background: var(--cb-edge); border-color: var(--cb-edge); }
+.cb-switch input::before { background: var(--cb-raised, var(--cb-page)); border-color: transparent; box-shadow: var(--cb-shadow-low); }
+.cb-switch input:checked { background: var(--cb-text); border-color: var(--cb-text); }
+.cb-switch input:checked::before { background: var(--cb-surface, var(--cb-page)); }
+.cb-switch input:disabled, .cb-switch.cb-is-disabled input { border-style: solid; border-color: var(--cb-disabled-line); background: var(--cb-disabled-line); }
+.cb-switch input:disabled::before, .cb-switch.cb-is-disabled input::before { background: var(--cb-surface, var(--cb-page)); box-shadow: none; }
+.cb-switch input:disabled:checked, .cb-switch.cb-is-disabled input:checked { background: var(--cb-disabled); border-color: var(--cb-disabled); }
+.cb-switch input:disabled:checked::before, .cb-switch.cb-is-disabled input:checked::before { background: var(--cb-surface, var(--cb-page)); }

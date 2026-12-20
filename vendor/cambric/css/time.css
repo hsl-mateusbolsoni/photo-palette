@@ -1,0 +1,11 @@
+/* Cambric Time input, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Time input: one time of day, a native time input, so the phone opens its own clock and the time reads in the
+   person's own 12- or 24-hour form; the form sends it as 24-hour hh:mm either way. Add it to .cb-input, as the date
+   input is, so it takes every input state; it is as wide as a time, not the row.
+   The clock button is the browser's own and follows the theme's colour scheme. */
+.cb-input.cb-time { appearance: none; justify-self: start; width: auto; min-width: calc(var(--cb-inset-2) * 6); max-width: 100%; font-variant-numeric: tabular-nums; }
+.cb-time::-webkit-datetime-edit { padding: 0; }
+.cb-time::-webkit-date-and-time-value { min-height: var(--cb-line-height); text-align: start; }
+.cb-time::-webkit-calendar-picker-indicator { margin-block: 0; margin-inline: var(--cb-inset-1) 0; cursor: pointer; }
+/* On a phone it fills the width like the fields round it. */
+@media (max-width: 599px) { .cb-field .cb-input.cb-time { width: 100%; } }

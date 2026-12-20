@@ -1,0 +1,29 @@
+/* Cambric Key, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Key: the keys of a shortcut, in a <kbd>. One box per shortcut ("Ctrl+O", not three boxes), one row high, so it sits
+   in a line of text without pushing the lines apart, and in a menu or command row beside the label. Keys are set
+   in the system's own text, a step smaller where it has smaller sizes, as most systems do: a key is a label, not code.
+   The box is a single line in the line colour, at least as wide as it is tall; on an inverse row it takes the row's
+   text colour, so it still shows. */
+.cb-kbd {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  padding: 0 var(--cb-space-075);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  color: inherit;
+  font: inherit;
+  font-size: var(--cb-text-xs);
+  text-align: center;
+  line-height: calc(var(--cb-line-height) - var(--cb-line-width) * 2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+}
+/* Beside a label in a row (menu, command) it never wraps and sits at the end. It keeps its width; only when the row runs out of room does it narrow, to its ellipsis. */
+.cb-kbd-end { flex: 0 1 auto; min-width: 0; margin-inline-start: auto; }
+/* On an inverse (chosen) row the line colour would vanish into it: use the row's own text colour. */
+:is(.cb-is-chosen, [aria-current="true"]) .cb-kbd { border-color: currentColor; }

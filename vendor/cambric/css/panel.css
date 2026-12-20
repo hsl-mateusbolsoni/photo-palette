@@ -1,0 +1,97 @@
+/* Cambric Panel, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Panel: one single-line box, its title set into the top border. */
+.cb-panel {
+  position: relative;
+  border: var(--cb-line-width) solid var(--cb-line);
+  box-shadow: var(--cb-shadow-low); /* none unless the system turns on [elevation] */
+  padding: var(--cb-space-2) var(--cb-inset-2) var(--cb-space-1);
+  margin-top: var(--cb-space-1);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-panel-title {
+  position: absolute;
+  top: calc(var(--cb-line-height) / -2);
+  inset-inline-start: var(--cb-inset-1);
+  padding: 0 var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  font-weight: 700;
+  text-transform: var(--cb-title-case);
+}
+/* First in the panel, the title is a float lifted into the border: one line takes no room inside the box, and a title
+   long enough to wrap pushes the content down instead of covering it. */
+.cb-panel > .cb-panel-title:first-child { position: relative; top: auto; inset-inline-start: auto; float: inline-start; margin-block: calc(var(--cb-space-2) * -1 - var(--cb-line-height) / 2) 0; margin-inline: calc(var(--cb-inset-1) - var(--cb-inset-2)); }
+.cb-panel > .cb-panel-title:first-child + * { clear: inline-start; }
+/* A live value set into the top border on the right, such as a chart's figure under the pointer.
+   On a narrow screen it drops to its own right-aligned line, so nothing is cut. */
+.cb-panel-value {
+  position: absolute;
+  top: calc(var(--cb-line-height) / -2);
+  inset-inline-end: var(--cb-inset-1);
+  max-width: calc(100% - var(--cb-inset-2) * 10);
+  padding: 0 var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-muted);
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .cb-panel-value { position: static; display: block; max-width: none; padding: 0; margin-bottom: var(--cb-space-1); text-align: end; white-space: normal; background: none; }
+}
+/* The title's line (.cb-panel-head): the title, then a value or a small button at its end, in the top border. It never
+   drops to a line of its own. */
+.cb-panel-head { position: absolute; inset-block-start: 0; inset-inline: var(--cb-inset-1); translate: 0 -50%; display: flex; align-items: center; justify-content: space-between; gap: var(--cb-inset-2); }
+.cb-panel-head > .cb-panel-title, .cb-panel-head > .cb-panel-value { position: static; min-width: 0; margin: 0; padding: 0 var(--cb-inset-1); background: var(--cb-surface, var(--cb-page)); }
+.cb-panel-head > .cb-panel-value { flex: none; max-width: 60%; text-align: end; }
+.cb-panel-head > .cb-button { flex: none; background: var(--cb-surface, var(--cb-page)); border-color: transparent; }
+/* A part of the panel under a line of its own, edge to edge. */
+.cb-panel-part { margin-block: var(--cb-space-1) 0; margin-inline: calc(var(--cb-inset-2) * -1); padding-block: var(--cb-space-1) 0; padding-inline: var(--cb-inset-2); border-block-start: var(--cb-line-width) solid var(--cb-line); }
+.cb-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cb-space-1) var(--cb-inset-2);
+  margin-top: var(--cb-space-2);
+  color: var(--cb-muted);
+}
+.cb-panel-foot > * { min-width: 0; }
+/* Boxes on a page keep one step of space from whatever sits next to them, so stacked panels never touch and a
+   title set into the border has room above it. :where() keeps this at no weight, so another component's own margin wins;
+   a panel after something gets the step outright, over its own smaller margin. */
+:where(.cb-panel, .cb-card, .cb-checklist, .cb-split) + *,
+* + :where(.cb-card, .cb-checklist, .cb-split),
+* + .cb-panel { margin-top: var(--cb-space-2); }
+/* A grid or flex container that spaces its children with its own gap: give it cb-gapped and the boxes inside keep
+   no outer margin, so the gap alone spaces them. CSS can't see a parent's layout, so the container says so.
+   The class is doubled for weight, so it beats every box's own step. */
+.cb-gapped.cb-gapped > * { margin-block: 0; }
+/* Type role: text-title. */
+.cb-panel-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* Two buttons in the foot keep the gap buttons have anywhere. On a phone they take a row of their own under the note and
+   fill it, so the main one is easy to hit. */
+.cb-panel-foot > :has(> .cb-button + .cb-button) { display: flex; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-inset-1); }
+@media (max-width: 599px) {
+  .cb-panel-foot:has(.cb-button:not(.cb-button-icon)) > * { flex: 1 1 100%; }
+  .cb-panel-foot > :has(> .cb-button:not(.cb-button-icon)) { display: flex; flex-wrap: wrap; gap: var(--cb-space-1) var(--cb-inset-1); }
+  .cb-panel-foot > .cb-button:not(.cb-button-icon), .cb-panel-foot > * > .cb-button:not(.cb-button-icon) { flex: 1 1 40%; justify-content: center; text-align: center; }
+}
+/* panel: panel-title-inside, from [shape] in the rules. */
+/* The title sits inside the box, above its content, instead of in the top border. */
+.cb-panel { padding: var(--cb-inset-2); margin-top: 0; }
+/* No title in the border to make room for, but stacked panels still keep a step apart. */
+* + .cb-panel { margin-top: var(--cb-space-2); }
+.cb-panel-title, .cb-panel > .cb-panel-title:first-child { float: none; margin-top: 0; margin-inline: 0; position: static; padding: 0; margin-bottom: var(--cb-space-1); background: none; }
+/* The value sits at the top right, on the title's line. */
+.cb-panel-value { top: var(--cb-inset-2); inset-inline-end: var(--cb-inset-2); padding: 0; background: none; }
+/* The title's line sits at the top of the box, level with its value or button. */
+.cb-panel-head { position: static; translate: none; min-height: var(--cb-target); margin-block: calc(var(--cb-space-050) * -1) var(--cb-space-050); }
+.cb-panel-head > .cb-panel-title, .cb-panel-head > .cb-panel-value { padding: 0; background: none; }
+.cb-panel-head > .cb-button { border-color: var(--cb-edge); }
+/* The foot is a band across the bottom of the box, on a quiet tint, so it reads as apart from the text. */
+.cb-panel > .cb-panel-foot:last-child, .cb-panel > form:last-child > .cb-panel-foot:last-child { margin: var(--cb-space-2) calc(var(--cb-inset-2) * -1) calc(var(--cb-inset-2) * -1); padding: var(--cb-space-1) var(--cb-inset-2); background: var(--cb-tint); border-radius: 0 0 calc(var(--cb-radius-outer) - var(--cb-line-width)) calc(var(--cb-radius-outer) - var(--cb-line-width)); /* physical: the same on both sides */ }
+.cb-panel-part:last-child { margin-block-end: calc(var(--cb-space-1) - var(--cb-inset-2)); }
+/* panel: panels-raised, from [shape] in the rules. */
+/* [shape] panels = "raised": panels sit on the raised layer, so what's inside takes its grey. */
+.cb-panel { --cb-surface: var(--cb-raised, var(--cb-page)); background: var(--cb-surface, var(--cb-page)); }

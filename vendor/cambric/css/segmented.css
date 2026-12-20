@@ -1,0 +1,99 @@
+/* Cambric Segmented control, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Segmented control: sets one value from two to four, in one box split by rules. Radio inputs inside labels,
+   so it works without scripts. It sets a value, so the chosen part is "on", like a radio: a solid square before
+   its word. Tabs change the view instead, and show "here". Every part keeps room for its square, so nothing moves.
+   Forced-state classes (.cb-is-*) on a label are for the docs' States grid. */
+.cb-segmented { display: inline-flex; flex-wrap: wrap; max-width: 100%; margin: 0; padding: 0; border: 0; } /* wraps only when the options can't fit */
+.cb-segmented label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding-block: 0; padding-inline: var(--cb-inset-1) var(--cb-inset-2);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-segmented label + label { margin-inline-start: calc(var(--cb-line-width) * -1); }
+.cb-segmented label:first-child { border-start-start-radius: var(--cb-radius); border-start-end-radius: 0; border-end-end-radius: 0; border-end-start-radius: var(--cb-radius); }
+.cb-segmented label:last-child { border-start-start-radius: 0; border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); border-end-start-radius: 0; }
+.cb-segmented input {
+  appearance: none;
+  flex: none;
+  width: calc(var(--cb-line-height) / 2);
+  height: calc(var(--cb-line-height) / 2);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  cursor: inherit;
+}
+.cb-segmented input:checked { background: var(--cb-text); }
+.cb-segmented label:hover, .cb-segmented label.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+.cb-segmented input:focus-visible { outline: 0; }
+.cb-segmented label:has(:focus-visible), .cb-segmented label.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); z-index: var(--cb-layer-focus); }
+.cb-segmented label:has(:disabled) { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); text-decoration: none; cursor: not-allowed; }
+.cb-segmented input:disabled { border: var(--cb-line-width) dashed var(--cb-disabled); }
+.cb-segmented input:disabled:checked { background: var(--cb-disabled); }
+.cb-segmented label:active:not(:has(:checked, :disabled)), .cb-segmented label.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* Bar: for a tool's panel of settings, beside bar sliders. The whole row is one tinted bar as tall as a target, with
+   the setting's name at the start and the choices at the end. The chosen one sits on the raised layer inside the bar,
+   as in a soft track, and keeps the system's own sign of "on", since the fill alone is under 3:1 against the bar. The
+   name is the fieldset's legend, floated so it sits in the row. */
+.cb-segmented-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--cb-inset-2);
+  min-width: 0;
+  width: 100%;
+  min-height: var(--cb-target);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--cb-inset-2) 0;
+  border: 0;
+  border-radius: var(--cb-radius);
+  background: var(--cb-hover-fill);
+}
+.cb-segmented-bar > legend { float: inline-start; min-width: 0; padding: 0; overflow-wrap: anywhere; }
+.cb-segmented-bar > .cb-segmented { flex-wrap: nowrap; gap: var(--cb-space-025); padding: var(--cb-space-025); background: none; }
+.cb-segmented-bar > .cb-segmented label, .cb-segmented-bar > .cb-segmented label:first-child, .cb-segmented-bar > .cb-segmented label:last-child { border-color: transparent; }
+.cb-segmented-bar > .cb-segmented label, .cb-segmented-bar > .cb-segmented label:first-child, .cb-segmented-bar > .cb-segmented label:last-child { min-height: calc(var(--cb-target) - var(--cb-space-025) * 2); border-radius: calc(var(--cb-radius) - var(--cb-space-025)); }
+.cb-segmented-bar > .cb-segmented label + label { margin-inline-start: 0; }
+.cb-segmented-bar > .cb-segmented label:has(:checked) { background: var(--cb-raised, var(--cb-page)); box-shadow: 0 0 0 var(--cb-line-width) var(--cb-line); }
+/* On touch, the options drop the inset above and below and take the bar's full height, so each is a whole target. */
+@media (pointer: coarse) {
+  .cb-segmented-bar > .cb-segmented { padding-block: 0; }
+  .cb-segmented-bar > .cb-segmented label, .cb-segmented-bar > .cb-segmented label:first-child, .cb-segmented-bar > .cb-segmented label:last-child { min-height: var(--cb-target); }
+}
+/* On a phone one in a field fills the width, like the fields around it, and its choices share it. */
+@media (max-width: 599px) {
+  .cb-field > .cb-segmented { display: flex; justify-self: stretch; }
+  .cb-field > .cb-segmented label { flex: 1 1 auto; justify-content: center; }
+}
+/* segmented: radio-round, from [shape] in the rules. */
+/* Round: the square before the chosen word becomes a dot, like the system's radios. */
+.cb-segmented input { border-radius: var(--cb-radius-full); }
+/* segmented: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": one rounded grey track; the options sit in it with no outlines or radio dots, and the chosen
+   one is a raised white pill in bold, so it doesn't rely on colour. Hover fills an option a step lighter. */
+.cb-segmented { gap: var(--cb-space-025); padding: var(--cb-space-025); background: var(--cb-tint); border-radius: calc(var(--cb-radius) + var(--cb-space-025)); } /* concentric: the options' corners plus the inset */
+.cb-segmented label, .cb-segmented label:first-child, .cb-segmented label:last-child { border: 0; border-radius: var(--cb-radius); padding: 0 var(--cb-pad-control); min-height: calc(var(--cb-target) - var(--cb-space-075)); background: none; }
+.cb-segmented label + label { margin-inline-start: 0; }
+.cb-segmented input { position: absolute; opacity: 0; width: var(--cb-line-width); height: var(--cb-line-width); pointer-events: none; }
+.cb-segmented label:hover, .cb-segmented label.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-segmented label:has(:checked) { background: var(--cb-raised, var(--cb-page)); font-weight: 700; box-shadow: 0 0 0 var(--cb-line-width) var(--cb-line), var(--cb-shadow-low); }
+.cb-segmented label:has(:disabled) { border: 0; text-decoration: line-through; }
+/* In a bar, the options keep this track look rather than the bar's outlined buttons. */
+.cb-bar-actions > .cb-segmented label, .cb-bar-actions > .cb-segmented label:first-child, .cb-bar-actions > .cb-segmented label:last-child { border: 0; border-radius: var(--cb-radius); }
+.cb-bar-actions > .cb-segmented label + label { margin-inline-start: 0; }
+/* On touch, the track is one target high, like every other control, and each option reaches over the track's inset
+   above and below, so the whole track height is its target. */
+@media (pointer: coarse) {
+  .cb-segmented label, .cb-segmented label:first-child, .cb-segmented label:last-child { min-height: calc(var(--cb-target) - var(--cb-space-025) * 2); }
+  .cb-segmented label::after { content: ""; position: absolute; inset: calc(var(--cb-space-025) * -1) 0; }
+}
+/* In a bar the track's inset sits inside the bar's own corners, so the options' corners give up that inset. */
+.cb-segmented-bar > .cb-segmented label, .cb-segmented-bar > .cb-segmented label:first-child, .cb-segmented-bar > .cb-segmented label:last-child { border-radius: calc(var(--cb-radius) - var(--cb-space-025)); }

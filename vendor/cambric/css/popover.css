@@ -1,0 +1,141 @@
+/* Cambric Popover, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Popover: a small panel tied to a button, for a little more to read or a short form. Native: a <div popover> opened by
+   <button popovertarget="...">, so it opens, closes on Escape or a press outside, and sets aria-expanded without script.
+   It sits right after its button and opens under it, flipping to stay on screen; browsers without anchor positioning
+   show it in the middle of the screen instead. The open button is inverse, like an open menu.
+   One single-line box on the page colour, no shadow. The close button is optional; a press outside closes it anyway.
+   .cb-is-open (on a <div> without the popover attribute) lays it in the flow, for the docs' States grid. */
+.cb-popover {
+  width: max-content;
+  max-width: min(var(--cb-width-popover), calc(100% - var(--cb-inset-2) * 2));
+  padding: var(--cb-space-1) var(--cb-inset-2) var(--cb-space-2);
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+  overflow: auto;
+}
+@supports (position-area: block-end) {
+  .cb-popover[popover] {
+    inset: auto;
+    margin: calc(var(--cb-line-width) * -1) 0 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+  }
+}
+.cb-popover.cb-is-open { display: block; margin-top: calc(var(--cb-line-width) * -1); }
+.cb-button:has(+ .cb-popover:popover-open),
+.cb-button:has(+ .cb-popover.cb-is-open) { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+.cb-popover-head {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  margin-inline-end: calc(var(--cb-inset-1) * -1);
+}
+.cb-popover-title { flex: 1; min-width: 0; margin: 0; font-weight: 700; text-transform: var(--cb-title-case); }
+.cb-popover-head .cb-button-icon { flex: none; border-color: transparent; }
+.cb-popover-head .cb-button-icon:hover, .cb-popover-head .cb-button-icon.cb-is-hover { border-color: var(--cb-hover); }
+.cb-popover-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--cb-space-1) var(--cb-inset-1); margin-top: var(--cb-space-2); }
+/* Type role: text-title. */
+.cb-popover-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* On a phone the actions fill the row. */
+@media (max-width: 599px) { .cb-popover-foot > .cb-button:not(.cb-button-icon) { flex: 1 1 40%; justify-content: center; text-align: center; } }
+/* From the bottom: on a phone a list that a field opens (tree select, multi-select) rises to the foot of the screen,
+   over a veil, as a menu does. The part's script adds .cb-rise, a head with the field's name that can be pulled down,
+   and, where several can be picked, a Done button at the foot. What is between them scrolls. */
+.cb-popover.cb-rise.cb-rise.cb-rise[popover] {
+  position: fixed;
+  inset: auto 0 0;
+  position-area: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  max-height: 80dvh;
+  margin: 0;
+  padding: 0 var(--cb-inset-1) calc(var(--cb-space-1) + env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: var(--cb-overlay, var(--cb-raised, var(--cb-page)));
+  border: 0;
+  border-top: var(--cb-line-width) solid var(--cb-line);
+  border-radius: 0;
+  border-start-start-radius: var(--cb-radius-outer); border-start-end-radius: var(--cb-radius-outer);
+  box-shadow: var(--cb-shadow-high);
+  transition: translate var(--cb-duration-fast) var(--cb-ease-exit);
+}
+.cb-popover.cb-rise:popover-open { display: flex; flex-direction: column; animation: cb-popover-rise var(--cb-duration-moderate) var(--cb-ease-enter); }
+@keyframes cb-popover-rise { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .cb-popover.cb-rise:popover-open { animation: none; } }
+.cb-popover.cb-rise::backdrop {
+  background: repeating-conic-gradient(var(--cb-page) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+}
+.cb-rise > :not(.cb-rise-head, .cb-rise-foot) { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.cb-rise-head {
+  position: relative;
+  flex: none;
+  padding: calc(var(--cb-space-1) / 2 + var(--cb-line-width) * 4 + var(--cb-icon-16)) var(--cb-inset-1) var(--cb-space-050); /* 16 px under the handle, in every system */
+  color: var(--cb-muted);
+  overflow-wrap: anywhere;
+  touch-action: none;
+  user-select: none;
+}
+.cb-rise-head::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--cb-space-1) / 2);
+  inset-inline: 0;
+  width: var(--cb-space-3);
+  margin-inline: auto;
+  border-top: calc(var(--cb-line-width) * 4) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+}
+.cb-rise-foot { flex: none; padding: var(--cb-space-1) var(--cb-inset-1) 0; }
+.cb-rise-foot > .cb-button { width: 100%; justify-content: center; }
+/* A popover of its own does the same on a phone: popover.js adds .cb-popover-up and the handle over its title. It keeps
+   its padding and scrolls as one. Without the script it opens beside its button, as on a wide screen. */
+@media (max-width: 599px) { .cb-popover { --cb-popover-up: 1; } }
+.cb-popover.cb-popover-up.cb-rise.cb-rise.cb-rise[popover] { padding: calc(var(--cb-space-1) / 2 + var(--cb-line-width) * 4 + var(--cb-icon-16)) var(--cb-inset-2) calc(var(--cb-space-200) + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.cb-popover.cb-popover-up.cb-rise:popover-open { display: block; }
+.cb-popover-pull { position: absolute; inset: 0 0 auto; height: calc(var(--cb-space-1) / 2 + var(--cb-line-width) * 4 + var(--cb-icon-16)); touch-action: none; user-select: none; }
+.cb-popover-pull::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--cb-space-1) / 2);
+  inset-inline: 0;
+  width: var(--cb-space-3);
+  margin-inline: auto;
+  border-top: calc(var(--cb-line-width) * 4) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+}
+/* popover: fill-solid, from [shape] in the rules. */
+/* Solid: the page behind a list that rose from the bottom fades under a plain veil in the page colour. */
+.cb-popover.cb-rise::backdrop { background: var(--cb-page); opacity: 0.8; }
+/* popover: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the button that opened it sits on the tint, not inverse. */
+.cb-button:has(+ .cb-popover:popover-open),
+.cb-button:has(+ .cb-popover.cb-is-open) { background: var(--cb-tint); color: var(--cb-text); border-color: var(--cb-line); }
+/* popover: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the popover opens a little apart from its button, not joined to it, with even room above and below. */
+.cb-popover:has(> .cb-popover-head, > p) { padding-block: var(--cb-space-200); }
+.cb-popover.cb-is-open { margin-top: var(--cb-space-075); }
+@supports (position-area: block-end) {
+  .cb-popover[popover] { margin: var(--cb-space-075) 0; }
+}
+/* The close button adds next to no height to the title's line. */
+.cb-popover-head .cb-button-icon { margin-block: calc((var(--cb-line-height) - var(--cb-target)) / 2 + var(--cb-space-050)); }
+/* popover: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the popover's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-popover {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

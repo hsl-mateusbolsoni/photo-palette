@@ -1,0 +1,69 @@
+/* Cambric Tree, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Tree: folders and files read down, each level in by the two inset steps. Each folder is a native <details> whose summary
+   carries the disclosure marks ([marks] closed and open), so it opens and closes without scripts. Files are links.
+   The current item is bold with the current mark in the left gutter, like the side nav ("here" read down);
+   aria-current says it to screen readers. Files keep a blank of the mark's width, so names line up with folders.
+   Add cb-tree-lines for a guide: one rule down the left of each open folder's contents. */
+.cb-tree, .cb-tree ul { margin: 0; padding: 0; list-style: none; }
+/* A level in by both inset steps, so a file's icon sits under its folder's name. */
+.cb-tree ul { margin-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
+.cb-tree-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding-block: 0; padding-inline: var(--cb-inset-2) var(--cb-inset-1);
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  list-style: none;
+  cursor: pointer;
+}
+.cb-tree-item::-webkit-details-marker { display: none; }
+.cb-tree-item::before, .cb-tree-empty::before { content: var(--cb-mark-closed) / ""; flex: none; color: transparent; }
+summary.cb-tree-item::before { color: var(--cb-muted); }
+details[open] > summary.cb-tree-item::before { content: var(--cb-mark-open) / ""; }
+.cb-tree-name { min-width: 0; overflow-wrap: anywhere; }
+.cb-tree-item:hover .cb-tree-name, .cb-tree-item.cb-is-hover .cb-tree-name { text-decoration: underline; }
+.cb-tree-item:focus-visible, .cb-tree-item.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); z-index: var(--cb-layer-raise); }
+.cb-tree-item[aria-current] { font-weight: 700; }
+/* The current mark sits in the gutter, out of the flow, so nothing moves when the current item changes. */
+.cb-tree-item[aria-current]::after {
+  content: var(--cb-mark-current) / "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+}
+/* An empty folder says so, lined up with where its files' icons would sit. */
+.cb-tree-empty { display: flex; align-items: center; gap: var(--cb-inset-1); min-height: var(--cb-target); padding-inline-start: var(--cb-inset-2); color: var(--cb-muted); }
+/* Guide: a single rule down the left of an open folder's contents. */
+.cb-tree-lines ul { border-inline-start: var(--cb-line-width) solid var(--cb-line); }
+/* Compact: data-density="compact" on the tree or round it brings each item down to the compact target (in DOS one
+   line). On touch the compact target is the touch size again. */
+:is(.cb-tree-item, .cb-tree-empty):is([data-density="compact"] *) { min-height: var(--cb-target-compact); }
+/* tree: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": an item fills, no underline. */
+.cb-tree-item:hover .cb-tree-name, .cb-tree-item.cb-is-hover .cb-tree-name { text-decoration: none; }
+.cb-tree-item:hover, .cb-tree-item.cb-is-hover { background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+/* The current shelf is bold on the tint, with no mark in the gutter, like the side nav. */
+.cb-tree-item[aria-current] { background: var(--cb-tint); border-radius: var(--cb-radius); }
+.cb-tree-item[aria-current]::after { content: none; }
+/* tree: folds-chevron, from [shape] in the rules. */
+/* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
+   beside it never moves. */
+.cb-tree-item::before, .cb-tree-empty::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cb-font-size) * 0.5);
+  height: calc(var(--cb-font-size) * 0.5);
+  border: solid currentColor;
+  border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+  rotate: -45deg;
+}
+.cb-tree-item:dir(rtl)::before { rotate: 135deg; }
+details[open] > summary.cb-tree-item::before, details[open] > summary.cb-tree-item:dir(rtl)::before { content: ""; rotate: 45deg; translate: 0 calc(var(--cb-line-width) * -1); }

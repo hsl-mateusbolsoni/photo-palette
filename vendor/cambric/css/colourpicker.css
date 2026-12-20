@@ -1,0 +1,38 @@
+/* Cambric Colour picker, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Colour picker: one colour for a thing people own, such as a label or a calendar, from a few swatches or any other.
+   The swatches are the swatch part (native radios), filled with the colour each stands for, set inline on its label:
+   style="--cb-value-colour:#B5523B". As with the colour tile, this is the one place a raw colour is allowed, because
+   it is the thing being picked, never a system colour. The last swatch, Other, goes with the browser's own colour
+   well (<input type=color>), which works without scripts. A hex text field beside the well starts hidden and
+   colourpicker.js shows it and keeps all three in step: typing a hex or using the well picks Other (or the swatch
+   with that colour), and picking a swatch moves the well and the field to it. The colours keep their own fill in
+   forced colours, since they are the content. Forced-state classes (.cb-is-*) are for the docs. */
+:where(.cb-colourpicker .cb-swatch) { --cb-value-colour: var(--cb-page); }
+.cb-colourpicker .cb-swatch input { background: var(--cb-value-colour); forced-color-adjust: none; }
+.cb-colourpicker-custom { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--cb-space-1) var(--cb-inset-2); margin-top: var(--cb-space-1); }
+.cb-colourpicker-well { display: grid; gap: var(--cb-gap-tight); justify-items: start; min-width: 0; cursor: pointer; }
+.cb-colourpicker-well input {
+  flex: none;
+  width: calc(var(--cb-target) * 2);
+  height: var(--cb-target);
+  margin: 0;
+  padding: var(--cb-line-width);
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  cursor: inherit;
+  forced-color-adjust: none;
+}
+.cb-colourpicker-well input::-webkit-color-swatch-wrapper { padding: 0; }
+.cb-colourpicker-well input::-webkit-color-swatch { border: 0; border-radius: var(--cb-radius); }
+.cb-colourpicker-well input::-moz-color-swatch { border: 0; border-radius: var(--cb-radius); }
+.cb-colourpicker-well:hover input, .cb-colourpicker-well.cb-is-hover input { border-color: var(--cb-hover); }
+.cb-colourpicker-well input:focus-visible, .cb-colourpicker-well.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-colourpicker-well:has(:disabled) { color: var(--cb-disabled); cursor: not-allowed; }
+.cb-colourpicker-well input:disabled { border-style: dashed; border-color: var(--cb-disabled-line); }
+/* The hex field: as wide as "#RRGGBB" and a little room, in the code font, so each character is plain. */
+.cb-colourpicker-hex { display: grid; flex: 1 1 calc(var(--cb-inset-2) * 6); min-width: 0; } /* beside the well, however long its help or error */
+.cb-colourpicker-hex > label { margin-block-end: var(--cb-gap-tight); }
+.cb-colourpicker-hex .cb-input { width: calc(var(--cb-inset-2) * 6); max-width: 100%; font-family: var(--cb-font-mono); font-variant-numeric: tabular-nums; text-transform: uppercase; }
+/* Hidden until the script shows it: the field's grid would otherwise override [hidden]. */
+.cb-colourpicker [hidden] { display: none; }

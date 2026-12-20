@@ -1,0 +1,143 @@
+/* Cambric Toast, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Toast: a short message about something that just happened, at an edge of the screen.
+   Put toasts in .cb-toast-region to pin them to the bottom edge; on their own they sit in the flow. role="status" on each.
+   .cb-toast-action is one button after the words (the undo icon, or Try again); .cb-toast-danger says it failed; .cb-toast-ring is
+   the toast's own border, filling as a job goes on. */
+.cb-toast {
+  --cb-toast-row: var(--cb-target); /* one line's height: the icon, the words and the buttons all centre on it */
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cb-gap-icon);
+  width: fit-content;
+  max-width: min(100%, var(--cb-width-toast));
+  padding-inline-start: var(--cb-inset-2);
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-toast > .cb-icon { flex: none; margin-top: calc((var(--cb-toast-row) - var(--cb-icon-text)) / 2); } /* centred on the first line */
+.cb-toast > p { flex: 1; min-width: 0; margin: 0; padding-block: calc((var(--cb-toast-row) - var(--cb-line-height)) / 2); padding-inline: 0 var(--cb-inset-1); }
+/* One action after the words, level with them. Words alone, in bold, so the toast stays quiet. */
+.cb-toast > p:has(+ .cb-toast-action, + .cb-toast-count) { padding-inline-end: 0; }
+/* Long words wrap in the button, which takes half the toast at most. */
+.cb-toast-action { flex: 0 1 auto; min-width: 0; max-width: 50%; align-self: center; overflow-wrap: anywhere; }
+.cb-toast-action.cb-button { margin-inline: auto calc(var(--cb-gap-icon) * -1); background: transparent; font-weight: 700; }
+.cb-toast-count { flex: none; margin-inline-start: var(--cb-space-050); padding-block: calc((var(--cb-toast-row) - var(--cb-line-height)) / 2); padding-inline-end: var(--cb-inset-1); color: var(--cb-muted); font-variant-numeric: tabular-nums; }
+/* A job's progress runs round the toast's own border, clockwise from the top. An SVG rect, so it is exact at any size
+   and still shows in forced colours. Set --cb-value from 0 to 1 on the svg. */
+.cb-toast:has(> .cb-toast-ring) { position: relative; }
+.cb-toast-ring {
+  --cb-value: 0;
+  --cb-ring: calc(var(--cb-line-width) * 3);
+  position: absolute;
+  inset: calc(var(--cb-line-width) * -1);
+  width: calc(100% + var(--cb-line-width) * 2);
+  height: calc(100% + var(--cb-line-width) * 2);
+  pointer-events: none;
+}
+.cb-toast-ring rect {
+  x: calc(var(--cb-ring) / 2);
+  y: calc(var(--cb-ring) / 2);
+  width: calc(100% - var(--cb-ring));
+  height: calc(100% - var(--cb-ring));
+  rx: calc(var(--cb-radius-outer) - var(--cb-ring) / 2);
+  fill: none;
+  stroke: var(--cb-text);
+  stroke-width: var(--cb-ring);
+  stroke-dasharray: var(--cb-value) 1; /* the rect's pathLength is 1 */
+  transition: stroke-dasharray var(--cb-duration-moderate) var(--cb-ease-enter);
+}
+@media (prefers-reduced-motion: reduce) { .cb-toast-ring rect { transition: none; } }
+.cb-toast-close {
+  flex: none;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cb-target);
+  min-height: var(--cb-target);
+  padding: 0;
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: 0;
+  border-inline-start: var(--cb-line-width) solid var(--cb-line);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-toast-close:hover, .cb-toast-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-toast-close:focus-visible, .cb-toast-close.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Several toasts stack, the newest first: first to be read and nearest the edge, so the column runs upward. */
+.cb-toast-region {
+  position: fixed;
+  inset: auto var(--cb-inset-2) var(--cb-space-2);
+  z-index: var(--cb-layer-toast);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--cb-space-1);
+  pointer-events: none;
+}
+.cb-toast-region > * { pointer-events: auto; }
+/* A toast that arrives rises a little into place over the moderate duration. Durations are 0 where the system draws
+   instantly or the device asks for less motion, so it simply appears there. */
+.cb-toast-region > .cb-toast { animation: cb-toast-in var(--cb-duration-moderate) var(--cb-ease-enter); }
+@keyframes cb-toast-in { from { opacity: 0; transform: translateY(var(--cb-space-1)); } }
+@media (prefers-reduced-motion: reduce) { .cb-toast-region > .cb-toast { animation: none; } }
+/* .cb-is-open lays a region in the flow, for the docs' examples and States grid. */
+.cb-toast-region.cb-is-open { position: static; align-items: flex-start; }
+/* On a phone, an app's pages or a screen's actions sit at the foot of the screen; toasts arrive above them. */
+@media (max-width: 760px) {
+  body:has(.cb-appframe > .cb-appframe-tabs) .cb-toast-region { inset-block-end: calc(var(--cb-target) * 2); }
+}
+/* Opens the stack with the keyboard or a screen reader; toast.js adds it and it lies behind the toasts. */
+.cb-toast-all { display: none; }
+/* On a phone every toast is as wide as the screen less its margins, so its buttons are always in the same place. */
+@media (max-width: 599px) {
+  .cb-toast { width: 100%; max-width: none; }
+  body:has(.cb-bottomnav, .cb-footbar) .cb-toast-region { inset-block-end: calc(var(--cb-target) * 2 + env(safe-area-inset-bottom)); }
+  body:has(.cb-buybar, .cb-footbar > .cb-footbar-status + .cb-footbar-actions) .cb-toast-region { inset-block-end: calc(var(--cb-target) * 3 + env(safe-area-inset-bottom)); }
+  body:has(.cb-footbar-actions > :nth-child(3)) .cb-toast-region { inset-block-end: calc(var(--cb-target) * 5 + env(safe-area-inset-bottom)); }
+  /* Several: only the newest shows, with the edges of up to two more behind it. toast.js marks the stack and a tap
+     opens it into a column; without the script they stay in a column. */
+  .cb-toast-region.cb-toast-stack { --cb-toast-peek: var(--cb-space-1); display: grid; padding-block-start: calc(var(--cb-toast-peek) * 2); }
+  .cb-toast-region.cb-toast-stack.cb-is-open { position: relative; inset: 0; }
+  .cb-toast-stack > .cb-toast { grid-area: 1 / 1; z-index: 3; transition: translate var(--cb-duration-moderate) var(--cb-ease-enter), scale var(--cb-duration-moderate) var(--cb-ease-enter); }
+  /* The ones behind take the newest one's height, however long their own words are. */
+  .cb-toast-stack > .cb-toast ~ .cb-toast { contain: size; align-self: stretch; z-index: 2; translate: 0 calc(var(--cb-toast-peek) * -1); scale: 0.94 1; }
+  .cb-toast-stack > .cb-toast ~ .cb-toast ~ .cb-toast { z-index: 1; translate: 0 calc(var(--cb-toast-peek) * -2); scale: 0.88 1; }
+  .cb-toast-stack > .cb-toast ~ .cb-toast ~ .cb-toast ~ .cb-toast, .cb-toast-stack > .cb-toast ~ .cb-toast > * { visibility: hidden; }
+  .cb-toast-stack > .cb-toast-all { display: block; position: absolute; inset: 0; z-index: 0; padding: 0; background: transparent; border: 0; border-radius: var(--cb-radius-outer); cursor: pointer; }
+  .cb-toast-stack > .cb-toast-all:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+}
+@media (prefers-reduced-motion: reduce) { .cb-toast-stack > .cb-toast { transition: none; } }
+/* toast: dividers-none, from [shape] in the rules. */
+/* No divider before the close button. */
+.cb-toast-close { border-inline-start: 0; border-radius: var(--cb-radius); }
+/* toast: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a failed toast's icon takes the danger colour; the icon's shape and the words say it too. */
+.cb-toast-danger > .cb-icon { color: var(--cb-danger); }
+/* toast: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the close button stands inside the toast as a rounded button with room around it,
+   not joined to its edge. It fills with the softer grey on hover. */
+.cb-toast { --cb-toast-row: calc(var(--cb-target) + var(--cb-space-050) * 2); padding-inline-end: var(--cb-space-050); }
+.cb-toast-close { align-self: center; margin: var(--cb-space-050) 0; border: 0; border-radius: var(--cb-radius); }
+.cb-toast-close:hover, .cb-toast-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+/* toast: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the toast's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-toast {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}
+/* The close button lets the frost show; hover still fills it. */
+.cb-toast-close { background: transparent; }

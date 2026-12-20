@@ -1,0 +1,36 @@
+/* Cambric Radio, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Radio: one choice from a short list, all shown. Native radios inside their labels, grouped in a fieldset.
+   Square like everything else; the chosen one has a solid square in the middle ("on"), so it never reads as a tick.
+   Forced-state classes (.cb-is-*) on the label are for the docs' States grid. */
+.cb-radio {
+  display: flex;
+  align-items: flex-start; /* the mark stays on the first line */
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2); /* a label on two lines keeps the same air as one */
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-radio input {
+  appearance: none;
+  flex: none;
+  width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  cursor: inherit;
+}
+.cb-radio input:checked { box-shadow: inset 0 0 0 calc(var(--cb-line-height) / 4) var(--cb-surface, var(--cb-page)); background: var(--cb-text); }
+.cb-radio:hover, .cb-radio.cb-is-hover { text-decoration: underline; }
+.cb-radio input:focus-visible, .cb-radio.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-radio:has(:disabled), .cb-radio.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
+.cb-radio input:disabled, .cb-radio.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); box-shadow: none; }
+.cb-radio input:disabled:checked, .cb-radio.cb-is-disabled input:checked { background: var(--cb-disabled); box-shadow: inset 0 0 0 calc(var(--cb-line-height) / 4) var(--cb-surface, var(--cb-page)); }
+/* radio: radio-round, from [shape] in the rules. */
+/* Round: the circle and its dot. A radius of one row is always at least half the size. */
+.cb-radio input { border-radius: var(--cb-radius-full); }
+/* radio: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": no underline. */
+.cb-radio:hover, .cb-radio.cb-is-hover { text-decoration: none; }

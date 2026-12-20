@@ -1,0 +1,73 @@
+/* Cambric Checkbox, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Checkbox: a yes or no that stands on its own, or several picks from a list. A native checkbox inside its label,
+   so the whole row is the target. Checked fills the box in the primary colour with the tick drawn on it, like the primary
+   button, so a ticked box reads at a glance; the tick keeps it readable without colour. The box's edge is in the text
+   colour, because the edge is the whole control. Forced-state classes (.cb-is-*) on the label are for the docs' States grid. */
+.cb-checkbox {
+  display: flex;
+  align-items: flex-start; /* the mark stays on the first line */
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2); /* a label on two lines keeps the same air as one */
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-checkbox input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--cb-line-height);
+  height: var(--cb-line-height);
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  cursor: inherit;
+}
+.cb-checkbox input:checked { background: var(--cb-selected); border-color: var(--cb-selected); }
+.cb-checkbox input:checked::before {
+  content: "";
+  position: absolute;
+  left: 50%; /* physical: centred by translate(-50%), the same both ways */
+  top: 45%;
+  width: calc(var(--cb-line-height) / 4);
+  height: calc(var(--cb-line-height) / 2);
+  border: solid var(--cb-on-selected);
+  border-block-width: 0 calc(var(--cb-line-width) * 2); border-inline-width: 0 calc(var(--cb-line-width) * 2);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.cb-checkbox:hover, .cb-checkbox.cb-is-hover { text-decoration: underline; }
+.cb-checkbox input:focus-visible, .cb-checkbox.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-checkbox:has(:disabled), .cb-checkbox.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
+.cb-checkbox input:disabled, .cb-checkbox.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); }
+.cb-checkbox input:disabled:checked::before, .cb-checkbox.cb-is-disabled input:checked::before { border-color: var(--cb-disabled); }
+/* Partly ticked: the box stands for a group and only some of it is picked, such as select-all when some rows are
+   ticked. HTML has no attribute for it: a script sets input.indeterminate (the checkbox script does it for a box with
+   data-all), and .cb-is-mixed on the label draws it from markup alone. The box fills like a ticked one, with the
+   system's mixed mark in place of the tick, so it never reads as ticked or as empty. */
+.cb-checkbox input:indeterminate, .cb-checkbox.cb-is-mixed input { background: var(--cb-selected); border-color: var(--cb-selected); font: inherit; }
+.cb-checkbox input:indeterminate::before, .cb-checkbox.cb-is-mixed input::before {
+  content: var(--cb-mark-mixed) / "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  top: 50%;
+  display: block;
+  width: auto;
+  height: auto;
+  border: 0;
+  transform: translateY(-50%);
+  color: var(--cb-on-selected);
+  font-size: var(--cb-line-height); /* the mark fills the box as the tick does, not the size of a letter */
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-box: trim-both ex alphabetic; /* centred on the letters' middle, whatever the font's own spacing */
+}
+.cb-checkbox input:disabled:indeterminate, .cb-checkbox.cb-is-disabled.cb-is-mixed input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); }
+.cb-checkbox input:disabled:indeterminate::before, .cb-checkbox.cb-is-disabled.cb-is-mixed input::before { color: var(--cb-disabled); }
+/* The boxes a select-all box stands for sit under it, indented so their boxes line up with its label. */
+.cb-checkbox-sub { padding-inline-start: calc(var(--cb-line-height) + var(--cb-inset-1)); }
+/* checkbox: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": no underline; the box outline darkens. */
+.cb-checkbox:hover, .cb-checkbox.cb-is-hover { text-decoration: none; }

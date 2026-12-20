@@ -1,0 +1,54 @@
+/* Cambric Tooltip, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Tooltip: the name of an icon-only button, shown below it on hover and keyboard focus. CSS only.
+   The button's aria-label carries the same words; the tip itself is hidden from screen readers.
+   Inverse, so it never looks like a button, and centred under what it names; near the edge of the screen it slides
+   along to stay in view (browsers without CSS anchor positioning need .cb-tooltip-end there). It stays while the
+   pointer is over it. .cb-tooltip-keys is the button's shortcut, after its name.
+   .cb-is-open lays the tip in the flow, for the docs. */
+.cb-tooltip { --cb-tooltip-layer: var(--cb-layer-tooltip); position: relative; display: inline-flex; }
+.cb-tooltip-tip {
+  position: absolute;
+  z-index: var(--cb-tooltip-layer);
+  top: 100%;
+  inset-inline: -100vw;
+  display: none;
+  margin-top: calc(var(--cb-gap-tight) - var(--cb-line-width));
+  margin-inline: auto;
+  padding: 0 var(--cb-inset-1);
+  border-radius: var(--cb-radius);
+  background: var(--cb-selected);
+  color: var(--cb-on-selected);
+  border: var(--cb-line-width) solid var(--cb-selected);
+  width: max-content;
+  max-width: var(--cb-width-menu); /* one row; a name longer than a menu is wide wraps instead of running off */
+  pointer-events: auto;
+}
+.cb-tooltip-end .cb-tooltip-tip { inset-inline: auto 0; margin-inline: 0; }
+@supports (position-area: block-end) and (anchor-scope: --a) {
+  .cb-tooltip { anchor-name: --cb-tooltip; anchor-scope: --cb-tooltip; }
+  .cb-tooltip-tip {
+    position: fixed;
+    inset: auto;
+    margin-inline: var(--cb-space-050); /* clear of the screen's edge */
+    position-anchor: --cb-tooltip;
+    position-area: block-end;
+    position-try-fallbacks: flip-block;
+  }
+  .cb-tooltip-end .cb-tooltip-tip { margin-inline-end: 0; position-area: block-end span-inline-start; }
+}
+.cb-tooltip-keys { margin-inline-start: var(--cb-inset-1); font: inherit; color: color-mix(in srgb, var(--cb-on-selected) 78%, var(--cb-selected)); }
+.cb-tooltip:has(:focus-visible) .cb-tooltip-tip,
+.cb-tooltip.cb-is-open .cb-tooltip-tip { display: block; }
+.cb-tooltip.cb-is-open { flex-direction: column; align-items: center; }
+.cb-tooltip.cb-is-open .cb-tooltip-tip { position: static; }
+.cb-tooltip-end.cb-is-open { align-items: flex-end; }
+/* Only where there is a pointer that hovers: a tap would leave the tip standing over the page. tooltip.js shows it while a
+   finger holds the button (.cb-is-held), and that press does nothing else. */
+@media (hover: hover) { .cb-tooltip:hover .cb-tooltip-tip { display: block; } }
+.cb-tooltip.cb-is-held .cb-tooltip-tip { display: block; }
+.cb-tooltip.cb-is-held { -webkit-touch-callout: none; user-select: none; }
+/* components.js hides the tip on Escape until the pointer or focus leaves. */
+.cb-tooltip.cb-is-dismissed .cb-tooltip-tip { display: none; }
+/* tooltip: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the tip sits a little apart from what it names, in small text. */
+.cb-tooltip-tip { margin-top: var(--cb-space-075); padding: var(--cb-space-025) var(--cb-inset-1); font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }

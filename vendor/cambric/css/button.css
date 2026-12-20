@@ -1,0 +1,136 @@
+/* Cambric Button, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Button: one action. Primary is inverse: the one main action on a screen. Tertiary is words alone. A pressed toggle is "here": bold with the here mark, like a chosen tab. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cb-gap-icon);
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-pad-control);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  font: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-button:hover, .cb-button.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+.cb-button:focus-visible, .cb-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-button-primary { background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); border-color: var(--cb-accent, var(--cb-selected)); }
+/* The main action under the pointer: its own hover step (the accent itself where the system has no hue, so it stays inverse). */
+.cb-button-primary:hover, .cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); }
+.cb-button[aria-pressed] { padding: 0 var(--cb-inset-1); gap: 0; }
+.cb-button[aria-pressed]::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
+.cb-button[aria-pressed]::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
+.cb-button[aria-pressed="true"] { font-weight: 700; }
+.cb-button[aria-pressed="true"]::before, .cb-button[aria-pressed="true"]::after { color: inherit; }
+.cb-button:disabled, .cb-button.cb-is-disabled {
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-disabled);
+  border: var(--cb-line-width) dashed var(--cb-disabled-line);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+.cb-button-icon { width: var(--cb-target); padding: 0; }
+/* Tertiary: the least weight. Words alone, no box, for the actions people rarely need: Cancel beside a primary, Show more, Edit.
+   It keeps the full target height, so it's as easy to press as any button. Line tabs share this text style. */
+.cb-button-tertiary { border-color: transparent; padding: 0 var(--cb-inset-1); }
+.cb-button-tertiary:hover, .cb-button-tertiary.cb-is-hover { border-color: transparent; }
+.cb-button-tertiary:disabled, .cb-button-tertiary.cb-is-disabled { border-color: transparent; }
+/* Pressed: a key going down. The fill takes the press colour for as long as the pointer or key is down; primary keeps its colour and gains an inner ring. */
+.cb-button:active:not(:disabled), .cb-button.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+.cb-button-primary:active:not(:disabled), .cb-button-primary.cb-is-press { background: var(--cb-accent-press, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-press, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-press, var(--cb-accent, var(--cb-selected))); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-accent-press, var(--cb-on-accent, var(--cb-on-selected))); }
+/* Danger: the button that does the risky thing, inside a confirm step or a dialog's answers, never at rest on a page.
+   Where status is told in words, it is the primary button and its verb ("Remove", "Delete") says the risk. */
+.cb-button-danger { background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); border-color: var(--cb-accent, var(--cb-selected)); }
+.cb-button-danger:active:not(:disabled), .cb-button-danger.cb-is-press { background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-accent, var(--cb-on-selected)); }
+/* Where the system has a danger mark ([marks] danger), it sits before the words, so the risky button differs from the
+   main one by a shape as well as its verb. It is drawn, not read: the verb says it. Systems without one draw nothing. */
+.cb-button-danger::before { content: var(--cb-mark-danger) / ""; flex: none; }
+/* Inactive: looks off but can still be focused and pressed, so pressing it can say why it won't run (open a short
+   message, or move to the field that's missing). aria-disabled="true" instead of disabled; the page's own handler
+   does nothing else, and the button script stops it sending a form. */
+.cb-button[aria-disabled="true"]:not([aria-busy="true"]), .cb-button.cb-is-inactive {
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-disabled);
+  border: var(--cb-line-width) dashed var(--cb-disabled-line);
+  box-shadow: none;
+  text-decoration: none;
+  cursor: default;
+}
+.cb-button-tertiary:is([aria-disabled="true"]:not([aria-busy="true"]), .cb-is-inactive) { border-color: transparent; }
+/* Loading: the action is running. The button keeps its place, its width and its focus, and stands still to presses
+   (aria-disabled), with aria-busy. Its words give way to the spinner, in the middle of the same box, so nothing moves;
+   they stay its name for screen readers, and a line beside it with role="status" says what's happening. Under
+   reduced motion the spinner shows one still frame. */
+.cb-button[aria-busy="true"], .cb-button.cb-is-loading { --cb-button-turn: 0.8s; /* one full turn, as in loading */ position: relative; cursor: progress; text-decoration: none; color: transparent; }
+.cb-button-spin { display: none; }
+.cb-button:is([aria-busy="true"], .cb-is-loading) .cb-button-spin {
+  display: block;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--cb-text);
+  font-weight: 700;
+}
+.cb-button:is(.cb-button-primary, .cb-button-danger):is([aria-busy="true"], .cb-is-loading) .cb-button-spin { color: var(--cb-on-accent, var(--cb-on-selected)); }
+.cb-button-spin::before { content: var(--cb-mark-spin-1); animation: cb-button-spin var(--cb-button-turn) linear infinite; }
+@keyframes cb-button-spin {
+  0% { content: var(--cb-mark-spin-1); }
+  25% { content: var(--cb-mark-spin-2); }
+  50% { content: var(--cb-mark-spin-3); }
+  75% { content: var(--cb-mark-spin-4); }
+}
+@media (prefers-reduced-motion: reduce) { .cb-button-spin::before { animation: none; } }
+.cb-button.cb-is-still .cb-button-spin::before { animation: none; }
+/* Held down while loading: nothing changes, as it takes no press. */
+.cb-button:is([aria-busy="true"], .cb-is-loading):is(:hover, .cb-is-hover, :active, .cb-is-press) { color: transparent; box-shadow: none; }
+/* No icon to draw: when the page can't reach icons.svg (or the drawing isn't in it), the button script marks an
+   icon-only button .cb-is-bare and it shows its name in words instead of an empty box. */
+.cb-button-icon.cb-is-bare { width: auto; padding: 0 var(--cb-pad-control); }
+.cb-button-icon.cb-is-bare > .cb-icon { display: none; }
+.cb-button-icon.cb-is-bare::after { content: attr(aria-label); }
+/* button: here-tint, from [shape] in the rules. */
+/* Here as a tint: a pressed toggle sits on the tint instead of marks. */
+.cb-button[aria-pressed] { padding: 0 var(--cb-pad-control); }
+.cb-button[aria-pressed]::before, .cb-button[aria-pressed]::after { display: none; }
+.cb-button[aria-pressed="true"] { background: var(--cb-tint); }
+/* button: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the pointer fills a button with the hover grey; nothing underlines. The primary button takes
+   its own hover step, a darker accent solved and checked for contrast with its text, never a see-through fill. */
+.cb-button:hover, .cb-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-button-primary:hover, .cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
+/* A tertiary button keeps the same padding as the others, so its hover fill is a whole button, not a tight box round its word. */
+.cb-button-tertiary { padding: 0 var(--cb-pad-control); }
+/* button: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": the danger button takes the danger colour, so the one risky answer stands apart from the main action. */
+.cb-button-danger { background: var(--cb-danger); color: var(--cb-on-danger); border-color: var(--cb-danger); }
+.cb-button-danger:active:not(:disabled), .cb-button-danger.cb-is-press { background: var(--cb-danger); color: var(--cb-on-danger); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-danger); }
+.cb-button-danger:is([aria-busy="true"], .cb-is-loading) .cb-button-spin { color: var(--cb-on-danger); }
+/* Danger keeps its colour under the pointer, like the primary button; the soft grey hover fill is for plain buttons. */
+.cb-button-danger:hover, .cb-button-danger.cb-is-hover { background: var(--cb-danger); border-color: var(--cb-danger); color: var(--cb-on-danger); }
+/* button: loaders-drawn, from [shape] in the rules. */
+/* [shape] loaders = "drawn": a loading button carries a ring in place of the turning character, or three dots:
+   cb-button-spin with cb-button-dots. */
+.cb-button-spin:not(.cb-button-dots)::before {
+  content: "";
+  box-sizing: border-box;
+  width: var(--cb-icon-16);
+  height: var(--cb-icon-16);
+  border: var(--cb-space-025) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: cb-button-ring var(--cb-button-turn) linear infinite;
+}
+@keyframes cb-button-ring { to { rotate: 1turn; } }
+.cb-button:is([aria-busy="true"], .cb-is-loading) .cb-button-dots { display: flex; align-items: center; justify-content: center; gap: var(--cb-space-050); }
+.cb-button-dots::before { content: none; animation: none; }
+.cb-button-dots > i { border: calc(var(--cb-space-075) / 2) solid currentColor; border-radius: 50%; animation: cb-button-dots calc(var(--cb-button-turn) * 1.5) ease-in-out infinite; }
+.cb-button-dots > i:nth-child(2) { animation-delay: calc(var(--cb-button-turn) / 4); }
+.cb-button-dots > i:nth-child(3) { animation-delay: calc(var(--cb-button-turn) / 2); }
+@keyframes cb-button-dots { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+.cb-button.cb-is-still :is(.cb-button-spin::before, .cb-button-dots > i) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cb-button-spin::before, .cb-button-dots > i { animation: none; } }

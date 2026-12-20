@@ -1,0 +1,129 @@
+/* Cambric Week plan, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Week plan: who or what is busy, day by day. A column a day and a row for each kiln, room or person; a booking runs
+   across the days it takes. Today's column sits on the tint. A booking's look says its state: done is quiet, now is
+   filled, planned is dashed; its words say the rest. On a narrow screen there is no room for seven columns, so each row
+   becomes a list and every booking shows its days in words. With the script a row of days sits on top and the lists hold
+   one day at a time, from today; a row with nothing that day says it's free.
+   Set --cb-days (how many) and --cb-today (which, from 1) on the plan, --cb-from and --cb-for on each booking.
+   Bookings that share a day drop under each other, so none covers another. */
+.cb-schedule { --cb-days: 7; --cb-today: 0; --cb-schedule-name: calc(var(--cb-measure) * 14); min-width: 0; }
+.cb-schedule-days, .cb-schedule-row { display: grid; grid-template-columns: var(--cb-schedule-name) minmax(0, 1fr); }
+.cb-schedule-days ol, .cb-schedule-items { grid-column: 2; display: grid; grid-template-columns: repeat(var(--cb-days), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.cb-schedule-days li { padding: var(--cb-space-050) var(--cb-inset-1); color: var(--cb-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-schedule-days li[aria-current="date"] { background: var(--cb-tint); color: var(--cb-text); font-weight: 700; border-start-start-radius: var(--cb-radius); border-start-end-radius: var(--cb-radius); }
+.cb-schedule-row { border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-schedule-name { margin: 0; padding-block: var(--cb-space-1); padding-inline-end: var(--cb-inset-1); font: inherit; font-weight: 700; overflow-wrap: anywhere; }
+.cb-schedule-name > span { display: block; color: var(--cb-muted); font-weight: 400; }
+.cb-schedule-items {
+  position: relative;
+  grid-auto-flow: row dense;
+  row-gap: var(--cb-space-050);
+  align-content: center;
+  min-height: calc(var(--cb-target) * 2);
+  padding-block: var(--cb-space-1);
+}
+/* A rule between the days, and today's column behind the bookings. */
+.cb-schedule-items::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, var(--cb-line) 0 var(--cb-line-width), transparent var(--cb-line-width) calc(100% / var(--cb-days))); /* physical: equal columns, the same from either side */
+}
+.cb-schedule-items::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset-block: 0;
+  inset-inline-start: calc(100% / var(--cb-days) * (var(--cb-today) - 1));
+  width: calc(100% / var(--cb-days) * min(1, var(--cb-today)));
+  background: var(--cb-tint);
+}
+.cb-schedule-item { --cb-from: 1; --cb-for: 1; position: relative; z-index: var(--cb-layer-raise); display: flex; grid-column: var(--cb-from) / span var(--cb-for); min-width: 0; padding-inline: var(--cb-space-050); }
+.cb-schedule-block {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: var(--cb-target);
+  padding: var(--cb-space-050) var(--cb-inset-1);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.cb-schedule-block strong { font-weight: 700; }
+.cb-schedule-item.cb-is-on .cb-schedule-block { border-color: var(--cb-accent, var(--cb-selected)); background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); }
+.cb-schedule-item.cb-schedule-planned .cb-schedule-block { border-style: dashed; }
+.cb-schedule-item.cb-schedule-done .cb-schedule-block { border-color: var(--cb-line); color: var(--cb-muted); }
+a.cb-schedule-block:hover strong, a.cb-schedule-block.cb-is-hover strong { text-decoration: underline; text-underline-offset: calc(var(--cb-line-width) * 3); }
+a.cb-schedule-block:focus-visible, a.cb-schedule-block.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* The days in words: read out at every width, seen where the columns are gone. */
+.cb-schedule-when { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The days to press, drawn by the script: seen only where the columns are gone. Today is bold on the tint, the chosen day
+   inverse. Past seven days the row slides. */
+.cb-schedule-pick { display: none; grid-auto-flow: column; grid-auto-columns: minmax(calc(var(--cb-line-height) * 1.25), 1fr); gap: calc(var(--cb-line-width) * 2); overflow-x: auto; scrollbar-width: none; padding: calc(var(--cb-focus-width) + var(--cb-focus-offset)); margin: 0 calc((var(--cb-focus-width) + var(--cb-focus-offset)) * -1) var(--cb-space-050); }
+.cb-schedule-pick button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(var(--cb-target) * 1.25);
+  padding: 0;
+  background: none;
+  color: var(--cb-muted);
+  border: var(--cb-line-width) solid transparent;
+  border-radius: var(--cb-radius);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.cb-schedule-pick strong { color: var(--cb-text); font-weight: 400; }
+.cb-schedule-pick button[aria-current="date"] { background: var(--cb-tint); }
+.cb-schedule-pick button[aria-current="date"] strong { font-weight: 700; }
+.cb-schedule-pick button:hover { border-color: var(--cb-hover); }
+.cb-schedule-pick button[aria-pressed="true"] { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+.cb-schedule-pick button[aria-pressed="true"] strong { color: inherit; font-weight: 700; }
+.cb-schedule-pick button:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* On touch a day is a whole target wide, so on the smallest phones the row slides. */
+@media (pointer: coarse) {
+  .cb-schedule .cb-schedule-pick { grid-auto-columns: minmax(var(--cb-target), 1fr); }
+}
+/* Narrow: the plan as lists. */
+.cb-schedule.cb-is-narrow .cb-schedule-days { display: none; }
+.cb-schedule.cb-is-narrow .cb-schedule-row { display: block; padding-block-end: var(--cb-space-1); }
+.cb-schedule.cb-is-narrow .cb-schedule-items { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0; }
+.cb-schedule.cb-is-narrow .cb-schedule-items::before, .cb-schedule.cb-is-narrow .cb-schedule-items::after { content: none; }
+.cb-schedule.cb-is-narrow .cb-schedule-item { grid-column: auto; padding: 0; }
+.cb-schedule.cb-is-narrow .cb-schedule-when { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+.cb-schedule.cb-is-narrow .cb-schedule-pick { display: grid; }
+.cb-schedule.cb-is-narrow .cb-schedule-item[data-off] { display: none; }
+.cb-schedule.cb-is-narrow .cb-schedule-items[data-free]::after { content: attr(data-free); position: static; width: auto; background: none; color: var(--cb-muted); }
+@media (max-width: 760px) {
+  .cb-schedule .cb-schedule-days { display: none; }
+  .cb-schedule .cb-schedule-row { display: block; padding-block-end: var(--cb-space-1); }
+  .cb-schedule .cb-schedule-items { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 0; }
+  .cb-schedule .cb-schedule-items::before, .cb-schedule .cb-schedule-items::after { content: none; }
+  .cb-schedule .cb-schedule-item { grid-column: auto; padding: 0; }
+  .cb-schedule .cb-schedule-when { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+  .cb-schedule .cb-schedule-pick { display: grid; }
+  .cb-schedule .cb-schedule-item[data-off] { display: none; }
+  .cb-schedule .cb-schedule-items[data-free]::after { content: attr(data-free); position: static; width: auto; background: none; color: var(--cb-muted); }
+}
+/* On paper the whole week prints. */
+@media print {
+  .cb-schedule .cb-schedule-pick { display: none; }
+  .cb-schedule .cb-schedule-item[data-off] { display: flex; }
+  .cb-schedule .cb-schedule-items[data-free]:has(> .cb-schedule-item)::after { content: none; }
+}
+/* Type role: text-small for a booking's details. */
+.cb-schedule-block > span, .cb-schedule-name > span, .cb-schedule-pick button { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* schedule: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a booking fills under the pointer, no underline. */
+a.cb-schedule-block:hover strong, a.cb-schedule-block.cb-is-hover strong { text-decoration: none; }
+a.cb-schedule-block:hover, a.cb-schedule-block.cb-is-hover { background: var(--cb-hover-fill); color: var(--cb-text); }
+.cb-schedule-item.cb-is-on a.cb-schedule-block:hover, .cb-schedule-item.cb-is-on a.cb-schedule-block.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
+.cb-schedule-pick button:hover { border-color: transparent; background: var(--cb-hover-fill); }
+.cb-schedule-pick button[aria-pressed="true"]:hover { background: var(--cb-selected); }

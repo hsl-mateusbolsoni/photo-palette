@@ -1,0 +1,105 @@
+/* Cambric Image, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Image: a picture in a frame that keeps its place. The <img> carries its width and height, so the browser reserves
+   its box before a byte arrives and nothing below it moves. Until it is drawn, and if it fails, the frame shows a
+   tinted box with the picture's words (the alt text, repeated in .cb-image-alt, hidden from screen readers). A broken
+   picture's own icon is covered by the same tint and words in CSS alone (::after on a broken img, in Chrome and
+   Firefox); image.js marks the frame failed in every browser. A picture that can be looked at closer is a button
+   round the frame, opening a full-screen dialog (the dialog part) with the larger picture. */
+.cb-image { display: block; max-width: 100%; margin: 0; min-width: 0; }
+.cb-image-frame {
+  position: relative;
+  display: block;
+  width: fit-content;
+  overflow: hidden;
+  max-width: 100%;
+  background: var(--cb-tint);
+  border-radius: var(--cb-radius-outer);
+}
+/* The picture takes the width its width attribute gives it (no CSS width, so the attribute holds), never wider than its
+   room, and its height follows from the two attributes, loaded or not. */
+.cb-image-frame > img { position: relative; display: block; max-width: 100%; height: auto; }
+.cb-image-alt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cb-gap-tight);
+  padding: var(--cb-space-1) var(--cb-inset-1);
+  color: var(--cb-text);
+  text-align: center;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.cb-image-alt .cb-icon { flex: none; }
+/* Alt words past four lines end in an ellipsis rather than run out of the box. */
+.cb-image-alt > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+/* A broken picture: the same tint and words over the browser's own broken icon. */
+.cb-image-frame > img::after {
+  content: attr(alt);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cb-space-1) var(--cb-inset-1);
+  background: var(--cb-tint);
+  color: var(--cb-text);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.cb-image-frame.cb-is-failed > img, .cb-image-frame.cb-is-loading > img { visibility: hidden; }
+/* Fixed sizes: a thumbnail in a row of them takes the media size; the picture fills it, cut to fit. */
+.cb-image-thumb { width: var(--cb-media-lg); }
+.cb-image-thumb .cb-image-open { width: 100%; }
+.cb-image-thumb .cb-image-frame { width: 100%; }
+.cb-image-thumb .cb-image-frame > img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.cb-image-caption { margin: var(--cb-gap-tight) 0 0; color: var(--cb-muted); overflow-wrap: anywhere; }
+/* Look closer: the frame is a button. A small mark in its corner says it opens, on touch screens too, where nothing hovers. */
+.cb-image-open {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  border-radius: var(--cb-radius-outer);
+  cursor: zoom-in;
+}
+.cb-image-open:focus-visible, .cb-image-open.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-image-zoom {
+  position: absolute;
+  inset-block-end: var(--cb-gap-tight);
+  inset-inline-end: var(--cb-gap-tight);
+  z-index: var(--cb-layer-raise);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cb-gap-tight);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+}
+.cb-image-open:is(:hover, .cb-is-hover) .cb-image-zoom { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+/* Row of thumbnails: they wrap, a gap apart. */
+.cb-images { display: flex; flex-wrap: wrap; gap: var(--cb-inset-1); margin: 0; padding: 0; list-style: none; }
+/* The preview: the full-screen dialog, its body centring the larger picture, never taller than the room it has. */
+.cb-image-preview .cb-dialog-body { display: flex; align-items: center; justify-content: center; }
+.cb-image-preview .cb-dialog-body > img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: var(--cb-radius); }
+.cb-image-preview .cb-dialog-body > * + * { margin-top: 0; }
+/* Type role: text-small for the words in the tinted box and the caption. */
+.cb-image-alt, .cb-image-frame > img::after, .cb-image-caption { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* On a phone three thumbnails share the row. */
+@media (max-width: 599px) {
+  .cb-images > * { flex: 0 1 calc((100% - var(--cb-inset-1) * 2) / 3); min-width: 0; }
+  .cb-images .cb-image-thumb { width: 100%; }
+}
+/* image: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the mark in the corner fills with the hover grey and its outline darkens; nothing inverts. */
+.cb-image-open:is(:hover, .cb-is-hover) .cb-image-zoom { background: var(--cb-hover-fill); color: var(--cb-text); border-color: var(--cb-hover); }

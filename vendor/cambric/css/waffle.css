@@ -1,0 +1,29 @@
+/* Cambric Waffle chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Waffle chart: a share people can count. A hundred small squares, each 1%, filled column by column in the order of the
+   key. One <i> a square: .cb-waffle-1 to -3 for the parts, none for the rest. The grid is one picture (role="img") whose
+   label says the shares; the chart key under it writes each one, so no table is needed. */
+.cb-waffle { margin: 0; font-variant-numeric: tabular-nums; }
+.cb-waffle-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-columns: minmax(0, 1fr);
+  gap: calc(var(--cb-line-width) * 2);
+  max-width: calc(var(--cb-line-height) * 20);
+}
+.cb-waffle-square { grid-template-rows: repeat(10, auto); max-width: calc(var(--cb-line-height) * 8); }
+.cb-waffle-grid > i { aspect-ratio: 1; border-radius: min(20%, var(--cb-radius)); background: var(--cb-chart-shade); }
+.cb-waffle-grid > .cb-waffle-1 { background: var(--cb-chart-pattern-1), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-1); }
+.cb-waffle-grid > .cb-waffle-2 { background: var(--cb-chart-pattern-2), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-2); }
+.cb-waffle-grid > .cb-waffle-3 { background: var(--cb-chart-pattern-3), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-3); }
+.cb-waffle > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* On a phone the square one sits in the middle. */
+@media (max-width: 599px) {
+  .cb-waffle-square { margin-inline: auto; }
+}
+/* waffle: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": the parts take the chart colours in order, solid. */
+.cb-waffle-grid > i { background: var(--cb-chart-grid); }
+.cb-waffle-grid > .cb-waffle-1 { background: var(--cb-chart-1); box-shadow: none; }
+.cb-waffle-grid > .cb-waffle-2 { background: var(--cb-chart-2); box-shadow: none; }
+.cb-waffle-grid > .cb-waffle-3 { background: var(--cb-chart-3); box-shadow: none; }

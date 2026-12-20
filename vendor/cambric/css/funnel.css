@@ -1,0 +1,55 @@
+/* Cambric Funnel chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Funnel chart: how many are left at each step of a process, and how many each step kept from the one before.
+   An ordered list, one item per step, in order: the step's name, its count, the share kept from the step before
+   (.cb-funnel-kept), and a bar centred under the line of bars, as wide as count / --cb-max (set --cb-max on the list
+   to the first step's count). The bars narrow step by step, so the drop shows at a glance; the words carry every
+   number, so it reads without the bars. Bars are dithered like the bar chart's. */
+.cb-funnel {
+  --cb-max: 100;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr) max-content;
+  gap: var(--cb-line-width) var(--cb-inset-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.cb-funnel > li {
+  --cb-value: 0;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: var(--cb-line-height);
+}
+.cb-funnel-name { grid-column: 1; max-width: calc(var(--cb-inset-2) * 10); overflow-wrap: anywhere; }
+.cb-funnel-count { grid-column: 3; text-align: end; white-space: nowrap; }
+.cb-funnel-count strong { font-weight: 700; }
+.cb-funnel-kept { color: var(--cb-muted); white-space: normal; }
+.cb-funnel-bar {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: calc(min(var(--cb-value) / var(--cb-max), 1) * 100%);
+  height: var(--cb-line-height);
+  border-radius: var(--cb-radius);
+  background: repeating-conic-gradient(var(--cb-text) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+}
+/* On a narrow screen the name and the figures share a line, and the bar takes the whole width under them. */
+@media (max-width: 760px) {
+  .cb-funnel { grid-template-columns: minmax(0, 1fr) fit-content(50%); gap: 0 var(--cb-inset-1); }
+  .cb-funnel > li + li { margin-top: var(--cb-space-1); }
+  .cb-funnel-name { max-width: none; }
+  .cb-funnel-count { grid-column: 2; white-space: normal; }
+  .cb-funnel-bar { grid-column: 1 / -1; grid-row: 2; height: calc(var(--cb-line-height) / 2); }
+}
+/* A caption under the funnel: what is counted, over what time, and that each share is of the step before. */
+.cb-funnel-caption { margin: var(--cb-space-1) 0 0; color: var(--cb-muted); }
+/* funnel: fill-solid, from [shape] in the rules. */
+/* Solid: each bar in the text colour with soft ends, as the bar chart. */
+.cb-funnel-bar { background: var(--cb-text); }
+/* funnel: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness.
+   A funnel is one series, so every step takes the first chart colour. */
+.cb-funnel-bar { background: var(--cb-chart-1); }

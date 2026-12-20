@@ -1,0 +1,99 @@
+/* Cambric Hover card, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Hover card: a short preview of where a link goes (a person, a title, a record), shown when the pointer rests on the
+   link or the keyboard focuses it. It only repeats what the link's own page has, so nothing is lost where it never
+   shows: on touch, to screen readers (the card is aria-hidden) and in print. CSS only: it waits a moment before it
+   shows, so passing over a link does nothing, and a moment before it hides, so the pointer can move onto it; it stays
+   while the pointer is on it. hovercard.js lets Escape hide it (WCAG 1.4.13). One box on the overlay colour, under
+   the link; .cb-hovercard-end opens it from the link's end edge, for a link near the right of the screen.
+   .cb-is-open lays the card in the flow, for the docs' States grid. */
+.cb-hovercard { --cb-hovercard-pad: var(--cb-space-1); --cb-hovercard-gap: var(--cb-space-1); --cb-hovercard-wait: 500ms; --cb-hovercard-linger: 300ms; position: relative; display: inline-block; max-width: 100%; }
+.cb-hovercard-card {
+  position: absolute;
+  z-index: var(--cb-layer-tooltip);
+  top: 100%;
+  inset-inline-start: 0;
+  display: none;
+  gap: var(--cb-gap-tight);
+  width: max-content;
+  max-width: var(--cb-width-popover);
+  margin-top: calc(var(--cb-line-width) * -1);
+  padding: var(--cb-hovercard-pad) var(--cb-inset-2);
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+  font-weight: 400;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transition: opacity var(--cb-duration-fast) linear, display 0s linear allow-discrete;
+  transition-delay: var(--cb-hovercard-linger);
+}
+.cb-hovercard-end .cb-hovercard-card { inset-inline-start: auto; inset-inline-end: 0; }
+@media (hover: hover) {
+  .cb-hovercard:hover .cb-hovercard-card { display: grid; opacity: 1; transition-delay: var(--cb-hovercard-wait); }
+}
+.cb-hovercard:has(:focus-visible) .cb-hovercard-card { display: grid; opacity: 1; transition-delay: var(--cb-hovercard-wait); }
+@starting-style {
+  .cb-hovercard:hover .cb-hovercard-card, .cb-hovercard:has(:focus-visible) .cb-hovercard-card { opacity: 0; }
+}
+.cb-hovercard.cb-is-dismissed .cb-hovercard-card { display: none; transition: none; }
+/* On a small screen the card never shows: the link's page has all it says, and there's no room beside the link. */
+@media (max-width: 599px) {
+  .cb-hovercard:is(:hover, :has(:focus-visible)) .cb-hovercard-card { display: none; }
+}
+.cb-hovercard.cb-is-open { display: inline; } /* the card breaks onto a line of its own, after the words the link is in */
+.cb-hovercard.cb-is-open .cb-hovercard-card { position: static; display: grid; max-width: 100%; opacity: 1; transition: none; }
+.cb-hovercard-end.cb-is-open .cb-hovercard-card { margin-inline-start: auto; }
+/* While its card shows, the link keeps its own hover look, the solid line. */
+.cb-hovercard:hover > .cb-link, .cb-hovercard.cb-is-open > .cb-link { text-decoration-style: solid; }
+.cb-hovercard-title { font-weight: 700; }
+.cb-hovercard-meta { color: var(--cb-muted); }
+/* A picture or initials at the start of the card, beside its words. */
+.cb-hovercard-card:has(> .cb-hovercard-media) { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--cb-inset-1); align-items: start; }
+.cb-hovercard-media { grid-row: span 3; }
+/* A person: their avatar beside their name and a muted line, then the words, then a few figures. */
+.cb-hovercard-head { margin-block-end: var(--cb-hovercard-gap); display: flex; align-items: center; gap: var(--cb-inset-1); }
+.cb-hovercard-head > :last-child { display: grid; min-width: 0; }
+.cb-hovercard-figures { margin-block-start: var(--cb-hovercard-gap); display: flex; flex-wrap: wrap; gap: 0 var(--cb-inset-2); color: var(--cb-muted); }
+.cb-hovercard-figures b { color: var(--cb-text); }
+/* Two things at the ends of a line: a name and its price, how far along and what's left. */
+.cb-hovercard-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cb-inset-2); }
+/* A muted line sits right under the name. */
+.cb-hovercard-card > :is(.cb-hovercard-title, .cb-hovercard-row) + .cb-hovercard-meta { margin-top: calc(var(--cb-gap-tight) * -1); }
+/* A thing: its picture across the top of the card, edge to edge. A job: a progress bar across it. */
+.cb-hovercard-card:has(> .cb-hovercard-cover, > .cb-progress) { width: var(--cb-width-menu); }
+.cb-hovercard-card:has(> .cb-hovercard-cover) { overflow: clip; }
+.cb-hovercard-cover {
+  display: block;
+  width: calc(100% + var(--cb-inset-2) * 2);
+  max-width: none;
+  height: auto;
+  margin: calc(var(--cb-hovercard-pad) * -1) calc(var(--cb-inset-2) * -1) var(--cb-hovercard-gap);
+  background: var(--cb-tint);
+  color: var(--cb-accent, var(--cb-selected));
+}
+.cb-hovercard-card > .cb-progress { width: round(down, 100%, var(--cb-inset-1)); margin-block: var(--cb-hovercard-gap); }
+/* Type role: text-title. */
+.cb-hovercard-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* hovercard: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the card sits a little apart from its link, with more room inside. */
+.cb-hovercard { --cb-hovercard-pad: var(--cb-space-200); --cb-hovercard-gap: var(--cb-space-050); }
+.cb-hovercard-card, .cb-hovercard.cb-is-open .cb-hovercard-card { margin-top: var(--cb-space-075); }
+/* hovercard: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the card's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-hovercard-card {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

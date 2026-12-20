@@ -1,0 +1,65 @@
+/* Cambric Combobox, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Combobox: a text box that suggests values from a list as people type; they can pick one or type their own.
+   The base is native: <input list> and a <datalist>, so the browser shows its own suggestions without script.
+   components.js swaps that for an ARIA combobox: a list just under the box, clear of its focus outline, one single-line box on the page colour,
+   rows a target high like menu items. The row the arrows are on is inverse (what Enter would pick); hover underlines.
+   .cb-is-open lays the list in the flow, and .cb-is-* force states, for the docs' States grid. */
+.cb-combobox { --cb-combobox-layer: var(--cb-layer-dropdown); position: relative; display: block; width: 100%; min-width: 0; }
+.cb-combobox-list {
+  position: absolute;
+  z-index: var(--cb-combobox-layer);
+  top: 100%;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  max-height: calc(var(--cb-target) * 6 + var(--cb-line-width) * 2);
+  margin: calc(var(--cb-focus-width) + var(--cb-focus-offset)) 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  --cb-surface: var(--cb-overlay, var(--cb-raised, var(--cb-page))); /* an overlay: what's inside takes the overlay grey (raised, unless the system lifts overlays a step) */
+  box-shadow: var(--cb-shadow-mid);
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius-outer);
+}
+.cb-combobox.cb-is-open .cb-combobox-list { position: static; }
+.cb-field > label + .cb-combobox { margin-top: var(--cb-gap-tight); }
+.cb-combobox-option {
+  display: flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  color: var(--cb-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-combobox-option:hover, .cb-combobox-option.cb-is-hover { text-decoration: underline; }
+.cb-combobox-option[aria-selected="true"] { background: var(--cb-selected); color: var(--cb-on-selected); }
+.cb-combobox-option:active, .cb-combobox-option.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* combobox: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": rounded list with a small inset; options fill on hover and the chosen one sits on the tint. */
+.cb-combobox-list { padding: var(--cb-space-050); }
+.cb-combobox-option { border-radius: var(--cb-radius); }
+.cb-combobox-option:hover, .cb-combobox-option.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-combobox-option[aria-selected="true"] { background: var(--cb-tint); color: var(--cb-text); }
+/* combobox: buttons-spaced, from [shape] in the rules. */
+/* [shape] buttons = "spaced": the suggestions open a little apart from the field, not joined to it. */
+.cb-combobox-list { margin-top: var(--cb-space-075); }
+/* combobox: elevation-frost, from [elevation] in the rules. */
+/* Frosted, from [elevation] frost in the rules: the list's fill lets a little of the page through, blurred, and the
+   text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.
+   The tokens turn solid for less transparency, more contrast, forced colours and print. */
+.cb-combobox-list {
+  --cb-text: var(--cb-frost-text);
+  --cb-muted: var(--cb-frost-muted);
+  --cb-quiet: var(--cb-frost-quiet);
+  --cb-link: var(--cb-frost-link);
+  --cb-danger: var(--cb-frost-danger);
+  background: var(--cb-overlay-fill);
+  -webkit-backdrop-filter: var(--cb-frost);
+  backdrop-filter: var(--cb-frost);
+}

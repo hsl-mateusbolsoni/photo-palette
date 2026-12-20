@@ -1,0 +1,27 @@
+/* Cambric Divider, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Divider: a line between groups, on an <hr>; with a label (a heading or a paragraph with .cb-divider-label), the words
+   sit at the start and the line runs on after them. The line is drawn, not read: an <hr> is heard as a separator,
+   a label as its words. */
+.cb-divider {
+  height: 0;
+  margin: var(--cb-space-1) 0;
+  border: 0;
+  border-block-start: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-divider-label {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  margin: var(--cb-space-2) 0;
+  color: var(--cb-muted);
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.cb-divider-label::after { content: ""; flex: 1 0 var(--cb-inset-2); border-block-start: var(--cb-line-width) solid var(--cb-line); }
+/* In the middle: the line on both sides, round a word ("or") or a small button that shows what's folded away. */
+.cb-divider-middle { margin: var(--cb-space-1) 0; text-align: center; }
+.cb-divider-middle::before { content: ""; flex: 1 0 var(--cb-inset-2); border-block-start: var(--cb-line-width) solid var(--cb-line); }
+/* Upright, between things in a row: on a <span> with aria-hidden, one line of text tall. */
+.cb-divider-upright { flex: none; display: inline-block; width: 0; height: var(--cb-line-height); border-inline-start: var(--cb-line-width) solid var(--cb-line); vertical-align: middle; }

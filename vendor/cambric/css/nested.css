@@ -1,0 +1,31 @@
+/* Cambric Nested rings, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Nested rings: up to three goals in one small place, each a ring that fills clockwise from the top. One square SVG,
+   viewBox "0 0 100 100": for each goal a full circle and, over it, the same circle with pathLength="100" and a
+   stroke-dasharray of "82 100", the percentage done (leave it out at zero). The list beside it names the rings from the
+   outside in, each with a sample, and writes its numbers, so the drawing is hidden from screen readers. */
+.cb-nested { display: grid; grid-template-columns: min(45%, calc(var(--cb-line-height) * 7)) minmax(0, 1fr); align-items: center; gap: var(--cb-inset-2); font-variant-numeric: tabular-nums; }
+.cb-nested > svg { display: block; width: 100%; height: auto; rotate: -90deg; }
+.cb-nested circle { fill: none; stroke: var(--cb-edge); stroke-width: 1; }
+.cb-nested circle[class] { stroke-width: 9; }
+.cb-nested .cb-nested-1 { stroke: var(--cb-chart-ink); }
+.cb-nested .cb-nested-2 { stroke: var(--cb-chart-quiet); }
+.cb-nested circle.cb-nested-3 { stroke: var(--cb-chart-ink); stroke-width: 4; }
+.cb-nested-key { display: grid; gap: var(--cb-space-050); margin: 0; padding: 0; list-style: none; }
+.cb-nested-key > li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--cb-inset-1); overflow-wrap: anywhere; }
+.cb-nested-key > li::before { content: ""; width: calc(var(--cb-line-height) / 2); height: calc(var(--cb-line-height) / 2); background: var(--cb-chart-ink); }
+.cb-nested-key > :nth-child(2)::before { background: var(--cb-chart-quiet); }
+.cb-nested-key > :nth-child(3)::before { width: calc(var(--cb-line-height) / 4); height: calc(var(--cb-line-height) / 4); margin-inline: calc(var(--cb-line-height) / 8); }
+.cb-nested-key > li > span { grid-column: 2; color: var(--cb-muted); }
+/* nested: knob-round, from [shape] in the rules. */
+/* [shape] knob = "round": round ends and samples. */
+.cb-nested circle { stroke-linecap: round; }
+.cb-nested-key > li::before { border-radius: 50%; }
+/* nested: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": the rings take the chart colours in order. */
+.cb-nested circle { stroke: var(--cb-chart-grid); stroke-width: 9; }
+.cb-nested .cb-nested-1 { stroke: var(--cb-chart-1); }
+.cb-nested .cb-nested-2 { stroke: var(--cb-chart-2); }
+.cb-nested circle.cb-nested-3 { stroke: var(--cb-chart-3); stroke-width: 9; }
+.cb-nested-key > li::before { background: var(--cb-chart-1); }
+.cb-nested-key > :nth-child(2)::before { background: var(--cb-chart-2); }
+.cb-nested-key > :nth-child(3)::before { width: calc(var(--cb-line-height) / 2); height: calc(var(--cb-line-height) / 2); margin-inline: 0; background: var(--cb-chart-3); }

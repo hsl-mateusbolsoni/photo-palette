@@ -1,0 +1,83 @@
+/* Cambric Flow diagram, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Flow diagram (Sankey): where amounts came from and where they went. Sources stack down the left, destinations down
+   the right, each as tall as its amount (--cb-value on its <li>; flex shares the height, so set no total). Between
+   them, one band per link, as thick as its amount, drawn in an SVG whose viewBox is 0 0 1 <total>: a link of amount v
+   from offset a on the left to offset b on the right is
+     M0,a C.5,a .5,b 1,b V<b+v> C.5,<b+v> .5,<a+v> 0,<a+v> Z
+   (an offset is the sum of the links drawn above it at that side). Both sides must add up to the same total.
+   Each band takes its source's number as a class (.cb-flow-1 to .cb-flow-4): in greys, each source's bands are the ink
+   at a lighter step, so the sources stay apart without hue. The band the finding is about can be stronger
+   (.cb-flow-on), and amounts that went nowhere (.cb-flow-rest, on the node and its bands) are a dashed outline. The plot is a picture with a
+   finding; the table under it has every link as From, To and Amount. Plain HTML and CSS around one SVG. */
+.cb-flow {
+  --cb-rows: 10;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cb-flow-plot {
+  display: grid;
+  grid-template-columns: fit-content(calc(var(--cb-inset-2) * 8)) minmax(calc(var(--cb-inset-2) * 2), 1fr) fit-content(calc(var(--cb-inset-2) * 8));
+  height: calc(var(--cb-rows) * var(--cb-line-height));
+  margin: calc(var(--cb-line-height) / 2) 0;
+}
+.cb-flow-from, .cb-flow-to { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.cb-flow-from > li, .cb-flow-to > li {
+  --cb-value: 0;
+  flex: var(--cb-value) 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+}
+.cb-flow-from > li { justify-content: flex-end; text-align: end; }
+/* A node's name takes at most two lines; a longer one ends in an ellipsis (the table under the plot has it whole). */
+.cb-flow-from > li > span, .cb-flow-to > li > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-width: 0; overflow: hidden; overflow-wrap: anywhere; }
+.cb-flow-plot strong { font-weight: 700; }
+/* The node: a bar beside its name, split from its neighbour by a thin gap of page, taken out of the lower one. */
+.cb-flow-from > li::after, .cb-flow-to > li::before {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  width: var(--cb-inset-1);
+  box-sizing: border-box;
+  background: var(--cb-chart-ink);
+  background-clip: padding-box;
+}
+.cb-flow-from > li + li::after, .cb-flow-to > li + li::before { border-top: calc(var(--cb-line-width) * 2) solid var(--cb-surface, var(--cb-page)); }
+.cb-flow-to > .cb-flow-rest::before { background: none; box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-quiet); }
+.cb-flow-links { display: block; width: 100%; height: 100%; }
+/* Right to left, sources sit on the right; the bands are mirrored so they still run from source to destination. */
+.cb-flow-links:dir(rtl) { scale: -1 1; }
+.cb-flow-links path {
+  fill: var(--cb-chart-ink);
+  fill-opacity: 0.5;
+  stroke: var(--cb-surface, var(--cb-page));
+  stroke-width: calc(var(--cb-line-width) * 2);
+  vector-effect: non-scaling-stroke;
+}
+.cb-flow-links .cb-flow-2 { fill-opacity: 0.34; }
+.cb-flow-links .cb-flow-3 { fill-opacity: 0.22; }
+.cb-flow-links .cb-flow-4 { fill-opacity: 0.14; }
+.cb-flow-links .cb-flow-on { fill-opacity: 0.85; }
+.cb-flow-links .cb-flow-rest { fill-opacity: 0.06; stroke: var(--cb-chart-quiet); stroke-width: var(--cb-line-width); stroke-dasharray: var(--cb-chart-dash); }
+.cb-flow > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* On a narrow screen the names get less room, so the bands keep some. */
+@media (max-width: 760px) {
+  .cb-flow-plot { grid-template-columns: fit-content(calc(var(--cb-inset-2) * 6)) minmax(calc(var(--cb-inset-2) * 2), 1fr) fit-content(calc(var(--cb-inset-2) * 6)); }
+}
+/* flow: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness.
+   Each source takes a chart colour in turn, and its bands (.cb-flow-1 to .cb-flow-4) the same colour, lighter;
+   destinations stay in ink, since the bands already say where they came from. */
+.cb-flow-from > :nth-child(1)::after { background-color: var(--cb-chart-1); }
+.cb-flow-from > :nth-child(2)::after { background-color: var(--cb-chart-2); }
+.cb-flow-from > :nth-child(3)::after { background-color: var(--cb-chart-3); }
+.cb-flow-from > :nth-child(4)::after { background-color: var(--cb-chart-4); }
+.cb-flow-links path[class] { fill-opacity: 1; }
+.cb-flow-links .cb-flow-1 { fill: color-mix(in oklab, var(--cb-chart-1) 45%, var(--cb-surface, var(--cb-page))); }
+.cb-flow-links .cb-flow-2 { fill: color-mix(in oklab, var(--cb-chart-2) 45%, var(--cb-surface, var(--cb-page))); }
+.cb-flow-links .cb-flow-3 { fill: color-mix(in oklab, var(--cb-chart-3) 45%, var(--cb-surface, var(--cb-page))); }
+.cb-flow-links .cb-flow-4 { fill: color-mix(in oklab, var(--cb-chart-4) 45%, var(--cb-surface, var(--cb-page))); }
+.cb-flow-links .cb-flow-on.cb-flow-on { fill: color-mix(in oklab, var(--cb-chart-1) 80%, var(--cb-surface, var(--cb-page))); }
+.cb-flow-links .cb-flow-rest.cb-flow-rest { fill: var(--cb-chart-grid); stroke: var(--cb-surface, var(--cb-page)); stroke-width: calc(var(--cb-line-width) * 2); stroke-dasharray: none; }

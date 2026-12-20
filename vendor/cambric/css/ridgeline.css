@@ -1,0 +1,21 @@
+/* Cambric Ridgeline chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Ridgeline chart: the shape of several groups, one behind another, so where each one piles up can be compared at a
+   glance. A list of rows, each a name and one stretched SVG (viewBox "0 0 100 40", its foot at 40) holding the same curve
+   twice: closed for the fill, open for the line. Every row shares one scale, written once under them. A row overlaps the
+   one above by a little; its fill covers what is behind. The table under it has each group's usual value and its ends. */
+.cb-ridgeline { margin: 0; font-variant-numeric: tabular-nums; }
+.cb-ridgeline-rows { margin: 0; padding: calc(var(--cb-line-height) * 1.5) 0 0; list-style: none; }
+.cb-ridgeline-rows > li, .cb-ridgeline-x { display: grid; grid-template-columns: calc(var(--cb-line-height) * 3.5) minmax(0, 1fr); gap: 0 var(--cb-inset-1); }
+.cb-ridgeline-rows > li { grid-template-rows: 100%; align-items: end; height: calc(var(--cb-line-height) * 1.5); }
+.cb-ridgeline-rows > li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-ridgeline-rows svg { grid-column: 2; display: block; width: 100%; height: calc(var(--cb-line-height) * 2.75); overflow: visible; }
+.cb-ridgeline-rows svg:dir(rtl) { scale: -1 1; }
+.cb-ridgeline-fill { fill: color-mix(in srgb, var(--cb-chart-ink) 18%, var(--cb-surface, var(--cb-page))); }
+.cb-ridgeline-line { fill: none; stroke: var(--cb-chart-ink); stroke-width: calc(var(--cb-line-width) * 2); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cb-ridgeline-x { margin-top: var(--cb-space-050); color: var(--cb-muted); }
+.cb-ridgeline-x > span { grid-column: 2; display: flex; justify-content: space-between; }
+.cb-ridgeline > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* ridgeline: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": every ridge takes the first chart colour, since they are one measure. */
+.cb-ridgeline-fill { fill: color-mix(in srgb, var(--cb-chart-1) 28%, var(--cb-surface, var(--cb-page))); }
+.cb-ridgeline-line { stroke: var(--cb-chart-1); }

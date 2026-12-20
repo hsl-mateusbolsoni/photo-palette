@@ -1,0 +1,34 @@
+/* Cambric Inline message, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Inline message: a short result right beside the field, button or row it is about: "Saved", "Couldn't send". An icon
+   and a few words, read where the eye already is, instead of a toast at the edge of the screen. Kinds differ by icon
+   and words; an error is set in bold, so it weighs more without colour. Put it in an element with role="status" that is
+   on the page from the start and empty (the message itself can be that element), then write the message into it: a
+   screen reader says it once. Empty, it takes no room.
+   Beside a button it sits on the same line; on a narrow screen, or after a field, it wraps under. */
+.cb-inlinemessage {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--cb-gap-icon);
+  max-width: 100%;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+/* The icon's box is one row high, so its drawing sits on the first line of text however the words wrap. */
+.cb-inlinemessage > .cb-icon { flex: none; height: var(--cb-line-height); }
+.cb-inlinemessage > span { min-width: 0; }
+.cb-inlinemessage-danger { font-weight: 700; }
+.cb-inlinemessage-muted { color: var(--cb-muted); }
+/* A row: a control and its message side by side, wrapping onto the next line when there isn't room. */
+.cb-inlinemessage-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-050) var(--cb-inset-1); }
+/* After a field, the message sits under the box, where the help and the error go. */
+.cb-field .cb-inlinemessage { display: flex; margin-top: var(--cb-space-050); }
+/* After a field or a line of text, a row starts a small step below it. */
+* + .cb-inlinemessage-row { margin-top: var(--cb-space-1); }
+/* On a phone the main button fills the row, and its message goes under it. */
+@media (max-width: 599px) { .cb-inlinemessage-row > .cb-button-primary { flex: 1 1 100%; justify-content: center; text-align: center; } }
+/* inlinemessage: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": the icon takes its kind's status colour, as a status does; the words carry the meaning. */
+.cb-inlinemessage-success > .cb-icon { color: var(--cb-success); }
+.cb-inlinemessage-warning > .cb-icon { color: var(--cb-warning); }
+.cb-inlinemessage-danger > .cb-icon { color: var(--cb-danger); }
+.cb-inlinemessage-info > .cb-icon { color: var(--cb-info); }

@@ -1,0 +1,20 @@
+/* Cambric Date input, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Date input: one date, a native date input, so the phone's own calendar opens and the date reads in the
+   person's own order. Add it to .cb-input, so it takes every input state; it is as wide as a date, not the row.
+   The calendar icon is the browser's own and follows the theme's colour scheme. With the script it opens a popover that
+   holds the system's calendar: under the box on a computer, from the bottom of the screen on a phone. */
+.cb-input.cb-date { appearance: none; justify-self: start; width: auto; min-width: calc(var(--cb-inset-2) * 8); max-width: 100%; }
+.cb-date::-webkit-datetime-edit { padding: 0; }
+.cb-date::-webkit-date-and-time-value { min-height: var(--cb-line-height); text-align: start; }
+.cb-date::-webkit-calendar-picker-indicator { margin-block: 0; margin-inline: var(--cb-inset-1) 0; cursor: pointer; }
+/* On a phone the box fills the width like the fields round it, and date.js reads --cb-rises: a press anywhere on the box
+   brings the calendar up from the bottom (.cb-rise, drawn by the popover), seven even columns across the screen. */
+@media (max-width: 599px) {
+  .cb-input.cb-date { --cb-rises: 1; }
+  .cb-field .cb-input.cb-date { width: 100%; }
+}
+.cb-date-pop.cb-rise .cb-calendar { max-width: none; padding: calc(var(--cb-focus-width) + var(--cb-focus-offset)); box-sizing: border-box; }
+/* The calendar that opens: a popover, placed under its box by the script. .cb-is-open lays it in the flow, for the docs. */
+.cb-popover.cb-date-pop { width: calc(var(--cb-target) * 7 + (var(--cb-inset-1) + var(--cb-line-width)) * 2); max-width: 100%; padding: var(--cb-inset-1); }
+.cb-popover.cb-date-pop[popover] { position: fixed; inset: auto; margin: 0; max-height: 100%; position-area: none; position-try-fallbacks: none; }
+.cb-popover.cb-date-pop.cb-is-open { width: auto; max-width: min(100%, calc(var(--cb-target) * 7 + (var(--cb-inset-1) + var(--cb-line-width)) * 2)); margin-block-start: var(--cb-gap-tight); }

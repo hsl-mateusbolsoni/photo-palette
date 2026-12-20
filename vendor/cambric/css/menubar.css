@@ -1,0 +1,59 @@
+/* Cambric Menubar, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Menubar: a row of menus across the top of a tool (File, Edit, View), on one rule. Each is the menu part, a <details>
+   whose <summary> is a flat word rather than a boxed button, so it opens and closes without scripts; menu.js adds its
+   keys inside each list. Menus that share a name="" open one at a time in browsers that know it; menubar.js does the
+   same everywhere and makes the row one Tab stop that Left and Right move along. The open menu is inverse, as any
+   open menu is. Access letters (<u class="cb-menu-key">) in the words open a menu with Alt and the letter. */
+.cb-menubar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  max-width: 100%;
+  box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 var(--cb-line);
+}
+.cb-menubar > .cb-menu { display: block; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.cb-menubar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-width: var(--cb-target);
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  overflow-wrap: anywhere;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-menubar-button:hover, .cb-menubar-button.cb-is-hover { text-decoration: underline; }
+/* The access letter keeps its own underline, so a hovered word underlines the rest without hiding which letter it is. */
+.cb-menubar-button:hover .cb-menu-key, .cb-menubar-button.cb-is-hover .cb-menu-key { text-decoration-thickness: calc(var(--cb-line-width) * 2); }
+.cb-menubar-button:focus-visible, .cb-menubar-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+.cb-menubar > .cb-menu[open] > .cb-menubar-button { text-decoration: none; }
+/* On the inverse word of an open menu the ring takes the inverse text colour, so it still shows. */
+.cb-menubar > .cb-menu[open] > .cb-menubar-button:is(:focus-visible, .cb-is-focus) { outline-color: var(--cb-on-selected); }
+/* The list hangs from the menu's word, joined to the rule under the row. */
+.cb-menubar > .cb-menu > .cb-menu-list { margin-top: 0; }
+/* The docs' open state lays the list in the flow under its word; the rule is drawn under the words, not under the list. */
+.cb-menubar.cb-is-open {
+  align-items: flex-start;
+  box-shadow: none;
+  background: linear-gradient(var(--cb-line), var(--cb-line)) no-repeat 0 calc(var(--cb-target) - var(--cb-line-width)) / 100% var(--cb-line-width);
+}
+.cb-menubar > .cb-menu.cb-is-open > .cb-menu-list { width: max-content; max-width: min(var(--cb-width-menu), 100%); }
+/* On a small screen a list opens from the start of the row, not from its word, so the last menu's list stays on screen. */
+@media (max-width: 599px) {
+  .cb-menubar > .cb-menu:not(.cb-is-open) { position: static; }
+  .cb-menubar > .cb-menu > .cb-menu-list { max-width: min(var(--cb-width-menu), 100%); }
+}
+/* menubar: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a menu's word fills on hover instead of underlining, rounded like a button; the open one sits on the tint. */
+.cb-menubar { gap: var(--cb-space-025); padding-bottom: var(--cb-space-050); }
+.cb-menubar-button { padding: 0 var(--cb-inset-2); border-radius: var(--cb-radius); }
+.cb-menubar-button:hover, .cb-menubar-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-menubar-button:focus-visible, .cb-menubar-button.cb-is-focus { outline-offset: 0; }
+.cb-menubar > .cb-menu[open] > .cb-menubar-button:is(:focus-visible, .cb-is-focus) { outline-color: var(--cb-focus, var(--cb-text)); }
+.cb-menubar > .cb-menu > .cb-menu-list { margin-top: var(--cb-space-050); }
+.cb-menubar.cb-is-open { background-position-y: calc(var(--cb-target) + var(--cb-space-050) - var(--cb-line-width)); }

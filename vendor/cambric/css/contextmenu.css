@@ -1,0 +1,26 @@
+/* Cambric Context menu, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Context menu: a region (a file row, a card) whose actions open where people right-click it. The actions are the
+   menu part, a <details> whose button stays in sight inside the region, so a press, a tap or the keyboard reaches the
+   same list without the right-click; that button is the route that always works. contextmenu.js adds the right-click,
+   Shift+F10 and the context-menu key: the same list opens at the pointer (or at the focused element) and its first
+   item takes focus. While it is open the region it acts on is marked, so people see what the actions are for.
+   .cb-is-open on the region marks it as acted on, for the docs' States grid. */
+.cb-contextmenu { position: relative; }
+/* The menu stays where its button is; opened at the pointer, its list is placed at the point instead. */
+.cb-contextmenu .cb-menu.cb-menu-at { --cb-at-x: 0; --cb-at-y: 0; }
+.cb-contextmenu .cb-menu.cb-menu-at > .cb-menu-list {
+  inset-inline: auto;
+  top: var(--cb-at-y);
+  left: var(--cb-at-x); /* physical: the script measures the point from the screen's left edge, in either direction */
+  margin: 0;
+}
+/* The region the open menu acts on: a dashed outline in the text colour, like a marked block in a text-mode editor. */
+.cb-contextmenu:has(.cb-menu-at[open]), .cb-contextmenu.cb-is-open {
+  outline: var(--cb-line-width) dashed var(--cb-text);
+  outline-offset: calc(var(--cb-line-width) * -1);
+}
+/* In the docs' States grid the open list lies in the flow beside its button, at its own width, not squeezed by the row. */
+.cb-contextmenu .cb-menu.cb-is-open { flex: none; max-width: 100%; }
+/* contextmenu: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the region the open menu acts on takes the hover fill, with soft corners, instead of a dashed outline. */
+.cb-contextmenu:has(.cb-menu-at[open]), .cb-contextmenu.cb-is-open { outline: 0; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }

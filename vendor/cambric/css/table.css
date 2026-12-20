@@ -1,0 +1,241 @@
+/* Cambric Table, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Table: rows on the character grid. Headers sit on a rule; a row turns inverse on hover or focus. */
+.cb-table { border-collapse: collapse; width: 100%; }
+.cb-table thead th {
+  text-align: start;
+  font-weight: 400;
+  color: var(--cb-muted);
+  white-space: nowrap;
+  background: linear-gradient(var(--cb-line), var(--cb-line)) center / 100% var(--cb-line-width) no-repeat;
+}
+.cb-table thead th span { background: var(--cb-surface, var(--cb-page)); padding-inline-end: var(--cb-inset-1); }
+.cb-table td, .cb-table th { padding-block: 0; padding-inline: 0 var(--cb-inset-1); vertical-align: top; }
+.cb-table td:last-child, .cb-table th:last-child { padding-inline-end: 0; }
+.cb-table .cb-num { text-align: end; white-space: nowrap; }
+.cb-table th.cb-num span { padding-block: 0; padding-inline: var(--cb-inset-1) 0; }
+.cb-table .cb-clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-table tbody tr:hover, .cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] {
+  background: var(--cb-selected);
+  color: var(--cb-on-selected);
+}
+.cb-table tbody tr:hover .cb-muted, .cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted {
+  color: var(--cb-on-selected);
+}
+/* Wrap: a table wider than its room scrolls inside, not the page. A rule at an edge says there's more that way: it
+   sits still at the edge while a cover in the page colour rides with the table's own ends, so the rule shows only
+   while the table runs past that edge. Row headers (th scope="row") stay put while the rest scrolls, so a row is
+   never read without its name, and the first column header stays with them, in a thead or not. Inside a
+   disclosure, the wrap is indented by its margin, not its padding (see disclosure.css), so nothing shows to the left
+   of the stuck names. The wrap is the box that hidden words inside it (cb-hidden) are placed against, so a label in a
+   far column scrolls with the table instead of widening the page. */
+.cb-table-wrap {
+  --cb-cue: calc(var(--cb-line-width) * 2);
+  position: relative;
+  isolation: isolate;
+  overflow-x: auto;
+  background:
+    linear-gradient(var(--cb-surface, var(--cb-page)), var(--cb-surface, var(--cb-page))) left / calc(var(--cb-cue) * 2) 100% no-repeat local,
+    linear-gradient(var(--cb-surface, var(--cb-page)), var(--cb-surface, var(--cb-page))) right / calc(var(--cb-cue) * 2) 100% no-repeat local,
+    linear-gradient(var(--cb-edge), var(--cb-edge)) left / var(--cb-cue) 100% no-repeat scroll,
+    linear-gradient(var(--cb-edge), var(--cb-edge)) right / var(--cb-cue) 100% no-repeat scroll;
+}
+.cb-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) :is(thead th:first-child, tr > th[scope="col"]:first-child)) {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--cb-layer-raise);
+  background-color: var(--cb-surface, var(--cb-page));
+}
+/* Once the table has scrolled, a rule on the right of the names shows where the rest slides under. Browsers that
+   can't tie this to the scroll show no rule, rather than one that's always there. */
+@supports (animation-timeline: scroll()) {
+  .cb-table-wrap :is(th[scope="row"], table:has(th[scope="row"]) :is(thead th:first-child, tr > th[scope="col"]:first-child)) {
+    animation: cb-table-stuck linear both;
+    animation-timeline: scroll(nearest inline);
+  }
+}
+@keyframes cb-table-stuck {
+  from { box-shadow: none; }
+  2%, to { box-shadow: inset calc(var(--cb-line-width) * -1) 0 0 var(--cb-line); }
+}
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-selected); }
+/* Sortable header: the header's words are a native button inside <th aria-sort>, so the column says how it's sorted
+   without a script; the page (or the app's own script) does the sorting. The button wraps the usual <span>, so the
+   heading still sits on its rule. Unsorted columns show the sort icon; the sorted one is "here": bold, in the text
+   colour, with a caret for its direction. The button is the full target height, so a sortable header row is a target
+   high; a hit area reaching past a one-row header would cover the top of the first row. */
+.cb-table-sort {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-table-sort span { display: inline-flex; align-items: center; gap: var(--cb-inset-1); }
+.cb-table th:has(.cb-table-sort) { vertical-align: middle; }
+.cb-table th[aria-sort="ascending"], .cb-table th[aria-sort="descending"] { color: var(--cb-text); font-weight: 700; }
+.cb-table-sort:hover, .cb-table-sort.cb-is-hover { text-decoration: underline; }
+.cb-table-sort:focus-visible, .cb-table-sort.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Selectable rows: a checkbox in the first column, and a select-all in the header. A ticked row sits on the quiet tint,
+   not inverse: inverse is the cursor, one row at most, and a person may tick many rows, so many inverse rows would
+   drown the one that Enter would open. The tick is the "on" mark; the tint only helps the eye run along the row.
+   Hover and focus still turn the row inverse, over the tint. The checkbox keeps its full target height, so a
+   selectable table's rows are a target high, not one row. */
+.cb-table .cb-table-check { width: 0; }
+.cb-table tr:has(.cb-table-check) > * { vertical-align: middle; }
+.cb-table tbody tr:where(:has(.cb-table-check :checked)), .cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:where(:has(.cb-table-check :checked)) > th[scope="row"] { background: var(--cb-tint); }
+/* Muted text isn't checked against the tint (in DOS's dark theme it falls under 4.5:1), so a ticked row's muted cells take the text colour, as inverse rows do. */
+.cb-table tbody tr:where(:has(.cb-table-check :checked)) .cb-muted { color: var(--cb-text); }
+.cb-table thead th.cb-table-check { background: none; }
+/* On an inverse row the checked box would vanish into the row, so its edge and focus ring take the row's text colour. */
+.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-on-selected); }
+.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-on-selected); }
+/* Groups and totals. Each group is its own <tbody>: a group row first, its label a body <th scope="rowgroup"> in
+   bold, then the rows, then a subtotal row that closes it. The grand total is the <tfoot>. A cell that names its row
+   (<th scope="row">) looks like any other cell: no header styling in the body. Group, subtotal and total rows are not
+   rows to pick, so they never turn inverse. A later group starts a row down, so groups read apart.
+   Subtotal: bold figures under a rule. Total: bold label and figures under the darker rule the header sits on. */
+.cb-table :is(tbody, tfoot) th { text-align: start; }
+.cb-table .cb-table-group th { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
+.cb-table tbody + tbody .cb-table-group th { padding-top: calc(var(--cb-gap-tight) + var(--cb-space-2)); }
+.cb-table .cb-table-subtotal > * { background: linear-gradient(var(--cb-line), var(--cb-line)) top / 100% var(--cb-line-width) no-repeat; }
+.cb-table .cb-table-subtotal > .cb-num, .cb-table tfoot > tr > * { font-weight: 700; }
+.cb-table tfoot > tr > * { background: linear-gradient(var(--cb-edge), var(--cb-edge)) top / 100% var(--cb-line-width) no-repeat; }
+.cb-table tbody tr:is(.cb-table-group, .cb-table-subtotal) { background: none; color: inherit; }
+.cb-table tbody tr:is(.cb-table-group, .cb-table-subtotal) .cb-muted { color: var(--cb-muted); }
+/* Nested rows: a parent row (.cb-table-parent) names a set and carries its subtotal, in the same columns as its items'
+   figures, so the totals line up to the digit with them; its child rows (.cb-table-child) follow it in the same
+   <tbody>. The parent's name is a body <th scope="rowgroup">. table.js turns its words into a disclosure button
+   (.cb-table-open, aria-expanded, the mark from [marks] closed and open), or the page writes the button in; closed,
+   the child rows are hidden. Without scripts every row shows and the name is plain bold words. A child's name starts
+   one disclosure indent in, so it reads under its parent. Parent rows aren't rows to pick, so they never turn
+   inverse; their button underlines and takes the focus ring. In a wrap the parent's name stays in view, as row
+   headers do. Not a treegrid: the rows are plain table rows and the buttons the only stops. */
+.cb-table { --cb-table-indent: calc(var(--cb-inset-2) * 2); }
+.cb-table .cb-table-parent > * { font-weight: 700; }
+.cb-table .cb-table-parent > th { max-width: 0; width: 100%; white-space: nowrap; }
+.cb-table .cb-table-parent > th:not(:has(.cb-table-open)) { overflow: hidden; text-overflow: ellipsis; }
+table.cb-table tbody tr.cb-table-parent { background: none; color: inherit; }
+table.cb-table tbody tr.cb-table-parent .cb-muted { color: var(--cb-muted); }
+.cb-table .cb-table-child > :first-child { padding-inline-start: var(--cb-table-indent); }
+.cb-table tbody:has(> .cb-table-parent .cb-table-open[aria-expanded="false"]) > .cb-table-child { display: none; }
+.cb-table-open {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--cb-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-table-open::before { content: var(--cb-mark-closed) / ""; flex: none; min-width: calc(var(--cb-table-indent) - var(--cb-inset-1)); color: var(--cb-muted); font-weight: 400; white-space: nowrap; }
+.cb-table-open[aria-expanded="true"]::before { content: var(--cb-mark-open) / ""; }
+.cb-table-open > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-table-open:hover > span, .cb-table-open.cb-is-hover > span { text-decoration: underline; }
+.cb-table-open:focus-visible, .cb-table-open.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-table tr:has(.cb-table-open) > * { vertical-align: middle; }
+.cb-table-wrap .cb-table-parent > th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--cb-layer-raise);
+  background-color: var(--cb-surface, var(--cb-page));
+}
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-table { font-variant-numeric: tabular-nums; }
+/* Select-all and the action bar. The head's box has data-all: the checkbox script ticks every row from it and shows it
+   partly ticked when only some are. Table and bar sit in .cb-table-bulk; the bar is an action footer (.cb-footbar) that
+   appears under the table as soon as a row is ticked, so no row moves: how many are picked on one side, the actions for
+   them on the other. While a long table scrolls it stays at the bottom of the screen, and it comes to rest under the
+   last row. Without scripts it shows and hides by itself; the table script keeps the count. */
+.cb-table-bulk { min-width: 0; }
+.cb-table-bar.cb-footbar { margin-top: 0; }
+.cb-table-bulk:not(:has(tbody .cb-table-check input:checked)) .cb-table-bar { display: none; }
+/* On a phone the count starts and the buttons end where the rows do, and each button is as wide as its words need. */
+@media (max-width: 599px) {
+  .cb-table-bar.cb-footbar:has(> .cb-footbar-actions) { padding-inline: 0; }
+  .cb-table-bar.cb-footbar > .cb-footbar-actions > .cb-button { flex: 1 1 auto; }
+}
+.cb-table-count { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cb-footbar .cb-table-count { color: var(--cb-text); }
+/* The bar as it was drawn before it became an action footer: loose buttons after the count. Still works. */
+.cb-table-bar:not(.cb-footbar) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--cb-inset-1); background: var(--cb-surface, var(--cb-page)); border-top: var(--cb-line-width) solid var(--cb-line); }
+/* Compact: data-density="compact" on the table or anything round it, for figures read many times a day. A sortable
+   header and a row's checkbox come down to the compact target (in DOS one line, so every row is one line); buttons in
+   the bar keep their size. On touch the compact target is the touch size again, so only rows that aren't targets stay tight. */
+.cb-table-sort:is([data-density="compact"] *), .cb-table-check .cb-checkbox:is([data-density="compact"] *) { min-height: var(--cb-target-compact); }
+.cb-table-check .cb-checkbox:is([data-density="compact"] *) { padding-block: calc((var(--cb-target-compact) - var(--cb-line-height)) / 2); }
+/* A compact box fills its row, so in the head row, at the top of a scrolling wrap, the ring outside it would be cut off:
+   draw it just inside the box there instead. */
+.cb-table-wrap thead .cb-table-check .cb-checkbox:is([data-density="compact"] *) input:focus-visible { outline-offset: calc(var(--cb-focus-width) * -2); }
+/* With a mouse it is at least 24 px wide, so it stands clear of the button or link next to it. */
+.cb-table-check .cb-checkbox { min-width: calc(var(--cb-target) * 2 / 3); }
+/* On touch, a row's checkbox is a whole target wide as well as high, not just its box. */
+@media (pointer: coarse) {
+  .cb-table-check .cb-checkbox { min-width: var(--cb-target); }
+}
+/* On a phone a long name takes a second line, since nothing there can show the rest of a cut one. The second line starts
+   a step in, so it doesn't read as a row of its own. A name keeps room for a word; past that the table slides. */
+@media (max-width: 599px) {
+  .cb-table .cb-clip, .cb-table .cb-table-group th, .cb-table .cb-table-parent > th, .cb-table-open > span { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+  .cb-table .cb-clip { min-width: calc(var(--cb-inset-2) * 5); }
+  .cb-table-wrap tbody th[scope="row"] { min-width: calc(var(--cb-inset-2) * 6); }
+  .cb-table tr:not(.cb-table-child) > .cb-clip { padding-inline-start: var(--cb-inset-2); text-indent: calc(var(--cb-inset-2) * -1); }
+}
+/* table: rows-ruled, from [shape] in the rules. */
+/* Ruled rows: each row padded by the small step and split by a rule; the header sits on a darker rule. */
+.cb-table thead th { background: none; border-bottom: var(--cb-line-width) solid var(--cb-edge); }
+.cb-table thead th span, .cb-table thead th.cb-num span { padding: 0; background: none; }
+.cb-table td, .cb-table th, .cb-table td:last-child, .cb-table th:last-child { padding: var(--cb-gap-tight) var(--cb-inset-1); }
+.cb-table td { border-bottom: var(--cb-line-width) solid var(--cb-line); }
+/* Groups and totals on ruled rows: every body cell keeps its rule, a row header included. The rule under the last row
+   already sits over a subtotal, so the subtotal draws none of its own; the total sits on a double-weight dark rule. */
+.cb-table tbody th { border-bottom: var(--cb-line-width) solid var(--cb-line); }
+.cb-table .cb-table-subtotal > * { background: none; }
+.cb-table tfoot > tr > * { background: none; border-top: calc(var(--cb-line-width) * 2) solid var(--cb-edge); border-bottom: 0; }
+/* Compact: a ruled row keeps only what is left of the compact target round its line of text. */
+.cb-table :is(td, th):is([data-density="compact"] *) { padding-block: var(--cb-pad-compact); }
+/* Nested rows on ruled rows: a child's name starts one disclosure indent past the row's own padding. */
+.cb-table .cb-table-child > :first-child { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-table-indent)); }
+/* Rules already part the rows, so a name's second line on a phone starts where its first does. */
+@media (max-width: 599px) {
+  .cb-table tr:not(.cb-table-child) > .cb-clip { padding-inline-start: var(--cb-inset-1); text-indent: 0; }
+}
+/* table: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a row fills with the hover grey and a chosen row sits on the tint, in the text colour, not inverse. */
+.cb-table tbody tr:hover, .cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] { background: var(--cb-hover-fill); color: var(--cb-text); }
+.cb-table tbody tr[aria-selected="true"] { background: var(--cb-tint); }
+.cb-table tbody tr:hover .cb-muted, .cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted { color: var(--cb-muted); }
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-hover-fill); }
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr[aria-selected="true"] > th[scope="row"] { background: var(--cb-tint); }
+.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-selected); }
+.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-text); }
+.cb-table-sort:hover, .cb-table-sort.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+/* table: folds-chevron, from [shape] in the rules. */
+/* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
+   beside it never moves. */
+.cb-table-open::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cb-font-size) * 0.5);
+  height: calc(var(--cb-font-size) * 0.5);
+  border: solid currentColor;
+  border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+  min-width: 0;
+  margin-inline-end: calc(var(--cb-table-indent) - var(--cb-inset-1) - calc(var(--cb-font-size) * 0.5));
+  rotate: -45deg;
+}
+.cb-table-open:dir(rtl)::before { rotate: 135deg; }
+.cb-table-open[aria-expanded="true"]::before, .cb-table-open[aria-expanded="true"]:dir(rtl)::before { content: ""; rotate: 45deg; translate: 0 calc(var(--cb-line-width) * -1); }

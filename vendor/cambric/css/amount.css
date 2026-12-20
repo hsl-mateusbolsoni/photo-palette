@@ -1,0 +1,25 @@
+/* Cambric Amount, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Amount: a money or number box. Figures align right, in the font's own digits set at even widths, so a column of
+   amounts lines up by digit. Use type="text" with inputmode="decimal": a number box drops the separators and changes
+   on scroll. Its width fits a long figure; the narrow one fits a short one, such as a count. Both shrink to the
+   space they're given. */
+.cb-amount, .cb-amount.cb-input-affix { width: calc(var(--cb-inset-2) * 10); max-width: 100%; }
+.cb-amount-narrow, .cb-amount-narrow.cb-input-affix { width: calc(var(--cb-inset-2) * 5); }
+.cb-amount:is(input), .cb-amount input { text-align: end; font-variant-numeric: tabular-nums; }
+/* Unusual: an amount outside the usual range that may still be right, such as an invoice ten times the shop's usual.
+   In a field, the field's warning line says so (its icon, a hidden "Warning:", and words that give the usual range),
+   the input is not marked invalid, so the form still sends, and the box gains a broken bar down its left edge: the
+   error's solid bar, interrupted, so it reads as "look again", not "wrong", without colour. Outside a field, such as a
+   figure in a table or a total, .cb-amount-warning after the figure carries the icon and a few words. */
+.cb-field:has(> .cb-field-warning) .cb-input-affix.cb-amount:not(:has([aria-invalid="true"])), .cb-input-affix.cb-amount.cb-is-unusual {
+  background:
+    repeating-linear-gradient(var(--cb-text) 0 calc(var(--cb-line-width) * 3), transparent 0 calc(var(--cb-line-width) * 6)) 0 0 / calc(var(--cb-line-width) * 4) 100% no-repeat,
+    var(--cb-surface, var(--cb-page));
+  background-clip: padding-box;
+}
+/* After a figure: the icon and the words on a line of their own under it, so figures down a column still line up. */
+.cb-amount-warning { display: flex; align-items: center; justify-content: inherit; gap: var(--cb-gap-icon); color: var(--cb-text); }
+.cb-num .cb-amount-warning { justify-content: flex-end; }
+.cb-amount-warning .cb-icon { flex: none; }
+/* In a field on a phone it fills the width like the fields round it. */
+@media (max-width: 599px) { .cb-field :is(.cb-amount, .cb-amount-narrow):is(*, .cb-input-affix) { width: 100%; } }

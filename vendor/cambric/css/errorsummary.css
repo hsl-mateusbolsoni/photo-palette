@@ -1,0 +1,33 @@
+/* Cambric Error summary, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Error summary: after a failed send, a box at the top of the form listing every error, each a link to its field.
+   It weighs what an error notice weighs: drawn in the text colour with a line twice as thick all the way round, so it stands out before it is read. It takes focus when shown (tabindex="-1" and autofocus, or the
+   page's own focus()); role="alert" sits on the inside, round the title and the list. */
+.cb-errorsummary {
+  margin-block-end: var(--cb-space-2);
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius-outer);
+  box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-text);
+  overflow-wrap: anywhere;
+}
+.cb-errorsummary:focus-visible, .cb-errorsummary.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-errorsummary:focus:not(:focus-visible) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); } /* focus moved here by the page shows too */
+.cb-errorsummary-title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cb-gap-icon);
+  margin: 0;
+  font-size: var(--cb-text-title);
+  line-height: var(--cb-text-title-line);
+  font-weight: 700;
+  text-transform: var(--cb-title-case);
+}
+.cb-errorsummary-title > .cb-icon { flex: none; margin-top: calc((var(--cb-text-title-line) - var(--cb-icon-text)) / 2); }
+.cb-errorsummary-list { margin: var(--cb-space-1) 0 0; padding: 0; list-style: none; }
+.cb-errorsummary-list > li + li { margin-top: var(--cb-space-050); }
+.cb-errorsummary-list a { display: inline-block; padding-block: calc((var(--cb-target-compact) - var(--cb-line-height)) / 2); }
+/* errorsummary: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": the box takes the danger tint and border, as an error notice does; the title and the icon
+   still say what it is without colour. Text stays in the text colour on the tint. */
+.cb-errorsummary { background: var(--cb-danger-tint); border-color: color-mix(in oklab, var(--cb-danger) 35%, var(--cb-danger-tint)); box-shadow: none; }
+.cb-errorsummary-title > .cb-icon { color: var(--cb-danger); }

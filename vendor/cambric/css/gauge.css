@@ -1,0 +1,38 @@
+/* Cambric Gauge, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Gauge: one reading between two ends, such as a kiln's heat, with a mark for its goal or limit. Draw it as one SVG with
+   the viewBox "0 0 200 152": the same arc three times, each with pathLength="100", so a stroke-dasharray is a percentage
+   of the way round. The track has none; the fill (.cb-gauge-fill) is "72 100"; the mark (.cb-gauge-goal) is
+   "0 84.5 1 100", a tick at 85. Leave the fill out at zero. The reading sits in the middle and the ends under it, as
+   text, so they keep their size. It is one picture (role="img") whose label says the reading and the goal. */
+.cb-gauge {
+  display: grid;
+  justify-items: center;
+  container-type: inline-size; /* the reading's size follows the dial's */
+  width: min(100%, calc(var(--cb-line-height) * 10));
+  font-variant-numeric: tabular-nums;
+}
+.cb-gauge-small { width: min(100%, calc(var(--cb-line-height) * 6)); }
+.cb-gauge > svg { grid-area: 1 / 1; display: block; width: 100%; height: auto; overflow: visible; }
+.cb-gauge path { fill: none; stroke: var(--cb-chart-grid); stroke-width: 15; }
+.cb-gauge .cb-gauge-fill { stroke: var(--cb-chart-ink); }
+.cb-gauge .cb-gauge-goal { stroke: var(--cb-text); stroke-width: 29; }
+.cb-gauge-value { grid-area: 1 / 1; align-self: center; margin-top: var(--cb-space-1); text-align: center; color: var(--cb-muted); }
+.cb-gauge-value > strong { display: block; color: var(--cb-text); font-size: min(var(--cb-text-display), 15cqi); line-height: var(--cb-text-display-line); }
+.cb-gauge-small .cb-gauge-value > strong { font-size: inherit; line-height: inherit; }
+.cb-gauge-ends { display: flex; justify-content: space-between; width: 76%; color: var(--cb-muted); }
+.cb-gauge-ends > * { display: flex; justify-content: center; width: 0; white-space: nowrap; }
+/* Several in a row, each with its name under it. */
+.cb-gauge-set { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--cb-line-height) * 3.25)), 1fr)); gap: var(--cb-space-1) var(--cb-inset-2); margin: 0; padding: 0; list-style: none; text-align: center; }
+.cb-gauge-set > li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; overflow-wrap: anywhere; }
+/* The arc always runs clockwise, so its low end stays on the same side in every language. */
+.cb-gauge { direction: ltr; }
+/* On a phone a gauge on its own sits in the middle. */
+@media (max-width: 599px) {
+  .cb-gauge { margin-inline: auto; justify-self: center; }
+}
+/* gauge: knob-round, from [shape] in the rules. */
+/* [shape] knob = "round": the arc's ends are round, like the system's knobs. */
+.cb-gauge path:not(.cb-gauge-goal) { stroke-linecap: round; }
+/* gauge: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": the reading takes the first chart colour. */
+.cb-gauge .cb-gauge-fill { stroke: var(--cb-chart-1); }

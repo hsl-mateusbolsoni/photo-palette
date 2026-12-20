@@ -1,0 +1,24 @@
+/* Cambric Page footer, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Page footer: the end of a page. Who made it, small print, a few links and the version, in muted text under a rule.
+   Links stay in the text colour so they read as links; the rows wrap on a narrow screen. Not a box. */
+.cb-footer {
+  margin-top: var(--cb-space-3);
+  padding: var(--cb-space-1) 0 calc(var(--cb-space-2) + env(safe-area-inset-bottom));
+  border-top: var(--cb-line-width) solid var(--cb-line);
+  color: var(--cb-muted);
+}
+.cb-footer > * { margin: 0; max-width: none; }
+.cb-footer > * + * { margin-top: var(--cb-space-1); }
+.cb-footer a { color: var(--cb-text); }
+.cb-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cb-space-1) var(--cb-inset-2); /* wrapped rows keep a half-row apart, so each link stays a separate target */
+  padding: 0;
+  list-style: none;
+}
+/* On touch, each link is a whole target, so the half-row between wrapped rows is no longer needed to keep them apart. */
+@media (pointer: coarse) {
+  .cb-footer-links { row-gap: 0; }
+  .cb-footer-links a { display: inline-flex; align-items: center; min-width: var(--cb-target); min-height: var(--cb-target); }
+}

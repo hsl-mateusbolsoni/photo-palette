@@ -1,0 +1,74 @@
+/* Cambric Range slider, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Range slider: a span picked by feel, from one value to another, on the slider's own thin line with two handles. Two
+   native range inputs lie on the same line; it fills between them. Both numbers are written beside
+   it, so the places are never the only sign. The small script keeps the handles from crossing, fills the line and
+   writes the numbers; without it both handles still move, the line shows no fill and the numbers stay at their start.
+   Thick (.cb-range-thick) is a bar as tall as a line of text, like the thick slider.
+   Forced-state classes (.cb-is-*) on the wrapper are for the docs' States grid. */
+.cb-range { --cb-fill-to: right; --cb-range-from: 0; --cb-range-to: 0; --cb-range-knob: calc(var(--cb-line-height) / 2); --cb-range-track: calc(var(--cb-line-width) * 2); --cb-range-rest: var(--cb-edge); --cb-range-knob-fill: var(--cb-text); display: flex; align-items: center; gap: var(--cb-inset-2); width: 100%; min-width: 0; }
+/* Right to left, the browser runs both inputs from the right, so the fill is measured from there too. */
+.cb-range:dir(rtl) { --cb-fill-to: left; }
+.cb-range-bar { position: relative; flex: 1; min-width: 0; height: var(--cb-target); }
+.cb-range-bar::before {
+  content: "";
+  position: absolute;
+  inset: calc((var(--cb-target) - var(--cb-range-track)) / 2) 0;
+  background: linear-gradient(to var(--cb-fill-to),
+    var(--cb-range-rest) calc(var(--cb-range-knob) / 2 + (100% - var(--cb-range-knob)) * var(--cb-range-from)),
+    var(--cb-text) 0 calc(var(--cb-range-knob) / 2 + (100% - var(--cb-range-knob)) * var(--cb-range-to)),
+    var(--cb-range-rest) 0);
+}
+.cb-range-bar input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; pointer-events: none; }
+.cb-range-bar input::-webkit-slider-runnable-track { height: var(--cb-line-height); background: transparent; border: 0; }
+.cb-range-bar input::-moz-range-track { height: var(--cb-line-height); background: transparent; border: 0; }
+.cb-range-bar input::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  width: var(--cb-range-knob);
+  height: var(--cb-line-height);
+  background: var(--cb-range-knob-fill);
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cb-range-bar input::-moz-range-thumb { box-sizing: border-box; width: var(--cb-range-knob); height: var(--cb-line-height); background: var(--cb-range-knob-fill); border: var(--cb-line-width) solid var(--cb-text); border-radius: var(--cb-radius); pointer-events: auto; cursor: pointer; }
+.cb-range-bar input:focus-visible { outline: none; z-index: var(--cb-layer-focus); }
+.cb-range-bar input:focus-visible::-webkit-slider-thumb, .cb-range.cb-is-focus .cb-range-bar input:first-child::-webkit-slider-thumb { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-range-bar input:focus-visible::-moz-range-thumb, .cb-range.cb-is-focus .cb-range-bar input:first-child::-moz-range-thumb { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-range:hover, .cb-range.cb-is-hover { --cb-range-rest: var(--cb-hover); }
+.cb-range output { min-width: calc(var(--cb-inset-1) * 5); text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cb-range:has(:disabled) { color: var(--cb-disabled); --cb-range-rest: var(--cb-disabled-line); --cb-range-knob-fill: var(--cb-disabled); }
+.cb-range:has(:disabled) .cb-range-bar::before {
+  background: linear-gradient(to var(--cb-fill-to),
+    var(--cb-range-rest) calc(var(--cb-range-knob) / 2 + (100% - var(--cb-range-knob)) * var(--cb-range-from)),
+    var(--cb-disabled) 0 calc(var(--cb-range-knob) / 2 + (100% - var(--cb-range-knob)) * var(--cb-range-to)),
+    var(--cb-range-rest) 0);
+}
+.cb-range-bar input:disabled::-webkit-slider-thumb { border-color: var(--cb-disabled); cursor: not-allowed; }
+.cb-range-bar input:disabled::-moz-range-thumb { border-color: var(--cb-disabled); cursor: not-allowed; }
+/* Thick: for a span whose size matters as much as its ends. Two classes, so a shape choice's thin line doesn't reach it. */
+.cb-range.cb-range-thick { --cb-range-track: var(--cb-line-height); --cb-range-rest: transparent; --cb-range-knob-fill: var(--cb-surface, var(--cb-page)); }
+.cb-range-thick .cb-range-bar::before { border-radius: var(--cb-radius); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-text); }
+.cb-range-thick:hover .cb-range-bar::before, .cb-range-thick.cb-is-hover .cb-range-bar::before { box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-hover); }
+.cb-range-thick:has(:disabled) .cb-range-bar::before { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-disabled-line); }
+/* range: knob-round, from [shape] in the rules. */
+/* Round: round handles, like the system's slider and switch, and a pill bar when it is thick. */
+.cb-range { --cb-range-knob: var(--cb-line-height); }
+.cb-range-thick .cb-range-bar::before { border-radius: var(--cb-radius-full); }
+.cb-range-bar input::-webkit-slider-thumb { border-radius: var(--cb-radius-full); }
+.cb-range-bar input::-moz-range-thumb { border-radius: var(--cb-radius-full); }
+/* range: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": the slider's rounded line, with white handles that have a line and a soft shadow. Thick is a
+   grey bar that fills in the text colour. */
+.cb-range { --cb-range-track: calc(var(--cb-line-width) * 4); --cb-range-knob-fill: var(--cb-raised, var(--cb-page)); }
+.cb-range:has(:disabled) { --cb-range-knob-fill: var(--cb-surface, var(--cb-page)); }
+.cb-range-bar::before { border-radius: var(--cb-radius-full); }
+.cb-range-bar input::-webkit-slider-thumb { box-shadow: var(--cb-shadow-low); }
+.cb-range-bar input::-moz-range-thumb { box-shadow: var(--cb-shadow-low); }
+.cb-range-bar input:disabled::-webkit-slider-thumb { box-shadow: none; }
+.cb-range-bar input:disabled::-moz-range-thumb { box-shadow: none; }
+.cb-range.cb-range-thick { --cb-range-rest: var(--cb-tint); --cb-range-knob-fill: var(--cb-raised, var(--cb-page)); }
+.cb-range.cb-range-thick:hover, .cb-range.cb-range-thick.cb-is-hover { --cb-range-rest: var(--cb-edge); }
+.cb-range.cb-range-thick:has(:disabled) { --cb-range-rest: var(--cb-disabled-line); --cb-range-knob-fill: var(--cb-surface, var(--cb-page)); }
+.cb-range.cb-range-thick .cb-range-bar::before { box-shadow: none; }

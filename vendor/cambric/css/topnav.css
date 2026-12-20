@@ -1,0 +1,86 @@
+/* Cambric Top nav, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Top nav: the main links of a site, in a row across the top on one rule. The current page is "here": bold with the
+   here mark, and aria-current="page" says it to screen readers. The links sit in a <details>: on a wide screen it is
+   always open and its Menu button is hidden; on a narrow screen ([space] narrow in the rules) it folds, and the Menu button
+   opens the links as a column.
+   .cb-is-folded shows the folded look anywhere, for the docs. */
+.cb-topnav { box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 var(--cb-line); }
+.cb-topnav-fold > summary { list-style: none; }
+.cb-topnav-fold > summary::-webkit-details-marker { display: none; }
+.cb-topnav-links { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.cb-topnav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  padding: 0 var(--cb-inset-1);
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-topnav-links a::before { content: var(--cb-mark-here-before) / ""; color: transparent; }
+.cb-topnav-links a::after { content: var(--cb-mark-here-after) / ""; color: transparent; }
+.cb-topnav-links a[aria-current="page"] { font-weight: 700; }
+.cb-topnav-links a[aria-current="page"]::before, .cb-topnav-links a[aria-current="page"]::after { color: inherit; }
+.cb-topnav-links a:hover, .cb-topnav-links a.cb-is-hover { text-decoration: underline; }
+.cb-topnav-links a:focus-visible, .cb-topnav-links a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+/* Wide: the links show even while the details is closed. A browser without ::details-content keeps the Menu button. */
+@supports selector(::details-content) {
+  .cb-topnav-fold > summary { display: none; }
+  .cb-topnav-fold::details-content { content-visibility: visible; }
+}
+/* Folded: a Menu button, and the links stacked under it, split by rules. The open button is inverse, like an open menu. */
+.cb-topnav.cb-is-folded { padding-block: var(--cb-space-1); }
+.cb-topnav.cb-is-folded .cb-topnav-fold > summary { display: inline-flex; }
+.cb-topnav.cb-is-folded .cb-topnav-fold:not([open])::details-content { content-visibility: hidden; }
+.cb-topnav.cb-is-folded .cb-topnav-fold[open] > summary { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+.cb-topnav.cb-is-folded .cb-topnav-links { flex-direction: column; margin-top: var(--cb-space-1); }
+.cb-topnav.cb-is-folded .cb-topnav-links li + li { border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-topnav.cb-is-folded .cb-topnav-links a { display: flex; }
+@media (max-width: 760px) {
+  .cb-topnav { padding-block: var(--cb-space-1); }
+  .cb-topnav .cb-topnav-fold > summary { display: inline-flex; }
+  .cb-topnav .cb-topnav-fold:not([open])::details-content { content-visibility: hidden; }
+  .cb-topnav .cb-topnav-fold[open] > summary { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+  .cb-topnav .cb-topnav-links { flex-direction: column; margin-top: var(--cb-space-1); }
+  .cb-topnav .cb-topnav-links li + li { border-top: var(--cb-line-width) solid var(--cb-line); }
+  .cb-topnav .cb-topnav-links a { display: flex; }
+}
+/* What follows the bar starts a step below its rule. */
+.cb-topnav + p { margin-block-start: var(--cb-space-2); }
+/* On a phone topnav.js reads this and the links rise from the bottom of the screen (.cb-rise, drawn by the popover), so
+   the page behind doesn't move. Without the script they open in place, as above. */
+@media (max-width: 599px) {
+  .cb-topnav-fold > summary { --cb-rises: 1; }
+  .cb-topnav .cb-rise > .cb-topnav-links { flex-wrap: nowrap; margin-top: 0; }
+}
+/* In the site's bar (a top nav as the first thing in a .cb-bar): one strip, not two. Wide, the links follow the title; on a
+   narrow screen the Menu button is an icon before it, and without the script its links open across the page, under the bar. */
+.cb-bar:has(> .cb-topnav) { position: relative; }
+.cb-bar > .cb-topnav { align-self: center; padding: 0; box-shadow: none; }
+.cb-bar:has(> .cb-topnav) > .cb-bar-title { flex: 0 1 auto; }
+.cb-bar > .cb-topnav { order: 1; }
+.cb-bar:has(> .cb-topnav) > .cb-bar-actions { order: 2; }
+@media (max-width: 760px) {
+  .cb-bar:has(> .cb-topnav) { column-gap: var(--cb-space-050); padding-inline-start: 0; }
+  .cb-bar > .cb-topnav { order: 0; flex: none; }
+  .cb-bar:has(> .cb-topnav) > .cb-bar-title { flex: 1 1 0; }
+  .cb-bar > .cb-topnav > .cb-topnav-fold:not([open]) > summary:not(:hover) { border-color: transparent; }
+  .cb-bar > .cb-topnav > .cb-topnav-fold > .cb-topnav-links { position: absolute; inset-inline: 0; inset-block-start: 100%; z-index: var(--cb-layer-dropdown); margin: 0; background: var(--cb-surface, var(--cb-page)); border-bottom: var(--cb-line-width) solid var(--cb-line); }
+}
+/* topnav: here-tint, from [shape] in the rules. */
+/* Here as a tint: the current page is a rounded box on the tint. */
+.cb-topnav-links a::before, .cb-topnav-links a::after { display: none; }
+.cb-topnav-links a { padding: 0 var(--cb-inset-2); border-radius: var(--cb-radius); }
+.cb-topnav-links a[aria-current="page"] { background: var(--cb-tint); }
+/* The boxes stand clear of the bar's edges and of each other, on one row or two. */
+.cb-topnav-links { gap: var(--cb-space-050); padding-block: var(--cb-space-050); }
+/* topnav: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": links fill on hover; an open fold sits on the tint. */
+.cb-topnav-links a:hover, .cb-topnav-links a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+.cb-topnav.cb-is-folded .cb-topnav-fold[open] > summary { background: var(--cb-tint); color: var(--cb-text); border-color: var(--cb-line); }
+@media (max-width: 760px) {
+  .cb-topnav .cb-topnav-fold[open] > summary { background: var(--cb-tint); color: var(--cb-text); border-color: var(--cb-line); }
+}
+/* The current page's tinted box stands a little above the rule, rounded all round, not joined to it. */
+.cb-topnav-links { gap: var(--cb-space-050); padding-bottom: var(--cb-space-050); }

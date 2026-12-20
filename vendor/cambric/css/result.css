@@ -1,0 +1,76 @@
+/* Cambric Result, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Result: how a flow ended, shown in place of the form or page that led to it: done, failed, not found. An icon, a
+   heading that names the outcome in words, a line on what happened and what to do next, and one or two actions.
+   Kinds differ by their words and icon, never by colour alone. The heading takes tabindex="-1", so a page that swaps
+   the result in without loading can move focus to it. On a phone the actions stack and fill the width.
+   .cb-result-receipt is the same block as a receipt's last line: the outcome and its figure on one ruled line. */
+.cb-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cb-space-1);
+  padding: var(--cb-space-3) var(--cb-inset-2);
+  text-align: center;
+}
+.cb-result-icon { color: var(--cb-muted); }
+/* A failure weighs more than a quiet outcome: its icon is drawn in the text colour. */
+.cb-result-danger .cb-result-icon { color: var(--cb-text); }
+.cb-result-title {
+  margin: 0;
+  font-size: var(--cb-text-heading);
+  line-height: var(--cb-text-heading-line);
+  max-width: 100%;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.cb-result-title:focus { outline: none; } /* focus is moved here by script for screen readers; it isn't a control */
+.cb-result > p { max-width: min(100%, calc(var(--cb-inset-2) * 20)); margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.cb-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--cb-space-1) var(--cb-inset-1);
+  margin-top: var(--cb-space-1);
+}
+@media (max-width: 599px) {
+  .cb-result-actions { flex-direction: column; align-self: stretch; }
+}
+/* Receipt: the outcome as the last line of a till roll, its word on the start side and its figure on the end, between
+   a rule above and a double rule below, as a total is printed. What happened sits under it in the muted colour. */
+.cb-result-receipt {
+  align-items: stretch;
+  width: 100%;
+  max-width: var(--cb-width-sm);
+  padding: var(--cb-space-1) 0;
+  text-align: start;
+}
+.cb-result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--cb-inset-2);
+  padding-block: var(--cb-space-050);
+  border-top: var(--cb-line-width) solid var(--cb-text);
+  border-bottom: calc(var(--cb-line-width) * 3) double var(--cb-text);
+}
+.cb-result-figure {
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: var(--cb-text-heading);
+  line-height: var(--cb-text-heading-line);
+  font-weight: 700;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cb-result-receipt > p { max-width: none; color: var(--cb-muted); text-wrap: pretty; }
+.cb-result-receipt .cb-result-actions { justify-content: flex-start; }
+/* Type role: text-heading for the title and the receipt's figure. */
+/* result: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": the icon takes its outcome's status colour as well as the heading's words, which still
+   carry the meaning. */
+.cb-result-success .cb-result-icon { color: var(--cb-success); }
+.cb-result-danger .cb-result-icon { color: var(--cb-danger); }
+.cb-result-warning .cb-result-icon { color: var(--cb-warning); }

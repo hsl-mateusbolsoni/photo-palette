@@ -1,0 +1,130 @@
+/* Cambric Choice card, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Choice card: a radio or a checkbox with a title and a line that explains it, drawn as a box, and the whole box is the
+   target. Add cb-choicecard to a cb-radio or cb-checkbox label, so the mark is the system's own radio or checkbox and
+   takes all of its states. A chosen card's outline turns from the field grey to the text colour; the mark says it
+   without colour. Cards sit in a .cb-choicecards grid in a fieldset whose legend asks the question.
+   label.cb-choicecard outranks .cb-radio and .cb-checkbox, which come later in the file. Forced-state classes
+   (.cb-is-*) are for the docs' States grid. */
+.cb-choicecards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cb-width-xs)), 1fr));
+  gap: var(--cb-space-1) var(--cb-inset-1);
+  justify-self: stretch;
+  margin: var(--cb-gap-tight) 0 0;
+  padding: 0;
+}
+/* On a narrow screen the cards stack, so each line of explaining has the full width to read in. */
+@media (max-width: 760px) {
+  .cb-choicecards { grid-template-columns: minmax(0, 1fr); }
+}
+label.cb-choicecard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  align-content: start;
+  gap: 0 var(--cb-inset-1); /* the title and the line under it read as one; without the 0 the radio's own gap splits them */
+  min-height: var(--cb-target);
+  padding: var(--cb-space-1) var(--cb-inset-1);
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  text-decoration: none;
+  cursor: pointer;
+}
+label.cb-choicecard > :not(input) { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
+.cb-choicecard-title { font-weight: 700; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-choicecard-text { color: var(--cb-muted); }
+label.cb-choicecard:hover, label.cb-choicecard.cb-is-hover { text-decoration: none; border-color: var(--cb-hover); }
+label.cb-choicecard:hover .cb-choicecard-title, label.cb-choicecard.cb-is-hover .cb-choicecard-title { text-decoration: underline; }
+label.cb-choicecard:has(:checked) { border-color: var(--cb-text); }
+/* The ring goes round the whole card, the target, not the small mark inside it. */
+label.cb-choicecard input:focus-visible, label.cb-choicecard.cb-is-focus input { outline: 0; }
+label.cb-choicecard:has(:focus-visible), label.cb-choicecard.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Invalid: the input's solid bar down the left edge; the error under the group says what is wrong. */
+label.cb-choicecard:has([aria-invalid="true"]), label.cb-choicecard.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+label.cb-choicecard:has(:disabled), label.cb-choicecard.cb-is-disabled { border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+label.cb-choicecard:has(:disabled) .cb-choicecard-title, label.cb-choicecard.cb-is-disabled .cb-choicecard-title { text-decoration: none; }
+label.cb-choicecard:has(:disabled) .cb-choicecard-text, label.cb-choicecard.cb-is-disabled .cb-choicecard-text { color: var(--cb-disabled); }
+/* Thumbnail: a picture of the choice across the top of the card, above the title, for choices told apart by
+   how they look, such as a layout or a pattern. It comes first in the label and is decoration (aria-hidden): the title
+   still names the choice. Its corners run concentric with the card's. */
+label.cb-choicecard > .cb-choicecard-thumb {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  block-size: calc(var(--cb-target) * 2);
+  margin-block-end: var(--cb-space-1);
+  color: var(--cb-text);
+  background: var(--cb-sunken, var(--cb-page));
+  border-radius: calc(var(--cb-radius) - var(--cb-space-1));
+}
+.cb-choicecard-thumb > svg { block-size: calc(var(--cb-target) * 1.25); inline-size: auto; max-inline-size: 80%; overflow: visible; }
+.cb-choicecard-thumb > svg * { vector-effect: non-scaling-stroke; stroke-width: calc(var(--cb-line-width) * 2); }
+/* Cards with pictures are told apart at a glance, so they sit closer, even on a phone: as many across as fit. */
+.cb-choicecards:has(> .cb-choicecard > .cb-choicecard-thumb) { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cb-target) * 4)), 1fr)); }
+/* With a picture, the picture is the mark: the radio or checkbox is hidden but still takes focus and keys, and the
+   chosen card's picture gets a thick ring in the text colour, a sign that isn't colour alone. The title and its line
+   take the card's full width. Add cb-choicecard-marked to keep the mark in view: it sits over the picture's top
+   start corner, lined up with the title's start edge and the picture's top edge. */
+label.cb-choicecard:has(> .cb-choicecard-thumb) { position: relative; }
+label.cb-choicecard:has(> .cb-choicecard-thumb) > :not(input) { grid-column: 1 / -1; }
+label.cb-choicecard:has(> .cb-choicecard-thumb) > input { position: absolute; inset-block-start: var(--cb-space-1); inset-inline-start: var(--cb-inset-1); margin: 0; }
+label.cb-choicecard:not(.cb-choicecard-marked):has(> .cb-choicecard-thumb) > input { inline-size: var(--cb-line-width); block-size: var(--cb-line-width); opacity: 0; pointer-events: none; }
+label.cb-choicecard:not(.cb-choicecard-marked):has(:checked) > .cb-choicecard-thumb { outline: calc(var(--cb-line-width) * 2) solid var(--cb-text); outline-offset: calc(var(--cb-line-width) * -2); }
+label.cb-choicecard:has(:disabled) > .cb-choicecard-thumb, label.cb-choicecard.cb-is-disabled > .cb-choicecard-thumb { color: var(--cb-disabled); }
+/* Type role: text-small for the line under the title. */
+.cb-choicecard-text { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* On a phone the picture sits beside the words, so a few choices fit on one screen and compare at a glance. */
+@media (max-width: 599px) {
+  .cb-choicecards:has(> .cb-choicecard > .cb-choicecard-thumb) { grid-template-columns: minmax(0, 1fr); }
+  label.cb-choicecard:has(> .cb-choicecard-thumb) { grid-template-columns: calc(var(--cb-target) * 2) minmax(0, 1fr); column-gap: var(--cb-inset-2); align-content: center; }
+  label.cb-choicecard:has(> .cb-choicecard-thumb) > :not(input) { grid-column: 2; }
+  label.cb-choicecard:has(> .cb-choicecard-thumb) > .cb-choicecard-thumb { grid-column: 1; grid-row: 1 / span 2; align-self: center; block-size: calc(var(--cb-target) * 1.5); margin-block-end: 0; }
+  label.cb-choicecard:not(:has(> .cb-choicecard-text)) > .cb-choicecard-thumb.cb-choicecard-thumb { grid-row: 1; }
+  label.cb-choicecard:has(> .cb-choicecard-thumb) > .cb-choicecard-title { align-self: end; }
+  label.cb-choicecard:not(:has(> .cb-choicecard-text)):has(> .cb-choicecard-thumb) > .cb-choicecard-title { align-self: center; }
+  label.cb-choicecard-marked:has(> .cb-choicecard-thumb) > .cb-choicecard-thumb { align-self: start; } /* so the mark stays on its corner */
+  .cb-choicecard-thumb > svg { block-size: var(--cb-target); }
+}
+/* Small: a picture or a plain colour over its name and a short line, such as a price, for colours and finishes of one
+   thing. As many across as fit, three on a phone. The chosen card's whole outline is heavy and its name bold; one that
+   can't be had is struck through and its line says why. Fill a picture's place with a colour by setting its background,
+   or put an <img alt=""> or a drawing in it. */
+.cb-choicecards.cb-choicecards-small.cb-choicecards-small.cb-choicecards-small { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cb-target) * 2.9)), 1fr)); gap: var(--cb-space-100); }
+.cb-choicecards-small > label.cb-choicecard.cb-choicecard { grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--cb-space-050) var(--cb-space-050) var(--cb-space-100); }
+.cb-choicecards-small > label.cb-choicecard.cb-choicecard > :not(input) { grid-column: 1; grid-row: auto; align-self: start; padding-inline: var(--cb-space-050); }
+.cb-choicecards-small > label.cb-choicecard.cb-choicecard > .cb-choicecard-thumb { position: relative; display: block; align-self: stretch; block-size: calc(var(--cb-target) * 1.75); margin-block-end: var(--cb-space-050); padding: 0; overflow: hidden; border-radius: calc(var(--cb-radius) - var(--cb-space-050)); }
+.cb-choicecards-small .cb-choicecard-thumb.cb-choicecard-thumb > :is(img, svg) { display: block; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: contain; }
+.cb-choicecards-small .cb-choicecard-title { font-weight: 400; }
+.cb-choicecards-small > .cb-choicecard:has(:checked) .cb-choicecard-title { font-weight: 700; }
+.cb-choicecards-small > label.cb-choicecard.cb-choicecard:has(:checked) { border-width: calc(var(--cb-line-width) * 3); padding: calc(var(--cb-space-050) - var(--cb-line-width) * 2) calc(var(--cb-space-050) - var(--cb-line-width) * 2) calc(var(--cb-space-100) - var(--cb-line-width) * 2); }
+.cb-choicecards-small > label.cb-choicecard.cb-choicecard:has(:checked) > .cb-choicecard-thumb { outline: 0; }
+.cb-choicecards-small > .cb-choicecard:has(:disabled) > .cb-choicecard-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, transparent calc(50% - var(--cb-line-width) * 2), var(--cb-surface, var(--cb-page)) 0 calc(50% - var(--cb-line-width)), var(--cb-text) 0 calc(50% + var(--cb-line-width)), var(--cb-surface, var(--cb-page)) 0 calc(50% + var(--cb-line-width) * 2), transparent 0);
+}
+@media (max-width: 599px) {
+  .cb-choicecards.cb-choicecards-small.cb-choicecards-small.cb-choicecards-small { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--cb-target) * 2)), 1fr)); }
+}
+/* A plain colour is what the card offers, so high contrast keeps it, with a line round it: a dark
+   colour would be lost on a dark page. */
+@media (forced-colors: active) {
+  .cb-choicecards-small > label.cb-choicecard.cb-choicecard > .cb-choicecard-thumb:empty { forced-color-adjust: none; outline: calc(var(--cb-line-width) * 2) solid CanvasText; outline-offset: calc(var(--cb-line-width) * -2); }
+}
+/* choicecard: here-tint, from [shape] in the rules. */
+/* [shape] here = "tint": a chosen card also sits on the tint, like a chosen tab. */
+label.cb-choicecard:has(:checked) { background: var(--cb-tint); }
+/* choicecard: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the pointer fills the card a step lighter; the title doesn't underline. */
+label.cb-choicecard:hover:not(:has(:checked, :disabled)), label.cb-choicecard.cb-is-hover { background: var(--cb-hover-fill); }
+label.cb-choicecard:hover .cb-choicecard-title, label.cb-choicecard.cb-is-hover .cb-choicecard-title { text-decoration: none; }
+/* choicecard: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": the invalid bar takes the danger colour, as the input's does. */
+label.cb-choicecard:has([aria-invalid="true"]), label.cb-choicecard.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }
+/* choicecard: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": an invalid card takes a danger border all round, as the input does; a disabled one keeps a
+   solid line on the sunken grey, so a dashed line is free to mean "drop here". */
+label.cb-choicecard:has([aria-invalid="true"]), label.cb-choicecard.cb-is-invalid { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+label.cb-choicecard:has(:disabled), label.cb-choicecard.cb-is-disabled { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }

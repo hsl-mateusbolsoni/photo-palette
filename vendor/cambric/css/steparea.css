@@ -1,0 +1,73 @@
+/* Cambric Step area chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Step area chart: a running total that steps up each time something happens, such as orders sent since the
+   first of the month. One column per day (or week), side by side with no gap, each as tall as the total so far
+   (--cb-value on its <i>); a day with nothing new is as tall as the day before, so the top reads as steps. Set --cb-max
+   on the figure. A larger total that the first grows inside, such as found behind sent, goes on the same column as
+   --cb-behind and is drawn behind it in the quiet fill, so the total that matters stays the ink in front. The plot is a picture with a finding; the table under it
+   lists each day that changed, with the step and the total. Plain HTML and CSS. */
+.cb-steparea {
+  --cb-max: 100;
+  --cb-rows: 6;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--cb-inset-1);
+  margin: 0;
+  padding-top: calc(var(--cb-line-height) / 2);
+  font-variant-numeric: tabular-nums;
+}
+.cb-steparea-y { display: flex; flex-direction: column; justify-content: space-between; text-align: end; color: var(--cb-muted); }
+.cb-steparea-y > * { margin: calc(var(--cb-line-height) / -2) 0; }
+.cb-steparea-plot {
+  display: flex;
+  align-items: flex-end;
+  height: calc(var(--cb-rows) * var(--cb-line-height));
+  isolation: isolate;
+  background:
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 0 / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 50% / 100% var(--cb-line-width) no-repeat,
+    linear-gradient(var(--cb-chart-grid), var(--cb-chart-grid)) 0 100% / 100% var(--cb-line-width) no-repeat;
+}
+.cb-steparea-plot > i {
+  --cb-value: 0;
+  --cb-behind: 0;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: calc(min(var(--cb-value) / var(--cb-max), 1) * 100%);
+  background: var(--cb-chart-ink);
+}
+/* The total behind, from the bottom of the plot, under the first: the quiet fill. */
+.cb-steparea-plot > i::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  height: calc(min(var(--cb-behind) / var(--cb-max), 1) * var(--cb-rows) * var(--cb-line-height));
+  background: var(--cb-chart-quiet);
+}
+/* Smooth (.cb-steparea-smooth on the figure): a total read now and then rather than counted event by event, such as
+   megabytes copied, read every few minutes. The plot holds one SVG instead of the columns, drawn like the line chart's
+   (x = 0, 1, 2… for each reading, y = minus the total, viewBox from 0 to the top of the scale), with the total behind as a
+   first <polygon class="cb-steparea-behind"> and the total in front as a second. Each polygon closes along the zero rule
+   (start at x,0 and end at the last x,0). Readings are joined by straight slopes, never curves, so the shape never shows
+   a value that wasn't read. Right to left, the drawing is mirrored to match the labels. */
+.cb-steparea-smooth .cb-steparea-plot > svg { flex: 1 1 0; align-self: stretch; min-width: 0; display: block; height: 100%; }
+.cb-steparea-smooth .cb-steparea-plot > svg:dir(rtl) { scale: -1 1; }
+.cb-steparea-smooth polygon { fill: var(--cb-chart-ink); }
+.cb-steparea-smooth polygon.cb-steparea-behind { fill: var(--cb-chart-quiet); }
+.cb-steparea-x { grid-column: 2; display: flex; justify-content: space-between; gap: var(--cb-inset-1); color: var(--cb-muted); }
+.cb-steparea > figcaption, .cb-steparea > details { grid-column: 1 / -1; }
+.cb-steparea > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+/* Reading a value (steparea.js): an upright line marks the day. */
+.cb-steparea-plot { touch-action: pan-y; }
+.cb-steparea-plot > i.cb-is-picked::after { content: ""; position: absolute; inset-inline: calc(50% - var(--cb-line-width)); bottom: 0; height: calc(var(--cb-rows) * var(--cb-line-height)); background: var(--cb-text); outline: var(--cb-line-width) solid var(--cb-surface, var(--cb-page)); }
+.cb-steparea-plot:focus-visible, .cb-steparea-plot.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* steparea: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness.
+   The total in front takes the first chart colour; the one behind stays the quiet grey, set back. */
+.cb-steparea-plot > i { background: var(--cb-chart-1); }
+.cb-steparea-smooth polygon { fill: var(--cb-chart-1); }
+.cb-steparea-smooth polygon.cb-steparea-behind { fill: var(--cb-chart-quiet); }

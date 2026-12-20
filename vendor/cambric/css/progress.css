@@ -1,0 +1,97 @@
+/* Cambric Progress, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Progress: how far along, in whole character cells. Set --cb-value from 0 to 1 on the element.
+   Done cells are solid; the rest are a fine dither, like DOS's shaded blocks. Always show the number beside it.
+   .cb-progress-full is a label and number over a bar as wide as its place, with a note under it; .cb-progress-list lines
+   up several in columns; .cb-progress-ring goes round its number; .cb-progress-failed marks one that stopped. */
+.cb-progress {
+  --cb-value: 0;
+  --cb-cells: 20;
+  --cb-progress-done: linear-gradient(var(--cb-text), var(--cb-text));
+  --cb-progress-track: repeating-conic-gradient(var(--cb-muted) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+  --cb-progress-width: calc(round(down, var(--cb-value) * var(--cb-cells), 1) * var(--cb-inset-1));
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(var(--cb-cells) * var(--cb-inset-1));
+  max-width: 100%;
+  height: var(--cb-space-1);
+  background: var(--cb-progress-done) 0 0 / var(--cb-progress-width) 100% no-repeat, var(--cb-progress-track);
+}
+[dir="rtl"] .cb-progress, .cb-progress:dir(rtl) { background-position: 100% 0, 0 0; }
+/* Stopped: the done part breaks into blocks, half a cell each, so it reads without colour. The words say it too. */
+.cb-progress-failed { --cb-progress-done: repeating-linear-gradient(90deg, var(--cb-text) 0 calc(var(--cb-inset-1) / 2), transparent 0 var(--cb-inset-1)); }
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-progress, .cb-progress-number, .cb-progress-ring { font-variant-numeric: tabular-nums; }
+/* Full width: still whole cells, so the bar ends on one. */
+.cb-progress-full > .cb-progress, .cb-progress-list .cb-progress {
+  --cb-progress-width: round(down, calc(var(--cb-value) * 100%), var(--cb-inset-1));
+  display: block;
+  width: round(down, 100%, var(--cb-inset-1));
+}
+.cb-progress-full { display: grid; gap: var(--cb-space-100); }
+.cb-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cb-inset-2); }
+.cb-progress-label { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.cb-progress-number { flex: none; }
+.cb-progress-note { margin: 0; color: var(--cb-muted); overflow-wrap: anywhere; }
+/* Several: names, bars and numbers each in a column, so bars start and end together and numbers line up. */
+.cb-progress-list {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;
+  gap: var(--cb-space-1) var(--cb-inset-2);
+  align-items: center;
+  margin: 0;
+}
+.cb-progress-list > div, .cb-progress-list dd { display: contents; }
+.cb-progress-list dt { min-width: 0; overflow-wrap: anywhere; }
+.cb-progress-list .cb-progress-number { text-align: end; }
+/* Ring: square here, a frame of blocks that fills clockwise in eighths, so it ends at a corner or halfway along a side; round where bars are solid. */
+.cb-progress-ring {
+  --cb-value: 0;
+  --cb-progress-ring-size: calc(var(--cb-target) + var(--cb-space-2));
+  --cb-progress-ring-line: var(--cb-space-1);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--cb-progress-ring-size);
+  height: var(--cb-progress-ring-size);
+  font-weight: 700;
+}
+.cb-progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(var(--cb-text) calc(round(down, var(--cb-value), 0.125) * 1turn), transparent 0),
+    repeating-conic-gradient(var(--cb-muted) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+  -webkit-mask: linear-gradient(currentcolor 0 0) content-box exclude, linear-gradient(currentcolor 0 0);
+  mask: linear-gradient(currentcolor 0 0) content-box exclude, linear-gradient(currentcolor 0 0);
+  padding: var(--cb-progress-ring-line);
+}
+.cb-progress-ring > * { position: relative; }
+.cb-progress-beside { display: flex; align-items: center; gap: var(--cb-inset-2); }
+.cb-progress-beside p { margin: 0; }
+/* In a line of text on a phone the bar is a third of the line at most, so the number stays beside it. */
+@media (max-width: 599px) {
+  p > .cb-progress {
+    --cb-progress-width: round(down, calc(var(--cb-value) * 100%), var(--cb-inset-1));
+    width: round(down, min(var(--cb-cells) * var(--cb-inset-1), 33%), var(--cb-inset-1));
+  }
+}
+/* progress: fill-solid, from [shape] in the rules. */
+/* Solid: the done part in the text colour on a plain track in the line colour, with soft ends. The ring is round. */
+.cb-progress { --cb-progress-track: linear-gradient(var(--cb-line), var(--cb-line)); height: var(--cb-gap-tight); border-radius: var(--cb-radius); }
+.cb-progress-full > .cb-progress, .cb-progress-list .cb-progress { --cb-progress-width: calc(var(--cb-value) * 100%); width: 100%; }
+.cb-progress-ring { --cb-progress-ring-line: var(--cb-space-075); }
+.cb-progress-ring::before {
+  border-radius: 50%;
+  background: conic-gradient(var(--cb-text) calc(var(--cb-value) * 1turn), var(--cb-line) 0);
+  padding: 0;
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--cb-progress-ring-line)), currentcolor calc(100% - var(--cb-progress-ring-line) + var(--cb-line-width) / 2));
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--cb-progress-ring-line)), currentcolor calc(100% - var(--cb-progress-ring-line) + var(--cb-line-width) / 2));
+}
+@media (max-width: 599px) {
+  p > .cb-progress { --cb-progress-width: calc(var(--cb-value) * 100%); }
+}
+/* progress: status-colour, from [shape] in the rules. */
+/* [shape] status = "colour": a stopped bar is solid, in the danger colour; the words under it say what happened. */
+.cb-progress-failed { --cb-progress-done: linear-gradient(var(--cb-danger), var(--cb-danger)); }

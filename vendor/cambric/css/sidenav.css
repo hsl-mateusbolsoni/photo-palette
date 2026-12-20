@@ -1,0 +1,119 @@
+/* Cambric Side nav, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Side nav: a column of links to the pages of one area. The current page is bold with the current mark ("here"), not inverse,
+   like a DOS menu cursor; aria-current="page" says it to screen readers. */
+.cb-sidenav { max-width: var(--cb-width-nav); }
+.cb-sidenav ul { list-style: none; margin: 0; padding: 0; }
+.cb-sidenav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  padding-block: 0; padding-inline: calc(var(--cb-inset-1) + var(--cb-inset-2)) var(--cb-inset-1);
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-sidenav a:hover, .cb-sidenav a.cb-is-hover { text-decoration: underline; }
+.cb-sidenav a[aria-current="page"] { font-weight: 700; }
+/* The marker sits in the left gutter, out of the flow, so the hover underline stays under the label only. */
+.cb-sidenav a[aria-current="page"]::before {
+  content: var(--cb-mark-current) / "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: var(--cb-inset-1);
+  display: flex;
+  align-items: center;
+}
+.cb-sidenav a:focus-visible, .cb-sidenav a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); z-index: var(--cb-layer-raise); }
+/* Groups: a heading over each list, muted and bold, in the title case. Nesting: one level, a details whose summary opens
+   the pages under it, marked with the disclosure's closed and open marks at the row's end; the group that holds the
+   current page is open. Its links sit one step in, the current mark with them. Works without scripts. */
+.cb-sidenav-heading {
+  margin: var(--cb-space-2) 0 var(--cb-gap-tight);
+  padding-block: 0; padding-inline: calc(var(--cb-inset-1) + var(--cb-inset-2)) var(--cb-inset-1);
+  color: var(--cb-muted);
+  font: inherit;
+  font-weight: 700;
+  text-transform: var(--cb-title-case);
+}
+.cb-sidenav-heading:first-child { margin-top: 0; }
+.cb-sidenav-sub > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding-block: 0; padding-inline: calc(var(--cb-inset-1) + var(--cb-inset-2)) var(--cb-inset-1);
+  list-style: none;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-sidenav-sub > summary::-webkit-details-marker { display: none; }
+.cb-sidenav-sub > summary::after { content: var(--cb-mark-closed) / ""; margin-inline-start: auto; color: var(--cb-muted); }
+.cb-sidenav-sub[open] > summary::after { content: var(--cb-mark-open) / ""; }
+.cb-sidenav-sub > summary:hover, .cb-sidenav-sub > summary.cb-is-hover { text-decoration: underline; }
+.cb-sidenav-sub > summary:focus-visible, .cb-sidenav-sub > summary.cb-is-focus { position: relative; outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); z-index: var(--cb-layer-raise); }
+.cb-sidenav .cb-sidenav-sub a { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2) * 2); }
+.cb-sidenav .cb-sidenav-sub a[aria-current="page"]::before { inset-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
+/* Type role: text-small for a group's heading. */
+.cb-sidenav-heading { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
+/* Icons: a link may start with an icon from the system's set; it sits before the name, a small step from it. */
+.cb-sidenav a > .cb-icon { margin-inline-end: var(--cb-gap-icon); }
+/* Rail: the side nav folded to a narrow column, each link an icon over its name. The name always shows, so no link is
+   an icon alone; a long name wraps under its icon. Group headings stay for screen readers and give way to a rule.
+   .cb-sidenav-rail is a rail at every width; .cb-sidenav-fold is a full side nav on a roomy screen and a rail between
+   the narrow and roomy widths (on a narrow screen the app frame puts it behind a Menu button). */
+.cb-sidenav-rail { inline-size: calc(var(--cb-measure) * 10); }
+.cb-sidenav.cb-sidenav-rail a {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--cb-space-050);
+  padding: var(--cb-space-1) var(--cb-space-050);
+  text-align: center;
+}
+.cb-sidenav.cb-sidenav-rail a > .cb-icon { margin: 0; }
+.cb-sidenav.cb-sidenav-rail a[aria-current="page"]::before { inset-inline-start: 0; }
+.cb-sidenav-rail .cb-sidenav-heading { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cb-sidenav-rail ul + .cb-sidenav-heading + ul { margin-top: var(--cb-space-1); padding-top: var(--cb-space-1); border-top: var(--cb-line-width) solid var(--cb-line); }
+@media (min-width: 761px) and (not (min-width: 1100px)) {
+  .cb-sidenav-fold { inline-size: calc(var(--cb-measure) * 10); }
+  .cb-sidenav.cb-sidenav-fold a { flex-direction: column; justify-content: center; gap: var(--cb-space-050); padding: var(--cb-space-1) var(--cb-space-050); text-align: center; }
+  .cb-sidenav.cb-sidenav-fold a > .cb-icon { margin: 0; }
+  .cb-sidenav.cb-sidenav-fold a[aria-current="page"]::before { inset-inline-start: 0; }
+  .cb-sidenav-fold .cb-sidenav-heading { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cb-sidenav-fold ul + .cb-sidenav-heading + ul { margin-top: var(--cb-space-1); padding-top: var(--cb-space-1); border-top: var(--cb-line-width) solid var(--cb-line); }
+}
+/* On a phone it fills the width. */
+@media (max-width: 599px) { .cb-sidenav:not(.cb-sidenav-rail) { max-width: none; } }
+/* sidenav: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": links fill as rounded rows on hover. */
+.cb-sidenav a:hover, .cb-sidenav a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+/* The current page is a rounded row on the tint, the way a soft system marks where you are; no gutter marker. */
+.cb-sidenav a { padding-inline-start: var(--cb-inset-1); border-radius: var(--cb-radius); }
+.cb-sidenav a[aria-current="page"] { background: var(--cb-tint); }
+.cb-sidenav a[aria-current="page"]::before { content: none; }
+/* Headings and the summary of a nested group line up with the links; nested links sit one step in. */
+.cb-sidenav-heading, .cb-sidenav-sub > summary { padding-inline-start: var(--cb-inset-1); }
+.cb-sidenav-sub > summary { border-radius: var(--cb-radius); }
+.cb-sidenav-sub > summary:hover, .cb-sidenav-sub > summary.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-sidenav .cb-sidenav-sub a { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
+/* A rail's links are rounded tiles on the tint and on hover, with the same room on both sides. */
+.cb-sidenav.cb-sidenav-rail a { padding-inline: var(--cb-space-050); }
+@media (min-width: 761px) and (not (min-width: 1100px)) {
+  .cb-sidenav.cb-sidenav-fold a { padding-inline: var(--cb-space-050); }
+}
+/* sidenav: folds-chevron, from [shape] in the rules. */
+/* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
+   beside it never moves. */
+.cb-sidenav-sub > summary::after {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--cb-font-size) * 0.5);
+  height: calc(var(--cb-font-size) * 0.5);
+  border: solid currentColor;
+  border-width: 0 calc(var(--cb-line-width) * 1.5) calc(var(--cb-line-width) * 1.5) 0; /* physical: the corner it draws is turned by rotate, and :dir(rtl) turns it the other way */
+  rotate: -45deg;
+}
+.cb-sidenav-sub > summary:dir(rtl)::after { rotate: 135deg; }
+.cb-sidenav-sub[open] > summary::after, .cb-sidenav-sub[open] > summary:dir(rtl)::after { content: ""; rotate: 45deg; translate: 0 calc(var(--cb-line-width) * -1); }

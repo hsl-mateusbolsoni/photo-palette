@@ -1,0 +1,113 @@
+/* Cambric App frame, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* App frame: the frame of an app screen, put together the same way on every screen. A skip link first; the header (a
+   bar) across the top; the side nav beside the main area; an optional aside; the footer across the bottom. Each is a
+   landmark. It lays out the parts already there (bar, side nav, page footer) and draws only the rules between them.
+   Wide: the nav beside the main area, the aside under it. Roomy: the aside becomes a third column. Narrow ([space]
+   narrow in the rules): one column, the nav folded behind a Menu button at the top. The nav sits in a <details>, so it
+   folds without scripts, the way the top nav does. .cb-is-narrow shows the narrow look anywhere, for the docs. */
+.cb-appframe {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "head head" "nav main" "nav aside" "foot foot";
+  column-gap: var(--cb-inset-2);
+}
+/* The header, the columns and the footer all start and end the same step from the screen's sides. */
+.cb-appframe > .cb-appframe-main, .cb-appframe > .cb-appframe-aside { padding-inline-end: var(--cb-inset-2); }
+.cb-appframe > .cb-appframe-foot { padding-inline: var(--cb-inset-2); }
+/* The frame's spacing rules double their class, so they win over a part's own margin (a list's margin: 0) whichever
+   loads first: components.css and the part files alone then draw the same. */
+.cb-appframe.cb-appframe > * { min-width: 0; margin: 0; }
+.cb-appframe-head { grid-area: head; }
+.cb-appframe-nav { grid-area: nav; padding-block: var(--cb-space-2); padding-inline: var(--cb-inset-1); border-inline-end: var(--cb-line-width) solid var(--cb-line); }
+.cb-appframe-main { grid-area: main; padding-block: var(--cb-space-2); }
+.cb-appframe-main.cb-appframe-main > * { margin: 0; }
+.cb-appframe-main.cb-appframe-main > * + * { margin-top: var(--cb-space-2); }
+.cb-appframe-aside { grid-area: aside; padding-block: var(--cb-space-2); border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-appframe-aside.cb-appframe-aside > * { margin: 0; }
+.cb-appframe-aside.cb-appframe-aside > * + * { margin-top: var(--cb-space-1); }
+.cb-appframe-aside > :is(h2, h3) { font-weight: 700; text-transform: var(--cb-title-case); }
+.cb-appframe-foot { grid-area: foot; }
+.cb-appframe > .cb-appframe-foot { margin-top: 0; }
+/* The skip link: the first stop, out of sight until it has the focus; then it shows over the start of the header. */
+.cb-appframe-skip {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: var(--cb-layer-sticky);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cb-target);
+  padding-inline: var(--cb-inset-2);
+  background: var(--cb-page);
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: var(--cb-radius);
+}
+/* Unseen and not pressable, but whole: it keeps its full target size, so it is never a pinhole on a touch screen. */
+.cb-appframe-skip:not(:focus):not(.cb-is-focus) { opacity: 0; pointer-events: none; }
+.cb-appframe-skip.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* The Menu button only shows on a narrow screen; on a wide one the nav shows even while the details is closed. A browser
+   without ::details-content keeps the Menu button. */
+.cb-appframe-nav > summary { list-style: none; }
+.cb-appframe-nav > summary::-webkit-details-marker { display: none; }
+@supports selector(::details-content) {
+  .cb-appframe-nav > summary { display: none; }
+  .cb-appframe-nav::details-content { content-visibility: visible; }
+}
+/* Roomy: the aside is a third column, as wide as a narrow side nav. */
+@media (min-width: 1100px) {
+  .cb-appframe:has(> .cb-appframe-aside):not(.cb-is-narrow) {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, calc(var(--cb-width-xs) + var(--cb-inset-2) * 2));
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "head head head" "nav main aside" "foot foot foot";
+  }
+  .cb-appframe:not(.cb-is-narrow) > .cb-appframe-aside { padding-inline-start: var(--cb-inset-2); border-top: 0; border-inline-start: var(--cb-line-width) solid var(--cb-line); }
+}
+/* Tool: an app that changes a picture, such as an editor. Its aside is the settings panel, so it sits beside the main
+   area from wide up, not only when roomy: the picture and its settings are seen together. It is wider than a roomy aside, room for a row of settings. */
+@media (min-width: 761px) {
+  .cb-appframe-tool:has(> .cb-appframe-aside):not(.cb-is-narrow) {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, var(--cb-width-md));
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "head head head" "nav main aside" "foot foot foot";
+  }
+  .cb-appframe-tool:not(.cb-is-narrow) > .cb-appframe-aside { padding-inline-start: var(--cb-inset-2); border-top: 0; border-inline-start: var(--cb-line-width) solid var(--cb-line); }
+}
+/* Narrow: one column. The Menu button sits under the header; open, it shows the nav as a full-width list. */
+.cb-appframe.cb-is-narrow { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "nav" "main" "aside" "foot" "tabs"; }
+.cb-appframe.cb-is-narrow > .cb-appframe-nav { padding-block: var(--cb-space-1) 0; border-inline-end: 0; }
+.cb-appframe.cb-is-narrow > :is(.cb-appframe-nav, .cb-appframe-main, .cb-appframe-aside) { padding-inline: var(--cb-inset-2); }
+.cb-appframe.cb-is-narrow > .cb-appframe-nav > summary { display: inline-flex; }
+.cb-appframe.cb-is-narrow > .cb-appframe-nav:not([open])::details-content { content-visibility: hidden; }
+.cb-appframe.cb-is-narrow > .cb-appframe-nav[open] > summary { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+.cb-appframe.cb-is-narrow > .cb-appframe-nav .cb-sidenav { max-width: none; inline-size: auto; margin-top: var(--cb-space-1); }
+@media (max-width: 760px) {
+  .cb-appframe { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "nav" "main" "aside" "foot" "tabs"; }
+  .cb-appframe > .cb-appframe-nav { padding-block: var(--cb-space-1) 0; border-inline-end: 0; }
+  .cb-appframe > :is(.cb-appframe-nav, .cb-appframe-main, .cb-appframe-aside) { padding-inline: var(--cb-inset-2); }
+  .cb-appframe > .cb-appframe-nav > summary { display: inline-flex; }
+  .cb-appframe > .cb-appframe-nav:not([open])::details-content { content-visibility: hidden; }
+  .cb-appframe > .cb-appframe-nav[open] > summary { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+  .cb-appframe > .cb-appframe-nav .cb-sidenav { max-width: none; inline-size: auto; margin-top: var(--cb-space-1); }
+}
+/* Pages at the foot (.cb-appframe-tabs round a bottom nav, last in the frame): on a narrow screen they take the side nav's
+   place, within a thumb's reach, and the Menu button goes. On a wider one only the side nav shows. */
+.cb-appframe > .cb-appframe-tabs { display: none; }
+.cb-appframe.cb-is-narrow > .cb-appframe-tabs { display: block; grid-area: tabs; }
+.cb-appframe.cb-is-narrow:has(> .cb-appframe-tabs) > .cb-appframe-nav { display: none; }
+@media (max-width: 760px) {
+  .cb-appframe > .cb-appframe-tabs { display: block; grid-area: tabs; position: sticky; inset-block-end: 0; z-index: var(--cb-layer-sticky); }
+  .cb-appframe:has(> .cb-appframe-tabs) > .cb-appframe-nav { display: none; }
+  .cb-appframe.cb-appframe:has(> .cb-appframe-tabs) { min-height: 100dvh; grid-template-rows: auto auto 1fr auto auto auto; }
+}
+/* Type role: text-title for the aside's heading, as a panel's title. */
+.cb-appframe-aside > h2 { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* An item open from a split takes a phone's whole screen: the page's title and filters wait behind it, and so do the pages
+   at the foot when the item brings its own actions. */
+@media (max-width: 760px) {
+  .cb-appframe:has(.cb-split-pane:target > .cb-split-actions) > .cb-appframe-tabs { display: none; }
+  .cb-appframe-main:has(> .cb-split .cb-split-pane:target) > :not(.cb-split) { display: none; }
+  .cb-appframe-main.cb-appframe-main:has(> .cb-split .cb-split-pane:target) > .cb-split { margin-top: 0; }
+}

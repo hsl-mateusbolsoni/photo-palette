@@ -1,0 +1,103 @@
+/* Cambric Prose, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Prose: document text. Wrap plain HTML (what Markdown gives) in <div class="cb-prose"> and it reads as a document:
+   headings in the one type size, told apart by weight, capitals and rules; a row between blocks; lists, a to-do list,
+   quotes, code and links. Lines stop at a readable width. Every gap is a whole row or half a row.
+   Tables and callouts are their own components (table, notice), placed inside. */
+.cb-prose {
+  --cb-prose-measure: calc(var(--cb-inset-2) * 32);
+  --cb-prose-gap: var(--cb-space-2); /* between blocks; cb-prose-compact halves it */
+  max-width: var(--cb-prose-measure);
+  overflow-wrap: anywhere;
+}
+.cb-prose :where(ul, ol, blockquote, pre, figure, hr) { margin: 0; }
+
+/* A row between blocks, at every level that holds blocks. A block right after a hidden one (an editor's hidden text
+   box beside the shown view, say) gets no gap of its own from it. */
+.cb-prose > :where(:not([hidden])) + *, .cb-prose li > :where(:not([hidden])) + *, .cb-prose blockquote > :where(:not([hidden])) + * { margin-top: var(--cb-prose-gap); }
+/* Compact rhythm, for an editor where every line is its own block: half a row between blocks; sections keep their
+   whole gap above a heading. */
+.cb-prose-compact { --cb-prose-gap: var(--cb-space-1); }
+
+/* Headings: one size. h1 is bold, in title case, over a double rule in the text colour; h2 is bold over a single rule;
+   h3 is bold alone. Each heading with its rule takes two rows, and sits right above what it heads. */
+.cb-prose :is(h1, h2, h3) { font-weight: 700; }
+.cb-prose h1 {
+  padding-bottom: calc(var(--cb-space-1) - var(--cb-line-width) * 3);
+  border-bottom: calc(var(--cb-line-width) * 3) double var(--cb-text);
+  text-transform: var(--cb-title-case);
+}
+.cb-prose h2 {
+  padding-bottom: calc(var(--cb-space-1) - var(--cb-line-width));
+  border-bottom: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-prose > :is(h1, h2) + * { margin-top: var(--cb-space-1); }
+.cb-prose > h3 + * { margin-top: 0; }
+.cb-prose > * + :is(h1, h2) { margin-top: var(--cb-space-3); }
+/* Blocks in wrappers: an editor that puts each block in its own element (a handle, the view, a hidden text box) still
+   gets the section gap above a heading, and the small step below it. The heading must be a child of the wrapper itself. */
+.cb-prose > :has(> :is(h1, h2)) + * { margin-top: var(--cb-space-1); }
+.cb-prose > :has(> h3) + * { margin-top: 0; }
+.cb-prose > * + :has(> :is(h1, h2)) { margin-top: var(--cb-space-3); }
+
+/* Lists: room for the marker inside the measure; items follow each other with no gap, a list in an item too. */
+.cb-prose :is(ul, ol) { padding-inline-start: calc(var(--cb-inset-2) * 2); }
+.cb-prose ul { list-style-type: square; }
+.cb-prose ol { list-style-type: decimal; }
+.cb-prose li::marker { font-variant-numeric: tabular-nums; }
+.cb-prose li > :is(ul, ol) { margin-top: 0; }
+
+/* To-do: a list of checkboxes (the checkbox component), each a whole target high, with no bullet. */
+.cb-prose .cb-prose-todo { padding-inline-start: 0; list-style: none; }
+
+/* Quote: a thin bar down the left in the line colour (an invalid field's bar is thick and in the text colour),
+   muted text, and the text starts on the indent. */
+.cb-prose blockquote {
+  padding-inline-start: calc(var(--cb-inset-2) - var(--cb-line-width) * 2);
+  border-inline-start: calc(var(--cb-line-width) * 2) solid var(--cb-line);
+  color: var(--cb-muted);
+}
+
+/* Code: the code font. A word in a sentence sits on the tint; a block is the code component's box without its head. */
+.cb-prose :is(code, kbd, samp) { font: inherit; font-family: var(--cb-font-mono); }
+.cb-prose :not(pre) > :is(code, kbd, samp) { background: var(--cb-tint); border-radius: var(--cb-radius); }
+.cb-prose pre:not(.cb-code *) {
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--cb-space-1) var(--cb-inset-2);
+  overflow-x: auto;
+  overflow-wrap: normal;
+  white-space: pre;
+  font: inherit;
+  font-family: var(--cb-font-mono);
+  font-variant-numeric: tabular-nums;
+  tab-size: 2;
+  background: var(--cb-surface, var(--cb-page));
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+}
+.cb-prose pre:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
+
+/* Divider: one rule, a row above and a row below it (less its own width). */
+.cb-prose hr {
+  height: 0;
+  padding: 0;
+  border: 0;
+  border-top: var(--cb-line-width) solid var(--cb-line);
+}
+.cb-prose > hr + * { margin-top: calc(var(--cb-space-2) - var(--cb-line-width)); }
+
+/* Links with no class of their own take the link component's look: a dotted underline, solid on hover. */
+.cb-prose a:not([class]) {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: var(--cb-line-width);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+}
+.cb-prose a:not([class]):hover { text-decoration-style: solid; }
+.cb-prose a:not([class]):focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* Type roles: h1 text-heading, h2 text-title; h3 stays the body size. Where the roles are the body size, headings stay one size. */
+.cb-prose h1 { font-size: var(--cb-text-heading); line-height: var(--cb-text-heading-line); }
+.cb-prose h2 { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
+/* prose: radio-round, from [shape] in the rules. */
+/* Round: bullets are round dots, like the round radio and its dot. */
+.cb-prose ul { list-style-type: disc; }

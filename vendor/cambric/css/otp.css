@@ -1,0 +1,55 @@
+/* Cambric One-time code, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* One-time code: the short code a message or an app sends to sign in or to confirm. Native first: one text input with
+   autocomplete="one-time-code" and inputmode="numeric", so a phone offers the code from the message and a paste lands
+   whole; without scripts that is all it is, as wide as a code. Add cb-otp to a cb-input.
+   components.js draws one box for each character behind that same input, which stays the one thing that is labelled,
+   focused, typed into and sent: the boxes are only a picture of its value (aria-hidden), and the box the next
+   character goes in shows the focus ring. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-input.cb-otp { justify-self: start; width: calc(var(--cb-inset-2) * 7); max-width: 100%; letter-spacing: var(--cb-space-075); font-variant-numeric: tabular-nums; }
+/* The row is as wide as its boxes at full size (the script sets the count), and narrower on a small screen, where the
+   boxes share what room there is: no box has a set width, so nothing forces the page to scroll sideways. */
+.cb-otp-split {
+  --cb-otp-count: 6;
+  --cb-otp-gap: var(--cb-inset-1);
+  position: relative;
+  display: flex;
+  justify-self: start;
+  width: 100%;
+  max-width: calc(var(--cb-target) * var(--cb-otp-count) + var(--cb-otp-gap) * (var(--cb-otp-count) - 1));
+}
+.cb-otp-boxes { display: flex; flex: 1; gap: var(--cb-otp-gap); min-width: 0; }
+.cb-input.cb-otp-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+/* The input lies over the boxes and takes every press and key, its own text and caret unseen. */
+.cb-otp-split > .cb-input.cb-otp {
+  position: absolute;
+  inset: 0;
+  z-index: var(--cb-layer-raise);
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: transparent;
+  caret-color: transparent;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  letter-spacing: 0;
+  cursor: text;
+}
+.cb-otp-split > .cb-otp::selection { background: transparent; }
+.cb-otp-split > .cb-otp:focus-visible { outline: 0; }
+.cb-otp-split:hover .cb-otp-box:not(.cb-is-disabled), .cb-otp-split.cb-is-hover .cb-otp-box { border-color: var(--cb-hover); }
+.cb-otp-split > .cb-otp:disabled { cursor: not-allowed; }
+/* On a phone the boxes fill the width, so their edges line up with the fields round them. */
+@media (max-width: 599px) { .cb-otp-split, .cb-input.cb-otp { max-width: none; width: 100%; } }
+/* otp: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": rounded boxes stand a little further apart, so they read as separate cells. */
+.cb-otp-split { --cb-otp-gap: var(--cb-space-100); }

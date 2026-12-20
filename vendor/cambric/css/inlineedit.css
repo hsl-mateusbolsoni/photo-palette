@@ -1,0 +1,63 @@
+/* Cambric Inline edit, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Inline edit: one value that turns into a one-field form in place, and back. The value is a link to the page where
+   it is edited, so it works without scripts; inlineedit.js makes it a button that opens the form that follows it
+   (hidden until then), puts focus in the field, closes on Cancel or Escape and puts focus back on the value. A dotted
+   line under the value shows it can be changed before anyone points at it; a small pencil comes up beside it on hover
+   and focus, over the space before it, so nothing moves and figures still line up with the plain ones in their column. The value is an inline block, on the
+   line's baseline; its press area reaches a whole target high over the row's padding, as a Change link's does. */
+.cb-inlineedit { display: inline-block; max-width: 100%; min-width: 0; }
+.cb-inlineedit-value {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: underline dotted var(--cb-edge);
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: start;
+  cursor: pointer;
+}
+.cb-inlineedit-value::before { content: ""; position: absolute; inset-block: calc((var(--cb-line-height) - var(--cb-target)) / 2); inset-inline: calc(var(--cb-gap-tight) / -2); min-width: var(--cb-target); }
+.cb-inlineedit-value[hidden] { display: none; }
+.cb-inlineedit-value .cb-icon { position: absolute; inset-inline-end: calc(100% + var(--cb-gap-icon) / 2); inset-block-start: calc((var(--cb-line-height) - var(--cb-icon-16)) / 2); color: var(--cb-muted); background: var(--cb-surface, var(--cb-page)); opacity: 0; pointer-events: none; }
+.cb-inlineedit-value:is(:hover, :focus-visible, .cb-is-hover, .cb-is-focus) .cb-icon { opacity: 1; }
+.cb-inlineedit-value:hover, .cb-inlineedit-value.cb-is-hover { text-decoration: underline solid currentColor; }
+.cb-inlineedit-value:focus-visible, .cb-inlineedit-value.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+/* A value that can't be changed here is plain text: no link, no pencil. */
+.cb-inlineedit-value:not([href], [role="button"]) { cursor: auto; text-decoration: none; }
+.cb-inlineedit-value:not([href], [role="button"])::before { content: none; }
+/* The form: the field, then Save and Cancel, on one line while they fit, the buttons under the field when they don't.
+   A figure's field is as narrow as its figures (cb-inlineedit-figure), and its words sit at its end. */
+.cb-inlineedit-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-gap-tight) var(--cb-inset-1); min-width: 0; margin: 0; white-space: normal; text-align: start; }
+.cb-inlineedit-form[hidden] { display: none; }
+.cb-inlineedit-form > :is(.cb-input, .cb-input-affix) { flex: 1 1 calc(var(--cb-measure) * 16); width: auto; min-width: 0; }
+.cb-inlineedit-figure > :is(.cb-input, .cb-input-affix) { flex: 0 1 calc(var(--cb-measure) * 10); }
+.cb-inlineedit-figure .cb-input { text-align: end; font-variant-numeric: tabular-nums; }
+.cb-inlineedit-actions { display: flex; flex-wrap: wrap; gap: var(--cb-gap-tight) var(--cb-inset-1); min-width: 0; }
+/* Saving: the page sets aria-busy="true" on the form while it waits. The buttons go, so nothing is pressed twice, and
+   the words "Saving" take their place. */
+.cb-inlineedit-saving { display: none; color: var(--cb-muted); overflow-wrap: anywhere; min-width: 0; }
+.cb-inlineedit-form[aria-busy="true"] .cb-inlineedit-actions { display: none; }
+.cb-inlineedit-form[aria-busy="true"] .cb-inlineedit-saving { display: inline; }
+/* The error sits under the field, a whole line to itself, and goes as soon as the value is right. It wraps to the
+   form's width and adds none of its own, so a long message never squeezes the label beside it. */
+.cb-inlineedit-error { flex-basis: 100%; contain: inline-size; min-width: 0; margin: 0; color: var(--cb-text); overflow-wrap: anywhere; }
+.cb-inlineedit-error[hidden] { display: none; }
+.cb-inlineedit-error:has(> .cb-icon) { padding-inline-start: calc(var(--cb-icon-16) + var(--cb-gap-icon)); }
+.cb-inlineedit-error > .cb-icon { margin-inline: calc((var(--cb-icon-16) + var(--cb-gap-icon)) * -1) var(--cb-gap-icon); }
+/* Open in a row of a table, the row stays as it was rather than turning inverse round the field; in facts, the label
+   keeps room for ten characters (two fifths of the row at most) beside a long value or the open field, and the value wraps. */
+table.cb-table tbody tr:has(.cb-inlineedit-form:not([hidden])) { background: none; color: inherit; }
+.cb-facts > div:has(.cb-inlineedit) > dt { min-width: min(calc(var(--cb-measure) * 10), 40%); }
+.cb-facts dd:has(> .cb-inlineedit) { min-width: 0; }
+/* At the end of a row the wider press area reaches inwards, so the table or page never scrolls for it. */
+:is(.cb-num, .cb-facts) .cb-inlineedit-value::before { inset-inline: auto 0; width: 100%; }
+/* inlineedit: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": the pointer fills the value with the hover grey, in the controls' corners; the dotted line stays.
+   The fill is a ring of the same grey a small step past the words, so nothing moves and the words keep their place. */
+.cb-inlineedit-value { border-radius: var(--cb-radius); }
+.cb-inlineedit-value:is([href], [role="button"]):is(:hover, .cb-is-hover) { background: var(--cb-hover-fill); box-shadow: 0 0 0 var(--cb-gap-tight) var(--cb-hover-fill); }
+.cb-inlineedit-value:is([href], [role="button"]):is(:hover, .cb-is-hover) { text-decoration: underline dotted var(--cb-edge); }
+/* Past the fill's edge, so the pencil and the fill never overlap. */
+.cb-inlineedit-value .cb-icon { inset-inline-end: calc(100% + var(--cb-gap-tight) * 2); }

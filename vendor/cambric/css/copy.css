@@ -1,0 +1,29 @@
+/* Cambric Copy, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Copy: a value people take elsewhere (an order number, a reference, an amount) with a button beside it that copies
+   it. Copied, the button's icon turns into a check for three seconds and a live line says "Copied" to screen readers;
+   only where the clipboard can't be used does that line show, to say which keys copy the value. The button starts
+   hidden and copy.js shows it; without the script the value is plain text, and one press selects all of it.
+   Two forms: a quiet icon button close beside its value, in text, a fact or a table cell; and an ordinary button with
+   words (.cb-button .cb-copy-button, "Copy link"), alone, after its value or at the end of a field. */
+.cb-copy { overflow-wrap: anywhere; }
+.cb-copy-value { font-variant-numeric: tabular-nums; -webkit-user-select: all; user-select: all; }
+/* The icon button is a full target, but only its icon takes room in the line: the rest of it reaches past the icon on
+   every side, so the icon sits close to its value and the row grows no taller. Hover and focus are drawn round the icon. */
+.cb-button-icon.cb-copy-button {
+  --cb-copy-reach: calc((var(--cb-target) - var(--cb-icon-16)) / 2);
+  margin-block: calc((var(--cb-line-height) - var(--cb-target)) / 2);
+  margin-inline: calc(var(--cb-space-075) - var(--cb-copy-reach)) calc(var(--cb-copy-reach) * -1);
+  vertical-align: middle;
+}
+.cb-button-icon.cb-copy-button, .cb-button-icon.cb-copy-button:is(:hover, .cb-is-hover) { background: transparent; border-color: transparent; }
+.cb-button-icon.cb-copy-button:is(:hover, .cb-is-hover) > .cb-icon { outline: var(--cb-line-width) solid var(--cb-hover); outline-offset: var(--cb-space-025); border-radius: var(--cb-radius-xs); }
+.cb-button-icon.cb-copy-button:is(:focus-visible, .cb-is-focus) { outline-offset: calc(var(--cb-space-075) - var(--cb-copy-reach)); }
+.cb-button-icon.cb-copy-button.cb-is-bare { margin-inline: 0; } /* no icon to draw: its words take their own room */
+.cb-copy-said { color: var(--cb-muted); }
+.cb-copy-said:empty { position: absolute; } /* on the page from the start, but taking no room */
+.cb-copy-said:not(:empty) { margin-inline-start: var(--cb-space-1); }
+.cb-copy-button.cb-is-copied ~ .cb-copy-said { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* With words, the value or its field, the button and the line stand in a row and wrap when there's no room. */
+.cb-copy:has(> .cb-copy-button:not(.cb-button-icon)) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1) var(--cb-inset-1); }
+.cb-copy > .cb-input { flex: 1 1 calc(var(--cb-inset-1) * 16); width: auto; min-width: 0; }
+.cb-copy > .cb-button:not(.cb-button-icon) ~ .cb-copy-said { margin: 0; }

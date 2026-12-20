@@ -1,0 +1,74 @@
+/* Cambric Bar chart, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Bar chart: amounts compared as bars, built as a real table so screen readers read the labels and numbers.
+   Set the scale with --cb-max on the table and each amount with --cb-value on its bar: the bar's length is
+   exactly value / max of the room, and the number is printed at its end. Bars are dithered, like DOS's shaded blocks. */
+.cb-barchart {
+  --cb-max: 100;
+  --cb-room: 8;
+  border-collapse: collapse;
+  width: 100%;
+}
+.cb-barchart caption { caption-side: bottom; text-align: start; color: var(--cb-muted); padding-top: var(--cb-space-1); }
+.cb-barchart th { font-weight: 400; text-align: start; vertical-align: top; color: var(--cb-muted); padding-block: 0; padding-inline: 0 var(--cb-inset-2); }
+.cb-barchart tbody th { color: var(--cb-text); }
+.cb-barchart thead th { overflow-wrap: anywhere; }
+.cb-barchart th span { display: block; max-width: calc(var(--cb-inset-2) * 10); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-barchart td { width: 100%; padding: 0; vertical-align: top; }
+.cb-barchart-value { display: flex; align-items: center; gap: var(--cb-inset-1); white-space: nowrap; }
+.cb-barchart-bar {
+  --cb-value: 0;
+  flex: none;
+  width: calc(var(--cb-value) / var(--cb-max) * (100% - var(--cb-room) * var(--cb-inset-1)));
+  height: var(--cb-space-1);
+  background: repeating-conic-gradient(var(--cb-text) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+}
+/* Figures take one width each, so numbers line up down a column and don't shift as they change. */
+.cb-barchart { font-variant-numeric: tabular-nums; }
+/* On a narrow screen, such as a phone at 320 px, labels stop at half the width, and a value too long for the room at
+   the bar's end drops under the bar instead of pushing the chart past the screen. */
+@media (max-width: 760px) {
+  .cb-barchart th span { max-width: calc(var(--cb-inset-2) * 5); }
+  .cb-barchart-value { flex-wrap: wrap; row-gap: 0; }
+}
+/* Pointing at a row: the other bars fade, so it stands out beside its number. */
+@media (hover: hover) { .cb-barchart tbody:hover tr:not(:hover) .cb-barchart-bar { opacity: 0.4; } }
+/* One bar picked out: the rest take the quiet fill. */
+.cb-barchart .cb-barchart-quiet { background: var(--cb-chart-quiet); }
+/* Names above their bars (.cb-barchart-over), so a long one stays whole: each row is a grid, the name and the number on
+   one line and the bar across the room under them. The rows keep their roles in the markup, since a grid drops them. */
+.cb-barchart-over tbody { display: grid; gap: calc(var(--cb-space-1) * 1.5); }
+.cb-barchart-over tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: calc(var(--cb-space-1) * 0.75) var(--cb-inset-2); }
+.cb-barchart-over tbody :is(th, td) { padding: 0; border: 0; }
+.cb-barchart-over tbody th span { max-width: none; white-space: normal; overflow-wrap: anywhere; }
+.cb-barchart-over td, .cb-barchart-over .cb-barchart-value { display: contents; }
+.cb-barchart-number { grid-area: 1 / 2; font-weight: 700; white-space: nowrap; }
+.cb-barchart-over .cb-barchart-bar { grid-area: 2 / 1 / auto / -1; align-self: center; width: calc(var(--cb-value) / var(--cb-max) * 100%); }
+/* Where it was before, such as last month: an upright mark over the bar. */
+.cb-barchart-mark {
+  --cb-value: 0;
+  grid-area: 2 / 1 / auto / -1;
+  width: calc(var(--cb-line-width) * 2);
+  height: calc(var(--cb-space-1) * 2);
+  margin-inline-start: calc(var(--cb-value) / var(--cb-max) * (100% - var(--cb-line-width) * 2));
+  background: var(--cb-text);
+  outline: calc(var(--cb-line-width) * 2) solid var(--cb-surface, var(--cb-page));
+}
+/* Up and down from zero: each bar starts at a rule in the middle; .cb-barchart-down goes the other way. */
+.cb-barchart-track { flex: 1 1 0; min-width: 0; align-self: stretch; display: flex; align-items: center; background: linear-gradient(var(--cb-text), var(--cb-text)) center / var(--cb-line-width) 100% no-repeat; }
+.cb-barchart-track > .cb-barchart-bar { width: calc(var(--cb-value) / var(--cb-max) * 50%); margin-inline-start: 50%; }
+.cb-barchart-track > .cb-barchart-down { margin-inline-start: calc(50% - var(--cb-value) / var(--cb-max) * 50%); }
+.cb-barchart-track + .cb-barchart-number { min-width: calc(var(--cb-inset-1) * 5); text-align: end; }
+/* barchart: fill-solid, from [shape] in the rules. */
+/* Solid: each bar in the text colour with soft ends. */
+.cb-barchart-bar { background: var(--cb-text); border-radius: var(--cb-radius); }
+.cb-barchart .cb-barchart-quiet { background: var(--cb-chart-quiet); }
+/* barchart: rows-ruled, from [shape] in the rules. */
+/* Ruled rows: like a table, each row padded by the small step and split by a rule; the header sits on a darker rule. */
+.cb-barchart th, .cb-barchart td { padding-top: var(--cb-gap-tight); padding-bottom: var(--cb-gap-tight); border-bottom: var(--cb-line-width) solid var(--cb-line); }
+.cb-barchart thead th { border-bottom-color: var(--cb-edge); }
+/* barchart: charts-colour, from [shape] in the rules. */
+/* [shape] charts = "colour": series take the chart colours in order, solid, instead of fills and patterns. The key
+   or direct labels still name every series in words, and the build checks the colours stay apart with colour blindness. */
+.cb-barchart-bar { background: var(--cb-chart-1); border-radius: calc(var(--cb-radius) / 2); }
+.cb-barchart-down { background: var(--cb-chart-2); }
+.cb-barchart .cb-barchart-quiet { background: var(--cb-chart-quiet); }

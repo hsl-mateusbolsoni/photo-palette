@@ -1,0 +1,40 @@
+/* Cambric Select, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Select: one choice from a list, a native <select> so the phone's own picker opens.
+   The wrapper draws the arrow with the caret-down icon; it ignores the pointer so a press still opens the list.
+   Forced-state classes (.cb-is-*) on the wrapper are for the docs' States grid. */
+.cb-select { position: relative; display: block; width: 100%; min-width: 0; }
+.cb-select select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--cb-target);
+  padding-block: 0; padding-inline: var(--cb-pad-field) calc(var(--cb-inset-2) + var(--cb-icon-16));
+  margin: 0;
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-edge);
+  border-radius: var(--cb-radius);
+  font: inherit;
+  cursor: pointer;
+}
+.cb-select .cb-icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--cb-inset-1);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.cb-select select:focus-visible, .cb-select.cb-is-focus select { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-select select:hover, .cb-select.cb-is-hover select { border-color: var(--cb-hover); }
+.cb-select select[aria-invalid="true"], .cb-select.cb-is-invalid select { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
+.cb-select:has(:disabled), .cb-select.cb-is-disabled { color: var(--cb-disabled); }
+.cb-select select:disabled, .cb-select.cb-is-disabled select { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
+/* select: forms-soft, from [shape] in the rules. */
+/* [shape] forms = "soft": an invalid field takes a danger border all round, as most systems draw it, instead of a bar
+   down its left edge; its message and icon still say it. A disabled one keeps a solid line and fades, so a dashed
+   line is free to mean "drop here". */
+.cb-select select[aria-invalid="true"], .cb-select.cb-is-invalid select { box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); border-color: var(--cb-danger); }
+.cb-select select:disabled, .cb-select.cb-is-disabled select { border-style: solid; background: var(--cb-sunken, var(--cb-page)); }
+/* The chevron draws at the icon size beside text, so it reads at a glance. */
+.cb-select select { padding-inline-end: calc(var(--cb-inset-1) * 2 + var(--cb-icon-text)); }
+.cb-select .cb-icon.cb-icon-16 { width: var(--cb-icon-text); height: var(--cb-icon-text); }

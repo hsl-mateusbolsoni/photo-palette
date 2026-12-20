@@ -1,0 +1,75 @@
+/* Cambric Filter chips, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Filter chips: a row of toggle buttons that narrow a list, each one on or off, any number at once, with a tertiary
+   Clear all at the end. A chip is "on", like a checkbox, not "here" or chosen: a small square before its word fills
+   in when it's pressed (aria-pressed="true"), and every chip keeps room for its square, so nothing moves. A count after
+   the word, muted, says how many items the chip would show. Unlike a tag, a chip is pressable; unlike segmented, it
+   sets no single value. The optional script flips aria-pressed; without it, render each chip as a link or a submit
+   button that reloads the list with the filter on. Forced-state classes (.cb-is-*) are for the docs' States grid. */
+.cb-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cb-space-1) var(--cb-inset-1); margin: 0; padding: 0; }
+/* The list a row of chips narrows starts a small step below it. */
+.cb-chips + * { margin-top: var(--cb-space-1); }
+.cb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  max-width: 100%;
+  padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2 - var(--cb-line-width)); padding-inline: var(--cb-inset-1) var(--cb-inset-2); /* a word on two lines keeps the same air as one */
+  background: var(--cb-surface, var(--cb-page));
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid var(--cb-line);
+  border-radius: var(--cb-radius);
+  font: inherit;
+  text-align: start;
+  text-underline-offset: calc(var(--cb-line-width) * 3);
+  cursor: pointer;
+}
+.cb-chip::before {
+  content: "";
+  flex: none;
+  width: calc(var(--cb-line-height) / 2);
+  height: calc(var(--cb-line-height) / 2);
+  border: var(--cb-line-width) solid var(--cb-text);
+  border-radius: calc(var(--cb-radius) / 2);
+}
+.cb-chip[aria-pressed="true"]::before { background: var(--cb-text); }
+.cb-chip-count { color: var(--cb-muted); }
+.cb-chip:hover, .cb-chip.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+.cb-chip:focus-visible, .cb-chip.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
+.cb-chip:disabled, .cb-chip.cb-is-disabled {
+  color: var(--cb-disabled);
+  border: var(--cb-line-width) dashed var(--cb-disabled-line);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+.cb-chip:disabled::before, .cb-chip.cb-is-disabled::before { border-style: dashed; border-color: var(--cb-disabled); }
+.cb-chip:disabled[aria-pressed="true"]::before, .cb-chip.cb-is-disabled[aria-pressed="true"]::before { background: var(--cb-disabled); }
+.cb-chip:active:not(:disabled), .cb-chip.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
+/* On a phone the chips are one row that slides sideways, so the list starts higher; the last one in view fades. */
+@media (max-width: 599px) {
+  .cb-chips { --cb-ring: calc(var(--cb-focus-width) + var(--cb-focus-offset)); flex-wrap: nowrap; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: var(--cb-target); padding: var(--cb-ring); margin: calc(var(--cb-ring) * -1); }
+  .cb-chips.cb-chips.cb-chips { margin-inline: calc(var(--cb-ring) * -1); }  /* past an app frame's own margins, so the first chip starts where the title does */
+  .cb-chips::-webkit-scrollbar { display: none; }
+  .cb-chips > * { flex: none; }
+  @supports (animation-timeline: scroll()) and (mask-image: none) {
+    .cb-chips { animation: cb-chips-more linear both; animation-timeline: scroll(self inline); }
+    .cb-chips:dir(rtl) { animation-name: cb-chips-more-rtl; }
+  }
+}
+@keyframes cb-chips-more {
+  from, 98% { mask-image: linear-gradient(to left, transparent, var(--cb-text) var(--cb-target)); } /* physical: a mask has no logical direction; right to left has its own below */
+  99%, to { mask-image: none; }
+}
+@keyframes cb-chips-more-rtl {
+  from, 98% { mask-image: linear-gradient(to right, transparent, var(--cb-text) var(--cb-target)); } /* physical: as above, for right to left */
+  99%, to { mask-image: none; }
+}
+/* chips: hover-soft, from [shape] in the rules. */
+/* [shape] hover = "soft": a chip fills, no underline. */
+.cb-chip:hover, .cb-chip.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+/* An on chip sits on the tint with a tick before its name; an off chip is a plain outline with no square. */
+.cb-chip { padding-inline-start: var(--cb-inset-2); }
+.cb-chip::before { display: none; width: calc(var(--cb-line-height) / 4); height: calc(var(--cb-line-height) / 2.5); margin: 0 var(--cb-space-025) calc(var(--cb-line-width) * 2); border: 0; border-inline-end: calc(var(--cb-line-width) * 2) solid currentColor; border-bottom: calc(var(--cb-line-width) * 2) solid currentColor; border-radius: 0; background: none; transform: rotate(45deg); }
+.cb-chip[aria-pressed="true"] { padding-inline-start: var(--cb-inset-1); background: var(--cb-tint); }
+.cb-chip[aria-pressed="true"]::before { display: block; background: none; }
+.cb-chip:disabled[aria-pressed="true"]::before, .cb-chip.cb-is-disabled[aria-pressed="true"]::before { background: none; border-style: solid; }

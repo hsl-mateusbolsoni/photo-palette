@@ -1,0 +1,57 @@
+/* Cambric Confirm, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Confirm: asks before a destructive action, in place, with no dialog. A <details> whose summary is the button
+   (.cb-button) that starts it. Opened, the same summary turns into Cancel,
+   and the row asks the question with a form whose primary button repeats the action's word.
+   Works without scripts: the summary opens and closes it, the form sends. Put it where the button was. */
+.cb-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  max-width: 100%;
+  vertical-align: middle;
+}
+/* Opened, it takes a line of its own on the quiet fill, whatever sits beside its button: the question at the start,
+   Cancel and the action together at the end. */
+.cb-confirm[open] {
+  display: flex;
+  flex: 1 1 100%;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--cb-space-1) var(--cb-inset-1);
+  background: var(--cb-tint);
+  border-radius: var(--cb-radius);
+}
+.cb-confirm[open]:not(:first-child) { margin-block-start: var(--cb-space-1); }
+.cb-confirm > summary { list-style: none; }
+.cb-confirm > summary::-webkit-details-marker { display: none; }
+.cb-confirm-start { display: inline-flex; align-items: center; gap: var(--cb-inset-1); }
+.cb-confirm-cancel { display: none; }
+.cb-confirm[open] .cb-confirm-start { display: none; }
+.cb-confirm[open] .cb-confirm-cancel { display: inline; }
+/* Opened, the summary is Cancel: a tertiary button, the least weight beside a primary. It stays before the
+   action, where it is in the markup, so Tab reaches the buttons in the order they are seen (WCAG 2.4.3). */
+.cb-confirm[open] > summary { padding: 0 var(--cb-inset-1); border-color: transparent; }
+.cb-confirm-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  margin: 0;
+}
+.cb-confirm-ask > p { margin: 0; margin-inline-end: auto; font-weight: 700; }
+/* Where the browser allows it, the question, Cancel and the action sit in one grid: a long question wraps in its own
+   column, or on a narrow screen takes a line of its own, and the two buttons always stay together at the end. */
+@supports selector(::details-content) {
+  .cb-confirm[open]::details-content { display: contents; }
+  .cb-confirm[open] > .cb-confirm-ask { display: contents; }
+  .cb-confirm[open] { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; }
+  .cb-confirm[open] > summary { grid-area: 1 / 2; }
+  .cb-confirm[open] > .cb-confirm-ask > p { grid-area: 1 / 1; }
+  .cb-confirm[open] > .cb-confirm-ask > .cb-button { grid-area: 1 / 3; }
+  @media (max-width: 599px) {
+    .cb-confirm[open] > .cb-confirm-ask > p { grid-area: 1 / 1 / auto / -1; }
+    .cb-confirm[open] > summary { grid-area: 2 / 2; }
+    .cb-confirm[open] > .cb-confirm-ask > .cb-button { grid-area: 2 / 3; }
+  }
+}

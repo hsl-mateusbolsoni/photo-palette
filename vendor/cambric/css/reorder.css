@@ -1,0 +1,62 @@
+/* Cambric Reorder, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Reorder: a list whose rows people put in their own order. Rows are split by single rules with no outer box, like a list.
+   Each row starts with a handle: an icon-only button, "Move <name>". Drag it, or focus it and press Up or Down.
+   The handles carry the hidden attribute until components.js shows them: without scripts the list is a plain list that
+   doesn't reorder, so no handle sits there doing nothing. While dragging, the row being moved sits on the quiet tint
+   and a rule in the text colour, the full row width, shows where it will land.
+   .cb-is-* force states, for the docs' States grid. */
+.cb-reorder { margin: 0; padding: 0; list-style: none; }
+.cb-reorder > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--cb-inset-1);
+  min-height: var(--cb-target);
+  padding-block: 0; padding-inline: 0 var(--cb-inset-1);
+}
+.cb-reorder-text, .cb-reorder-sub { padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2 - var(--cb-line-width)); } /* text on two lines keeps the same air as one */
+.cb-reorder > li + li { border-top: var(--cb-line-width) solid var(--cb-line); }
+/* Without scripts there is no handle, so the words keep the row's inset. */
+.cb-reorder > li:not(:has(.cb-reorder-handle:not([hidden]))) { padding-inline-start: var(--cb-inset-1); }
+.cb-reorder-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cb-reorder-sub { flex: none; max-width: 50%; color: var(--cb-muted); }
+/* The handle: borderless until hover, when its border darkens like any control's. */
+.cb-reorder-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--cb-target);
+  height: var(--cb-target);
+  padding: 0;
+  background: none;
+  color: var(--cb-text);
+  border: var(--cb-line-width) solid transparent;
+  border-radius: var(--cb-radius);
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+}
+.cb-reorder-handle:hover, .cb-reorder-handle.cb-is-hover { border-color: var(--cb-hover); }
+.cb-reorder-handle:focus-visible, .cb-reorder-handle.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc((var(--cb-focus-width) + var(--cb-focus-offset)) * -1); }
+.cb-reorder-handle:disabled, .cb-reorder-handle.cb-is-disabled { color: var(--cb-disabled); border: var(--cb-line-width) dashed var(--cb-disabled-line); cursor: not-allowed; }
+.cb-reorder > li:has(.cb-reorder-handle:disabled) .cb-reorder-text { color: var(--cb-disabled); }
+/* Dragging: the row on the tint, and the drop line over the rule it will land on. */
+.cb-reorder > li.cb-is-dragging { background: var(--cb-tint); }
+.cb-reorder > li.cb-is-dragging .cb-reorder-sub { color: var(--cb-text); }
+.cb-reorder > li.cb-is-dragging .cb-reorder-handle { cursor: grabbing; }
+.cb-reorder > li.cb-is-drop-before::before, .cb-reorder > li.cb-is-drop-after::after {
+  content: "";
+  position: absolute;
+  z-index: var(--cb-layer-raise);
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  height: calc(var(--cb-line-width) * 3);
+  background: var(--cb-text);
+  pointer-events: none;
+}
+.cb-reorder > li.cb-is-drop-before::before { top: calc(var(--cb-line-width) * -2); }
+.cb-reorder > li.cb-is-drop-after::after { bottom: calc(var(--cb-line-width) * -2); }
+.cb-reorder-help { margin: var(--cb-gap-tight) 0 0; color: var(--cb-muted); }
+/* Type role: text-small. */
+.cb-reorder-help { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }

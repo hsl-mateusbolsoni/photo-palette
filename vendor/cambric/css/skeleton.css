@@ -1,0 +1,42 @@
+/* Cambric Skeleton, on its own: load tokens.css, css/base.css, then the parts you use. Built from components/; don't edit. */
+/* Skeleton: placeholder lines and blocks where content will appear, so the page doesn't jump when it loads.
+   Hidden from screen readers (aria-hidden); a loading line beside it, seen or .cb-hidden with role="status", says
+   what's coming. Lines are one row high and whole characters wide; set --cb-chars on a line, --cb-rows on a block.
+   The shade is a fine dither, like DOS's shaded blocks; it pulses gently, and stands still when people ask for less motion. */
+.cb-skeleton {
+  --cb-skeleton-pulse: 1.6s; /* one slow fade out and back */
+  display: block;
+  animation: cb-skeleton-pulse var(--cb-skeleton-pulse) ease-in-out infinite;
+}
+.cb-skeleton-line, .cb-skeleton-block {
+  --cb-chars: 24;
+  display: block;
+  width: calc(var(--cb-chars) * var(--cb-inset-1));
+  max-width: 100%;
+  background: repeating-conic-gradient(var(--cb-muted) 0 25%, transparent 0 50%) 0 0 / calc(var(--cb-line-width) * 2) calc(var(--cb-line-width) * 2);
+  background-clip: content-box;
+}
+/* A line: a band half a row high, centred in a full row, like a line of text. */
+.cb-skeleton-line {
+  height: var(--cb-line-height);
+  padding: calc((var(--cb-line-height) - var(--cb-space-1)) / 2) 0;
+}
+.cb-skeleton-line-short { --cb-chars: 12; }
+/* A block: a picture or a chart, whole rows high. */
+.cb-skeleton-block { --cb-rows: 4; height: calc(var(--cb-rows) * var(--cb-line-height)); }
+/* Rows: placeholder list rows, split by single rules like the list they stand in for. */
+.cb-skeleton-rows { margin: 0; padding: 0; list-style: none; }
+.cb-skeleton-rows > li { padding: var(--cb-space-1) var(--cb-inset-1); }
+.cb-skeleton-rows > li + li { border-top: var(--cb-line-width) solid var(--cb-line); }
+@keyframes cb-skeleton-pulse { 50% { opacity: 0.5; } }
+.cb-skeleton.cb-is-still { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cb-skeleton { animation: none; }
+}
+/* skeleton: fill-solid, from [shape] in the rules. */
+/* Solid: placeholder bands in the line colour with soft ends, instead of the dither. */
+.cb-skeleton-line, .cb-skeleton-block {
+  background: var(--cb-line);
+  background-clip: content-box;
+  border-radius: var(--cb-radius);
+}
