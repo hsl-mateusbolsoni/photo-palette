@@ -40,7 +40,9 @@
 
 **Checked:** `npm test` 36/36. All 270 sample palettes and ramp sets match 0.12.2. Of 48 screens, 17 are identical; the other 31 differ only by JPEG scaling inside the sample photos and one antialiased pixel at swatch corners, with no page size or style change.
 
-**Status:** Active. Not live until Mateus says so in this chat.
+**Deployed:** 2026-12-20 on Mateus's yes in this chat, version 82ae1820. All 90 served files match the build byte for byte, the 270 sets match, and 4 runs (light and dark at 375 and 1280 px) show no errors or outside requests.
+
+**Status:** Active
 
 ## 2026-12-20 — Cambric 0.12.2: the scan finds the Colour tile itself
 
