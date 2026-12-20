@@ -42,7 +42,9 @@
 
 **New gap (sent to Coach):** the new owner rule gives `cb-hidden` (the visually-hidden utility in `base.css`) to `agentsteps`, which pulls in `loading`. The bundle grows from 23 to 25 parts (143 KB, 33 KB gzipped, up from 131 KB and 29 KB). Both parts style only their own classes and keyframes, so the page is unchanged; it ships as is until the bundler skips classes `base.css` defines.
 
-**Status:** Active. Not live until Mateus says so in this chat.
+**Deployed:** 2026-12-20 on Mateus's "Publish" in this chat, version 0b105ecd. All 90 served files match the build byte for byte, the 270 sets match, and 4 runs (light and dark at 375 and 1280 px) show no errors or outside requests.
+
+**Status:** Active
 
 ## 2026-12-20 — Moved to Cambric 0.12.1, with its hue taken out
 
