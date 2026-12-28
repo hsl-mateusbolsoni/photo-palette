@@ -35,7 +35,8 @@
   line-height: 1;
   font-weight: 700;
 }
-.cb-toggletip-button:hover .cb-toggletip-mark, .cb-toggletip-button.cb-is-hover .cb-toggletip-mark { border-color: var(--cb-hover); background: var(--cb-hover-fill); }
+.cb-toggletip-button.cb-is-hover .cb-toggletip-mark { border-color: var(--cb-hover); background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-toggletip-button:hover .cb-toggletip-mark { border-color: var(--cb-hover); background: var(--cb-hover-fill); } }
 .cb-toggletip-button:focus-visible, .cb-toggletip-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Open: the mark is inverse, as an open menu's button is. */
 .cb-toggletip-button:has(+ .cb-toggletip-note:popover-open) .cb-toggletip-mark,

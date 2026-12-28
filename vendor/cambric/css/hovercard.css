@@ -38,18 +38,21 @@
 }
 .cb-hovercard:has(:focus-visible) .cb-hovercard-card { display: grid; opacity: 1; transition-delay: var(--cb-hovercard-wait); }
 @starting-style {
-  .cb-hovercard:hover .cb-hovercard-card, .cb-hovercard:has(:focus-visible) .cb-hovercard-card { opacity: 0; }
+  .cb-hovercard:has(:focus-visible) .cb-hovercard-card { opacity: 0; }
+@media (hover: hover) { .cb-hovercard:hover .cb-hovercard-card { opacity: 0; } }
 }
 .cb-hovercard.cb-is-dismissed .cb-hovercard-card { display: none; transition: none; }
 /* On a small screen the card never shows: the link's page has all it says, and there's no room beside the link. */
 @media (max-width: 599px) {
-  .cb-hovercard:is(:hover, :has(:focus-visible)) .cb-hovercard-card { display: none; }
+  .cb-hovercard:is(:has(:focus-visible)) .cb-hovercard-card { display: none; }
+@media (hover: hover) { .cb-hovercard:is(:hover, :has(:focus-visible)) .cb-hovercard-card { display: none; } }
 }
 .cb-hovercard.cb-is-open { display: inline; } /* the card breaks onto a line of its own, after the words the link is in */
 .cb-hovercard.cb-is-open .cb-hovercard-card { position: static; display: grid; max-width: 100%; opacity: 1; transition: none; }
 .cb-hovercard-end.cb-is-open .cb-hovercard-card { margin-inline-start: auto; }
 /* While its card shows, the link keeps its own hover look, the solid line. */
-.cb-hovercard:hover > .cb-link, .cb-hovercard.cb-is-open > .cb-link { text-decoration-style: solid; }
+.cb-hovercard.cb-is-open > .cb-link { text-decoration-style: solid; }
+@media (hover: hover) { .cb-hovercard:hover > .cb-link { text-decoration-style: solid; } }
 .cb-hovercard-title { font-weight: 700; }
 .cb-hovercard-meta { color: var(--cb-muted); }
 /* A picture or initials at the start of the card, beside its words. */

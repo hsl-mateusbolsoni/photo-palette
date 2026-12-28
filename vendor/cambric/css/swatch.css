@@ -40,8 +40,10 @@
   border-radius: var(--cb-radius);
 }
 .cb-swatch:has(:checked) .cb-swatch-name { font-weight: 700; }
-.cb-swatch:hover .cb-swatch-name, .cb-swatch.cb-is-hover .cb-swatch-name { text-decoration: underline; }
-.cb-swatch:hover input, .cb-swatch.cb-is-hover input { border-color: var(--cb-hover); }
+.cb-swatch.cb-is-hover .cb-swatch-name { text-decoration: underline; }
+@media (hover: hover) { .cb-swatch:hover .cb-swatch-name { text-decoration: underline; } }
+.cb-swatch.cb-is-hover input { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-swatch:hover input { border-color: var(--cb-hover); } }
 .cb-swatch input:focus-visible, .cb-swatch.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-swatch:has(:disabled), .cb-swatch.cb-is-disabled { color: var(--cb-disabled); cursor: not-allowed; }
 .cb-swatch:has(:disabled) .cb-swatch-name { text-decoration: none; }
@@ -72,4 +74,5 @@
 .cb-swatch input:checked::before { border-radius: var(--cb-radius-full); }
 /* swatch: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the name stays plain. */
-.cb-swatch:hover .cb-swatch-name, .cb-swatch.cb-is-hover .cb-swatch-name { text-decoration: none; }
+.cb-swatch.cb-is-hover .cb-swatch-name { text-decoration: none; }
+@media (hover: hover) { .cb-swatch:hover .cb-swatch-name { text-decoration: none; } }

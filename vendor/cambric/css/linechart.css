@@ -88,7 +88,7 @@
 .cb-linechart-ref::before { content: ""; align-self: stretch; background: var(--cb-chart-goal) center / 100% calc(var(--cb-line-width) * 2) no-repeat; transform: translateY(calc(var(--cb-linechart-y) - clamp(100% - var(--cb-rows) * var(--cb-line-height) - var(--cb-line-height) / 2, var(--cb-linechart-y), var(--cb-line-height) / 2))); }
 .cb-linechart-x { grid-column: 2; display: flex; justify-content: space-between; gap: var(--cb-inset-1); color: var(--cb-muted); }
 .cb-linechart > figcaption, .cb-linechart > details { grid-column: 1 / -1; }
-.cb-linechart > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-linechart > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* Right to left, time runs from the right like the labels under the plot, so the drawing is mirrored to match. */
 .cb-linechart svg:dir(rtl) { scale: -1 1; }
 /* Figures take one width each, so numbers line up down a column and don't shift as they change. */

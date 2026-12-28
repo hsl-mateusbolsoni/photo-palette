@@ -35,7 +35,8 @@
 /* The path: its parts split by the system's crumb mark, drawn, not read; the leaf is the last part, in full strength. */
 .cb-treeselect-part + .cb-treeselect-part::before { content: var(--cb-mark-crumb) / ""; margin-inline: var(--cb-space-075); color: var(--cb-muted); }
 .cb-treeselect-part:not(:last-child) { color: var(--cb-muted); }
-.cb-treeselect:hover, .cb-treeselect.cb-is-hover { border-color: var(--cb-hover); }
+.cb-treeselect.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-treeselect:hover { border-color: var(--cb-hover); } }
 .cb-treeselect:focus-visible, .cb-treeselect.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-treeselect[aria-invalid="true"], .cb-treeselect.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
 .cb-treeselect:disabled, .cb-treeselect.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
@@ -63,7 +64,7 @@
 }
 /* treeselect: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the chosen leaf sits on the tint with its tick, rounded, as a chosen listbox row does. */
-.cb-treeselect-panel label.cb-tree-item:has(:checked) { background: var(--cb-tint); color: var(--cb-text); border-radius: var(--cb-radius); }
+.cb-treeselect-panel label.cb-tree-item:has(:checked) { background: var(--cb-tint); color: var(--cb-text); border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-075)); }
 .cb-treeselect-panel label.cb-tree-item:has(:checked:focus-visible) { outline-color: var(--cb-text); }
 /* treeselect: forms-soft, from [shape] in the rules. */
 /* [shape] forms = "soft": an invalid tree select takes a danger border all round, as a soft input does, instead of a

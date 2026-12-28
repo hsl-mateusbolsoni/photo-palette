@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -37,7 +40,7 @@ function commandChoose(menu, item) {
 function commandFilter(menu, words) {
   words = words.trim().toLowerCase();
   for (const item of menu.querySelectorAll(".cb-command-item")) {
-    item.closest("li").hidden = !!words && !item.textContent.toLowerCase().includes(words);
+    (item.closest("li") || item).hidden = !!words && !item.textContent.toLowerCase().includes(words);
   }
   const items = commandItems(menu);
   commandChoose(menu, words ? items[0] : null);

@@ -23,7 +23,8 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
 }
 .cb-split-row:has(> .cb-icon) { gap: var(--cb-inset-1); }
-.cb-split-row:hover .cb-list-main, .cb-split-row.cb-is-hover .cb-list-main { text-decoration: underline; }
+.cb-split-row.cb-is-hover .cb-list-main { text-decoration: underline; }
+@media (hover: hover) { .cb-split-row:hover .cb-list-main { text-decoration: underline; } }
 .cb-split-row:focus-visible, .cb-split-row.cb-is-focus { outline: var(--cb-focus-width) solid currentColor; outline-offset: calc(var(--cb-focus-width) * -1); }
 /* An arrow at a row's end (.cb-split-go), on a narrow screen only: there the row opens a page of its own. */
 .cb-split-go { display: none; flex: none; color: var(--cb-muted); }
@@ -49,7 +50,8 @@
   text-decoration: none;
   text-underline-offset: calc(var(--cb-line-width) * 3);
 }
-.cb-split-back:hover, .cb-split-back.cb-is-hover { text-decoration: underline; }
+.cb-split-back.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-split-back:hover { text-decoration: underline; } }
 .cb-split-pane > .cb-split-back + * { margin-top: 0; }
 /* Narrow: the list alone, until an item is chosen; then its details alone. */
 .cb-split.cb-is-narrow { grid-template-columns: minmax(0, 1fr); }
@@ -96,8 +98,10 @@
   border-radius: var(--cb-radius);
   background: var(--cb-edge);
 }
-.cb-split-handle:hover::before, .cb-split-handle.cb-is-hover::before, .cb-split-handle.cb-is-press::before { inset-inline-start: calc(50% - var(--cb-line-width) * 1.5); width: calc(var(--cb-line-width) * 3); background: var(--cb-hover); }
-.cb-split-handle:hover::after, .cb-split-handle.cb-is-hover::after { background: var(--cb-hover); }
+.cb-split-handle.cb-is-hover::before, .cb-split-handle.cb-is-press::before { inset-inline-start: calc(50% - var(--cb-line-width) * 1.5); width: calc(var(--cb-line-width) * 3); background: var(--cb-hover); }
+@media (hover: hover) { .cb-split-handle:hover::before { inset-inline-start: calc(50% - var(--cb-line-width) * 1.5); width: calc(var(--cb-line-width) * 3); background: var(--cb-hover); } }
+.cb-split-handle.cb-is-hover::after { background: var(--cb-hover); }
+@media (hover: hover) { .cb-split-handle:hover::after { background: var(--cb-hover); } }
 .cb-split-handle.cb-is-press::before, .cb-split-handle.cb-is-press::after { background: var(--cb-text); }
 .cb-split-handle:focus-visible, .cb-split-handle.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); border-radius: var(--cb-radius); }
 .cb-split.cb-is-narrow > .cb-split-handle { display: none; }
@@ -136,6 +140,9 @@
 }
 /* split: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a row fills on hover, no underline. */
-.cb-split-row:hover .cb-list-main, .cb-split-row.cb-is-hover .cb-list-main { text-decoration: none; }
-.cb-split-row:hover, .cb-split-row.cb-is-hover { background: var(--cb-hover-fill); }
-.cb-split-back:hover, .cb-split-back.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+.cb-split-row.cb-is-hover .cb-list-main { text-decoration: none; }
+@media (hover: hover) { .cb-split-row:hover .cb-list-main { text-decoration: none; } }
+.cb-split-row.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-split-row:hover { background: var(--cb-hover-fill); } }
+.cb-split-back.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+@media (hover: hover) { .cb-split-back:hover { text-decoration: none; color: var(--cb-text); } }

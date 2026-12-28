@@ -30,7 +30,8 @@
   cursor: inherit;
 }
 .cb-segmented input:checked { background: var(--cb-text); }
-.cb-segmented label:hover, .cb-segmented label.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+.cb-segmented label.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+@media (hover: hover) { .cb-segmented label:hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); } }
 .cb-segmented input:focus-visible { outline: 0; }
 .cb-segmented label:has(:focus-visible), .cb-segmented label.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); z-index: var(--cb-layer-focus); }
 .cb-segmented label:has(:disabled) { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); text-decoration: none; cursor: not-allowed; }
@@ -83,7 +84,8 @@
 .cb-segmented label, .cb-segmented label:first-child, .cb-segmented label:last-child { border: 0; border-radius: var(--cb-radius); padding: 0 var(--cb-pad-control); min-height: calc(var(--cb-target) - var(--cb-space-075)); background: none; }
 .cb-segmented label + label { margin-inline-start: 0; }
 .cb-segmented input { position: absolute; opacity: 0; width: var(--cb-line-width); height: var(--cb-line-width); pointer-events: none; }
-.cb-segmented label:hover, .cb-segmented label.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-segmented label.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-segmented label:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 .cb-segmented label:has(:checked) { background: var(--cb-raised, var(--cb-page)); font-weight: 700; box-shadow: 0 0 0 var(--cb-line-width) var(--cb-line), var(--cb-shadow-low); }
 .cb-segmented label:has(:disabled) { border: 0; text-decoration: line-through; }
 /* In a bar, the options keep this track look rather than the bar's outlined buttons. */

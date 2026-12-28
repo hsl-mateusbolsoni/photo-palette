@@ -13,7 +13,8 @@
 .cb-bar-foot { border-bottom: 0; border-top: var(--cb-line-width) solid var(--cb-line); }
 /* A long title wraps rather than being cut, and where it would have hardly any room the actions drop under it; the padding keeps one line a target high, as before. */
 .cb-bar-title { font-weight: 700; min-width: 0; flex: 1 1 calc(var(--cb-font-size) * 6); padding: calc((var(--cb-target) - var(--cb-line-height)) / 2) 0; overflow-wrap: anywhere; }
-.cb-bar-actions { display: flex; align-self: stretch; margin-inline-start: auto; }
+/* More actions than the row holds (the limit is three, two on a phone) go onto a second line, never off the screen. */
+.cb-bar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 100%; align-self: stretch; margin-inline-start: auto; }
 .cb-bar-actions .cb-button { border-block-width: 0; border-inline-end-width: 0; }
 /* Pickers in a bar: a segmented control or a select that sets a value for the screen (a period, a currency) sits in
    the actions like a button, flush with the bar and split from its neighbour by one rule. Give each a hidden name
@@ -43,7 +44,8 @@
 }
 /* The person signed in: their avatar as a link, with no button's outline round it. */
 .cb-bar-person { display: inline-flex; align-items: center; justify-content: center; min-width: var(--cb-target); min-height: var(--cb-target); margin-inline-end: var(--cb-inset-2); color: inherit; text-decoration: none; border-radius: var(--cb-radius); }
-.cb-bar-person:hover .cb-avatar, .cb-bar-person.cb-is-hover .cb-avatar { border-color: var(--cb-hover); }
+.cb-bar-person.cb-is-hover .cb-avatar { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-bar-person:hover .cb-avatar { border-color: var(--cb-hover); } }
 .cb-bar-person:focus-visible, .cb-bar-person.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* A way back, before the title: an icon link with no box of its own. */
 .cb-bar:has(> .cb-bar-back) { padding-inline-start: 0; column-gap: 0; }
@@ -58,6 +60,11 @@
   .cb-bar .cb-bar-more { display: block; }
   .cb-bar-actions:has(> .cb-bar-more) > :not(.cb-bar-more, .cb-button-primary, .cb-bar-person) { display: none; }
 }
+/* Stays at the top (.cb-bar-sticky): the page's one bar keeps in view as the page scrolls under it. A link to a section
+   stops below it, not behind it. On paper it prints once, where it is. */
+.cb-bar-sticky { position: sticky; top: 0; z-index: var(--cb-layer-sticky); padding-top: env(safe-area-inset-top); background: var(--cb-surface, var(--cb-page)); }
+:where(html):has(.cb-bar-sticky) { scroll-padding-top: calc(var(--cb-target) + var(--cb-space-2)); }
+@media print { .cb-bar-sticky { position: static; } }
 /* bar: dividers-none, from [shape] in the rules. */
 /* No dividers: the actions are ordinary buttons with a gap, and the bar has a little room all round. */
 .cb-bar { padding: var(--cb-gap-tight) var(--cb-inset-2); }

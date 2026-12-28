@@ -33,7 +33,8 @@
 .cb-command-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 /* Shortcuts use the kbd component (.cb-kbd .cb-kbd-end). .cb-command-key is the older name; it still works until 2.0.0. */
 .cb-command-key { flex: none; font: inherit; color: var(--cb-muted); white-space: nowrap; }
-.cb-command-item:hover .cb-command-label, .cb-command-item.cb-is-hover .cb-command-label { text-decoration: underline; }
+.cb-command-item.cb-is-hover .cb-command-label { text-decoration: underline; }
+@media (hover: hover) { .cb-command-item:hover .cb-command-label { text-decoration: underline; } }
 .cb-command-item:focus-visible, .cb-command-item.cb-is-focus { outline: var(--cb-line-width) solid var(--cb-text); outline-offset: calc(var(--cb-line-width) * -3); }
 .cb-command-item.cb-is-chosen { background: var(--cb-selected); color: var(--cb-on-selected); }
 .cb-command-item.cb-is-chosen .cb-command-key { color: var(--cb-on-selected); }
@@ -76,8 +77,10 @@
 /* [shape] hover = "soft": rounded items; they fill on hover and the chosen one sits on the tint. */
 .cb-command-list { padding: var(--cb-space-050); }
 .cb-command-item { border-radius: var(--cb-radius); }
-.cb-command-item:hover, .cb-command-item.cb-is-hover { background: var(--cb-hover-fill); }
-.cb-command-item:hover .cb-command-label, .cb-command-item.cb-is-hover .cb-command-label { text-decoration: none; }
+.cb-command-item.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-command-item:hover { background: var(--cb-hover-fill); } }
+.cb-command-item.cb-is-hover .cb-command-label { text-decoration: none; }
+@media (hover: hover) { .cb-command-item:hover .cb-command-label { text-decoration: none; } }
 .cb-command-item.cb-is-chosen { background: var(--cb-tint); color: var(--cb-text); }
 .cb-command-item.cb-is-chosen .cb-command-key { color: var(--cb-muted); }
 .cb-command-item.cb-is-chosen:focus-visible, .cb-command-item.cb-is-chosen.cb-is-focus { outline-color: var(--cb-text); }

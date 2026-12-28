@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -44,7 +47,7 @@ document.addEventListener("click", e => {
   const btn = e.target.closest(".cb-stepper button[data-step]");
   if (!btn || btn.getAttribute("aria-disabled") === "true") return;
   const input = btn.closest(".cb-stepper").querySelector("input");
-  if (input.readOnly || input.disabled) return;
+  if (!input || input.readOnly || input.disabled) return;
   const step = Number(input.step) || 1, dir = Number(btn.dataset.step);
   let n = (Number(input.value) || 0) + step * dir;
   if (input.min !== "") n = Math.max(n, Number(input.min));

@@ -18,7 +18,7 @@
 .cb-note-head time, .cb-note-event-text > time { overflow-wrap: anywhere; }
 .cb-note-mark { display: inline-flex; align-items: baseline; gap: var(--cb-gap-icon); min-width: 0; overflow-wrap: anywhere; }
 .cb-note-mark .cb-icon { flex: none; align-self: center; }
-.cb-note-text { margin: 0; overflow-wrap: anywhere; }
+.cb-note-text { max-width: var(--cb-width-text); text-wrap: pretty; margin: 0; overflow-wrap: anywhere; }
 .cb-note-main > * + * { margin-top: var(--cb-gap-tight); }
 .cb-note-actions { display: flex; flex-wrap: wrap; gap: 0 var(--cb-inset-2); margin: var(--cb-gap-tight) 0 0; }
 /* Each link's press area is a whole target, over the row's spacing, as a Change link's is. */

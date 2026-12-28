@@ -37,7 +37,7 @@
 .cb-ranking-name.cb-is-on { font-weight: 700; }
 .cb-ranking-x { grid-row: calc(var(--cb-places) + 1); color: var(--cb-muted); }
 .cb-ranking.cb-is-reading .cb-ranking-dot:not(.cb-is-picked) { opacity: 0.35; }
-.cb-ranking > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-ranking > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* ranking: knob-round, from [shape] in the rules. */
 /* [shape] knob = "round": round dots. */
 .cb-ranking-dot { border-radius: 50%; }

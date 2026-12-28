@@ -57,7 +57,8 @@
 .cb-schedule-item.cb-is-on .cb-schedule-block { border-color: var(--cb-accent, var(--cb-selected)); background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); }
 .cb-schedule-item.cb-schedule-planned .cb-schedule-block { border-style: dashed; }
 .cb-schedule-item.cb-schedule-done .cb-schedule-block { border-color: var(--cb-line); color: var(--cb-muted); }
-a.cb-schedule-block:hover strong, a.cb-schedule-block.cb-is-hover strong { text-decoration: underline; text-underline-offset: calc(var(--cb-line-width) * 3); }
+a.cb-schedule-block.cb-is-hover strong { text-decoration: underline; text-underline-offset: calc(var(--cb-line-width) * 3); }
+@media (hover: hover) { a.cb-schedule-block:hover strong { text-decoration: underline; text-underline-offset: calc(var(--cb-line-width) * 3); } }
 a.cb-schedule-block:focus-visible, a.cb-schedule-block.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* The days in words: read out at every width, seen where the columns are gone. */
 .cb-schedule-when { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -83,7 +84,7 @@ a.cb-schedule-block:focus-visible, a.cb-schedule-block.cb-is-focus { outline: va
 .cb-schedule-pick strong { color: var(--cb-text); font-weight: 400; }
 .cb-schedule-pick button[aria-current="date"] { background: var(--cb-tint); }
 .cb-schedule-pick button[aria-current="date"] strong { font-weight: 700; }
-.cb-schedule-pick button:hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-schedule-pick button:hover { border-color: var(--cb-hover); } }
 .cb-schedule-pick button[aria-pressed="true"] { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
 .cb-schedule-pick button[aria-pressed="true"] strong { color: inherit; font-weight: 700; }
 .cb-schedule-pick button:focus-visible { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
@@ -122,8 +123,11 @@ a.cb-schedule-block:focus-visible, a.cb-schedule-block.cb-is-focus { outline: va
 .cb-schedule-block > span, .cb-schedule-name > span, .cb-schedule-pick button { font-size: var(--cb-text-small); line-height: var(--cb-text-small-line); }
 /* schedule: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a booking fills under the pointer, no underline. */
-a.cb-schedule-block:hover strong, a.cb-schedule-block.cb-is-hover strong { text-decoration: none; }
-a.cb-schedule-block:hover, a.cb-schedule-block.cb-is-hover { background: var(--cb-hover-fill); color: var(--cb-text); }
-.cb-schedule-item.cb-is-on a.cb-schedule-block:hover, .cb-schedule-item.cb-is-on a.cb-schedule-block.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
-.cb-schedule-pick button:hover { border-color: transparent; background: var(--cb-hover-fill); }
-.cb-schedule-pick button[aria-pressed="true"]:hover { background: var(--cb-selected); }
+a.cb-schedule-block.cb-is-hover strong { text-decoration: none; }
+@media (hover: hover) { a.cb-schedule-block:hover strong { text-decoration: none; } }
+a.cb-schedule-block.cb-is-hover { background: var(--cb-hover-fill); color: var(--cb-text); }
+@media (hover: hover) { a.cb-schedule-block:hover { background: var(--cb-hover-fill); color: var(--cb-text); } }
+.cb-schedule-item.cb-is-on a.cb-schedule-block.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
+@media (hover: hover) { .cb-schedule-item.cb-is-on a.cb-schedule-block:hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); } }
+@media (hover: hover) { .cb-schedule-pick button:hover { border-color: transparent; background: var(--cb-hover-fill); } }
+@media (hover: hover) { .cb-schedule-pick button[aria-pressed="true"]:hover { background: var(--cb-selected); } }

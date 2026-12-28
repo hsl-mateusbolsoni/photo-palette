@@ -24,7 +24,7 @@
   margin: 0;
   background: var(--cb-surface, var(--cb-page));
   border: var(--cb-line-width) solid var(--cb-text);
-  border-radius: var(--cb-radius);
+  border-radius: min(var(--cb-radius), var(--cb-line-height) * 0.28); /* capped: a system with round controls keeps square boxes, or they read as radio buttons */
   cursor: inherit;
 }
 .cb-checkbox input:checked { background: var(--cb-selected); border-color: var(--cb-selected); }
@@ -39,7 +39,8 @@
   border-block-width: 0 calc(var(--cb-line-width) * 2); border-inline-width: 0 calc(var(--cb-line-width) * 2);
   transform: translate(-50%, -50%) rotate(45deg);
 }
-.cb-checkbox:hover, .cb-checkbox.cb-is-hover { text-decoration: underline; }
+.cb-checkbox.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-checkbox:hover { text-decoration: underline; } }
 .cb-checkbox input:focus-visible, .cb-checkbox.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-checkbox:has(:disabled), .cb-checkbox.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
 .cb-checkbox input:disabled, .cb-checkbox.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); }
@@ -73,4 +74,5 @@
 .cb-checkbox-sub { padding-inline-start: calc(var(--cb-line-height) + var(--cb-inset-1)); }
 /* checkbox: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": no underline; the box outline darkens. */
-.cb-checkbox:hover, .cb-checkbox.cb-is-hover { text-decoration: none; }
+.cb-checkbox.cb-is-hover { text-decoration: none; }
+@media (hover: hover) { .cb-checkbox:hover { text-decoration: none; } }

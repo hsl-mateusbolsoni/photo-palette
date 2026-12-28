@@ -22,7 +22,8 @@
 .cb-topnav-links a::after { content: var(--cb-mark-here-after) / ""; color: transparent; }
 .cb-topnav-links a[aria-current="page"] { font-weight: 700; }
 .cb-topnav-links a[aria-current="page"]::before, .cb-topnav-links a[aria-current="page"]::after { color: inherit; }
-.cb-topnav-links a:hover, .cb-topnav-links a.cb-is-hover { text-decoration: underline; }
+.cb-topnav-links a.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-topnav-links a:hover { text-decoration: underline; } }
 .cb-topnav-links a:focus-visible, .cb-topnav-links a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
 /* Wide: the links show even while the details is closed. A browser without ::details-content keeps the Menu button. */
 @supports selector(::details-content) {
@@ -77,7 +78,8 @@
 .cb-topnav-links { gap: var(--cb-space-050); padding-block: var(--cb-space-050); }
 /* topnav: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": links fill on hover; an open fold sits on the tint. */
-.cb-topnav-links a:hover, .cb-topnav-links a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+.cb-topnav-links a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+@media (hover: hover) { .cb-topnav-links a:hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); } }
 .cb-topnav.cb-is-folded .cb-topnav-fold[open] > summary { background: var(--cb-tint); color: var(--cb-text); border-color: var(--cb-line); }
 @media (max-width: 760px) {
   .cb-topnav .cb-topnav-fold[open] > summary { background: var(--cb-tint); color: var(--cb-text); border-color: var(--cb-line); }

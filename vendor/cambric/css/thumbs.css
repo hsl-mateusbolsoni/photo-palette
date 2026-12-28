@@ -37,8 +37,10 @@
 .cb-thumb input { appearance: none; position: absolute; inset-block-start: 0; inset-inline-start: 0; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; opacity: 0; cursor: inherit; }
 .cb-thumb:has(:checked) .cb-thumb-label { font-weight: 700; }
 .cb-thumb:has(:checked) .cb-thumb-pic { outline: var(--cb-thumb-ring) solid var(--cb-text); outline-offset: var(--cb-thumb-ring); }
-.cb-thumb:hover .cb-thumb-label, .cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: underline; }
-.cb-thumb:hover .cb-thumb-pic, .cb-thumb.cb-is-hover .cb-thumb-pic { border-color: var(--cb-hover); }
+.cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: underline; }
+@media (hover: hover) { .cb-thumb:hover .cb-thumb-label { text-decoration: underline; } }
+.cb-thumb.cb-is-hover .cb-thumb-pic { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-thumb:hover .cb-thumb-pic { border-color: var(--cb-hover); } }
 /* The focus ring goes round the whole tile, clear of the ring that says chosen. */
 .cb-thumb input:focus-visible { outline: 0; }
 .cb-thumb:has(:focus-visible), .cb-thumb.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-thumb-ring) * 2 + var(--cb-focus-offset)); border-radius: var(--cb-radius); }
@@ -76,4 +78,5 @@ button.cb-thumb:disabled .cb-thumb-pic { border: var(--cb-line-width) dashed var
 .cb-thumbs-marked .cb-thumb input { border-radius: var(--cb-radius-full); }
 /* thumbs: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the caption stays plain. */
-.cb-thumb:hover .cb-thumb-label, .cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: none; }
+.cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: none; }
+@media (hover: hover) { .cb-thumb:hover .cb-thumb-label { text-decoration: none; } }

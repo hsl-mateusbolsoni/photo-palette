@@ -34,6 +34,15 @@
 
 -->
 
+## 2026-12-28 — Cambric 0.13.2; the no-hue script stays
+
+**Decision:** Move from Cambric 0.12.3 to 0.13.2 (`npm run update-cambric -- 0.13.2`) and keep `scripts/neutral-theme.mjs`. Cambric 0.13.0 added `data-accent="ink"`, but it only takes the hue out of buttons, links and focus. Cambric's greys are still warm (19 of its grey steps carry a hue) and its status colours keep theirs (the red of an error, the green of "Copied"), so with it the photo would not be the only colour on the page.
+**Alternatives:** Switch to the ink accent and accept warm greys and red errors (breaks the brief's rule; would be Mateus's call). Use the ink accent for buttons and focus and the script for the rest (two mechanisms for no visible gain).
+**Why:** The brief's rule is that the photo's colours are the only colour. Coach is told so DS Generator can queue a full neutral theme.
+**Affects:** `vendor/cambric/`, `vendor/cambric-parts.css` (23 parts, 139 KB, 31 KB gzipped), `vendor/cambric-tokens.css`. The page keeps its own correction of the upload's "Opened" line: 0.13.2's `cb-upload-open` question is answered at once, before a file is known to decode.
+**Checked:** `npm test` 37 of 37; 270 sample palettes and ramp sets unchanged; every element's box, colour and text identical to 0.12.3 on 12 screens (start, sample, own photo with all open; 375 and 1280; light and dark); the error message identical at both widths. Not checked: Safari, Firefox, real phones, screen readers. Not deployed yet.
+**Status:** Active
+
 ## 2026-12-28 — palette-engine v0.1.4
 
 **Decision:** Move the colour engine from v0.1.0 to v0.1.4 (commit 08a271e), as Palette Engine asked through Coach: its own stress-test fixes, with no colour change for input that worked before. The engine now has `src/guard.js`, which the three files the page loads import, so it is added to the site's file list (`scripts/build-site.mjs`) and to the no-network test's list of the page's own files.

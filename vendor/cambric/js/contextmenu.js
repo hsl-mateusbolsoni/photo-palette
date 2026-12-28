@@ -65,7 +65,7 @@
     if (!menu) return;
     const item = e.target.closest && e.target.closest(".cb-menu-item");
     if (menu.contains(e.target) && !(item && !/^menuitem(checkbox|radio)$/.test(item.getAttribute("role") || ""))) return;
-    if (menu.querySelector("summary").contains(e.target)) return;
+    if (menu.querySelector("summary")?.contains(e.target)) return;
     close(menu);
   });
   // However it closed, the list goes back under its button, and focus that was in the menu returns to the opener.

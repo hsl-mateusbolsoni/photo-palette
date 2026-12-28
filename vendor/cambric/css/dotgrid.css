@@ -54,7 +54,7 @@
 .cb-dotgrid-year .cb-dotgrid-days > li::before { width: auto; margin: 0; }
 .cb-dotgrid-year .cb-dotgrid-days > li:not(.cb-dotgrid-none)::before { inset: 10%; }
 .cb-dotgrid-x { display: flex; justify-content: space-between; gap: var(--cb-inset-1); color: var(--cb-muted); }
-.cb-dotgrid > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-dotgrid > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* The key: the same dots in a row, each named. */
 .cb-dotgrid-key { display: flex; flex-wrap: wrap; gap: 0 var(--cb-inset-2); margin: var(--cb-space-1) 0 0; padding: 0; list-style: none; }
 .cb-dotgrid-key > li { display: inline-flex; align-items: center; gap: var(--cb-inset-1); }

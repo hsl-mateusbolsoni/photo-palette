@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -47,7 +50,7 @@ document.addEventListener("keydown", e => {
   if (!group) return;
   e.preventDefault();
   group.open = false;
-  group.querySelector(":scope > summary").focus();
+  group.querySelector(":scope > summary")?.focus();
 });
 document.addEventListener("click", e => {
   for (const g of document.querySelectorAll("details.cb-sitemenu-group[open]:not(.cb-is-open)")) {

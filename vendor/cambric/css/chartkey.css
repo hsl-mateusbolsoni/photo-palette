@@ -22,7 +22,7 @@
   align-self: center;
   width: var(--cb-line-height);
   height: calc(var(--cb-line-height) / 2);
-  border-radius: var(--cb-radius);
+  border-radius: min(var(--cb-radius), var(--cb-line-height) * 0.28); /* capped, so a swatch stays a box */
 }
 .cb-chartkey strong { font-weight: 700; white-space: nowrap; }
 /* Series, by their place among the plain entries. */

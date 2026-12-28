@@ -6,7 +6,9 @@
 document.addEventListener("click", e => {
   const link = e.target.closest && e.target.closest(".cb-errorsummary a[href^='#']");
   if (!link) return;
-  const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  let id = link.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch (x) {} // a mangled address is looked up as written
+  const target = document.getElementById(id);
   if (!target) return;
   const field = target.matches("input, select, textarea") ? target : target.querySelector("input:not([type='hidden']), select, textarea");
   if (!field) return;

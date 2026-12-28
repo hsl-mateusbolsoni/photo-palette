@@ -59,7 +59,7 @@
 .cb-steparea-smooth polygon.cb-steparea-behind { fill: var(--cb-chart-quiet); }
 .cb-steparea-x { grid-column: 2; display: flex; justify-content: space-between; gap: var(--cb-inset-1); color: var(--cb-muted); }
 .cb-steparea > figcaption, .cb-steparea > details { grid-column: 1 / -1; }
-.cb-steparea > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-steparea > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* Reading a value (steparea.js): an upright line marks the day. */
 .cb-steparea-plot { touch-action: pan-y; }
 .cb-steparea-plot > i.cb-is-picked::after { content: ""; position: absolute; inset-inline: calc(50% - var(--cb-line-width)); bottom: 0; height: calc(var(--cb-rows) * var(--cb-line-height)); background: var(--cb-text); outline: var(--cb-line-width) solid var(--cb-surface, var(--cb-page)); }

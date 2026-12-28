@@ -17,7 +17,8 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
 }
 .cb-pagination li > span { min-width: 0; color: var(--cb-muted); } /* a gap: not pressable, so only as wide as its character */
-.cb-pagination a:hover, .cb-pagination a.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+.cb-pagination a.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+@media (hover: hover) { .cb-pagination a:hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); } }
 .cb-pagination a[aria-current="page"] { font-weight: 700; }
 .cb-pagination a:not([aria-label])::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
 .cb-pagination a:not([aria-label])::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
@@ -48,7 +49,8 @@
 .cb-pagination a[aria-current="page"] { background: var(--cb-tint); }
 /* pagination: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a page fills, no underline. */
-.cb-pagination a:hover, .cb-pagination a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-pagination a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-pagination a:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 /* pagination: buttons-spaced, from [shape] in the rules. */
 /* [shape] buttons = "spaced": each page is a whole rounded button, a little apart from the next. */
 .cb-pagination ul { gap: var(--cb-space-050); }

@@ -32,8 +32,10 @@
 .cb-rating-item:is(:has(input:checked), :has(~ .cb-rating-item input:checked)) { counter-increment: cb-rating-of cb-rating; }
 .cb-rating-item:is(:has(input:checked), :has(~ .cb-rating-item input:checked))::before { background: var(--cb-accent, var(--cb-selected)); border-color: var(--cb-accent, var(--cb-selected)); }
 /* The preview: under the pointer, the marks up to the one pointed at fill and the others empty. */
-.cb-rating-marks:has(.cb-rating-item:is(:hover, .cb-is-hover)) .cb-rating-item:not(:has(:disabled))::before { background: none; border-color: var(--cb-edge); }
-.cb-rating-marks .cb-rating-item:not(:has(:disabled)):is(:hover, .cb-is-hover, :has(~ .cb-rating-item:is(:hover, .cb-is-hover)))::before { background: var(--cb-hover); border-color: var(--cb-hover); }
+.cb-rating-marks:has(.cb-rating-item:is(.cb-is-hover)) .cb-rating-item:not(:has(:disabled))::before { background: none; border-color: var(--cb-edge); }
+@media (hover: hover) { .cb-rating-marks:has(.cb-rating-item:is(:hover, .cb-is-hover)) .cb-rating-item:not(:has(:disabled))::before { background: none; border-color: var(--cb-edge); } }
+.cb-rating-marks .cb-rating-item:not(:has(:disabled)):is(.cb-is-hover, :has(~ .cb-rating-item:is(.cb-is-hover)))::before { background: var(--cb-hover); border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-rating-marks .cb-rating-item:not(:has(:disabled)):is(:hover, .cb-is-hover, :has(~ .cb-rating-item:is(:hover, .cb-is-hover)))::before { background: var(--cb-hover); border-color: var(--cb-hover); } }
 .cb-rating-item:has(:focus-visible), .cb-rating-item.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); border-radius: var(--cb-radius); }
 .cb-rating-item:has(:disabled), .cb-rating-item.cb-is-disabled { cursor: not-allowed; }
 .cb-rating-item:has(:disabled)::before, .cb-rating-item.cb-is-disabled::before { border-style: dashed; border-color: var(--cb-disabled-line); }

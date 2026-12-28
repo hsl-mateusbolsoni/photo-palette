@@ -50,7 +50,8 @@
   cursor: pointer;
 }
 .cb-menu-item > span { min-width: 0; overflow-wrap: anywhere; }
-.cb-menu-item:hover, .cb-menu-item.cb-is-hover { text-decoration: underline; }
+.cb-menu-item.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-menu-item:hover { text-decoration: underline; } }
 .cb-menu-item:focus-visible, .cb-menu-item.cb-is-focus { outline: var(--cb-line-width) solid var(--cb-text); outline-offset: calc(var(--cb-line-width) * -3); }
 .cb-menu-item:disabled, .cb-menu-item.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
 .cb-menu-list > li[role="separator"] { border-top: var(--cb-line-width) dashed var(--cb-line); }
@@ -141,8 +142,10 @@
 /* menu: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the list has rounded corners and a small inset, so each item fills as its own rounded row; the open button sits on the tint, not inverse. */
 .cb-menu-list { border-radius: var(--cb-radius-outer); padding: var(--cb-space-050); }
-.cb-menu-item { border-radius: var(--cb-radius); }
-.cb-menu-item:hover, .cb-menu-item.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-menu-item { border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-050)); } /* never rounder than the list's own corner leaves room for */
+.cb-menu-head { border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-space-050)); } /* its fill follows the sheet's corners */
+.cb-menu-item.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-menu-item:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 .cb-menu[open] > summary { background: var(--cb-tint); color: var(--cb-text); border-color: var(--cb-line); }
 /* Focus follows the item's rounded corners, drawn on its edge rather than inside it. */
 .cb-menu-item:focus-visible, .cb-menu-item.cb-is-focus { outline-offset: 0; }
@@ -151,7 +154,8 @@
 /* [shape] status = "colour": a risky action takes the danger colour, icon and all, instead of bold. Disabled and pressed still win. */
 .cb-menu-item-danger { color: var(--cb-danger); font-weight: inherit; }
 /* On hover the row fills with the danger tint, so the red reads on it (checked as danger on danger-tint). */
-.cb-menu-item-danger:hover:not(:disabled), .cb-menu-item-danger.cb-is-hover { background: var(--cb-danger-tint); }
+.cb-menu-item-danger.cb-is-hover { background: var(--cb-danger-tint); }
+@media (hover: hover) { .cb-menu-item-danger:hover:not(:disabled) { background: var(--cb-danger-tint); } }
 /* menu: buttons-spaced, from [shape] in the rules. */
 /* [shape] buttons = "spaced": the list opens a little apart from its button, not joined to it. */
 .cb-menu-list { margin-top: var(--cb-space-075); }

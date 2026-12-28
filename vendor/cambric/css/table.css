@@ -14,13 +14,20 @@
 .cb-table .cb-num { text-align: end; white-space: nowrap; }
 .cb-table th.cb-num span { padding-block: 0; padding-inline: var(--cb-inset-1) 0; }
 .cb-table .cb-clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cb-table tbody tr:hover, .cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] {
+.cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] {
   background: var(--cb-selected);
   color: var(--cb-on-selected);
 }
-.cb-table tbody tr:hover .cb-muted, .cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted {
+@media (hover: hover) { .cb-table tbody tr:hover {
+  background: var(--cb-selected);
+  color: var(--cb-on-selected);
+} }
+.cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted {
   color: var(--cb-on-selected);
 }
+@media (hover: hover) { .cb-table tbody tr:hover .cb-muted {
+  color: var(--cb-on-selected);
+} }
 /* Wrap: a table wider than its room scrolls inside, not the page. A rule at an edge says there's more that way: it
    sits still at the edge while a cover in the page colour rides with the table's own ends, so the rule shows only
    while the table runs past that edge. Row headers (th scope="row") stay put while the rest scrolls, so a row is
@@ -57,7 +64,8 @@
   from { box-shadow: none; }
   2%, to { box-shadow: inset calc(var(--cb-line-width) * -1) 0 0 var(--cb-line); }
 }
-.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-selected); }
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-selected); }
+@media (hover: hover) { .cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-selected); } }
 /* Sortable header: the header's words are a native button inside <th aria-sort>, so the column says how it's sorted
    without a script; the page (or the app's own script) does the sorting. The button wraps the usual <span>, so the
    heading still sits on its rule. Unsorted columns show the sort icon; the sorted one is "here": bold, in the text
@@ -79,7 +87,8 @@
 .cb-table-sort span { display: inline-flex; align-items: center; gap: var(--cb-inset-1); }
 .cb-table th:has(.cb-table-sort) { vertical-align: middle; }
 .cb-table th[aria-sort="ascending"], .cb-table th[aria-sort="descending"] { color: var(--cb-text); font-weight: 700; }
-.cb-table-sort:hover, .cb-table-sort.cb-is-hover { text-decoration: underline; }
+.cb-table-sort.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-table-sort:hover { text-decoration: underline; } }
 .cb-table-sort:focus-visible, .cb-table-sort.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Selectable rows: a checkbox in the first column, and a select-all in the header. A ticked row sits on the quiet tint,
    not inverse: inverse is the cursor, one row at most, and a person may tick many rows, so many inverse rows would
@@ -93,8 +102,10 @@
 .cb-table tbody tr:where(:has(.cb-table-check :checked)) .cb-muted { color: var(--cb-text); }
 .cb-table thead th.cb-table-check { background: none; }
 /* On an inverse row the checked box would vanish into the row, so its edge and focus ring take the row's text colour. */
-.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-on-selected); }
-.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-on-selected); }
+.cb-table tbody tr:is(:focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-on-selected); }
+@media (hover: hover) { .cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-on-selected); } }
+.cb-table tbody tr:is(:focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-on-selected); }
+@media (hover: hover) { .cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-on-selected); } }
 /* Groups and totals. Each group is its own <tbody>: a group row first, its label a body <th scope="rowgroup"> in
    bold, then the rows, then a subtotal row that closes it. The grand total is the <tfoot>. A cell that names its row
    (<th scope="row">) looks like any other cell: no header styling in the body. Group, subtotal and total rows are not
@@ -143,7 +154,8 @@ table.cb-table tbody tr.cb-table-parent .cb-muted { color: var(--cb-muted); }
 .cb-table-open::before { content: var(--cb-mark-closed) / ""; flex: none; min-width: calc(var(--cb-table-indent) - var(--cb-inset-1)); color: var(--cb-muted); font-weight: 400; white-space: nowrap; }
 .cb-table-open[aria-expanded="true"]::before { content: var(--cb-mark-open) / ""; }
 .cb-table-open > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cb-table-open:hover > span, .cb-table-open.cb-is-hover > span { text-decoration: underline; }
+.cb-table-open.cb-is-hover > span { text-decoration: underline; }
+@media (hover: hover) { .cb-table-open:hover > span { text-decoration: underline; } }
 .cb-table-open:focus-visible, .cb-table-open.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-table tr:has(.cb-table-open) > * { vertical-align: middle; }
 .cb-table-wrap .cb-table-parent > th {
@@ -214,14 +226,20 @@ table.cb-table tbody tr.cb-table-parent .cb-muted { color: var(--cb-muted); }
 }
 /* table: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a row fills with the hover grey and a chosen row sits on the tint, in the text colour, not inverse. */
-.cb-table tbody tr:hover, .cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] { background: var(--cb-hover-fill); color: var(--cb-text); }
+.cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] { background: var(--cb-hover-fill); color: var(--cb-text); }
+@media (hover: hover) { .cb-table tbody tr:hover { background: var(--cb-hover-fill); color: var(--cb-text); } }
 .cb-table tbody tr[aria-selected="true"] { background: var(--cb-tint); }
-.cb-table tbody tr:hover .cb-muted, .cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted { color: var(--cb-muted); }
-.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-hover-fill); }
+.cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted { color: var(--cb-muted); }
+@media (hover: hover) { .cb-table tbody tr:hover .cb-muted { color: var(--cb-muted); } }
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-hover-fill); } }
 .cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr[aria-selected="true"] > th[scope="row"] { background: var(--cb-tint); }
-.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-selected); }
-.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-text); }
-.cb-table-sort:hover, .cb-table-sort.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+.cb-table tbody tr:is(:focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-selected); }
+@media (hover: hover) { .cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-selected); } }
+.cb-table tbody tr:is(:focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-text); }
+@media (hover: hover) { .cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-text); } }
+.cb-table-sort.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+@media (hover: hover) { .cb-table-sort:hover { text-decoration: none; color: var(--cb-text); } }
 /* table: folds-chevron, from [shape] in the rules. */
 /* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
    beside it never moves. */

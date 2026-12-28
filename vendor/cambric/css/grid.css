@@ -35,16 +35,20 @@
 }
 .cb-grid .cb-num .cb-grid-cell { text-align: end; font-variant-numeric: tabular-nums; }
 .cb-grid-cell::placeholder { color: var(--cb-muted); opacity: 1; }
-.cb-grid-cell:hover, .cb-grid-cell.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-grid-cell.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+@media (hover: hover) { .cb-grid-cell:hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); } }
 .cb-grid-cell:focus-visible, .cb-grid-cell:focus, .cb-grid-cell.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc((var(--cb-focus-width) + var(--cb-focus-offset)) * -1); }
 /* Moving between cells shows no caret; editing does, on the tint. */
 .cb-grid[role="grid"] .cb-grid-cell:not(.cb-is-editing) { caret-color: transparent; }
 .cb-grid-cell.cb-is-editing { background: var(--cb-tint); caret-color: var(--cb-text); }
 /* Invalid: the solid bar down the left edge, as on every text box. */
 .cb-grid-cell[aria-invalid="true"], .cb-grid-cell.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
-.cb-grid-cell[aria-invalid="true"]:hover, .cb-grid-cell.cb-is-invalid.cb-is-hover {
+.cb-grid-cell.cb-is-invalid.cb-is-hover {
   box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-hover), inset 0 0 0 var(--cb-line-width) var(--cb-hover);
 }
+@media (hover: hover) { .cb-grid-cell[aria-invalid="true"]:hover {
+  box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-hover), inset 0 0 0 var(--cb-line-width) var(--cb-hover);
+} }
 /* Disabled: muted, with a dashed line under the value. The cell's own lines are shared with its neighbours, so they stay solid. */
 .cb-grid-cell:disabled, .cb-grid-cell.cb-is-disabled {
   color: var(--cb-disabled);
@@ -67,4 +71,5 @@
 /* grid: status-colour, from [shape] in the rules. */
 /* [shape] status = "colour": a wrong cell takes the danger colour, as a border all round it and a tint behind its value. */
 .cb-grid-cell[aria-invalid="true"], .cb-grid-cell.cb-is-invalid { background: var(--cb-danger-tint); box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-danger); }
-.cb-grid-cell[aria-invalid="true"]:hover, .cb-grid-cell.cb-is-invalid.cb-is-hover { box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-danger); }
+.cb-grid-cell.cb-is-invalid.cb-is-hover { box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-danger); }
+@media (hover: hover) { .cb-grid-cell[aria-invalid="true"]:hover { box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-danger); } }

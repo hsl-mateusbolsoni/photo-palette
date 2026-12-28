@@ -37,14 +37,16 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
-.cb-combobox-option:hover, .cb-combobox-option.cb-is-hover { text-decoration: underline; }
+.cb-combobox-option.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-combobox-option:hover { text-decoration: underline; } }
 .cb-combobox-option[aria-selected="true"] { background: var(--cb-selected); color: var(--cb-on-selected); }
 .cb-combobox-option:active, .cb-combobox-option.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
 /* combobox: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": rounded list with a small inset; options fill on hover and the chosen one sits on the tint. */
 .cb-combobox-list { padding: var(--cb-space-050); }
-.cb-combobox-option { border-radius: var(--cb-radius); }
-.cb-combobox-option:hover, .cb-combobox-option.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-combobox-option { border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-050)); }
+.cb-combobox-option.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-combobox-option:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 .cb-combobox-option[aria-selected="true"] { background: var(--cb-tint); color: var(--cb-text); }
 /* combobox: buttons-spaced, from [shape] in the rules. */
 /* [shape] buttons = "spaced": the suggestions open a little apart from the field, not joined to it. */

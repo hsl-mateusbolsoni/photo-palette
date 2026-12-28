@@ -21,8 +21,10 @@
 .cb-inlineedit-value::before { content: ""; position: absolute; inset-block: calc((var(--cb-line-height) - var(--cb-target)) / 2); inset-inline: calc(var(--cb-gap-tight) / -2); min-width: var(--cb-target); }
 .cb-inlineedit-value[hidden] { display: none; }
 .cb-inlineedit-value .cb-icon { position: absolute; inset-inline-end: calc(100% + var(--cb-gap-icon) / 2); inset-block-start: calc((var(--cb-line-height) - var(--cb-icon-16)) / 2); color: var(--cb-muted); background: var(--cb-surface, var(--cb-page)); opacity: 0; pointer-events: none; }
-.cb-inlineedit-value:is(:hover, :focus-visible, .cb-is-hover, .cb-is-focus) .cb-icon { opacity: 1; }
-.cb-inlineedit-value:hover, .cb-inlineedit-value.cb-is-hover { text-decoration: underline solid currentColor; }
+.cb-inlineedit-value:is(:focus-visible, .cb-is-hover, .cb-is-focus) .cb-icon { opacity: 1; }
+@media (hover: hover) { .cb-inlineedit-value:is(:hover, :focus-visible, .cb-is-hover, .cb-is-focus) .cb-icon { opacity: 1; } }
+.cb-inlineedit-value.cb-is-hover { text-decoration: underline solid currentColor; }
+@media (hover: hover) { .cb-inlineedit-value:hover { text-decoration: underline solid currentColor; } }
 .cb-inlineedit-value:focus-visible, .cb-inlineedit-value.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* A value that can't be changed here is plain text: no link, no pencil. */
 .cb-inlineedit-value:not([href], [role="button"]) { cursor: auto; text-decoration: none; }
@@ -57,7 +59,9 @@ table.cb-table tbody tr:has(.cb-inlineedit-form:not([hidden])) { background: non
 /* [shape] hover = "soft": the pointer fills the value with the hover grey, in the controls' corners; the dotted line stays.
    The fill is a ring of the same grey a small step past the words, so nothing moves and the words keep their place. */
 .cb-inlineedit-value { border-radius: var(--cb-radius); }
-.cb-inlineedit-value:is([href], [role="button"]):is(:hover, .cb-is-hover) { background: var(--cb-hover-fill); box-shadow: 0 0 0 var(--cb-gap-tight) var(--cb-hover-fill); }
-.cb-inlineedit-value:is([href], [role="button"]):is(:hover, .cb-is-hover) { text-decoration: underline dotted var(--cb-edge); }
+.cb-inlineedit-value:is([href], [role="button"]):is(.cb-is-hover) { background: var(--cb-hover-fill); box-shadow: 0 0 0 var(--cb-gap-tight) var(--cb-hover-fill); }
+@media (hover: hover) { .cb-inlineedit-value:is([href], [role="button"]):is(:hover, .cb-is-hover) { background: var(--cb-hover-fill); box-shadow: 0 0 0 var(--cb-gap-tight) var(--cb-hover-fill); } }
+.cb-inlineedit-value:is([href], [role="button"]):is(.cb-is-hover) { text-decoration: underline dotted var(--cb-edge); }
+@media (hover: hover) { .cb-inlineedit-value:is([href], [role="button"]):is(:hover, .cb-is-hover) { text-decoration: underline dotted var(--cb-edge); } }
 /* Past the fill's edge, so the pencil and the fill never overlap. */
 .cb-inlineedit-value .cb-icon { inset-inline-end: calc(100% + var(--cb-gap-tight) * 2); }

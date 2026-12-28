@@ -49,6 +49,14 @@
 .cb-stage-play > .cb-progress { flex: 1; width: auto; min-width: 0; margin: 0; }
 .cb-stage-play > :last-child { font-variant-numeric: tabular-nums; }
 
+/* Tools under it (.cb-stage-under round the stage and a strip of buttons): for a sample people read or change, where a
+   button on the picture would cover it. One frame round both; full screen takes both. */
+.cb-stage-under { width: min(100%, var(--cb-line-height) * 24 * (16 / 9)); border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius-outer); overflow: hidden; }
+.cb-stage-under > .cb-stage { width: 100%; border: 0; border-radius: 0; }
+.cb-stage-strip { display: flex; flex-wrap: wrap; gap: var(--cb-inset-1); padding: var(--cb-space-050) var(--cb-inset-1); background: var(--cb-surface, var(--cb-page)); border-top: var(--cb-line-width) solid var(--cb-line); }
+.cb-stage-strip > .cb-stage-full { margin-inline-start: auto; }
+.cb-stage-strip > [hidden] { display: none; }
+
 /* Full screen: one dialog over the whole page, the stage as large as fits at its own shape. */
 .cb-stage-dialog {
   inset: 0;
@@ -69,6 +77,8 @@
 .cb-stage-dialog::backdrop { background: var(--cb-page); }
 /* The screen's edge is the frame now, so the stage drops its own line. */
 .cb-stage-dialog > .cb-stage { width: min(100cqw, 100cqh * var(--cb-stage-ratio)); border: 0; border-radius: 0; }
+.cb-stage-dialog > .cb-stage-under { display: flex; flex-direction: column; width: 100cqw; height: 100cqh; border: 0; border-radius: 0; }
+.cb-stage-dialog > .cb-stage-under > .cb-stage { flex: 1; min-height: 0; aspect-ratio: auto; }
 /* Fill the screen (.cb-stage-fill): for a scene that redraws at any shape, such as a canvas the page draws itself. In the
    page it keeps its shape; in full screen it takes the whole screen, with no bands, and the page redraws at the new
    size (watch the stage with a ResizeObserver; stage.js also sends a "cb-stage" event with detail.full). */

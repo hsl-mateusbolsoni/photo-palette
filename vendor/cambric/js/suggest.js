@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -83,7 +86,9 @@ each(".cb-suggest[data-trigger]:not(.cb-is-open)", (list, n) => {
     move(0);
   };
   const pick = o => {
-    box.setRangeText(`${o.dataset.value || label(o)} `, start, box.selectionStart, "end");
+    if (start < 0) return; // the list was never opened by its trigger: there is nothing typed to replace
+    // The text may have been replaced since the list opened (a script, an undo): the name goes in where the cursor is now.
+    box.setRangeText(`${o.dataset.value || label(o)} `, Math.min(start, box.selectionStart), box.selectionStart, "end");
     close();
     box.focus();
     box.dispatchEvent(new Event("input", { bubbles: true }));

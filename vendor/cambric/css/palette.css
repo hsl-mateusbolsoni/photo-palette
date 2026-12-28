@@ -42,8 +42,10 @@ button.cb-colour-fill:enabled { cursor: copy; }
 .cb-colour-value { font: inherit; font-family: var(--cb-font-mono); font-variant-numeric: tabular-nums; }
 .cb-colour-said { color: var(--cb-muted); }
 .cb-colour-said:not(:empty) { margin-inline-start: var(--cb-inset-1); }
-.cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name, .cb-colour.cb-is-hover .cb-colour-name { text-decoration: underline; }
-button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { border-color: var(--cb-hover); }
+.cb-colour.cb-is-hover .cb-colour-name { text-decoration: underline; }
+@media (hover: hover) { .cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name { text-decoration: underline; } }
+.cb-colour.cb-is-hover .cb-colour-fill { border-color: var(--cb-hover); }
+@media (hover: hover) { button.cb-colour-fill:enabled:hover { border-color: var(--cb-hover); } }
 .cb-colour-fill:focus-visible, .cb-colour.cb-is-focus .cb-colour-fill { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Text on the colour (.cb-colour-sample, on a tile or on the matrix): for a tool whose point is how text reads on a
    colour, the value sits on the fill, in the ink the page sets beside the colour, style="--cb-value-ink:#FFFFFF".
@@ -91,4 +93,5 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
 }
 /* palette: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the name stays plain. */
-.cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name, .cb-colour.cb-is-hover .cb-colour-name { text-decoration: none; }
+.cb-colour.cb-is-hover .cb-colour-name { text-decoration: none; }
+@media (hover: hover) { .cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name { text-decoration: none; } }

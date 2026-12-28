@@ -67,7 +67,8 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
-.cb-toast-close:hover, .cb-toast-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-toast-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+@media (hover: hover) { .cb-toast-close:hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); } }
 .cb-toast-close:focus-visible, .cb-toast-close.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Several toasts stack, the newest first: first to be read and nearest the edge, so the column runs upward. */
 .cb-toast-region {
@@ -115,7 +116,7 @@
 @media (prefers-reduced-motion: reduce) { .cb-toast-stack > .cb-toast { transition: none; } }
 /* toast: dividers-none, from [shape] in the rules. */
 /* No divider before the close button. */
-.cb-toast-close { border-inline-start: 0; border-radius: var(--cb-radius); }
+.cb-toast-close { border-inline-start: 0; border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-050)); }
 /* toast: status-colour, from [shape] in the rules. */
 /* [shape] status = "colour": a failed toast's icon takes the danger colour; the icon's shape and the words say it too. */
 .cb-toast-danger > .cb-icon { color: var(--cb-danger); }
@@ -123,8 +124,9 @@
 /* [shape] buttons = "spaced": the close button stands inside the toast as a rounded button with room around it,
    not joined to its edge. It fills with the softer grey on hover. */
 .cb-toast { --cb-toast-row: calc(var(--cb-target) + var(--cb-space-050) * 2); padding-inline-end: var(--cb-space-050); }
-.cb-toast-close { align-self: center; margin: var(--cb-space-050) 0; border: 0; border-radius: var(--cb-radius); }
-.cb-toast-close:hover, .cb-toast-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+.cb-toast-close { align-self: center; margin: var(--cb-space-050) 0; border: 0; border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-050)); }
+.cb-toast-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-toast-close:hover { box-shadow: none; background: var(--cb-hover-fill); } }
 /* toast: elevation-frost, from [elevation] in the rules. */
 /* Frosted, from [elevation] frost in the rules: the toast's fill lets a little of the page through, blurred, and the
    text inside takes the frost colours, which the build solves to keep their contrast over the worst case behind.

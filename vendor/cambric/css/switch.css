@@ -36,7 +36,8 @@
   border: var(--cb-line-width) solid var(--cb-text);
 }
 .cb-switch input:checked::before { inset-inline-start: auto; inset-inline-end: var(--cb-switch-gap); background: var(--cb-text); }
-.cb-switch:hover, .cb-switch.cb-is-hover { text-decoration: underline; }
+.cb-switch.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-switch:hover { text-decoration: underline; } }
 .cb-switch input:focus-visible, .cb-switch.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-switch:has(:disabled), .cb-switch.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
 .cb-switch input:disabled, .cb-switch.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); }
@@ -47,7 +48,8 @@
 .cb-switch input, .cb-switch input::before { border-radius: var(--cb-radius-full); }
 /* switch: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": no underline. */
-.cb-switch:hover, .cb-switch.cb-is-hover { text-decoration: none; }
+.cb-switch.cb-is-hover { text-decoration: none; }
+@media (hover: hover) { .cb-switch:hover { text-decoration: none; } }
 /* switch: forms-soft, from [shape] in the rules. */
 /* [shape] forms = "soft": on fills the track with the text colour and the knob turns the surface colour, as the
    checkbox fills when ticked; off is a grey track with a white knob. Position still says it as well as fill. */

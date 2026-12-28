@@ -16,7 +16,7 @@
 .cb-swarm-name:first-of-type { top: 0; }
 .cb-swarm-end { justify-content: flex-end; font-weight: 700; }
 .cb-swarm-x { display: flex; justify-content: space-between; max-width: calc(var(--cb-line-height) * 20); color: var(--cb-muted); }
-.cb-swarm > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-swarm > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* swarm: charts-colour, from [shape] in the rules. */
 /* [shape] charts = "colour": the crowd takes a soft step of the first chart colour, the odd ones all of it. */
 .cb-swarm-plot circle { fill: color-mix(in srgb, var(--cb-chart-1) 55%, var(--cb-surface, var(--cb-page))); }

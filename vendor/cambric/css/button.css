@@ -16,11 +16,13 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
-.cb-button:hover, .cb-button.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+.cb-button.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-button:hover { text-decoration: underline; border-color: var(--cb-hover); } }
 .cb-button:focus-visible, .cb-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-button-primary { background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); border-color: var(--cb-accent, var(--cb-selected)); }
 /* The main action under the pointer: its own hover step (the accent itself where the system has no hue, so it stays inverse). */
-.cb-button-primary:hover, .cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); }
+.cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); }
+@media (hover: hover) { .cb-button-primary:hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); } }
 .cb-button[aria-pressed] { padding: 0 var(--cb-inset-1); gap: 0; }
 .cb-button[aria-pressed]::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
 .cb-button[aria-pressed]::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
@@ -37,7 +39,8 @@
 /* Tertiary: the least weight. Words alone, no box, for the actions people rarely need: Cancel beside a primary, Show more, Edit.
    It keeps the full target height, so it's as easy to press as any button. Line tabs share this text style. */
 .cb-button-tertiary { border-color: transparent; padding: 0 var(--cb-inset-1); }
-.cb-button-tertiary:hover, .cb-button-tertiary.cb-is-hover { border-color: transparent; }
+.cb-button-tertiary.cb-is-hover { border-color: transparent; }
+@media (hover: hover) { .cb-button-tertiary:hover { border-color: transparent; } }
 .cb-button-tertiary:disabled, .cb-button-tertiary.cb-is-disabled { border-color: transparent; }
 /* Pressed: a key going down. The fill takes the press colour for as long as the pointer or key is down; primary keeps its colour and gains an inner ring. */
 .cb-button:active:not(:disabled), .cb-button.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
@@ -87,7 +90,8 @@
 @media (prefers-reduced-motion: reduce) { .cb-button-spin::before { animation: none; } }
 .cb-button.cb-is-still .cb-button-spin::before { animation: none; }
 /* Held down while loading: nothing changes, as it takes no press. */
-.cb-button:is([aria-busy="true"], .cb-is-loading):is(:hover, .cb-is-hover, :active, .cb-is-press) { color: transparent; box-shadow: none; }
+.cb-button:is([aria-busy="true"], .cb-is-loading):is(.cb-is-hover, :active, .cb-is-press) { color: transparent; box-shadow: none; }
+@media (hover: hover) { .cb-button:is([aria-busy="true"], .cb-is-loading):is(:hover, .cb-is-hover, :active, .cb-is-press) { color: transparent; box-shadow: none; } }
 /* No icon to draw: when the page can't reach icons.svg (or the drawing isn't in it), the button script marks an
    icon-only button .cb-is-bare and it shows its name in words instead of an empty box. */
 .cb-button-icon.cb-is-bare { width: auto; padding: 0 var(--cb-pad-control); }
@@ -101,8 +105,10 @@
 /* button: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the pointer fills a button with the hover grey; nothing underlines. The primary button takes
    its own hover step, a darker accent solved and checked for contrast with its text, never a see-through fill. */
-.cb-button:hover, .cb-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
-.cb-button-primary:hover, .cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
+.cb-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-button:hover { text-decoration: none; background: var(--cb-hover-fill); } }
+.cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
+@media (hover: hover) { .cb-button-primary:hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); } }
 /* A tertiary button keeps the same padding as the others, so its hover fill is a whole button, not a tight box round its word. */
 .cb-button-tertiary { padding: 0 var(--cb-pad-control); }
 /* button: status-colour, from [shape] in the rules. */
@@ -111,7 +117,8 @@
 .cb-button-danger:active:not(:disabled), .cb-button-danger.cb-is-press { background: var(--cb-danger); color: var(--cb-on-danger); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-danger); }
 .cb-button-danger:is([aria-busy="true"], .cb-is-loading) .cb-button-spin { color: var(--cb-on-danger); }
 /* Danger keeps its colour under the pointer, like the primary button; the soft grey hover fill is for plain buttons. */
-.cb-button-danger:hover, .cb-button-danger.cb-is-hover { background: var(--cb-danger); border-color: var(--cb-danger); color: var(--cb-on-danger); }
+.cb-button-danger.cb-is-hover { background: var(--cb-danger); border-color: var(--cb-danger); color: var(--cb-on-danger); }
+@media (hover: hover) { .cb-button-danger:hover { background: var(--cb-danger); border-color: var(--cb-danger); color: var(--cb-on-danger); } }
 /* button: loaders-drawn, from [shape] in the rules. */
 /* [shape] loaders = "drawn": a loading button carries a ring in place of the turning character, or three dots:
    cb-button-spin with cb-button-dots. */

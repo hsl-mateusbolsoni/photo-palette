@@ -26,7 +26,8 @@
 .cb-colourpicker-well input::-webkit-color-swatch-wrapper { padding: 0; }
 .cb-colourpicker-well input::-webkit-color-swatch { border: 0; border-radius: var(--cb-radius); }
 .cb-colourpicker-well input::-moz-color-swatch { border: 0; border-radius: var(--cb-radius); }
-.cb-colourpicker-well:hover input, .cb-colourpicker-well.cb-is-hover input { border-color: var(--cb-hover); }
+.cb-colourpicker-well.cb-is-hover input { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-colourpicker-well:hover input { border-color: var(--cb-hover); } }
 .cb-colourpicker-well input:focus-visible, .cb-colourpicker-well.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-colourpicker-well:has(:disabled) { color: var(--cb-disabled); cursor: not-allowed; }
 .cb-colourpicker-well input:disabled { border-style: dashed; border-color: var(--cb-disabled-line); }

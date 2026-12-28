@@ -4,12 +4,14 @@
    and the input works on its own (type, or use the arrow keys). Forced-state classes (.cb-is-*) are for the docs' States grid. */
 .cb-stepper { display: inline-flex; max-width: 100%; }
 .cb-stepper input { width: calc(var(--cb-inset-2) * 4); text-align: center; border-radius: 0; font-variant-numeric: tabular-nums; }
-.cb-stepper input:hover, .cb-stepper input.cb-is-hover { z-index: var(--cb-layer-raise); }
+.cb-stepper input.cb-is-hover { z-index: var(--cb-layer-raise); }
+@media (hover: hover) { .cb-stepper input:hover { z-index: var(--cb-layer-raise); } }
 .cb-stepper input:focus-visible, .cb-stepper input.cb-is-focus { z-index: var(--cb-layer-focus); }
 .cb-stepper .cb-button { flex: none; border-color: var(--cb-edge); border-radius: 0; }
 .cb-stepper .cb-button:first-child { margin-inline-end: calc(var(--cb-line-width) * -1); border-start-start-radius: var(--cb-radius); border-start-end-radius: 0; border-end-end-radius: 0; border-end-start-radius: var(--cb-radius); }
 .cb-stepper .cb-button:last-child { margin-inline-start: calc(var(--cb-line-width) * -1); border-start-start-radius: 0; border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); border-end-start-radius: 0; }
-.cb-stepper .cb-button:hover, .cb-stepper .cb-button.cb-is-hover { z-index: var(--cb-layer-raise); border-color: var(--cb-hover); }
+.cb-stepper .cb-button.cb-is-hover { z-index: var(--cb-layer-raise); border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-stepper .cb-button:hover { z-index: var(--cb-layer-raise); border-color: var(--cb-hover); } }
 .cb-stepper .cb-button:focus-visible, .cb-stepper .cb-button.cb-is-focus { z-index: var(--cb-layer-focus); }
 .cb-stepper .cb-button:disabled { border-color: var(--cb-disabled-line); }
 /* Read-only: the number stands on its own, on the read-only input's rule; the buttons go, as they would change it. */
@@ -33,18 +35,21 @@
    field with buttons inside; the focus ring goes round the whole box. */
 @media (scripting: enabled) {
   .cb-stepper { border: var(--cb-line-width) solid var(--cb-edge); border-radius: var(--cb-radius); background: var(--cb-surface, var(--cb-page)); }
-  .cb-stepper:hover, .cb-stepper.cb-is-hover { border-color: var(--cb-hover); }
+  .cb-stepper.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-stepper:hover { border-color: var(--cb-hover); } }
   .cb-stepper:has(input:focus-visible), .cb-stepper:has(input.cb-is-focus) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
   .cb-stepper input, .cb-stepper input:focus-visible, .cb-stepper input.cb-is-focus, .cb-stepper input[aria-invalid="true"], .cb-stepper input.cb-is-invalid { border: 0; outline: none; box-shadow: none; background: none; height: calc(var(--cb-target) - var(--cb-line-width) * 2); }
   .cb-stepper .cb-button, .cb-stepper .cb-button:first-child, .cb-stepper .cb-button:last-child {
     margin: 0; border: 0; border-radius: calc(var(--cb-radius) - var(--cb-line-width)); background: none;
     width: calc(var(--cb-target) - var(--cb-line-width) * 2); min-width: 0; height: calc(var(--cb-target) - var(--cb-line-width) * 2); padding: 0; justify-content: center;
   }
-  .cb-stepper .cb-button:hover:not(:disabled), .cb-stepper .cb-button.cb-is-hover { background: var(--cb-tint); }
+  .cb-stepper .cb-button.cb-is-hover { background: var(--cb-tint); }
+@media (hover: hover) { .cb-stepper .cb-button:hover:not(:disabled) { background: var(--cb-tint); } }
   .cb-stepper .cb-button:focus-visible, .cb-stepper .cb-button.cb-is-focus { outline-offset: calc(var(--cb-focus-width) * -1); }
   .cb-stepper:has(input[aria-invalid="true"]), .cb-stepper:has(.cb-is-invalid), .cb-stepper.cb-is-invalid { border-color: var(--cb-danger); box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); }
   .cb-stepper:has(input:disabled), .cb-stepper.cb-is-disabled { border-style: solid; border-color: var(--cb-disabled-line); background: var(--cb-sunken, var(--cb-page)); }
-  .cb-stepper:has(input[readonly]), .cb-stepper:has(input[readonly]):hover { background: transparent; border-color: transparent; border-radius: 0; }
+  .cb-stepper:has(input[readonly]) { background: transparent; border-color: transparent; border-radius: 0; }
+@media (hover: hover) { .cb-stepper:has(input[readonly]):hover { background: transparent; border-color: transparent; border-radius: 0; } }
   .cb-stepper input[readonly] { padding-inline: 0; border-bottom: var(--cb-line-width) solid var(--cb-line); }
 }
 /* On touch, minus and plus take the full target width, and the number the full height over the box's own line,

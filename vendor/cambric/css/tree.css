@@ -25,7 +25,8 @@
 summary.cb-tree-item::before { color: var(--cb-muted); }
 details[open] > summary.cb-tree-item::before { content: var(--cb-mark-open) / ""; }
 .cb-tree-name { min-width: 0; overflow-wrap: anywhere; }
-.cb-tree-item:hover .cb-tree-name, .cb-tree-item.cb-is-hover .cb-tree-name { text-decoration: underline; }
+.cb-tree-item.cb-is-hover .cb-tree-name { text-decoration: underline; }
+@media (hover: hover) { .cb-tree-item:hover .cb-tree-name { text-decoration: underline; } }
 .cb-tree-item:focus-visible, .cb-tree-item.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); z-index: var(--cb-layer-raise); }
 .cb-tree-item[aria-current] { font-weight: 700; }
 /* The current mark sits in the gutter, out of the flow, so nothing moves when the current item changes. */
@@ -47,8 +48,10 @@ details[open] > summary.cb-tree-item::before { content: var(--cb-mark-open) / ""
 :is(.cb-tree-item, .cb-tree-empty):is([data-density="compact"] *) { min-height: var(--cb-target-compact); }
 /* tree: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": an item fills, no underline. */
-.cb-tree-item:hover .cb-tree-name, .cb-tree-item.cb-is-hover .cb-tree-name { text-decoration: none; }
-.cb-tree-item:hover, .cb-tree-item.cb-is-hover { background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+.cb-tree-item.cb-is-hover .cb-tree-name { text-decoration: none; }
+@media (hover: hover) { .cb-tree-item:hover .cb-tree-name { text-decoration: none; } }
+.cb-tree-item.cb-is-hover { background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+@media (hover: hover) { .cb-tree-item:hover { background: var(--cb-hover-fill); border-radius: var(--cb-radius); } }
 /* The current shelf is bold on the tint, with no mark in the gutter, like the side nav. */
 .cb-tree-item[aria-current] { background: var(--cb-tint); border-radius: var(--cb-radius); }
 .cb-tree-item[aria-current]::after { content: none; }

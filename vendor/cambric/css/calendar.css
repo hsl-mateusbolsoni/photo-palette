@@ -37,7 +37,8 @@
 .cb-calendar-day[aria-current="date"] { font-weight: 700; }
 .cb-calendar-day[aria-current="date"]::before, .cb-calendar-day[aria-current="date"]::after { color: inherit; }
 .cb-calendar-outside { color: var(--cb-muted); }
-.cb-calendar-day:hover, .cb-calendar-day.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+.cb-calendar-day.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-calendar-day:hover { text-decoration: underline; border-color: var(--cb-hover); } }
 .cb-calendar-in { background: var(--cb-tint); color: var(--cb-text); border-radius: 0; }
 td:first-child > .cb-calendar-in { border-start-start-radius: var(--cb-radius); border-end-start-radius: var(--cb-radius); }
 td:last-child > .cb-calendar-in { border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); }
@@ -70,5 +71,7 @@ td:last-child > .cb-calendar-in { border-start-end-radius: var(--cb-radius); bor
 .cb-calendar-day[aria-current="date"]:not([aria-pressed="true"]) { background: var(--cb-tint); }
 /* calendar: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a day fills with the hover grey; the chosen day keeps its fill. */
-.cb-calendar-day:hover, .cb-calendar-day.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
-.cb-calendar-day[aria-pressed="true"]:hover, .cb-calendar-day[aria-pressed="true"].cb-is-hover { background: var(--cb-selected); }
+.cb-calendar-day.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-calendar-day:hover { text-decoration: none; background: var(--cb-hover-fill); } }
+.cb-calendar-day[aria-pressed="true"].cb-is-hover { background: var(--cb-selected); }
+@media (hover: hover) { .cb-calendar-day[aria-pressed="true"]:hover { background: var(--cb-selected); } }

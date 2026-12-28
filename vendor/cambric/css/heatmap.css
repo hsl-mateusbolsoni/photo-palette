@@ -5,7 +5,7 @@
    A day with no record (.cb-heatmap-none) is a dashed box, so it never reads as zero. */
 .cb-heatmap { margin: 0; }
 .cb-heatmap table { width: calc(100% + var(--cb-line-width) * 8); table-layout: fixed; border-collapse: separate; border-spacing: calc(var(--cb-line-width) * 4); margin: calc(var(--cb-line-width) * -4); }
-.cb-heatmap figcaption { color: var(--cb-muted); margin-top: var(--cb-space-1); }
+.cb-heatmap figcaption { max-width: var(--cb-width-text); text-wrap: pretty; color: var(--cb-muted); margin-top: var(--cb-space-1); }
 .cb-heatmap th { padding: 0; font-weight: 400; color: var(--cb-muted); text-align: center; vertical-align: bottom; overflow-wrap: anywhere; }
 .cb-heatmap th abbr { text-decoration: none; }
 .cb-heatmap td { padding: 0; }
@@ -17,7 +17,7 @@
   height: var(--cb-line-height);
   vertical-align: middle;
   border: var(--cb-line-width) solid var(--cb-chart-quiet);
-  border-radius: var(--cb-radius);
+  border-radius: min(var(--cb-radius), var(--cb-line-height) * 0.28); /* capped, so a swatch stays a square */
   color: var(--cb-text);
 }
 .cb-heatmap td .cb-heatmap-cell { display: block; width: 100%; height: calc(var(--cb-line-height) * 1.75); padding-inline: var(--cb-space-050); overflow: hidden; }

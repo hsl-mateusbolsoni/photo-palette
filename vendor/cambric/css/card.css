@@ -64,8 +64,10 @@
 }
 /* The one action sits at the foot, so actions line up across a row of cards of different lengths. */
 .cb-card-action { display: flex; margin-top: auto; padding-top: var(--cb-space-1); }
-a.cb-card:hover, a.cb-card.cb-is-hover { border-color: var(--cb-hover); }
-a.cb-card:hover .cb-card-title, a.cb-card.cb-is-hover .cb-card-title { text-decoration: underline; }
+a.cb-card.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { a.cb-card:hover { border-color: var(--cb-hover); } }
+a.cb-card.cb-is-hover .cb-card-title { text-decoration: underline; }
+@media (hover: hover) { a.cb-card:hover .cb-card-title { text-decoration: underline; } }
 a.cb-card:focus-visible, a.cb-card.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 a.cb-card:not([href]), .cb-card.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; cursor: not-allowed; }
 a.cb-card:not([href]) .cb-card-image, .cb-card.cb-is-disabled .cb-card-image { color: var(--cb-disabled); }
@@ -78,8 +80,10 @@ a.cb-card:not([href]) .cb-card-image, .cb-card.cb-is-disabled .cb-card-image { c
 .cb-card-link::after { content: ""; position: absolute; inset: 0; z-index: var(--cb-layer-raise); }
 .cb-card-link:focus-visible { outline: 0; }
 .cb-card-over { position: relative; z-index: var(--cb-layer-focus); }
-.cb-card:has(.cb-card-link:hover), .cb-card.cb-is-hover:has(.cb-card-link) { border-color: var(--cb-hover); }
-.cb-card:has(.cb-card-link:hover) .cb-card-link, .cb-card.cb-is-hover .cb-card-link { text-decoration: underline; }
+.cb-card.cb-is-hover:has(.cb-card-link) { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-card:has(.cb-card-link:hover) { border-color: var(--cb-hover); } }
+.cb-card.cb-is-hover .cb-card-link { text-decoration: underline; }
+@media (hover: hover) { .cb-card:has(.cb-card-link:hover) .cb-card-link { text-decoration: underline; } }
 .cb-card:has(.cb-card-link:focus-visible), .cb-card.cb-is-focus:has(.cb-card-link) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Type role: text-title. */
 .cb-card-title { font-size: var(--cb-text-title); line-height: var(--cb-text-title-line); }
@@ -101,8 +105,13 @@ a.cb-card:not([href]) .cb-card-image, .cb-card.cb-is-disabled .cb-card-image { c
 /* card: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a card that is a link fills with the soft grey and darkens its outline, as a choice card, a list
    row and a button do; its title stays plain. */
-a.cb-card:hover .cb-card-title, a.cb-card.cb-is-hover .cb-card-title { text-decoration: none; }
-a.cb-card[href]:hover, a.cb-card.cb-is-hover { background: var(--cb-hover-fill); }
-.cb-card:has(.cb-card-link:hover) .cb-card-link, .cb-card.cb-is-hover .cb-card-link { text-decoration: none; }
-.cb-card:has(.cb-card-link:hover), .cb-card.cb-is-hover:has(.cb-card-link) { background: var(--cb-hover-fill); }
-a.cb-card[href]:hover > .cb-card-icon, .cb-card.cb-is-hover > .cb-card-icon, .cb-card:has(.cb-card-link:hover) > .cb-card-icon { background: var(--cb-surface, var(--cb-page)); }
+a.cb-card.cb-is-hover .cb-card-title { text-decoration: none; }
+@media (hover: hover) { a.cb-card:hover .cb-card-title { text-decoration: none; } }
+a.cb-card.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { a.cb-card[href]:hover { background: var(--cb-hover-fill); } }
+.cb-card.cb-is-hover .cb-card-link { text-decoration: none; }
+@media (hover: hover) { .cb-card:has(.cb-card-link:hover) .cb-card-link { text-decoration: none; } }
+.cb-card.cb-is-hover:has(.cb-card-link) { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-card:has(.cb-card-link:hover) { background: var(--cb-hover-fill); } }
+.cb-card.cb-is-hover > .cb-card-icon { background: var(--cb-surface, var(--cb-page)); }
+@media (hover: hover) { a.cb-card[href]:hover > .cb-card-icon, .cb-card:has(.cb-card-link:hover) > .cb-card-icon { background: var(--cb-surface, var(--cb-page)); } }

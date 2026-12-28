@@ -25,7 +25,8 @@
 .cb-sitemenu-button::after { content: var(--cb-mark-here-after) / ""; margin-inline-start: calc(var(--cb-gap-icon) * -1); color: transparent; }
 .cb-sitemenu-button .cb-icon { flex: none; }
 .cb-sitemenu-group[open] > .cb-sitemenu-button .cb-icon { transform: scaleY(-1); }
-.cb-sitemenu-button:hover, .cb-sitemenu-button.cb-is-hover { text-decoration: underline; }
+.cb-sitemenu-button.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-sitemenu-button:hover { text-decoration: underline; } }
 .cb-sitemenu-button:focus-visible, .cb-sitemenu-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
 /* Here: the group that holds the current page is bold between the here marks, as the current link is. */
 .cb-sitemenu-group:has(.cb-sitemenu-link[aria-current="page"]) > .cb-sitemenu-button { font-weight: 700; }
@@ -74,7 +75,8 @@
 .cb-topnav .cb-sitemenu-links .cb-sitemenu-link::before, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link::after { content: none; }
 .cb-sitemenu-title { text-underline-offset: calc(var(--cb-line-width) * 3); }
 .cb-sitemenu-note { color: var(--cb-muted); }
-.cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover .cb-sitemenu-title, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover .cb-sitemenu-title { text-decoration: underline; }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover .cb-sitemenu-title { text-decoration: underline; }
+@media (hover: hover) { .cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover .cb-sitemenu-title { text-decoration: underline; } }
 .cb-topnav .cb-sitemenu-links .cb-sitemenu-link:focus-visible, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
 /* The current page in a panel: its title bold, and said as the current page. */
 .cb-topnav .cb-sitemenu-links .cb-sitemenu-link[aria-current="page"] .cb-sitemenu-title { font-weight: 700; }
@@ -102,14 +104,17 @@
 /* sitemenu: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a group's word fills on hover; the open one sits on the tint, not inverse. The panel has a
    small inset, so each link fills as its own rounded row. */
-.cb-sitemenu-button:hover, .cb-sitemenu-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+.cb-sitemenu-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+@media (hover: hover) { .cb-sitemenu-button:hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); } }
 .cb-sitemenu-group[open] > .cb-sitemenu-button { background: var(--cb-tint); color: var(--cb-text); }
 .cb-sitemenu-button:focus-visible, .cb-sitemenu-button.cb-is-focus { outline-offset: 0; }
 .cb-sitemenu-group[open] > .cb-sitemenu-button:is(:focus-visible, .cb-is-focus) { outline-color: var(--cb-focus, var(--cb-text)); }
 .cb-sitemenu-panel { padding: var(--cb-space-050); margin-top: var(--cb-space-050); }
-.cb-topnav .cb-sitemenu-links .cb-sitemenu-link { border-radius: var(--cb-radius); }
-.cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover { background: var(--cb-hover-fill); }
-.cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover .cb-sitemenu-title, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover .cb-sitemenu-title { text-decoration: none; }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link { border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-050)); }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover { background: var(--cb-hover-fill); } }
+.cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-hover .cb-sitemenu-title { text-decoration: none; }
+@media (hover: hover) { .cb-topnav .cb-sitemenu-links .cb-sitemenu-link:hover .cb-sitemenu-title { text-decoration: none; } }
 .cb-topnav .cb-sitemenu-links .cb-sitemenu-link:focus-visible, .cb-topnav .cb-sitemenu-links .cb-sitemenu-link.cb-is-focus { outline-offset: 0; }
 /* sitemenu: elevation-frost, from [elevation] in the rules. */
 /* Frosted, from [elevation] frost in the rules: the panel's fill lets a little of the page through, blurred, and the

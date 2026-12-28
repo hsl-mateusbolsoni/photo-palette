@@ -33,8 +33,9 @@
   border-radius: calc(var(--cb-radius) / 2);
 }
 .cb-chip[aria-pressed="true"]::before { background: var(--cb-text); }
-.cb-chip-count { color: var(--cb-muted); }
-.cb-chip:hover, .cb-chip.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+.cb-chip-count { font-variant-numeric: tabular-nums; color: var(--cb-muted); }
+.cb-chip.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-chip:hover { text-decoration: underline; border-color: var(--cb-hover); } }
 .cb-chip:focus-visible, .cb-chip.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-chip:disabled, .cb-chip.cb-is-disabled {
   color: var(--cb-disabled);
@@ -66,7 +67,8 @@
 }
 /* chips: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a chip fills, no underline. */
-.cb-chip:hover, .cb-chip.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-chip.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-chip:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 /* An on chip sits on the tint with a tick before its name; an off chip is a plain outline with no square. */
 .cb-chip { padding-inline-start: var(--cb-inset-2); }
 .cb-chip::before { display: none; width: calc(var(--cb-line-height) / 4); height: calc(var(--cb-line-height) / 2.5); margin: 0 var(--cb-space-025) calc(var(--cb-line-width) * 2); border: 0; border-inline-end: calc(var(--cb-line-width) * 2) solid currentColor; border-bottom: calc(var(--cb-line-width) * 2) solid currentColor; border-radius: 0; background: none; transform: rotate(45deg); }

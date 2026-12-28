@@ -6,7 +6,7 @@
 .cb-finding-label { margin: 0; color: var(--cb-muted); }
 .cb-finding-text {
   margin: 0;
-  max-width: var(--cb-width-lg);  /* a reading width: the measure alone is one character */
+  max-width: min(var(--cb-width-lg), var(--cb-width-text));
   font-size: var(--cb-text-xl);
   line-height: var(--cb-text-xl-line);
   font-weight: 700;

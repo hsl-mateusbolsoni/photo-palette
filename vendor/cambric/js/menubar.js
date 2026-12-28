@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -85,7 +88,7 @@ document.addEventListener("keydown", e => {
   const to = menus[next];
   if (menu.open) { menubarOpen(bar, to, !onWord); return; }
   menubarStop(bar, to.querySelector(":scope > summary"));
-  to.querySelector(":scope > summary").focus();
+  to.querySelector(":scope > summary")?.focus();
 });
 // Optional: Alt and a menu's access letter (<u class="cb-menu-key"> in its word) opens that menu on its first item, as
 // text-mode menu bars did. Alt+Shift and the letter does the same, for a browser that keeps Alt and a letter for

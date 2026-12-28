@@ -17,7 +17,8 @@
 }
 .cb-textarea::placeholder { color: var(--cb-muted); opacity: 1; }
 .cb-textarea:focus-visible, .cb-textarea.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
-.cb-textarea:hover, .cb-textarea.cb-is-hover { border-color: var(--cb-hover); }
+.cb-textarea.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-textarea:hover { border-color: var(--cb-hover); } }
 /* Invalid: a solid bar down the left edge, so it never looks like focus (an outline) or hover (a darker border). */
 .cb-textarea[aria-invalid="true"], .cb-textarea.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
 .cb-textarea:disabled, .cb-textarea.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; resize: none; }
@@ -25,7 +26,7 @@
    leaving the value on a rule like a filled-in form, so it reads as an answer rather than a field. Text keeps full contrast;
    a disabled field is the one that fades. */
 .cb-textarea[readonly], .cb-textarea.cb-is-readonly { background: transparent; border-color: transparent; border-bottom-color: var(--cb-line); border-radius: 0; padding-inline: 0; cursor: default; }
-.cb-textarea[readonly]:hover, .cb-textarea.cb-is-readonly:hover { border-color: transparent; border-bottom-color: var(--cb-line); }
+@media (hover: hover) { .cb-textarea[readonly]:hover, .cb-textarea.cb-is-readonly:hover { border-color: transparent; border-bottom-color: var(--cb-line); } }
 /* Nothing to type, so no grip. */
 .cb-textarea[readonly], .cb-textarea.cb-is-readonly { resize: none; }
 /* On a phone it grows as people type, so the text isn't a scroll inside a scroll, until half the screen; then it scrolls.

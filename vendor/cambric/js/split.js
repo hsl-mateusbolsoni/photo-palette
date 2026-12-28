@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -26,7 +29,9 @@ const each = (() => {
 // Optional: when a row's details open by their address (#id), that row becomes the selected one. The split works without this.
 {
   const sync = () => {
-    const pane = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {} // a mangled address (%E0%A4%A) is looked up as written
+    const pane = id && document.getElementById(id);
     if (!pane || !pane.classList.contains("cb-split-pane")) return;
     for (const row of pane.closest(".cb-split").querySelectorAll(".cb-split-row")) {
       const li = row.closest("li");

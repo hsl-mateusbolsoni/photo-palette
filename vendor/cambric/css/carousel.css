@@ -53,7 +53,8 @@
 .cb-carousel-picks > li { flex: 1 1 0; min-width: 0; max-width: calc(var(--cb-inset-2) * 6); }
 .cb-carousel-picks a { display: block; min-height: var(--cb-target); border: calc(var(--cb-line-width) * 2) solid transparent; border-radius: var(--cb-radius); overflow: hidden; }
 .cb-carousel-picks .cb-carousel-picture { border-radius: 0; height: 100%; min-height: var(--cb-target); }
-.cb-carousel-picks a:hover, .cb-carousel-picks a.cb-is-hover { border-color: var(--cb-edge); }
+.cb-carousel-picks a.cb-is-hover { border-color: var(--cb-edge); }
+@media (hover: hover) { .cb-carousel-picks a:hover { border-color: var(--cb-edge); } }
 .cb-carousel-picks a[aria-current] { border-color: var(--cb-text); }
 .cb-carousel-picks a:focus-visible, .cb-carousel-picks a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 @media (prefers-reduced-motion: reduce) { .cb-carousel-list { scroll-behavior: auto; } }

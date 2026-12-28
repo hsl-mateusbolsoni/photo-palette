@@ -17,6 +17,10 @@
   font: inherit;
   cursor: pointer;
 }
+/* The font: inherit above would win over the shared touch size, and an iPhone zooms into a field under 16 px. */
+@media (pointer: coarse) {
+  .cb-select select { font-size: var(--cb-font-size-field); }
+}
 .cb-select .cb-icon {
   position: absolute;
   top: 50%;
@@ -25,7 +29,8 @@
   pointer-events: none;
 }
 .cb-select select:focus-visible, .cb-select.cb-is-focus select { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
-.cb-select select:hover, .cb-select.cb-is-hover select { border-color: var(--cb-hover); }
+.cb-select.cb-is-hover select { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-select select:hover { border-color: var(--cb-hover); } }
 .cb-select select[aria-invalid="true"], .cb-select.cb-is-invalid select { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
 .cb-select:has(:disabled), .cb-select.cb-is-disabled { color: var(--cb-disabled); }
 .cb-select select:disabled, .cb-select.cb-is-disabled select { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }

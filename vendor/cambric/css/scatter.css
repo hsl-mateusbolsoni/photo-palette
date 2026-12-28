@@ -69,7 +69,7 @@
 .cb-scatter-x > :first-child { justify-content: flex-start; }
 .cb-scatter-x > :last-child { justify-content: flex-end; }
 .cb-scatter > figcaption, .cb-scatter > details { grid-column: 1 / -1; }
-.cb-scatter > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-scatter > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* Reading a value (scatter.js): the other dots fade. */
 .cb-scatter-plot { touch-action: pan-y; }
 .cb-scatter.cb-is-reading .cb-scatter-plot > i:not(.cb-is-picked) { opacity: 0.35; }

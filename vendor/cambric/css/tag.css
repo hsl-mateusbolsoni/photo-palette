@@ -41,7 +41,8 @@
   transform: translate(-50%, -50%);
 }
 .cb-tag-remove:focus-visible { outline: none; }
-.cb-tag:has(.cb-tag-remove:hover) .cb-tag-label, .cb-tag:has(.cb-tag-remove.cb-is-hover) .cb-tag-label { text-decoration: underline; }
+.cb-tag:has(.cb-tag-remove.cb-is-hover) .cb-tag-label { text-decoration: underline; }
+@media (hover: hover) { .cb-tag:has(.cb-tag-remove:hover) .cb-tag-label { text-decoration: underline; } }
 .cb-tag:has(.cb-tag-remove:focus-visible), .cb-tag:has(.cb-tag-remove.cb-is-focus) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-tag:has(.cb-tag-remove:disabled), .cb-tag.cb-is-disabled {
   background: var(--cb-surface, var(--cb-page));
@@ -54,4 +55,5 @@
 .cb-tags + * { margin-top: var(--cb-space-1); }
 /* tag: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": no underline. */
-.cb-tag:has(.cb-tag-remove:hover) .cb-tag-label, .cb-tag:has(.cb-tag-remove.cb-is-hover) .cb-tag-label { text-decoration: none; }
+.cb-tag:has(.cb-tag-remove.cb-is-hover) .cb-tag-label { text-decoration: none; }
+@media (hover: hover) { .cb-tag:has(.cb-tag-remove:hover) .cb-tag-label { text-decoration: none; } }

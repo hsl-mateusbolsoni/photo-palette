@@ -13,7 +13,8 @@
   text-decoration: none;
   text-underline-offset: calc(var(--cb-line-width) * 3);
 }
-.cb-sidenav a:hover, .cb-sidenav a.cb-is-hover { text-decoration: underline; }
+.cb-sidenav a.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-sidenav a:hover { text-decoration: underline; } }
 .cb-sidenav a[aria-current="page"] { font-weight: 700; }
 /* The marker sits in the left gutter, out of the flow, so the hover underline stays under the label only. */
 .cb-sidenav a[aria-current="page"]::before {
@@ -51,7 +52,8 @@
 .cb-sidenav-sub > summary::-webkit-details-marker { display: none; }
 .cb-sidenav-sub > summary::after { content: var(--cb-mark-closed) / ""; margin-inline-start: auto; color: var(--cb-muted); }
 .cb-sidenav-sub[open] > summary::after { content: var(--cb-mark-open) / ""; }
-.cb-sidenav-sub > summary:hover, .cb-sidenav-sub > summary.cb-is-hover { text-decoration: underline; }
+.cb-sidenav-sub > summary.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-sidenav-sub > summary:hover { text-decoration: underline; } }
 .cb-sidenav-sub > summary:focus-visible, .cb-sidenav-sub > summary.cb-is-focus { position: relative; outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); z-index: var(--cb-layer-raise); }
 .cb-sidenav .cb-sidenav-sub a { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2) * 2); }
 .cb-sidenav .cb-sidenav-sub a[aria-current="page"]::before { inset-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
@@ -87,7 +89,8 @@
 @media (max-width: 599px) { .cb-sidenav:not(.cb-sidenav-rail) { max-width: none; } }
 /* sidenav: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": links fill as rounded rows on hover. */
-.cb-sidenav a:hover, .cb-sidenav a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+.cb-sidenav a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+@media (hover: hover) { .cb-sidenav a:hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); } }
 /* The current page is a rounded row on the tint, the way a soft system marks where you are; no gutter marker. */
 .cb-sidenav a { padding-inline-start: var(--cb-inset-1); border-radius: var(--cb-radius); }
 .cb-sidenav a[aria-current="page"] { background: var(--cb-tint); }
@@ -95,7 +98,8 @@
 /* Headings and the summary of a nested group line up with the links; nested links sit one step in. */
 .cb-sidenav-heading, .cb-sidenav-sub > summary { padding-inline-start: var(--cb-inset-1); }
 .cb-sidenav-sub > summary { border-radius: var(--cb-radius); }
-.cb-sidenav-sub > summary:hover, .cb-sidenav-sub > summary.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-sidenav-sub > summary.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-sidenav-sub > summary:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 .cb-sidenav .cb-sidenav-sub a { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2)); }
 /* A rail's links are rounded tiles on the tint and on hover, with the same room on both sides. */
 .cb-sidenav.cb-sidenav-rail a { padding-inline: var(--cb-space-050); }

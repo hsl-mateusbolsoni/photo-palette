@@ -11,7 +11,7 @@
   border: var(--cb-line-width) solid var(--cb-line);
   border-radius: var(--cb-radius-outer);
 }
-.cb-notice > p { margin: 0; min-width: 0; }
+.cb-notice > p { margin: 0; min-width: 0; max-width: var(--cb-width-text); text-wrap: pretty; }
 .cb-notice > .cb-icon { margin-top: calc((var(--cb-line-height) - var(--cb-icon-text)) / 2); } /* centred on the first line */
 /* An error weighs more than a note or a warning: its box is drawn in the text colour with a line twice as thick, all
    the way round, so it stands out before it is read, even without colour. Its icon, its word and role="alert" still say
@@ -21,7 +21,7 @@
 /* Title, line and buttons: the title and its line sit together, the buttons stand apart. */
 .cb-notice:has(> .cb-notice-body) { padding-block: var(--cb-space-200); }
 .cb-notice-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.cb-notice-body > p { margin: 0; }
+.cb-notice-body > p { margin: 0; max-width: var(--cb-width-text); text-wrap: pretty; }
 .cb-notice-title { font-weight: 700; }
 .cb-notice-actions { display: flex; flex-wrap: wrap; gap: var(--cb-space-050); margin-block-start: var(--cb-space-200); }
 .cb-notice-actions > .cb-button-tertiary { background: transparent; padding-inline: var(--cb-space-100); }
@@ -43,7 +43,8 @@
   border-radius: var(--cb-radius);
   cursor: pointer;
 }
-.cb-notice-close:hover, .cb-notice-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-notice-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+@media (hover: hover) { .cb-notice-close:hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); } }
 .cb-notice-close:focus-visible, .cb-notice-close.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
 /* A gap between notices that show; a hidden one between two doesn't add its own. */
 .cb-notice:not([hidden]) + .cb-notice, .cb-notice:not([hidden]) + .cb-notice[hidden] + .cb-notice { margin-top: var(--cb-space-1); }
@@ -66,4 +67,5 @@
 .cb-notice-info > .cb-icon { color: var(--cb-info); }
 /* notice: buttons-spaced, from [shape] in the rules. */
 /* [shape] buttons = "spaced": the close button fills with the softer grey on hover, as in the banner and toast. */
-.cb-notice-close:hover, .cb-notice-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+.cb-notice-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-notice-close:hover { box-shadow: none; background: var(--cb-hover-fill); } }

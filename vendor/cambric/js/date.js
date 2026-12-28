@@ -116,8 +116,11 @@ const pullDown = (head, sheet, close) => {
     for (const a of ["min", "max", "step"]) if (input.hasAttribute(a)) probe.setAttribute(a, input.getAttribute(a));
     const today = input.closest("[data-today]")?.dataset.today || iso(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4));
     let from = input.value || input.closest(".cb-daterange")?.querySelector("input[type=date]").value || today;
-    if (input.max && from > input.max) from = input.max;
-    if (input.min && from < input.min) from = input.min;
+    // A min, max or data-today that isn't a date (a typo, a template's empty value) is left out, or the calendar couldn't open.
+    const real = s => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(parse(s));
+    if (!real(from)) from = iso(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4));
+    if (real(input.max) && from > input.max) from = input.max;
+    if (real(input.min) && from < input.min) from = input.min;
     at = nearest(from, 1) || nearest(from, -1) || from;
     month = monthsOn(parse(at), 0);
   };
@@ -265,7 +268,7 @@ const pullDown = (head, sheet, close) => {
     if (!isDate(e.target) || e.target.dataset.picker === "own" || !(computer() || rises(e.target)) || !usable(e.target)) return;
     if (e.key === " " || e.key === "F4" || (e.altKey && e.key === "ArrowDown")) { e.preventDefault(); open(e.target); }
   });
-  addEventListener("scroll", e => { if (opened() && !pop.contains(e.target)) place(); }, true);
+  addEventListener("scroll", e => { if (opened() && !(e.target instanceof Node && pop.contains(e.target))) place(); }, true); // a script may send scroll from the window, which is no node
   addEventListener("resize", () => {
     if (!opened()) return;
     if (pop.classList.contains("cb-rise") === rises(input)) place(); else pop.hidePopover();

@@ -34,14 +34,16 @@
 .cb-listbox-option input { position: absolute; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; opacity: 0; pointer-events: none; }
 .cb-listbox-option::after { content: var(--cb-mark-tick) / ""; flex: none; margin-inline-start: auto; visibility: hidden; }
 .cb-listbox-option:has(:checked)::after { visibility: visible; }
-.cb-listbox-option:hover, .cb-listbox-option.cb-is-hover { text-decoration: underline; }
+.cb-listbox-option.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-listbox-option:hover { text-decoration: underline; } }
 .cb-listbox-option:has(:checked) { background: var(--cb-selected); color: var(--cb-on-selected); }
 .cb-listbox-option:active, .cb-listbox-option.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
 .cb-listbox-option:has(:focus-visible), .cb-listbox-option.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-text); outline-offset: calc(var(--cb-focus-width) * -1 - var(--cb-line-width)); }
 .cb-listbox-option:has(:checked:focus-visible), .cb-listbox-option.cb-is-focus:has(:checked) { outline-color: var(--cb-on-selected); }
 .cb-listbox-option:has(:disabled), .cb-listbox-option.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
 .cb-listbox:has(:disabled):not(:has(:enabled)), .cb-listbox.cb-is-disabled { border-style: dashed; border-color: var(--cb-disabled-line); }
-.cb-listbox:hover, .cb-listbox.cb-is-hover { border-color: var(--cb-hover); }
+.cb-listbox.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-listbox:hover { border-color: var(--cb-hover); } }
 .cb-listbox:has([aria-invalid="true"]), .cb-listbox.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
 /* On a phone it fills its field, like the fields around it. */
 @media (max-width: 599px) { .cb-listbox { max-width: none; } }
@@ -49,8 +51,9 @@
 /* [shape] hover = "soft": a small inset round the rows, which round off; a row fills on hover and a chosen one sits on
    the tint with its tick, as the combobox's options do. */
 .cb-listbox { padding: var(--cb-space-050); border-radius: var(--cb-radius-outer); }
-.cb-listbox-option { border-radius: var(--cb-radius); }
-.cb-listbox-option:hover, .cb-listbox-option.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-listbox-option { border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-050)); }
+.cb-listbox-option.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-listbox-option:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 .cb-listbox-option:has(:checked) { background: var(--cb-tint); color: var(--cb-text); }
 .cb-listbox-option:has(:checked:focus-visible), .cb-listbox-option.cb-is-focus:has(:checked) { outline-color: var(--cb-text); }
 /* listbox: forms-soft, from [shape] in the rules. */

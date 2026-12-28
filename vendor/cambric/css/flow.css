@@ -60,7 +60,7 @@
 .cb-flow-links .cb-flow-4 { fill-opacity: 0.14; }
 .cb-flow-links .cb-flow-on { fill-opacity: 0.85; }
 .cb-flow-links .cb-flow-rest { fill-opacity: 0.06; stroke: var(--cb-chart-quiet); stroke-width: var(--cb-line-width); stroke-dasharray: var(--cb-chart-dash); }
-.cb-flow > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-flow > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* On a narrow screen the names get less room, so the bands keep some. */
 @media (max-width: 760px) {
   .cb-flow-plot { grid-template-columns: fit-content(calc(var(--cb-inset-2) * 6)) minmax(calc(var(--cb-inset-2) * 2), 1fr) fit-content(calc(var(--cb-inset-2) * 6)); }

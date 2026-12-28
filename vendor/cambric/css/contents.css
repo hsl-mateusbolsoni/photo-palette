@@ -26,7 +26,8 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
 }
 .cb-contents ul ul a { padding-inline-start: calc(var(--cb-inset-1) + var(--cb-inset-2) * 2); }
-.cb-contents a:hover, .cb-contents a.cb-is-hover { color: var(--cb-text); text-decoration: underline; }
+.cb-contents a.cb-is-hover { color: var(--cb-text); text-decoration: underline; }
+@media (hover: hover) { .cb-contents a:hover { color: var(--cb-text); text-decoration: underline; } }
 .cb-contents a[aria-current="location"] { color: var(--cb-text); font-weight: 700; }
 /* The mark sits in the gutter, out of the flow, so the hover underline stays under the words only. */
 .cb-contents a[aria-current="location"]::before {
@@ -93,6 +94,8 @@
   /* What a link or the Tab key brings into view stops clear of the button (WCAG 2.4.11). */
   .cb-contents-beside:has(> .cb-contents-folds) > :not(.cb-contents) :is([id], a, button, input, select, textarea, summary) { scroll-margin-top: calc(var(--cb-contents-top) + var(--cb-target) + var(--cb-space-2)); }
 }
+/* Under a bar that stays at the top, the contents stop below the bar. */
+:root:has(.cb-bar-sticky) .cb-contents-beside { --cb-contents-top: calc(var(--cb-target) + var(--cb-space-2) + var(--cb-space-1)); }
 /* contents: here-tint, from [shape] in the rules. */
 /* Here as a tint: the section being read is a rounded row on the tint, the way a soft system marks where you are; no
    gutter mark. */
@@ -103,4 +106,5 @@
 .cb-contents a[aria-current="location"]::before { content: none; }
 /* contents: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": links fill as rounded rows on hover, as the side nav's do. */
-.cb-contents a:hover, .cb-contents a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+.cb-contents a.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); }
+@media (hover: hover) { .cb-contents a:hover { text-decoration: none; background: var(--cb-hover-fill); border-radius: var(--cb-radius); } }

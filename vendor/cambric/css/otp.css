@@ -46,7 +46,8 @@
 }
 .cb-otp-split > .cb-otp::selection { background: transparent; }
 .cb-otp-split > .cb-otp:focus-visible { outline: 0; }
-.cb-otp-split:hover .cb-otp-box:not(.cb-is-disabled), .cb-otp-split.cb-is-hover .cb-otp-box { border-color: var(--cb-hover); }
+.cb-otp-split.cb-is-hover .cb-otp-box { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-otp-split:hover .cb-otp-box:not(.cb-is-disabled) { border-color: var(--cb-hover); } }
 .cb-otp-split > .cb-otp:disabled { cursor: not-allowed; }
 /* On a phone the boxes fill the width, so their edges line up with the fields round them. */
 @media (max-width: 599px) { .cb-otp-split, .cb-input.cb-otp { max-width: none; width: 100%; } }

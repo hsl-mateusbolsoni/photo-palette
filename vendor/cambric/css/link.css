@@ -14,7 +14,8 @@
   min-height: var(--cb-target);
   text-decoration-line: none;
 }
-.cb-link:hover, .cb-link.cb-is-hover, .cb-link-go:hover, .cb-link-go.cb-is-hover { text-decoration-line: underline; text-decoration-style: solid; }
+.cb-link.cb-is-hover, .cb-link-go.cb-is-hover { text-decoration-line: underline; text-decoration-style: solid; }
+@media (hover: hover) { .cb-link:hover, .cb-link-go:hover { text-decoration-line: underline; text-decoration-style: solid; } }
 .cb-link:focus-visible, .cb-link.cb-is-focus, .cb-link-go:focus-visible, .cb-link-go.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-link:not([href]), .cb-link.cb-is-disabled, .cb-link-go:not([href]), .cb-link-go.cb-is-disabled {
   color: var(--cb-disabled);

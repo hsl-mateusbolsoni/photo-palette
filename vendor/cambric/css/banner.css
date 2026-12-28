@@ -12,7 +12,7 @@
   box-shadow: inset 0 calc(var(--cb-line-width) * -1) 0 var(--cb-line);
 }
 .cb-banner > .cb-icon { flex: none; margin-top: calc(var(--cb-space-1) + (var(--cb-line-height) - var(--cb-icon-text)) / 2); } /* centred on the first line */
-.cb-banner > p { flex: 1; min-width: 0; margin: 0; padding-block: var(--cb-space-1); padding-inline: 0 var(--cb-inset-1); }
+.cb-banner > p { flex: 1; min-width: 0; max-width: var(--cb-width-text); text-wrap: pretty; margin: 0; padding-block: var(--cb-space-1); padding-inline: 0 var(--cb-inset-1); }
 /* No dismiss button: the text keeps the same room on the right as the left. */
 .cb-banner > p:last-child { padding-inline-end: var(--cb-inset-2); }
 .cb-banner-close {
@@ -30,7 +30,8 @@
   border-radius: var(--cb-radius-outer);
   cursor: pointer;
 }
-.cb-banner-close:hover, .cb-banner-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-banner-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+@media (hover: hover) { .cb-banner-close:hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); } }
 .cb-banner-close:focus-visible, .cb-banner-close.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
 /* On a phone the words run up to the close button, whose own room is gap enough. */
 @media (max-width: 599px) {
@@ -52,4 +53,5 @@
 /* [shape] buttons = "spaced": the close button stands inside the banner with the same room on its right as above
    and below it, as in the toast, not against the edge. It fills with the softer grey on hover. */
 .cb-banner-close { margin-inline-end: calc((var(--cb-line-height) + var(--cb-space-1) * 2 - var(--cb-target)) / 2); border-radius: var(--cb-radius); }
-.cb-banner-close:hover, .cb-banner-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+.cb-banner-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-banner-close:hover { box-shadow: none; background: var(--cb-hover-fill); } }

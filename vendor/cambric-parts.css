@@ -1,4 +1,4 @@
-/* Cambric components bundle, version 0.12.3+cbbacdc0b2, parts accordion,bar,button,checkbox,disclosure,field,footbar,footer,icon,inlinemessage,input,link,list,notice,palette,panel,progress,radio,stepper,table,thumbs,toolbar,upload. Made by generator/bundle.py from css/: load tokens.css first. Don't edit: run it again after an upgrade. */
+/* Cambric components bundle, version 0.13.2+9492ddce5c, parts accordion,bar,button,checkbox,disclosure,field,footbar,footer,icon,inlinemessage,input,link,list,notice,palette,panel,progress,radio,stepper,table,thumbs,toolbar,upload. Made by generator/bundle.py from css/: load tokens.css first. Don't edit: run it again after an upgrade. */
 /* Base: the page itself. Every value is a token; "cb-" becomes the system's prefix in the build. */
 *, *::before, *::after { box-sizing: border-box; }
 :where(html) {
@@ -130,7 +130,8 @@
 .cb-bar-foot { border-bottom: 0; border-top: var(--cb-line-width) solid var(--cb-line); }
 /* A long title wraps rather than being cut, and where it would have hardly any room the actions drop under it; the padding keeps one line a target high, as before. */
 .cb-bar-title { font-weight: 700; min-width: 0; flex: 1 1 calc(var(--cb-font-size) * 6); padding: calc((var(--cb-target) - var(--cb-line-height)) / 2) 0; overflow-wrap: anywhere; }
-.cb-bar-actions { display: flex; align-self: stretch; margin-inline-start: auto; }
+/* More actions than the row holds (the limit is three, two on a phone) go onto a second line, never off the screen. */
+.cb-bar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; max-width: 100%; align-self: stretch; margin-inline-start: auto; }
 .cb-bar-actions .cb-button { border-block-width: 0; border-inline-end-width: 0; }
 /* Pickers in a bar: a segmented control or a select that sets a value for the screen (a period, a currency) sits in
    the actions like a button, flush with the bar and split from its neighbour by one rule. Give each a hidden name
@@ -160,7 +161,8 @@
 }
 /* The person signed in: their avatar as a link, with no button's outline round it. */
 .cb-bar-person { display: inline-flex; align-items: center; justify-content: center; min-width: var(--cb-target); min-height: var(--cb-target); margin-inline-end: var(--cb-inset-2); color: inherit; text-decoration: none; border-radius: var(--cb-radius); }
-.cb-bar-person:hover .cb-avatar, .cb-bar-person.cb-is-hover .cb-avatar { border-color: var(--cb-hover); }
+.cb-bar-person.cb-is-hover .cb-avatar { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-bar-person:hover .cb-avatar { border-color: var(--cb-hover); } }
 .cb-bar-person:focus-visible, .cb-bar-person.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* A way back, before the title: an icon link with no box of its own. */
 .cb-bar:has(> .cb-bar-back) { padding-inline-start: 0; column-gap: 0; }
@@ -175,6 +177,11 @@
   .cb-bar .cb-bar-more { display: block; }
   .cb-bar-actions:has(> .cb-bar-more) > :not(.cb-bar-more, .cb-button-primary, .cb-bar-person) { display: none; }
 }
+/* Stays at the top (.cb-bar-sticky): the page's one bar keeps in view as the page scrolls under it. A link to a section
+   stops below it, not behind it. On paper it prints once, where it is. */
+.cb-bar-sticky { position: sticky; top: 0; z-index: var(--cb-layer-sticky); padding-top: env(safe-area-inset-top); background: var(--cb-surface, var(--cb-page)); }
+:where(html):has(.cb-bar-sticky) { scroll-padding-top: calc(var(--cb-target) + var(--cb-space-2)); }
+@media print { .cb-bar-sticky { position: static; } }
 /* bar: dividers-none, from [shape] in the rules. */
 /* No dividers: the actions are ordinary buttons with a gap, and the bar has a little room all round. */
 .cb-bar { padding: var(--cb-gap-tight) var(--cb-inset-2); }
@@ -214,11 +221,13 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
-.cb-button:hover, .cb-button.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+.cb-button.cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-button:hover { text-decoration: underline; border-color: var(--cb-hover); } }
 .cb-button:focus-visible, .cb-button.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-button-primary { background: var(--cb-accent, var(--cb-selected)); color: var(--cb-on-accent, var(--cb-on-selected)); border-color: var(--cb-accent, var(--cb-selected)); }
 /* The main action under the pointer: its own hover step (the accent itself where the system has no hue, so it stays inverse). */
-.cb-button-primary:hover, .cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); }
+.cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); }
+@media (hover: hover) { .cb-button-primary:hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); } }
 .cb-button[aria-pressed] { padding: 0 var(--cb-inset-1); gap: 0; }
 .cb-button[aria-pressed]::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
 .cb-button[aria-pressed]::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
@@ -235,7 +244,8 @@
 /* Tertiary: the least weight. Words alone, no box, for the actions people rarely need: Cancel beside a primary, Show more, Edit.
    It keeps the full target height, so it's as easy to press as any button. Line tabs share this text style. */
 .cb-button-tertiary { border-color: transparent; padding: 0 var(--cb-inset-1); }
-.cb-button-tertiary:hover, .cb-button-tertiary.cb-is-hover { border-color: transparent; }
+.cb-button-tertiary.cb-is-hover { border-color: transparent; }
+@media (hover: hover) { .cb-button-tertiary:hover { border-color: transparent; } }
 .cb-button-tertiary:disabled, .cb-button-tertiary.cb-is-disabled { border-color: transparent; }
 /* Pressed: a key going down. The fill takes the press colour for as long as the pointer or key is down; primary keeps its colour and gains an inner ring. */
 .cb-button:active:not(:disabled), .cb-button.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
@@ -285,7 +295,8 @@
 @media (prefers-reduced-motion: reduce) { .cb-button-spin::before { animation: none; } }
 .cb-button.cb-is-still .cb-button-spin::before { animation: none; }
 /* Held down while loading: nothing changes, as it takes no press. */
-.cb-button:is([aria-busy="true"], .cb-is-loading):is(:hover, .cb-is-hover, :active, .cb-is-press) { color: transparent; box-shadow: none; }
+.cb-button:is([aria-busy="true"], .cb-is-loading):is(.cb-is-hover, :active, .cb-is-press) { color: transparent; box-shadow: none; }
+@media (hover: hover) { .cb-button:is([aria-busy="true"], .cb-is-loading):is(:hover, .cb-is-hover, :active, .cb-is-press) { color: transparent; box-shadow: none; } }
 /* No icon to draw: when the page can't reach icons.svg (or the drawing isn't in it), the button script marks an
    icon-only button .cb-is-bare and it shows its name in words instead of an empty box. */
 .cb-button-icon.cb-is-bare { width: auto; padding: 0 var(--cb-pad-control); }
@@ -299,8 +310,10 @@
 /* button: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the pointer fills a button with the hover grey; nothing underlines. The primary button takes
    its own hover step, a darker accent solved and checked for contrast with its text, never a see-through fill. */
-.cb-button:hover, .cb-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
-.cb-button-primary:hover, .cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
+.cb-button.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-button:hover { text-decoration: none; background: var(--cb-hover-fill); } }
+.cb-button-primary.cb-is-hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); }
+@media (hover: hover) { .cb-button-primary:hover { background: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); border-color: var(--cb-accent-hover, var(--cb-accent, var(--cb-selected))); color: var(--cb-on-accent-hover, var(--cb-on-accent, var(--cb-on-selected))); } }
 /* A tertiary button keeps the same padding as the others, so its hover fill is a whole button, not a tight box round its word. */
 .cb-button-tertiary { padding: 0 var(--cb-pad-control); }
 /* button: status-colour, from [shape] in the rules. */
@@ -309,7 +322,8 @@
 .cb-button-danger:active:not(:disabled), .cb-button-danger.cb-is-press { background: var(--cb-danger); color: var(--cb-on-danger); box-shadow: inset 0 0 0 var(--cb-focus-width) var(--cb-on-danger); }
 .cb-button-danger:is([aria-busy="true"], .cb-is-loading) .cb-button-spin { color: var(--cb-on-danger); }
 /* Danger keeps its colour under the pointer, like the primary button; the soft grey hover fill is for plain buttons. */
-.cb-button-danger:hover, .cb-button-danger.cb-is-hover { background: var(--cb-danger); border-color: var(--cb-danger); color: var(--cb-on-danger); }
+.cb-button-danger.cb-is-hover { background: var(--cb-danger); border-color: var(--cb-danger); color: var(--cb-on-danger); }
+@media (hover: hover) { .cb-button-danger:hover { background: var(--cb-danger); border-color: var(--cb-danger); color: var(--cb-on-danger); } }
 /* button: loaders-drawn, from [shape] in the rules. */
 /* [shape] loaders = "drawn": a loading button carries a ring in place of the turning character, or three dots:
    cb-button-spin with cb-button-dots. */
@@ -357,7 +371,7 @@
   margin: 0;
   background: var(--cb-surface, var(--cb-page));
   border: var(--cb-line-width) solid var(--cb-text);
-  border-radius: var(--cb-radius);
+  border-radius: min(var(--cb-radius), var(--cb-line-height) * 0.28); /* capped: a system with round controls keeps square boxes, or they read as radio buttons */
   cursor: inherit;
 }
 .cb-checkbox input:checked { background: var(--cb-selected); border-color: var(--cb-selected); }
@@ -372,7 +386,8 @@
   border-block-width: 0 calc(var(--cb-line-width) * 2); border-inline-width: 0 calc(var(--cb-line-width) * 2);
   transform: translate(-50%, -50%) rotate(45deg);
 }
-.cb-checkbox:hover, .cb-checkbox.cb-is-hover { text-decoration: underline; }
+.cb-checkbox.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-checkbox:hover { text-decoration: underline; } }
 .cb-checkbox input:focus-visible, .cb-checkbox.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-checkbox:has(:disabled), .cb-checkbox.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
 .cb-checkbox input:disabled, .cb-checkbox.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); }
@@ -406,7 +421,8 @@
 .cb-checkbox-sub { padding-inline-start: calc(var(--cb-line-height) + var(--cb-inset-1)); }
 /* checkbox: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": no underline; the box outline darkens. */
-.cb-checkbox:hover, .cb-checkbox.cb-is-hover { text-decoration: none; }
+.cb-checkbox.cb-is-hover { text-decoration: none; }
+@media (hover: hover) { .cb-checkbox:hover { text-decoration: none; } }
 /* Disclosure: a section that opens and closes. Its mark (from [marks] closed and open in the rules) shows which way it is. */
 .cb-disclosure > summary {
   display: flex;
@@ -420,7 +436,8 @@
 .cb-disclosure > summary::-webkit-details-marker { display: none; }
 .cb-disclosure > summary::before { content: var(--cb-mark-closed) / ""; color: var(--cb-muted); white-space: nowrap; }
 .cb-disclosure[open] > summary::before { content: var(--cb-mark-open) / ""; }
-.cb-disclosure > summary:hover, .cb-disclosure > summary.cb-is-hover { text-decoration: underline; }
+.cb-disclosure > summary.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-disclosure > summary:hover { text-decoration: underline; } }
 .cb-disclosure > summary:focus-visible, .cb-disclosure > summary.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* The content starts under the summary's first word, no further in. Its indent is one setting, --cb-disclosure-indent, so a page that wants it gone (on a phone, say)
    sets it to 0 once: a table wrap inside takes it as margin, everything else as padding. */
@@ -435,7 +452,8 @@
 .cb-disclosure > summary::before { flex: none; width: calc(var(--cb-font-size) * 0.5); text-align: center; }
 /* disclosure: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the summary stays plain and turns to the text colour. */
-.cb-disclosure > summary:hover, .cb-disclosure > summary.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+.cb-disclosure > summary.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+@media (hover: hover) { .cb-disclosure > summary:hover { text-decoration: none; color: var(--cb-text); } }
 /* disclosure: folds-chevron, from [shape] in the rules. */
 /* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
    beside it never moves. */
@@ -465,7 +483,8 @@
 /* A group's question keeps the same gap over its choices. The ones left out bring the gap themselves. */
 .cb-field > legend:not(:has(+ :is(.cb-listbox, .cb-choicecards, .cb-multiselect-options[hidden]))) { margin-block-end: var(--cb-gap-tight); }
 .cb-field-label { padding: 0; text-underline-offset: calc(var(--cb-line-width) * 3); }
-.cb-field > label:hover .cb-field-label, .cb-field > label.cb-is-hover .cb-field-label { text-decoration: underline; }
+.cb-field > label.cb-is-hover .cb-field-label { text-decoration: underline; }
+@media (hover: hover) { .cb-field > label:hover .cb-field-label { text-decoration: underline; } }
 .cb-field > label:has(:disabled) { color: var(--cb-disabled); cursor: not-allowed; }
 .cb-field > label:has(:disabled) .cb-field-label { text-decoration: none; }
 .cb-field-help { margin: var(--cb-gap-tight) 0 0; color: var(--cb-muted); }
@@ -487,7 +506,8 @@
 @media (max-width: 599px) { .cb-field > .cb-button-primary { justify-self: stretch; justify-content: center; text-align: center; } }
 /* field: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the label stays plain. */
-.cb-field > label:hover .cb-field-label, .cb-field > label.cb-is-hover .cb-field-label { text-decoration: none; }
+.cb-field > label.cb-is-hover .cb-field-label { text-decoration: none; }
+@media (hover: hover) { .cb-field > label:hover .cb-field-label { text-decoration: none; } }
 /* field: status-colour, from [shape] in the rules. */
 /* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
    carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */
@@ -545,7 +565,7 @@
   .cb-footbar:has(> .cb-footbar-actions) > .cb-footbar-ask { padding-block: 0; }
   .cb-footbar > .cb-footbar-actions { flex: 1 0 100%; flex-wrap: nowrap; gap: var(--cb-space-100); margin: 0; }
   .cb-footbar > .cb-footbar-actions > .cb-button { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius); }
-  .cb-footbar > .cb-footbar-actions > .cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+  .cb-footbar > .cb-footbar-actions > .cb-button-primary:not(:disabled, .cb-is-disabled, .cb-is-inactive, [aria-disabled="true"]:not([aria-busy="true"])) { border-color: var(--cb-accent, var(--cb-selected)); }
   .cb-footbar > .cb-footbar-actions:has(> :nth-child(3)) { flex-direction: column-reverse; reading-flow: flex-visual; }
   .cb-footbar > .cb-footbar-actions:has(> :nth-child(3)) > .cb-button { flex: none; width: 100%; }
   :where(:has(.cb-footbar-actions)) { scroll-padding-bottom: calc(var(--cb-target) * 3); }
@@ -582,7 +602,7 @@
 .cb-footbar { padding: var(--cb-gap-tight) var(--cb-inset-2) calc(var(--cb-gap-tight) + env(safe-area-inset-bottom)); }
 .cb-footbar-actions { align-self: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--cb-space-100) var(--cb-inset-1); } /* on a small phone a third button takes a row of its own, rather than split its word */
 .cb-footbar-actions .cb-button { border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius); }
-.cb-footbar-actions .cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+.cb-footbar-actions .cb-button-primary:not(:disabled, .cb-is-disabled, .cb-is-inactive, [aria-disabled="true"]:not([aria-busy="true"])) { border-color: var(--cb-accent, var(--cb-selected)); }
 .cb-footbar-actions .cb-button-tertiary { border-color: transparent; }
 .cb-footbar > .cb-toolbar { padding-inline-end: 0; }
 /* The status wraps to a second line rather than being cut, since the spaced buttons take more room on a phone. When even
@@ -689,7 +709,8 @@
 }
 .cb-input::placeholder { color: var(--cb-muted); opacity: 1; }
 .cb-input:focus-visible, .cb-input.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
-.cb-input:hover, .cb-input.cb-is-hover { border-color: var(--cb-hover); }
+.cb-input.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-input:hover { border-color: var(--cb-hover); } }
 /* Invalid: a solid bar down the left edge, so it never looks like focus (an outline) or hover (a darker border). */
 .cb-input[aria-invalid="true"], .cb-input.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-text); }
 .cb-input:disabled, .cb-input.cb-is-disabled { color: var(--cb-disabled); border-style: dashed; border-color: var(--cb-disabled-line); cursor: not-allowed; }
@@ -697,7 +718,7 @@
    leaving the value on a rule like a filled-in form, so it reads as an answer rather than a field. Text keeps full contrast;
    a disabled field is the one that fades. */
 .cb-input[readonly], .cb-input.cb-is-readonly { background: transparent; border-color: transparent; border-bottom-color: var(--cb-line); border-radius: 0; padding-inline: 0; cursor: default; }
-.cb-input[readonly]:hover, .cb-input.cb-is-readonly:hover { border-color: transparent; border-bottom-color: var(--cb-line); }
+@media (hover: hover) { .cb-input[readonly]:hover, .cb-input.cb-is-readonly:hover { border-color: transparent; border-bottom-color: var(--cb-line); } }
 /* Affix: a fixed unit or currency inside the same one-line box as its input, before or after the value, such as
    "€" or "MB". The wrapper draws the box, so there is one box, not a box in a box; the input inside has no border of
    its own. The affix is plain text outside the input: it isn't part of the value, can't be selected or typed over,
@@ -736,7 +757,8 @@
 .cb-input-affix-text { flex: none; color: var(--cb-muted); white-space: nowrap; user-select: none; -webkit-user-select: none; }
 .cb-input-affix-text:first-child { padding-inline-start: var(--cb-inset-1); }
 .cb-input-affix-text:last-child { padding-inline-end: var(--cb-inset-1); }
-.cb-input-affix:hover, .cb-input-affix.cb-is-hover { border-color: var(--cb-hover); }
+.cb-input-affix.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-input-affix:hover { border-color: var(--cb-hover); } }
 .cb-input-affix:has(input:focus-visible), .cb-input-affix:has(.cb-is-focus) {
   outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text));
   outline-offset: var(--cb-focus-offset);
@@ -757,7 +779,8 @@
 /* Clear, inside the box at its end. It starts hidden; input.js shows it while there is something to clear. */
 .cb-input-clear { flex: none; display: inline-flex; align-items: center; justify-content: center; align-self: stretch; width: var(--cb-target); margin: 0; padding: 0; background: none; color: var(--cb-text); border: 0; border-radius: var(--cb-radius); cursor: pointer; }
 .cb-input-clear[hidden] { display: none; }
-.cb-input-clear:hover, .cb-input-clear.cb-is-hover { background: var(--cb-tint); }
+.cb-input-clear.cb-is-hover { background: var(--cb-tint); }
+@media (hover: hover) { .cb-input-clear:hover { background: var(--cb-tint); } }
 /* A button joined to the end, for one short value sent on its own, such as a voucher. One box, split by a rule. */
 .cb-input-affix > .cb-button { flex: 0 1 auto; align-self: stretch; min-width: 0; max-width: 60%; overflow-wrap: anywhere; min-height: 0; height: auto; margin: 0; border: 0; border-inline-start: var(--cb-line-width) solid var(--cb-edge); border-radius: 0; border-start-end-radius: calc(var(--cb-radius) - var(--cb-line-width)); border-end-end-radius: calc(var(--cb-radius) - var(--cb-line-width)); }
 :is(.cb-input-clear, .cb-input-affix > .cb-button):is(:focus-visible, .cb-is-focus) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc((var(--cb-line-width) + var(--cb-focus-width) * 2) * -1); }
@@ -793,7 +816,8 @@
   min-height: var(--cb-target);
   text-decoration-line: none;
 }
-.cb-link:hover, .cb-link.cb-is-hover, .cb-link-go:hover, .cb-link-go.cb-is-hover { text-decoration-line: underline; text-decoration-style: solid; }
+.cb-link.cb-is-hover, .cb-link-go.cb-is-hover { text-decoration-line: underline; text-decoration-style: solid; }
+@media (hover: hover) { .cb-link:hover, .cb-link-go:hover { text-decoration-line: underline; text-decoration-style: solid; } }
 .cb-link:focus-visible, .cb-link.cb-is-focus, .cb-link-go:focus-visible, .cb-link-go.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-link:not([href]), .cb-link.cb-is-disabled, .cb-link-go:not([href]), .cb-link-go.cb-is-disabled {
   color: var(--cb-disabled);
@@ -846,7 +870,8 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
-.cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: underline; }
+.cb-list-action.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-list-action:hover { text-decoration: underline; } }
 .cb-list-action:focus-visible, .cb-list-action.cb-is-focus { outline: var(--cb-line-width) solid currentColor; outline-offset: calc(var(--cb-line-width) * -1); }
 .cb-list-action:disabled, .cb-list-action.cb-is-disabled {
   color: var(--cb-disabled);
@@ -871,9 +896,21 @@
 .cb-list-image { display: block; flex: none; box-sizing: border-box; width: calc(var(--cb-target) * 1.25); height: calc(var(--cb-target) * 1.25); border-radius: var(--cb-radius); background: var(--cb-tint); color: var(--cb-text); object-fit: contain; }
 .cb-list > li:has(.cb-list-image), .cb-split-row:has(.cb-list-image) { gap: var(--cb-inset-1); }
 .cb-list-value { flex: none; text-align: end; }
+/* A row that opens a page (.cb-list-open on the <li>): the name is the link and its target is the whole row, with an
+   arrow at the end (.cb-list-go) to say so. Such a row has no other action. */
+.cb-list > .cb-list-open { position: relative; gap: var(--cb-inset-1); }
+.cb-list-open a.cb-list-main { color: inherit; text-decoration: none; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-list-open a.cb-list-main::after { content: ""; position: absolute; inset: 0; }
+.cb-list-open.cb-is-hover a.cb-list-main { text-decoration: underline; }
+@media (hover: hover) { .cb-list-open:hover a.cb-list-main { text-decoration: underline; } }
+.cb-list-open a.cb-list-main:focus-visible { outline: 0; }
+.cb-list > .cb-list-open:has(:focus-visible), .cb-list > .cb-list-open.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); border-radius: var(--cb-radius); }
+.cb-list-go { flex: none; color: var(--cb-muted); }
+.cb-list-go:dir(rtl) { transform: scaleX(-1); }
 /* list: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": an action fills, no underline; the current row sits on the tint, not inverse. */
-.cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-list-action.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-list-action:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 .cb-list > li[aria-current="true"] { background: var(--cb-tint); color: var(--cb-text); }
 .cb-list > li[aria-current="true"] .cb-list-sub { color: var(--cb-muted); }
 /* Notice: a message about the page, in one single-line box. Kinds differ by icon and a leading word
@@ -888,7 +925,7 @@
   border: var(--cb-line-width) solid var(--cb-line);
   border-radius: var(--cb-radius-outer);
 }
-.cb-notice > p { margin: 0; min-width: 0; }
+.cb-notice > p { margin: 0; min-width: 0; max-width: var(--cb-width-text); text-wrap: pretty; }
 .cb-notice > .cb-icon { margin-top: calc((var(--cb-line-height) - var(--cb-icon-text)) / 2); } /* centred on the first line */
 /* An error weighs more than a note or a warning: its box is drawn in the text colour with a line twice as thick, all
    the way round, so it stands out before it is read, even without colour. Its icon, its word and role="alert" still say
@@ -898,7 +935,7 @@
 /* Title, line and buttons: the title and its line sit together, the buttons stand apart. */
 .cb-notice:has(> .cb-notice-body) { padding-block: var(--cb-space-200); }
 .cb-notice-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.cb-notice-body > p { margin: 0; }
+.cb-notice-body > p { margin: 0; max-width: var(--cb-width-text); text-wrap: pretty; }
 .cb-notice-title { font-weight: 700; }
 .cb-notice-actions { display: flex; flex-wrap: wrap; gap: var(--cb-space-050); margin-block-start: var(--cb-space-200); }
 .cb-notice-actions > .cb-button-tertiary { background: transparent; padding-inline: var(--cb-space-100); }
@@ -920,7 +957,8 @@
   border-radius: var(--cb-radius);
   cursor: pointer;
 }
-.cb-notice-close:hover, .cb-notice-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+.cb-notice-close.cb-is-hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); }
+@media (hover: hover) { .cb-notice-close:hover { box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-hover); } }
 .cb-notice-close:focus-visible, .cb-notice-close.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); }
 /* A gap between notices that show; a hidden one between two doesn't add its own. */
 .cb-notice:not([hidden]) + .cb-notice, .cb-notice:not([hidden]) + .cb-notice[hidden] + .cb-notice { margin-top: var(--cb-space-1); }
@@ -943,7 +981,8 @@
 .cb-notice-info > .cb-icon { color: var(--cb-info); }
 /* notice: buttons-spaced, from [shape] in the rules. */
 /* [shape] buttons = "spaced": the close button fills with the softer grey on hover, as in the banner and toast. */
-.cb-notice-close:hover, .cb-notice-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+.cb-notice-close.cb-is-hover { box-shadow: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-notice-close:hover { box-shadow: none; background: var(--cb-hover-fill); } }
 /* Colour tile: shows a colour that is content, such as a picture's palette or a book's cover, never a system colour.
    The page sets it inline on the fill, style="--cb-value-colour:#3A6E8F"; this is the one place a raw colour is
    allowed, because it is the thing being shown. The name and value sit beside the fill on the page, never on the
@@ -987,8 +1026,10 @@ button.cb-colour-fill:enabled { cursor: copy; }
 .cb-colour-value { font: inherit; font-family: var(--cb-font-mono); font-variant-numeric: tabular-nums; }
 .cb-colour-said { color: var(--cb-muted); }
 .cb-colour-said:not(:empty) { margin-inline-start: var(--cb-inset-1); }
-.cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name, .cb-colour.cb-is-hover .cb-colour-name { text-decoration: underline; }
-button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { border-color: var(--cb-hover); }
+.cb-colour.cb-is-hover .cb-colour-name { text-decoration: underline; }
+@media (hover: hover) { .cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name { text-decoration: underline; } }
+.cb-colour.cb-is-hover .cb-colour-fill { border-color: var(--cb-hover); }
+@media (hover: hover) { button.cb-colour-fill:enabled:hover { border-color: var(--cb-hover); } }
 .cb-colour-fill:focus-visible, .cb-colour.cb-is-focus .cb-colour-fill { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Text on the colour (.cb-colour-sample, on a tile or on the matrix): for a tool whose point is how text reads on a
    colour, the value sits on the fill, in the ink the page sets beside the colour, style="--cb-value-ink:#FFFFFF".
@@ -1036,7 +1077,8 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
 }
 /* palette: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the name stays plain. */
-.cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name, .cb-colour.cb-is-hover .cb-colour-name { text-decoration: none; }
+.cb-colour.cb-is-hover .cb-colour-name { text-decoration: none; }
+@media (hover: hover) { .cb-colour:has(button.cb-colour-fill:enabled:hover) .cb-colour-name { text-decoration: none; } }
 /* Panel: one single-line box, its title set into the top border. */
 .cb-panel {
   position: relative;
@@ -1064,7 +1106,7 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
 .cb-panel > .cb-panel-title:first-child { align-self: flex-start; justify-self: start; max-width: calc(100% - var(--cb-inset-1) * 2); }
 /* A live value set into the top border on the right, such as a chart's figure under the pointer.
    On a narrow screen it drops to its own right-aligned line, so nothing is cut. */
-.cb-panel-value {
+.cb-panel-value { font-variant-numeric: tabular-nums;
   position: absolute;
   top: calc(var(--cb-line-height) / -2);
   inset-inline-end: var(--cb-inset-1);
@@ -1256,7 +1298,8 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
   cursor: inherit;
 }
 .cb-radio input:checked { box-shadow: inset 0 0 0 calc(var(--cb-line-height) / 4) var(--cb-surface, var(--cb-page)); background: var(--cb-text); }
-.cb-radio:hover, .cb-radio.cb-is-hover { text-decoration: underline; }
+.cb-radio.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-radio:hover { text-decoration: underline; } }
 .cb-radio input:focus-visible, .cb-radio.cb-is-focus input { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-radio:has(:disabled), .cb-radio.cb-is-disabled { color: var(--cb-disabled); text-decoration: none; cursor: not-allowed; }
 .cb-radio input:disabled, .cb-radio.cb-is-disabled input { background: var(--cb-surface, var(--cb-page)); border: var(--cb-line-width) dashed var(--cb-disabled-line); box-shadow: none; }
@@ -1266,18 +1309,21 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
 .cb-radio input { border-radius: var(--cb-radius-full); }
 /* radio: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": no underline. */
-.cb-radio:hover, .cb-radio.cb-is-hover { text-decoration: none; }
+.cb-radio.cb-is-hover { text-decoration: none; }
+@media (hover: hover) { .cb-radio:hover { text-decoration: none; } }
 /* Number stepper: a whole number, typed or stepped one at a time. A native number input between a minus and a plus
    button, joined into one box split by rules. The buttons need the small script; without scripts they are not shown
    and the input works on its own (type, or use the arrow keys). Forced-state classes (.cb-is-*) are for the docs' States grid. */
 .cb-stepper { display: inline-flex; max-width: 100%; }
 .cb-stepper input { width: calc(var(--cb-inset-2) * 4); text-align: center; border-radius: 0; font-variant-numeric: tabular-nums; }
-.cb-stepper input:hover, .cb-stepper input.cb-is-hover { z-index: var(--cb-layer-raise); }
+.cb-stepper input.cb-is-hover { z-index: var(--cb-layer-raise); }
+@media (hover: hover) { .cb-stepper input:hover { z-index: var(--cb-layer-raise); } }
 .cb-stepper input:focus-visible, .cb-stepper input.cb-is-focus { z-index: var(--cb-layer-focus); }
 .cb-stepper .cb-button { flex: none; border-color: var(--cb-edge); border-radius: 0; }
 .cb-stepper .cb-button:first-child { margin-inline-end: calc(var(--cb-line-width) * -1); border-start-start-radius: var(--cb-radius); border-start-end-radius: 0; border-end-end-radius: 0; border-end-start-radius: var(--cb-radius); }
 .cb-stepper .cb-button:last-child { margin-inline-start: calc(var(--cb-line-width) * -1); border-start-start-radius: 0; border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); border-end-start-radius: 0; }
-.cb-stepper .cb-button:hover, .cb-stepper .cb-button.cb-is-hover { z-index: var(--cb-layer-raise); border-color: var(--cb-hover); }
+.cb-stepper .cb-button.cb-is-hover { z-index: var(--cb-layer-raise); border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-stepper .cb-button:hover { z-index: var(--cb-layer-raise); border-color: var(--cb-hover); } }
 .cb-stepper .cb-button:focus-visible, .cb-stepper .cb-button.cb-is-focus { z-index: var(--cb-layer-focus); }
 .cb-stepper .cb-button:disabled { border-color: var(--cb-disabled-line); }
 /* Read-only: the number stands on its own, on the read-only input's rule; the buttons go, as they would change it. */
@@ -1301,18 +1347,21 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
    field with buttons inside; the focus ring goes round the whole box. */
 @media (scripting: enabled) {
   .cb-stepper { border: var(--cb-line-width) solid var(--cb-edge); border-radius: var(--cb-radius); background: var(--cb-surface, var(--cb-page)); }
-  .cb-stepper:hover, .cb-stepper.cb-is-hover { border-color: var(--cb-hover); }
+  .cb-stepper.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-stepper:hover { border-color: var(--cb-hover); } }
   .cb-stepper:has(input:focus-visible), .cb-stepper:has(input.cb-is-focus) { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
   .cb-stepper input, .cb-stepper input:focus-visible, .cb-stepper input.cb-is-focus, .cb-stepper input[aria-invalid="true"], .cb-stepper input.cb-is-invalid { border: 0; outline: none; box-shadow: none; background: none; height: calc(var(--cb-target) - var(--cb-line-width) * 2); }
   .cb-stepper .cb-button, .cb-stepper .cb-button:first-child, .cb-stepper .cb-button:last-child {
     margin: 0; border: 0; border-radius: calc(var(--cb-radius) - var(--cb-line-width)); background: none;
     width: calc(var(--cb-target) - var(--cb-line-width) * 2); min-width: 0; height: calc(var(--cb-target) - var(--cb-line-width) * 2); padding: 0; justify-content: center;
   }
-  .cb-stepper .cb-button:hover:not(:disabled), .cb-stepper .cb-button.cb-is-hover { background: var(--cb-tint); }
+  .cb-stepper .cb-button.cb-is-hover { background: var(--cb-tint); }
+@media (hover: hover) { .cb-stepper .cb-button:hover:not(:disabled) { background: var(--cb-tint); } }
   .cb-stepper .cb-button:focus-visible, .cb-stepper .cb-button.cb-is-focus { outline-offset: calc(var(--cb-focus-width) * -1); }
   .cb-stepper:has(input[aria-invalid="true"]), .cb-stepper:has(.cb-is-invalid), .cb-stepper.cb-is-invalid { border-color: var(--cb-danger); box-shadow: 0 0 0 var(--cb-line-width) var(--cb-danger); }
   .cb-stepper:has(input:disabled), .cb-stepper.cb-is-disabled { border-style: solid; border-color: var(--cb-disabled-line); background: var(--cb-sunken, var(--cb-page)); }
-  .cb-stepper:has(input[readonly]), .cb-stepper:has(input[readonly]):hover { background: transparent; border-color: transparent; border-radius: 0; }
+  .cb-stepper:has(input[readonly]) { background: transparent; border-color: transparent; border-radius: 0; }
+@media (hover: hover) { .cb-stepper:has(input[readonly]):hover { background: transparent; border-color: transparent; border-radius: 0; } }
   .cb-stepper input[readonly] { padding-inline: 0; border-bottom: var(--cb-line-width) solid var(--cb-line); }
 }
 /* On touch, minus and plus take the full target width, and the number the full height over the box's own line,
@@ -1336,13 +1385,20 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
 .cb-table .cb-num { text-align: end; white-space: nowrap; }
 .cb-table th.cb-num span { padding-block: 0; padding-inline: var(--cb-inset-1) 0; }
 .cb-table .cb-clip { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cb-table tbody tr:hover, .cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] {
+.cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] {
   background: var(--cb-selected);
   color: var(--cb-on-selected);
 }
-.cb-table tbody tr:hover .cb-muted, .cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted {
+@media (hover: hover) { .cb-table tbody tr:hover {
+  background: var(--cb-selected);
+  color: var(--cb-on-selected);
+} }
+.cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted {
   color: var(--cb-on-selected);
 }
+@media (hover: hover) { .cb-table tbody tr:hover .cb-muted {
+  color: var(--cb-on-selected);
+} }
 /* Wrap: a table wider than its room scrolls inside, not the page. A rule at an edge says there's more that way: it
    sits still at the edge while a cover in the page colour rides with the table's own ends, so the rule shows only
    while the table runs past that edge. Row headers (th scope="row") stay put while the rest scrolls, so a row is
@@ -1379,7 +1435,8 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
   from { box-shadow: none; }
   2%, to { box-shadow: inset calc(var(--cb-line-width) * -1) 0 0 var(--cb-line); }
 }
-.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-selected); }
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-selected); }
+@media (hover: hover) { .cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-selected); } }
 /* Sortable header: the header's words are a native button inside <th aria-sort>, so the column says how it's sorted
    without a script; the page (or the app's own script) does the sorting. The button wraps the usual <span>, so the
    heading still sits on its rule. Unsorted columns show the sort icon; the sorted one is "here": bold, in the text
@@ -1401,7 +1458,8 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
 .cb-table-sort span { display: inline-flex; align-items: center; gap: var(--cb-inset-1); }
 .cb-table th:has(.cb-table-sort) { vertical-align: middle; }
 .cb-table th[aria-sort="ascending"], .cb-table th[aria-sort="descending"] { color: var(--cb-text); font-weight: 700; }
-.cb-table-sort:hover, .cb-table-sort.cb-is-hover { text-decoration: underline; }
+.cb-table-sort.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-table-sort:hover { text-decoration: underline; } }
 .cb-table-sort:focus-visible, .cb-table-sort.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Selectable rows: a checkbox in the first column, and a select-all in the header. A ticked row sits on the quiet tint,
    not inverse: inverse is the cursor, one row at most, and a person may tick many rows, so many inverse rows would
@@ -1415,8 +1473,10 @@ button.cb-colour-fill:enabled:hover, .cb-colour.cb-is-hover .cb-colour-fill { bo
 .cb-table tbody tr:where(:has(.cb-table-check :checked)) .cb-muted { color: var(--cb-text); }
 .cb-table thead th.cb-table-check { background: none; }
 /* On an inverse row the checked box would vanish into the row, so its edge and focus ring take the row's text colour. */
-.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-on-selected); }
-.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-on-selected); }
+.cb-table tbody tr:is(:focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-on-selected); }
+@media (hover: hover) { .cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-on-selected); } }
+.cb-table tbody tr:is(:focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-on-selected); }
+@media (hover: hover) { .cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-on-selected); } }
 /* Groups and totals. Each group is its own <tbody>: a group row first, its label a body <th scope="rowgroup"> in
    bold, then the rows, then a subtotal row that closes it. The grand total is the <tfoot>. A cell that names its row
    (<th scope="row">) looks like any other cell: no header styling in the body. Group, subtotal and total rows are not
@@ -1465,7 +1525,8 @@ table.cb-table tbody tr.cb-table-parent .cb-muted { color: var(--cb-muted); }
 .cb-table-open::before { content: var(--cb-mark-closed) / ""; flex: none; min-width: calc(var(--cb-table-indent) - var(--cb-inset-1)); color: var(--cb-muted); font-weight: 400; white-space: nowrap; }
 .cb-table-open[aria-expanded="true"]::before { content: var(--cb-mark-open) / ""; }
 .cb-table-open > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cb-table-open:hover > span, .cb-table-open.cb-is-hover > span { text-decoration: underline; }
+.cb-table-open.cb-is-hover > span { text-decoration: underline; }
+@media (hover: hover) { .cb-table-open:hover > span { text-decoration: underline; } }
 .cb-table-open:focus-visible, .cb-table-open.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-table tr:has(.cb-table-open) > * { vertical-align: middle; }
 .cb-table-wrap .cb-table-parent > th {
@@ -1536,14 +1597,20 @@ table.cb-table tbody tr.cb-table-parent .cb-muted { color: var(--cb-muted); }
 }
 /* table: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a row fills with the hover grey and a chosen row sits on the tint, in the text colour, not inverse. */
-.cb-table tbody tr:hover, .cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] { background: var(--cb-hover-fill); color: var(--cb-text); }
+.cb-table tbody tr:focus-within, .cb-table tbody tr[aria-selected="true"] { background: var(--cb-hover-fill); color: var(--cb-text); }
+@media (hover: hover) { .cb-table tbody tr:hover { background: var(--cb-hover-fill); color: var(--cb-text); } }
 .cb-table tbody tr[aria-selected="true"] { background: var(--cb-tint); }
-.cb-table tbody tr:hover .cb-muted, .cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted { color: var(--cb-muted); }
-.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-hover-fill); }
+.cb-table tbody tr:focus-within .cb-muted, .cb-table tbody tr[aria-selected="true"] .cb-muted { color: var(--cb-muted); }
+@media (hover: hover) { .cb-table tbody tr:hover .cb-muted { color: var(--cb-muted); } }
+.cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr:is(:hover, :focus-within, [aria-selected="true"]) > th[scope="row"] { background: var(--cb-hover-fill); } }
 .cb-table-wrap .cb-table:has(th[scope="row"]) tbody tr[aria-selected="true"] > th[scope="row"] { background: var(--cb-tint); }
-.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-selected); }
-.cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-text); }
-.cb-table-sort:hover, .cb-table-sort.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+.cb-table tbody tr:is(:focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-selected); }
+@media (hover: hover) { .cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:checked { border-color: var(--cb-selected); } }
+.cb-table tbody tr:is(:focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-text); }
+@media (hover: hover) { .cb-table tbody tr:is(:hover, :focus-within, [aria-selected="true"]) .cb-table-check input:focus-visible { outline-color: var(--cb-text); } }
+.cb-table-sort.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+@media (hover: hover) { .cb-table-sort:hover { text-decoration: none; color: var(--cb-text); } }
 /* table: folds-chevron, from [shape] in the rules. */
 /* [shape] folds = "chevron": a drawn chevron, right when closed and down when open. Its box keeps one width, so the name
    beside it never moves. */
@@ -1599,8 +1666,10 @@ table.cb-table tbody tr.cb-table-parent .cb-muted { color: var(--cb-muted); }
 .cb-thumb input { appearance: none; position: absolute; inset-block-start: 0; inset-inline-start: 0; width: var(--cb-line-width); height: var(--cb-line-width); margin: 0; opacity: 0; cursor: inherit; }
 .cb-thumb:has(:checked) .cb-thumb-label { font-weight: 700; }
 .cb-thumb:has(:checked) .cb-thumb-pic { outline: var(--cb-thumb-ring) solid var(--cb-text); outline-offset: var(--cb-thumb-ring); }
-.cb-thumb:hover .cb-thumb-label, .cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: underline; }
-.cb-thumb:hover .cb-thumb-pic, .cb-thumb.cb-is-hover .cb-thumb-pic { border-color: var(--cb-hover); }
+.cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: underline; }
+@media (hover: hover) { .cb-thumb:hover .cb-thumb-label { text-decoration: underline; } }
+.cb-thumb.cb-is-hover .cb-thumb-pic { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-thumb:hover .cb-thumb-pic { border-color: var(--cb-hover); } }
 /* The focus ring goes round the whole tile, clear of the ring that says chosen. */
 .cb-thumb input:focus-visible { outline: 0; }
 .cb-thumb:has(:focus-visible), .cb-thumb.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-thumb-ring) * 2 + var(--cb-focus-offset)); border-radius: var(--cb-radius); }
@@ -1638,7 +1707,8 @@ button.cb-thumb:disabled .cb-thumb-pic { border: var(--cb-line-width) dashed var
 .cb-thumbs-marked .cb-thumb input { border-radius: var(--cb-radius-full); }
 /* thumbs: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the caption stays plain. */
-.cb-thumb:hover .cb-thumb-label, .cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: none; }
+.cb-thumb.cb-is-hover .cb-thumb-label { text-decoration: none; }
+@media (hover: hover) { .cb-thumb:hover .cb-thumb-label { text-decoration: none; } }
 /* Toolbar: a row of related buttons (role="toolbar" with an aria-label). Buttons of one kind sit in a group
    (role="group") with joined edges, like a segmented control; a separator (role="separator") is a rule between groups.
    Buttons are cb-button; icon-only ones are cb-button-icon with an aria-label. A toggle uses aria-pressed and the
@@ -1652,7 +1722,8 @@ button.cb-thumb:disabled .cb-thumb-pic { border: var(--cb-line-width) dashed var
 .cb-toolbar-group > .cb-button:last-child { border-start-start-radius: 0; border-start-end-radius: var(--cb-radius); border-end-end-radius: var(--cb-radius); border-end-start-radius: 0; }
 .cb-toolbar-group > .cb-button:only-child { border-radius: var(--cb-radius); }
 /* Joined edges overlap: the hovered or focused button comes to the front, so its border and outline show whole. */
-.cb-toolbar-group > .cb-button:hover, .cb-toolbar-group > .cb-button.cb-is-hover { position: relative; z-index: var(--cb-layer-raise); }
+.cb-toolbar-group > .cb-button.cb-is-hover { position: relative; z-index: var(--cb-layer-raise); }
+@media (hover: hover) { .cb-toolbar-group > .cb-button:hover { position: relative; z-index: var(--cb-layer-raise); } }
 .cb-toolbar-group > .cb-button:focus-visible, .cb-toolbar-group > .cb-button.cb-is-focus { position: relative; z-index: var(--cb-layer-focus); }
 /* A pressed icon toggle keeps room for its here marks, pressed or not, so it never changes width. */
 .cb-toolbar .cb-button-icon[aria-pressed] { width: auto; min-width: var(--cb-target); padding: 0 var(--cb-inset-1); }
@@ -1721,8 +1792,10 @@ button.cb-thumb:disabled .cb-thumb-pic { border: var(--cb-line-width) dashed var
 .cb-upload-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .cb-upload-title { overflow-wrap: anywhere; }
 .cb-upload-limits { color: var(--cb-muted); }
-.cb-upload-drop:hover, .cb-upload-drop.cb-is-hover { border-color: var(--cb-hover); }
-.cb-upload-drop:hover .cb-upload-title, .cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: underline; }
+.cb-upload-drop.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-upload-drop:hover { border-color: var(--cb-hover); } }
+.cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: underline; }
+@media (hover: hover) { .cb-upload-drop:hover .cb-upload-title { text-decoration: underline; } }
 .cb-upload-drop:has(:focus-visible), .cb-upload-drop.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Drag over: the edge thickens in the text colour, drawn inside so the area doesn't grow. */
 .cb-upload-drop.cb-is-over { border-color: var(--cb-text); box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-text); }
@@ -1811,7 +1884,7 @@ button.cb-thumb:disabled .cb-thumb-pic { border: var(--cb-line-width) dashed var
     border: var(--cb-line-width) solid var(--cb-edge);
     border-radius: var(--cb-radius);
   }
-  .cb-upload-drop:hover .cb-upload-short { border-color: var(--cb-hover); }
+  @media (hover: hover) { .cb-upload-drop:hover .cb-upload-short { border-color: var(--cb-hover); } }
   .cb-upload-drop:is(:has(:focus-visible), .cb-is-focus) .cb-upload-short { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
   .cb-upload-drop:is(:has(:disabled), .cb-is-disabled) .cb-upload-short { border-color: var(--cb-disabled-line); border-style: dashed; }
   /* Remove and Stop are their icon alone, with their name still read out, so a long file name keeps its room. */
@@ -1820,10 +1893,12 @@ button.cb-thumb:disabled .cb-thumb-pic { border: var(--cb-line-width) dashed var
 }
 /* upload: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the drop area fills, no underline. */
-.cb-upload-drop:hover .cb-upload-title, .cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: none; }
-.cb-upload-drop:hover, .cb-upload-drop.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: none; }
+@media (hover: hover) { .cb-upload-drop:hover .cb-upload-title { text-decoration: none; } }
+.cb-upload-drop.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-upload-drop:hover { background: var(--cb-hover-fill); } }
 @media (max-width: 599px) {
-  .cb-upload-drop:hover .cb-upload-short { background: var(--cb-hover-fill); }
+  @media (hover: hover) { .cb-upload-drop:hover .cb-upload-short { background: var(--cb-hover-fill); } }
 }
 /* upload: forms-soft, from [shape] in the rules. */
 /* [shape] forms = "soft": the drop area has the dashed edge drop areas usually have (a disabled field no longer uses

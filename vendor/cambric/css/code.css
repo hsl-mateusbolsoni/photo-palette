@@ -40,6 +40,11 @@
 .cb-code code { font: inherit; }
 /* After a line of text, a half-row gap before the box. */
 * + .cb-code { margin-top: var(--cb-space-1); }
+/* No head (.cb-code-bare): with no language or file to name, Copy sits beside the first line and the code scrolls
+   next to it, never under it. The button comes after the <pre>. */
+.cb-code-bare { display: flex; align-items: flex-start; }
+.cb-code-bare > pre { flex: 1; min-width: 0; padding-block: calc((var(--cb-target) - var(--cb-line-height)) / 2); }
+.cb-code-bare > .cb-code-copy { flex: none; align-self: flex-start; min-height: var(--cb-target); }
 /* code: dividers-none, from [shape] in the rules. */
 /* No divider before the Copy button: a plain button at the end of the head row. */
 .cb-code-copy { border-inline-start: 0; }

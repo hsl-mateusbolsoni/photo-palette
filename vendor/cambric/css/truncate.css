@@ -11,6 +11,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--cb-truncate-lines);
   line-clamp: var(--cb-truncate-lines);
+  max-width: var(--cb-width-text);
   margin: 0;
   overflow: hidden;
   overflow-wrap: break-word;
@@ -28,7 +29,8 @@
 .cb-truncate-more > summary::-webkit-details-marker { display: none; }
 .cb-truncate-more > summary::before { content: var(--cb-mark-closed) / ""; color: var(--cb-muted); white-space: nowrap; }
 .cb-truncate-more[open] > summary::before { content: var(--cb-mark-open) / ""; }
-.cb-truncate-more > summary:hover, .cb-truncate-more > summary.cb-is-hover { text-decoration: underline; }
+.cb-truncate-more > summary.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-truncate-more > summary:hover { text-decoration: underline; } }
 .cb-truncate-more > summary:focus-visible, .cb-truncate-more > summary.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-truncate-more[open] .cb-truncate-closed, .cb-truncate-more:not([open]) .cb-truncate-opened { display: none; }
 /* "+N": a quiet button one tag high, with a target the full row height reached through a pseudo-element, so it lines up
@@ -59,7 +61,8 @@
   height: var(--cb-target);
   transform: translate(-50%, -50%);
 }
-.cb-truncate-count:hover, .cb-truncate-count.cb-is-hover { border-color: var(--cb-hover); text-decoration: underline; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-truncate-count.cb-is-hover { border-color: var(--cb-hover); text-decoration: underline; text-underline-offset: calc(var(--cb-line-width) * 3); }
+@media (hover: hover) { .cb-truncate-count:hover { border-color: var(--cb-hover); text-decoration: underline; text-underline-offset: calc(var(--cb-line-width) * 3); } }
 .cb-truncate-count:focus-visible, .cb-truncate-count.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-truncate-count:has(+ :popover-open), .cb-truncate-count.cb-is-press { background: var(--cb-selected); color: var(--cb-on-selected); border-style: solid; border-color: var(--cb-selected); }
 /* The rest of the tags, in a box under the button. Native popover: Escape and a press outside close it. */

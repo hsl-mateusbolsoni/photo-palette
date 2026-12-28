@@ -19,8 +19,9 @@ function showError(message) {
 // What's on screen now: the sample it came from (or null), and for a photo of the user's own its name and the
 // object URL the preview reads, which is freed when another photo takes its place.
 let shown = { sample: null, name: '', url: '' };
-// Cambric's upload says "Opened <name>" for whatever file the input was handed, even one that turned out not to be a
-// photo, or no file at all (a cancelled dialog). The page corrects it after: the name of the photo actually shown.
+// Cambric's upload says "Opened <name>" as soon as the input is handed a file, before the page knows whether it
+// decodes as a photo (its `cb-upload-open` question, new in 0.13.2, has to be answered at once, and decoding takes
+// time). The page corrects the line after: the name of the photo actually shown.
 const sayFile = () => setTimeout(() => { document.querySelector('.cb-upload-file').textContent = shown.name ? `Opened ${shown.name}` : ''; });
 
 async function loadFile(file) {

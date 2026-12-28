@@ -38,7 +38,8 @@
   text-underline-offset: calc(var(--cb-line-width) * 3);
   cursor: pointer;
 }
-.cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: underline; }
+.cb-list-action.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-list-action:hover { text-decoration: underline; } }
 .cb-list-action:focus-visible, .cb-list-action.cb-is-focus { outline: var(--cb-line-width) solid currentColor; outline-offset: calc(var(--cb-line-width) * -1); }
 .cb-list-action:disabled, .cb-list-action.cb-is-disabled {
   color: var(--cb-disabled);
@@ -63,8 +64,20 @@
 .cb-list-image { display: block; flex: none; box-sizing: border-box; width: calc(var(--cb-target) * 1.25); height: calc(var(--cb-target) * 1.25); border-radius: var(--cb-radius); background: var(--cb-tint); color: var(--cb-text); object-fit: contain; }
 .cb-list > li:has(.cb-list-image), .cb-split-row:has(.cb-list-image) { gap: var(--cb-inset-1); }
 .cb-list-value { flex: none; text-align: end; }
+/* A row that opens a page (.cb-list-open on the <li>): the name is the link and its target is the whole row, with an
+   arrow at the end (.cb-list-go) to say so. Such a row has no other action. */
+.cb-list > .cb-list-open { position: relative; gap: var(--cb-inset-1); }
+.cb-list-open a.cb-list-main { color: inherit; text-decoration: none; text-underline-offset: calc(var(--cb-line-width) * 3); }
+.cb-list-open a.cb-list-main::after { content: ""; position: absolute; inset: 0; }
+.cb-list-open.cb-is-hover a.cb-list-main { text-decoration: underline; }
+@media (hover: hover) { .cb-list-open:hover a.cb-list-main { text-decoration: underline; } }
+.cb-list-open a.cb-list-main:focus-visible { outline: 0; }
+.cb-list > .cb-list-open:has(:focus-visible), .cb-list > .cb-list-open.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: calc(var(--cb-focus-width) * -1); border-radius: var(--cb-radius); }
+.cb-list-go { flex: none; color: var(--cb-muted); }
+.cb-list-go:dir(rtl) { transform: scaleX(-1); }
 /* list: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": an action fills, no underline; the current row sits on the tint, not inverse. */
-.cb-list-action:hover, .cb-list-action.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-list-action.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-list-action:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 .cb-list > li[aria-current="true"] { background: var(--cb-tint); color: var(--cb-text); }
 .cb-list > li[aria-current="true"] .cb-list-sub { color: var(--cb-muted); }

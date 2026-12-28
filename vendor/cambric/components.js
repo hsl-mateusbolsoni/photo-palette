@@ -14,7 +14,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -429,7 +432,7 @@ document.addEventListener("click", async e => {
     if (pick && !pick.disabled) pick.checked = true;
     if (p.other && !same) {
       p.other.value = colour;
-      p.other.closest(".cb-swatch").style.setProperty("--cb-value-colour", colour);
+      p.other.closest(".cb-swatch")?.style.setProperty("--cb-value-colour", colour);
     }
     if (p.well && from !== p.well) p.well.value = colour.toLowerCase();
     if (p.field && from !== p.field) p.field.value = colour;
@@ -590,7 +593,7 @@ function commandChoose(menu, item) {
 function commandFilter(menu, words) {
   words = words.trim().toLowerCase();
   for (const item of menu.querySelectorAll(".cb-command-item")) {
-    item.closest("li").hidden = !!words && !item.textContent.toLowerCase().includes(words);
+    (item.closest("li") || item).hidden = !!words && !item.textContent.toLowerCase().includes(words);
   }
   const items = commandItems(menu);
   commandChoose(menu, words ? items[0] : null);
@@ -757,7 +760,7 @@ document.addEventListener("close", e => {
     if (!menu) return;
     const item = e.target.closest && e.target.closest(".cb-menu-item");
     if (menu.contains(e.target) && !(item && !/^menuitem(checkbox|radio)$/.test(item.getAttribute("role") || ""))) return;
-    if (menu.querySelector("summary").contains(e.target)) return;
+    if (menu.querySelector("summary")?.contains(e.target)) return;
     close(menu);
   });
   // However it closed, the list goes back under its button, and focus that was in the menu returns to the opener.
@@ -890,8 +893,11 @@ document.addEventListener("click", async e => {
     for (const a of ["min", "max", "step"]) if (input.hasAttribute(a)) probe.setAttribute(a, input.getAttribute(a));
     const today = input.closest("[data-today]")?.dataset.today || iso(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4));
     let from = input.value || input.closest(".cb-daterange")?.querySelector("input[type=date]").value || today;
-    if (input.max && from > input.max) from = input.max;
-    if (input.min && from < input.min) from = input.min;
+    // A min, max or data-today that isn't a date (a typo, a template's empty value) is left out, or the calendar couldn't open.
+    const real = s => /^\d{4}-\d\d-\d\d$/.test(s) && !isNaN(parse(s));
+    if (!real(from)) from = iso(new Date(Date.now() - new Date().getTimezoneOffset() * 6e4));
+    if (real(input.max) && from > input.max) from = input.max;
+    if (real(input.min) && from < input.min) from = input.min;
     at = nearest(from, 1) || nearest(from, -1) || from;
     month = monthsOn(parse(at), 0);
   };
@@ -1039,7 +1045,7 @@ document.addEventListener("click", async e => {
     if (!isDate(e.target) || e.target.dataset.picker === "own" || !(computer() || rises(e.target)) || !usable(e.target)) return;
     if (e.key === " " || e.key === "F4" || (e.altKey && e.key === "ArrowDown")) { e.preventDefault(); open(e.target); }
   });
-  addEventListener("scroll", e => { if (opened() && !pop.contains(e.target)) place(); }, true);
+  addEventListener("scroll", e => { if (opened() && !(e.target instanceof Node && pop.contains(e.target))) place(); }, true); // a script may send scroll from the window, which is no node
   addEventListener("resize", () => {
     if (!opened()) return;
     if (pop.classList.contains("cb-rise") === rises(input)) place(); else pop.hidePopover();
@@ -1054,6 +1060,7 @@ document.addEventListener("click", async e => {
   const day = d => d.toISOString().slice(0, 10);
   const check = range => {
     const [from, to] = range.querySelectorAll("input[type=date]");
+    if (!from || !to) return; // not both boxes: nothing to compare
     const error = range.querySelector(".cb-daterange-error");
     const wrong = Boolean(from.value && to.value && to.value < from.value);
     if (wrong) to.setAttribute("aria-invalid", "true");
@@ -1074,8 +1081,10 @@ document.addEventListener("click", async e => {
     const range = preset && preset.closest(".cb-daterange");
     if (!range || preset.disabled) return;
     const [from, to] = range.querySelectorAll("input[type=date]");
+    if (!from || !to) return;
     const now = new Date();
     const today = range.dataset.today ? new Date(range.dataset.today + "T00:00:00Z") : new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    if (isNaN(today)) return; // data-today that isn't a date
     const start = new Date(today);
     const last = /^last-(\d+)$/.exec(preset.value);
     if (last) start.setUTCDate(start.getUTCDate() - Number(last[1]) + 1);
@@ -1201,7 +1210,9 @@ each(".cb-donut", box => {
 document.addEventListener("click", e => {
   const link = e.target.closest && e.target.closest(".cb-errorsummary a[href^='#']");
   if (!link) return;
-  const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  let id = link.hash.slice(1);
+  try { id = decodeURIComponent(id); } catch (x) {} // a mangled address is looked up as written
+  const target = document.getElementById(id);
   if (!target) return;
   const field = target.matches("input, select, textarea") ? target : target.querySelector("input:not([type='hidden']), select, textarea");
   if (!field) return;
@@ -1272,6 +1283,7 @@ each(".cb-footbar", bar => { footbars.add(bar); footbarLift(); });
 each("table.cb-grid", grid => {
   grid.setAttribute("role", "grid");
   const body = grid.tBodies[0];
+  if (!body) return; // a table with no body has no cells to move between
   const rows = () => [...body.rows].map(r => [...r.querySelectorAll(".cb-grid-cell")]);
   const where = c => { const m = rows(), r = m.findIndex(row => row.includes(c)); return [m, r, m[r].indexOf(c)]; };
   const step = (m, r, k, dr, dk) => {
@@ -1284,7 +1296,7 @@ each("table.cb-grid", grid => {
     c.focus();
   };
   const edit = (c, on) => { c.classList.toggle("cb-is-editing", on); if (on) c.dataset.was = c.value; };
-  const label = (c, r, k) => { c.setAttribute("aria-label", `${grid.tHead.rows[0].cells[k].textContent.trim()}, row ${r + 1}`); };
+  const label = (c, r, k) => { c.setAttribute("aria-label", `${grid.tHead?.rows[0]?.cells[k]?.textContent.trim() || `Column ${k + 1}`}, row ${r + 1}`); };
   [...body.querySelectorAll(".cb-grid-cell")].forEach((c, i) => { c.tabIndex = i ? -1 : 0; });
 
   grid.addEventListener("focusin", e => {
@@ -1329,7 +1341,8 @@ each("table.cb-grid", grid => {
         });
         go(row.querySelector(".cb-grid-cell"));
       } else if (b.dataset.add === "column") {
-        const head = grid.tHead.rows[0], th = document.createElement("th");
+        const head = grid.tHead?.rows[0], th = document.createElement("th");
+        if (!head) return; // a grid with no heading row has nowhere to name a new column
         th.scope = "col";
         th.textContent = `Column ${head.cells.length + 1}`;
         head.append(th);
@@ -1643,7 +1656,7 @@ each("input[data-mask]", field => {
     e.preventDefault();
     e.stopPropagation();
     menu.open = false;
-    menu.querySelector(":scope > summary").focus({ preventScroll: true });
+    menu.querySelector(":scope > summary")?.focus({ preventScroll: true });
   }, true);
   // Turned on its side or widened past a phone, an open one goes back under its button.
   addEventListener("resize", () => { for (const m of document.querySelectorAll("details.cb-menu-up[open]:not(.cb-is-open)")) if (!small(m)) lower(m); });
@@ -1653,7 +1666,7 @@ document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   for (const m of document.querySelectorAll("details.cb-menu[open]:not(.cb-is-open)")) {
     m.open = false;
-    m.querySelector("summary").focus();
+    m.querySelector("summary")?.focus();
   }
 });
 document.addEventListener("click", e => {
@@ -1740,7 +1753,7 @@ document.addEventListener("click", e => {
   if (/^menuitem(checkbox|radio)$/.test(item.getAttribute("role") || "")) return;
   const had = document.activeElement;
   menu.open = false;
-  if (had === item || had === document.body || !had || menu.contains(had)) menu.querySelector("summary").focus();
+  if (had === item || had === document.body || !had || menu.contains(had)) menu.querySelector("summary")?.focus();
 });
 
 // Menubar
@@ -1806,7 +1819,7 @@ document.addEventListener("keydown", e => {
   const to = menus[next];
   if (menu.open) { menubarOpen(bar, to, !onWord); return; }
   menubarStop(bar, to.querySelector(":scope > summary"));
-  to.querySelector(":scope > summary").focus();
+  to.querySelector(":scope > summary")?.focus();
 });
 // Optional: Alt and a menu's access letter (<u class="cb-menu-key"> in its word) opens that menu on its first item, as
 // text-mode menu bars did. Alt+Shift and the letter does the same, for a browser that keeps Alt and a letter for
@@ -2075,7 +2088,8 @@ document.addEventListener("click", e => {
 document.addEventListener("submit", e => {
   for (const button of e.target.querySelectorAll(".cb-password-toggle[aria-pressed=true]")) {
     button.setAttribute("aria-pressed", "false");
-    button.closest(".cb-password").querySelector("input").type = "password";
+    const input = button.closest(".cb-password")?.querySelector("input");
+    if (input) input.type = "password";
   }
 });
 // The rules for a new password (.cb-password-rules after the box, in the same field) tick as people type. A rule with
@@ -2365,11 +2379,38 @@ document.addEventListener("click", e => {
   const clear = e.target.closest(".cb-search button[type=reset]");
   if (!clear) return;
   const input = clear.closest(".cb-search").querySelector("input");
+  if (!input) return;
   e.preventDefault();
   input.value = "";
   input.dispatchEvent(new Event("input", { bubbles: true }));
   input.focus();
 });
+
+// Segmented control
+// Optional: a segmented control with data-theme-switch sets the page's theme. Each choice's value is a theme's name in
+// lower case, or "auto" to follow the device. With a name in data-theme-switch the choice is remembered on this device
+// under it; to use it before the first paint, put this in <head>, with the same name:
+//   <script>try{document.documentElement.dataset.theme=localStorage.getItem("my-theme")||"auto"}catch(e){}</script>
+{
+  const root = document.documentElement;
+  const every = () => [...document.querySelectorAll("[data-theme-switch]")];
+  const show = theme => {
+    for (const set of every()) for (const input of set.querySelectorAll("input[type=radio]")) input.checked = input.value === theme;
+  };
+  const known = theme => every().some(set => [...set.querySelectorAll("input[type=radio]")].some(input => input.value === theme));
+  addEventListener("change", e => {
+    const set = e.target.closest && e.target.closest("[data-theme-switch]");
+    if (!set) return;
+    root.dataset.theme = e.target.value;
+    show(e.target.value);
+    if (set.dataset.themeSwitch) try { localStorage.setItem(set.dataset.themeSwitch, e.target.value); } catch (e) {}
+  });
+  let saved = null;
+  const named = every().find(set => set.dataset.themeSwitch);
+  if (named) try { saved = localStorage.getItem(named.dataset.themeSwitch); } catch (e) {}
+  if (saved && known(saved)) root.dataset.theme = saved;
+  if (known(root.dataset.theme)) show(root.dataset.theme);
+}
 
 // Sheet
 // Optional: on a phone, where the sheet rises from the bottom, pulling its head down closes it, as Close does. Let go
@@ -2428,7 +2469,7 @@ document.addEventListener("keydown", e => {
   if (!group) return;
   e.preventDefault();
   group.open = false;
-  group.querySelector(":scope > summary").focus();
+  group.querySelector(":scope > summary")?.focus();
 });
 document.addEventListener("click", e => {
   for (const g of document.querySelectorAll("details.cb-sitemenu-group[open]:not(.cb-is-open)")) {
@@ -2488,11 +2529,25 @@ document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.type === "range" && e.target.closest(".cb-slider-bar")) { e.preventDefault(); dsSliderType(e.target); }
 });
 
+// Type specimen
+// Optional: draws the chosen character large, with its name (data-name on its radio) and its code. Without this the grid
+// still works as a list to read, and the character written in the page stays the large one.
+document.addEventListener("change", e => {
+  const part = e.target.closest && e.target.closest(".cb-specimen");
+  if (!part || e.target.type !== "radio") return;
+  const put = (name, text) => { const el = part.querySelector(name); if (el) el.textContent = text; };
+  put(".cb-specimen-glyph", e.target.value);
+  put(".cb-specimen-label", e.target.dataset.name || "");
+  put(".cb-specimen-code", [...e.target.value].map(c => "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")).join(" "));
+});
+
 // Split
 // Optional: when a row's details open by their address (#id), that row becomes the selected one. The split works without this.
 {
   const sync = () => {
-    const pane = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {} // a mangled address (%E0%A4%A) is looked up as written
+    const pane = id && document.getElementById(id);
     if (!pane || !pane.classList.contains("cb-split-pane")) return;
     for (const row of pane.closest(".cb-split").querySelectorAll(".cb-split-row")) {
       const li = row.closest("li");
@@ -2571,8 +2626,9 @@ each(".cb-split.cb-split-resize", split => {
 // Pressing it moves the stage itself into a page-wide dialog (one scene, resized, never copied); pressing it again,
 // or Escape, moves it back to where it was and puts focus on the button.
 each(".cb-stage-full", button => {
-  const stage = button.closest(".cb-stage");
+  const stage = button.closest(".cb-stage-under, .cb-stage");  // with its strip, so the way back comes along
   if (!stage || !stage.parentElement || stage.closest(".cb-stage-dialog")) return;
+  const named = stage.matches(".cb-stage") ? stage : stage.querySelector(".cb-stage");
   const use = button.querySelector("use"), icon = use && use.getAttribute("href");
   const label = button.getAttribute("aria-label"), leave = button.dataset.leave || "Leave full screen";
   let dialog, spot;
@@ -2585,7 +2641,7 @@ each(".cb-stage-full", button => {
     if (!dialog) {
       dialog = document.createElement("dialog");
       dialog.className = "cb-stage-dialog";
-      dialog.setAttribute("aria-label", stage.getAttribute("aria-label") || label);
+      dialog.setAttribute("aria-label", named && named.getAttribute("aria-label") || label);
       dialog.addEventListener("close", () => {
         spot.replaceWith(stage);
         set(false);
@@ -2596,6 +2652,7 @@ each(".cb-stage-full", button => {
     }
     spot = document.createElement("div");
     spot.className = stage.className;
+    if (stage !== named) spot.style.height = stage.offsetHeight + "px";
     spot.setAttribute("aria-hidden", "true");
     stage.replaceWith(spot);
     dialog.append(stage);
@@ -2690,7 +2747,7 @@ document.addEventListener("click", e => {
   const btn = e.target.closest(".cb-stepper button[data-step]");
   if (!btn || btn.getAttribute("aria-disabled") === "true") return;
   const input = btn.closest(".cb-stepper").querySelector("input");
-  if (input.readOnly || input.disabled) return;
+  if (!input || input.readOnly || input.disabled) return;
   const step = Number(input.step) || 1, dir = Number(btn.dataset.step);
   let n = (Number(input.value) || 0) + step * dir;
   if (input.min !== "") n = Math.max(n, Number(input.min));
@@ -2761,7 +2818,9 @@ each(".cb-suggest[data-trigger]:not(.cb-is-open)", (list, n) => {
     move(0);
   };
   const pick = o => {
-    box.setRangeText(`${o.dataset.value || label(o)} `, start, box.selectionStart, "end");
+    if (start < 0) return; // the list was never opened by its trigger: there is nothing typed to replace
+    // The text may have been replaced since the list opened (a script, an undo): the name goes in where the cursor is now.
+    box.setRangeText(`${o.dataset.value || label(o)} `, Math.min(start, box.selectionStart), box.selectionStart, "end");
     close();
     box.focus();
     box.dispatchEvent(new Event("input", { bubbles: true }));
@@ -3186,7 +3245,8 @@ const treeselectPath = leaf => {
     const name = d.querySelector(":scope > summary .cb-tree-name");
     if (name) names.unshift(name.textContent.trim());
   }
-  names.push((leaf.closest("label").querySelector(".cb-tree-name") || leaf.closest("label")).textContent.trim());
+  const said = leaf.closest("label") || leaf;
+  names.push((said.querySelector(".cb-tree-name") || said).textContent.trim());
   return names;
 };
 each(".cb-treeselect-panel[popover]", panel => {
@@ -3277,8 +3337,8 @@ function uploadSize(bytes) {
   return bytes < 1024 ? `${bytes} bytes` : bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(2)} MB`;
 }
 function uploadList(input) {
-  const list = input.closest(".cb-upload").querySelector(".cb-upload-list");
-  if (!list) return;
+  const list = input.closest(".cb-upload")?.querySelector(".cb-upload-list");
+  if (!list || !input.files) return; // .files is null on anything but a file input
   const max = Number(input.dataset.maxBytes) || Infinity;
   // The words for a wide screen and, where there are some, the shorter ones for a phone.
   for (const title of input.closest(".cb-upload-drop").querySelectorAll("[data-more]")) {
@@ -3363,12 +3423,18 @@ for (const type of ["dragenter", "dragleave", "drop"]) {
     if (drop && !drop.querySelector(":disabled")) drop.classList.toggle("cb-is-over", type === "dragenter");
   });
 }
-// One file at once: say which file was chosen, in the area's live line.
+// One file at once: say which file was opened, in the area's live line. The page decides first: the input sends
+// "cb-upload-open" with the file in detail, and a page that won't take it calls preventDefault() and may set detail.say
+// to its reason ("Not a picture: notes.txt"), which the line then says. Closing the file dialog without choosing keeps
+// the line as it was, since the file opened before is still the one in use.
 document.addEventListener("change", e => {
   const input = e.target;
   if (!(input.matches && input.matches(".cb-upload-single .cb-upload-input"))) return;
-  const said = input.closest(".cb-upload").querySelector(".cb-upload-file");
-  if (said) said.textContent = input.files.length ? `Opened ${input.files[0].name}` : "";
+  const said = input.closest(".cb-upload")?.querySelector(".cb-upload-file");
+  if (!said || !input.files || !input.files.length) return;
+  const ask = new CustomEvent("cb-upload-open", { bubbles: true, cancelable: true, detail: { file: input.files[0], say: "" } });
+  if (input.dispatchEvent(ask)) said.textContent = `Opened ${input.files[0].name}`;
+  else if (ask.detail.say) said.textContent = ask.detail.say;
 });
 // data-drop="page": a file dropped anywhere on the page goes to that input, as if dropped on its area.
 let uploadHeld = 0;

@@ -59,7 +59,7 @@
 .cb-treemap-group:nth-child(4) .cb-treemap-box { background: var(--cb-treemap-soft), var(--cb-chart-pattern-4), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-4); }
 .cb-treemap-group:nth-child(5) .cb-treemap-box { background: var(--cb-treemap-soft), var(--cb-chart-pattern-5), var(--cb-surface, var(--cb-page)); box-shadow: inset 0 0 0 var(--cb-line-width) var(--cb-chart-pattern-edge-5); }
 .cb-treemap > figcaption, .cb-treemap > details { grid-column: 1 / -1; }
-.cb-treemap > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-treemap > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* A narrow screen: groups stack down, each as tall as its total, and their parts run across. */
 @media (max-width: 760px) {
   .cb-treemap { --cb-rows: 18; }

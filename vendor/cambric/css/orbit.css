@@ -62,10 +62,10 @@
 }
 .cb-orbit-none .cb-orbit-plot::after, .cb-orbit-none .cb-orbit-plot > i { display: none; }
 .cb-orbit-turn .cb-orbit-plot > i { animation: cb-orbit-turn 8s linear infinite; }
-.cb-orbit-turn:hover .cb-orbit-plot > i { animation-play-state: paused; }
+@media (hover: hover) { .cb-orbit-turn:hover .cb-orbit-plot > i { animation-play-state: paused; } }
 @keyframes cb-orbit-turn { from { transform: rotate(var(--cb-orbit-at)); } to { transform: rotate(calc(var(--cb-orbit-at) + 360deg)); } }
 @media (prefers-reduced-motion: reduce) { .cb-orbit-turn .cb-orbit-plot > i { animation: none; } }
-.cb-orbit > figcaption { margin-top: var(--cb-space-1); overflow-wrap: anywhere; text-align: center; }
+.cb-orbit > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); margin-inline: auto; overflow-wrap: anywhere; text-align: center; }
 .cb-orbit-label { display: block; color: var(--cb-muted); }
 .cb-orbit-value { font-weight: 700; }
 .cb-orbit-target { color: var(--cb-muted); }

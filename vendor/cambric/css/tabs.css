@@ -19,7 +19,8 @@
 .cb-tabs [role="tab"] { margin: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; }
 .cb-tabs label + label, .cb-tabs [role="tab"] + [role="tab"] { margin-inline-start: calc(var(--cb-line-width) * -1); }
 .cb-tabs input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: inherit; }
-.cb-tabs label:hover, .cb-tabs label.cb-is-hover, .cb-tabs [role="tab"]:hover, .cb-tabs [role="tab"].cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+.cb-tabs label.cb-is-hover, .cb-tabs [role="tab"].cb-is-hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); }
+@media (hover: hover) { .cb-tabs label:hover, .cb-tabs [role="tab"]:hover { text-decoration: underline; border-color: var(--cb-hover); z-index: var(--cb-layer-raise); } }
 .cb-tabs label::before, .cb-tabs [role="tab"]::before { content: var(--cb-mark-here-before) / ""; color: transparent; display: inline-block; }
 .cb-tabs label::after, .cb-tabs [role="tab"]::after { content: var(--cb-mark-here-after) / ""; color: transparent; display: inline-block; }
 .cb-tabs label:has(:checked), .cb-tabs [aria-selected="true"] { font-weight: 700; }
@@ -69,6 +70,8 @@
 .cb-tabs label, .cb-tabs label + label, .cb-tabs [role="tab"], .cb-tabs [role="tab"] + [role="tab"] { margin-inline-start: 0; border: 0; border-radius: 0; }
 /* tabs: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": no underline; a tab fills with the softer grey, its top corners round over the rule. */
-.cb-tabs label:hover, .cb-tabs label.cb-is-hover, .cb-tabs [role="tab"]:hover, .cb-tabs [role="tab"].cb-is-hover { text-decoration: none; color: var(--cb-text); }
+.cb-tabs label.cb-is-hover, .cb-tabs [role="tab"].cb-is-hover { text-decoration: none; color: var(--cb-text); }
+@media (hover: hover) { .cb-tabs label:hover, .cb-tabs [role="tab"]:hover { text-decoration: none; color: var(--cb-text); } }
 .cb-tabs label, .cb-tabs label + label, .cb-tabs [role="tab"], .cb-tabs [role="tab"] + [role="tab"] { border-radius: var(--cb-radius) var(--cb-radius) 0 0; }
-.cb-tabs label:hover:not(:has(:checked)), .cb-tabs label.cb-is-hover:not(:has(:checked)), .cb-tabs [role="tab"]:hover:not([aria-selected="true"]), .cb-tabs [role="tab"].cb-is-hover:not([aria-selected="true"]) { background: var(--cb-hover-fill); }
+.cb-tabs label.cb-is-hover:not(:has(:checked)), .cb-tabs [role="tab"].cb-is-hover:not([aria-selected="true"]) { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-tabs label:hover:not(:has(:checked)), .cb-tabs [role="tab"]:hover:not([aria-selected="true"]) { background: var(--cb-hover-fill); } }

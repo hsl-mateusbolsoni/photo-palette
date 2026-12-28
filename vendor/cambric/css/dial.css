@@ -24,7 +24,7 @@
 .cb-dial-plot > :nth-child(5) { grid-area: 3 / 2; }
 .cb-dial-plot > :nth-child(6) { grid-area: 2 / 1; justify-self: end; }
 .cb-dial.cb-is-reading path:not(.cb-is-picked) { opacity: 0.35; }
-.cb-dial > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-dial > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* dial: charts-colour, from [shape] in the rules. */
 /* [shape] charts = "colour": the hours take a soft step of the first chart colour, the busiest all of it. */
 .cb-dial-plot path { fill: color-mix(in srgb, var(--cb-chart-1) 55%, var(--cb-surface, var(--cb-page))); }

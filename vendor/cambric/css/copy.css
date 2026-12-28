@@ -15,8 +15,10 @@
   margin-inline: calc(var(--cb-space-075) - var(--cb-copy-reach)) calc(var(--cb-copy-reach) * -1);
   vertical-align: middle;
 }
-.cb-button-icon.cb-copy-button, .cb-button-icon.cb-copy-button:is(:hover, .cb-is-hover) { background: transparent; border-color: transparent; }
-.cb-button-icon.cb-copy-button:is(:hover, .cb-is-hover) > .cb-icon { outline: var(--cb-line-width) solid var(--cb-hover); outline-offset: var(--cb-space-025); border-radius: var(--cb-radius-xs); }
+.cb-button-icon.cb-copy-button, .cb-button-icon.cb-copy-button:is(.cb-is-hover) { background: transparent; border-color: transparent; }
+@media (hover: hover) { .cb-button-icon.cb-copy-button:is(:hover, .cb-is-hover) { background: transparent; border-color: transparent; } }
+.cb-button-icon.cb-copy-button:is(.cb-is-hover) > .cb-icon { outline: var(--cb-line-width) solid var(--cb-hover); outline-offset: var(--cb-space-025); border-radius: var(--cb-radius-xs); }
+@media (hover: hover) { .cb-button-icon.cb-copy-button:is(:hover, .cb-is-hover) > .cb-icon { outline: var(--cb-line-width) solid var(--cb-hover); outline-offset: var(--cb-space-025); border-radius: var(--cb-radius-xs); } }
 .cb-button-icon.cb-copy-button:is(:focus-visible, .cb-is-focus) { outline-offset: calc(var(--cb-space-075) - var(--cb-copy-reach)); }
 .cb-button-icon.cb-copy-button.cb-is-bare { margin-inline: 0; } /* no icon to draw: its words take their own room */
 .cb-copy-said { color: var(--cb-muted); }

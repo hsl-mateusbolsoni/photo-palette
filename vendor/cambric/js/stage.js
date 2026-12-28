@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -27,8 +30,9 @@ const each = (() => {
 // Pressing it moves the stage itself into a page-wide dialog (one scene, resized, never copied); pressing it again,
 // or Escape, moves it back to where it was and puts focus on the button.
 each(".cb-stage-full", button => {
-  const stage = button.closest(".cb-stage");
+  const stage = button.closest(".cb-stage-under, .cb-stage");  // with its strip, so the way back comes along
   if (!stage || !stage.parentElement || stage.closest(".cb-stage-dialog")) return;
+  const named = stage.matches(".cb-stage") ? stage : stage.querySelector(".cb-stage");
   const use = button.querySelector("use"), icon = use && use.getAttribute("href");
   const label = button.getAttribute("aria-label"), leave = button.dataset.leave || "Leave full screen";
   let dialog, spot;
@@ -41,7 +45,7 @@ each(".cb-stage-full", button => {
     if (!dialog) {
       dialog = document.createElement("dialog");
       dialog.className = "cb-stage-dialog";
-      dialog.setAttribute("aria-label", stage.getAttribute("aria-label") || label);
+      dialog.setAttribute("aria-label", named && named.getAttribute("aria-label") || label);
       dialog.addEventListener("close", () => {
         spot.replaceWith(stage);
         set(false);
@@ -52,6 +56,7 @@ each(".cb-stage-full", button => {
     }
     spot = document.createElement("div");
     spot.className = stage.className;
+    if (stage !== named) spot.style.height = stage.offsetHeight + "px";
     spot.setAttribute("aria-hidden", "true");
     stage.replaceWith(spot);
     dialog.append(stage);

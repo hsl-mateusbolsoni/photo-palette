@@ -57,7 +57,8 @@
   border-radius: calc(var(--cb-radius) / 2);
 }
 .cb-multiselect-option[aria-selected="true"]::before { background: currentColor; }
-.cb-multiselect-option:hover, .cb-multiselect-option.cb-is-hover { text-decoration: underline; }
+.cb-multiselect-option.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-multiselect-option:hover { text-decoration: underline; } }
 .cb-multiselect-option.cb-is-active { background: var(--cb-selected); color: var(--cb-on-selected); }
 .cb-multiselect-option:active, .cb-multiselect-option.cb-is-press { background: var(--cb-press-fill); color: var(--cb-on-press); text-decoration: none; }
 /* On a phone a press on the box brings the options up from the bottom (.cb-rise, drawn by the popover), with no keyboard.
@@ -70,8 +71,9 @@
 /* multiselect: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": options are rounded rows that fill on hover; the arrowed one sits on the tint. A picked
    option shows a tick, as an on chip does, and every row keeps room for it, so nothing moves. */
-.cb-multiselect-option { border-radius: var(--cb-radius); }
-.cb-multiselect-option:hover, .cb-multiselect-option.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+.cb-multiselect-option { border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-050)); }
+.cb-multiselect-option.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-multiselect-option:hover { text-decoration: none; background: var(--cb-hover-fill); } }
 .cb-multiselect-option.cb-is-active { background: var(--cb-tint); color: var(--cb-text); }
 .cb-multiselect-option::before {
   width: calc(var(--cb-line-height) / 4);

@@ -10,8 +10,8 @@ function uploadSize(bytes) {
   return bytes < 1024 ? `${bytes} bytes` : bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(2)} MB`;
 }
 function uploadList(input) {
-  const list = input.closest(".cb-upload").querySelector(".cb-upload-list");
-  if (!list) return;
+  const list = input.closest(".cb-upload")?.querySelector(".cb-upload-list");
+  if (!list || !input.files) return; // .files is null on anything but a file input
   const max = Number(input.dataset.maxBytes) || Infinity;
   // The words for a wide screen and, where there are some, the shorter ones for a phone.
   for (const title of input.closest(".cb-upload-drop").querySelectorAll("[data-more]")) {
@@ -96,12 +96,18 @@ for (const type of ["dragenter", "dragleave", "drop"]) {
     if (drop && !drop.querySelector(":disabled")) drop.classList.toggle("cb-is-over", type === "dragenter");
   });
 }
-// One file at once: say which file was chosen, in the area's live line.
+// One file at once: say which file was opened, in the area's live line. The page decides first: the input sends
+// "cb-upload-open" with the file in detail, and a page that won't take it calls preventDefault() and may set detail.say
+// to its reason ("Not a picture: notes.txt"), which the line then says. Closing the file dialog without choosing keeps
+// the line as it was, since the file opened before is still the one in use.
 document.addEventListener("change", e => {
   const input = e.target;
   if (!(input.matches && input.matches(".cb-upload-single .cb-upload-input"))) return;
-  const said = input.closest(".cb-upload").querySelector(".cb-upload-file");
-  if (said) said.textContent = input.files.length ? `Opened ${input.files[0].name}` : "";
+  const said = input.closest(".cb-upload")?.querySelector(".cb-upload-file");
+  if (!said || !input.files || !input.files.length) return;
+  const ask = new CustomEvent("cb-upload-open", { bubbles: true, cancelable: true, detail: { file: input.files[0], say: "" } });
+  if (input.dispatchEvent(ask)) said.textContent = `Opened ${input.files[0].name}`;
+  else if (ask.detail.say) said.textContent = ask.detail.say;
 });
 // data-drop="page": a file dropped anywhere on the page goes to that input, as if dropped on its area.
 let uploadHeld = 0;

@@ -34,8 +34,10 @@ label.cb-choicecard {
 label.cb-choicecard > :not(input) { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
 .cb-choicecard-title { font-weight: 700; text-underline-offset: calc(var(--cb-line-width) * 3); }
 .cb-choicecard-text { color: var(--cb-muted); }
-label.cb-choicecard:hover, label.cb-choicecard.cb-is-hover { text-decoration: none; border-color: var(--cb-hover); }
-label.cb-choicecard:hover .cb-choicecard-title, label.cb-choicecard.cb-is-hover .cb-choicecard-title { text-decoration: underline; }
+label.cb-choicecard.cb-is-hover { text-decoration: none; border-color: var(--cb-hover); }
+@media (hover: hover) { label.cb-choicecard:hover { text-decoration: none; border-color: var(--cb-hover); } }
+label.cb-choicecard.cb-is-hover .cb-choicecard-title { text-decoration: underline; }
+@media (hover: hover) { label.cb-choicecard:hover .cb-choicecard-title { text-decoration: underline; } }
 label.cb-choicecard:has(:checked) { border-color: var(--cb-text); }
 /* The ring goes round the whole card, the target, not the small mark inside it. */
 label.cb-choicecard input:focus-visible, label.cb-choicecard.cb-is-focus input { outline: 0; }
@@ -118,8 +120,10 @@ label.cb-choicecard:has(:disabled) > .cb-choicecard-thumb, label.cb-choicecard.c
 label.cb-choicecard:has(:checked) { background: var(--cb-tint); }
 /* choicecard: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the pointer fills the card a step lighter; the title doesn't underline. */
-label.cb-choicecard:hover:not(:has(:checked, :disabled)), label.cb-choicecard.cb-is-hover { background: var(--cb-hover-fill); }
-label.cb-choicecard:hover .cb-choicecard-title, label.cb-choicecard.cb-is-hover .cb-choicecard-title { text-decoration: none; }
+label.cb-choicecard.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { label.cb-choicecard:hover:not(:has(:checked, :disabled)) { background: var(--cb-hover-fill); } }
+label.cb-choicecard.cb-is-hover .cb-choicecard-title { text-decoration: none; }
+@media (hover: hover) { label.cb-choicecard:hover .cb-choicecard-title { text-decoration: none; } }
 /* choicecard: status-colour, from [shape] in the rules. */
 /* [shape] status = "colour": the invalid bar takes the danger colour, as the input's does. */
 label.cb-choicecard:has([aria-invalid="true"]), label.cb-choicecard.cb-is-invalid { box-shadow: inset calc(var(--cb-line-width) * 4) 0 0 var(--cb-danger); }

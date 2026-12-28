@@ -74,7 +74,7 @@ const pullDown = (head, sheet, close) => {
     e.preventDefault();
     e.stopPropagation();
     menu.open = false;
-    menu.querySelector(":scope > summary").focus({ preventScroll: true });
+    menu.querySelector(":scope > summary")?.focus({ preventScroll: true });
   }, true);
   // Turned on its side or widened past a phone, an open one goes back under its button.
   addEventListener("resize", () => { for (const m of document.querySelectorAll("details.cb-menu-up[open]:not(.cb-is-open)")) if (!small(m)) lower(m); });
@@ -84,7 +84,7 @@ document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   for (const m of document.querySelectorAll("details.cb-menu[open]:not(.cb-is-open)")) {
     m.open = false;
-    m.querySelector("summary").focus();
+    m.querySelector("summary")?.focus();
   }
 });
 document.addEventListener("click", e => {
@@ -171,6 +171,6 @@ document.addEventListener("click", e => {
   if (/^menuitem(checkbox|radio)$/.test(item.getAttribute("role") || "")) return;
   const had = document.activeElement;
   menu.open = false;
-  if (had === item || had === document.body || !had || menu.contains(had)) menu.querySelector("summary").focus();
+  if (had === item || had === document.body || !had || menu.contains(had)) menu.querySelector("summary")?.focus();
 });
 })();

@@ -55,7 +55,7 @@
 /* The key's sample for the second shape: dashed, as drawn. */
 .cb-radar .cb-chartkey > .cb-radar-dash::before { height: calc(var(--cb-line-width) * 2); border-radius: 0; background: var(--cb-chart-goal); }
 .cb-radar > figcaption, .cb-radar > details { grid-column: 1 / -1; }
-.cb-radar > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-radar > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* radar: charts-colour, from [shape] in the rules. */
 /* [shape] charts = "colour": the shapes take the first two chart colours, the first with a light wash inside it; the
    second stays dashed, so the two differ in more than colour. The key names both in words. */

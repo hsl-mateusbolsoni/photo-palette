@@ -12,7 +12,8 @@
   text-decoration: none;
   text-underline-offset: calc(var(--cb-line-width) * 3);
 }
-.cb-breadcrumbs > ol > li > a:hover, .cb-breadcrumbs > ol > li > a.cb-is-hover { text-decoration: underline; }
+.cb-breadcrumbs > ol > li > a.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { .cb-breadcrumbs > ol > li > a:hover { text-decoration: underline; } }
 .cb-breadcrumbs > ol > li > a:focus-visible, .cb-breadcrumbs > ol > li > a.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-breadcrumbs [aria-current="page"] { font-weight: 700; }
 /* The first part starts where the page text starts. */
@@ -43,8 +44,10 @@
 }
 /* breadcrumbs: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a crumb turns to the text colour, no underline. */
-.cb-breadcrumbs > ol > li > a:hover, .cb-breadcrumbs > ol > li > a.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+.cb-breadcrumbs > ol > li > a.cb-is-hover { text-decoration: none; color: var(--cb-text); }
+@media (hover: hover) { .cb-breadcrumbs > ol > li > a:hover { text-decoration: none; color: var(--cb-text); } }
 /* A crumb fills with the softer grey on hover; focus follows its rounded corners. */
 .cb-breadcrumbs > ol > li > a { border-radius: var(--cb-radius); }
-.cb-breadcrumbs > ol > li > a:hover, .cb-breadcrumbs > ol > li > a.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-breadcrumbs > ol > li > a.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-breadcrumbs > ol > li > a:hover { background: var(--cb-hover-fill); } }
 .cb-breadcrumbs > ol > li > a:focus-visible, .cb-breadcrumbs > ol > li > a.cb-is-focus { outline-offset: 0; }

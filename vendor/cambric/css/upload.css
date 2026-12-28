@@ -26,8 +26,10 @@
 .cb-upload-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 .cb-upload-title { overflow-wrap: anywhere; }
 .cb-upload-limits { color: var(--cb-muted); }
-.cb-upload-drop:hover, .cb-upload-drop.cb-is-hover { border-color: var(--cb-hover); }
-.cb-upload-drop:hover .cb-upload-title, .cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: underline; }
+.cb-upload-drop.cb-is-hover { border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-upload-drop:hover { border-color: var(--cb-hover); } }
+.cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: underline; }
+@media (hover: hover) { .cb-upload-drop:hover .cb-upload-title { text-decoration: underline; } }
 .cb-upload-drop:has(:focus-visible), .cb-upload-drop.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Drag over: the edge thickens in the text colour, drawn inside so the area doesn't grow. */
 .cb-upload-drop.cb-is-over { border-color: var(--cb-text); box-shadow: inset 0 0 0 calc(var(--cb-line-width) * 2) var(--cb-text); }
@@ -116,7 +118,7 @@
     border: var(--cb-line-width) solid var(--cb-edge);
     border-radius: var(--cb-radius);
   }
-  .cb-upload-drop:hover .cb-upload-short { border-color: var(--cb-hover); }
+  @media (hover: hover) { .cb-upload-drop:hover .cb-upload-short { border-color: var(--cb-hover); } }
   .cb-upload-drop:is(:has(:focus-visible), .cb-is-focus) .cb-upload-short { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
   .cb-upload-drop:is(:has(:disabled), .cb-is-disabled) .cb-upload-short { border-color: var(--cb-disabled-line); border-style: dashed; }
   /* Remove and Stop are their icon alone, with their name still read out, so a long file name keeps its room. */
@@ -125,10 +127,12 @@
 }
 /* upload: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the drop area fills, no underline. */
-.cb-upload-drop:hover .cb-upload-title, .cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: none; }
-.cb-upload-drop:hover, .cb-upload-drop.cb-is-hover { background: var(--cb-hover-fill); }
+.cb-upload-drop.cb-is-hover .cb-upload-title { text-decoration: none; }
+@media (hover: hover) { .cb-upload-drop:hover .cb-upload-title { text-decoration: none; } }
+.cb-upload-drop.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-upload-drop:hover { background: var(--cb-hover-fill); } }
 @media (max-width: 599px) {
-  .cb-upload-drop:hover .cb-upload-short { background: var(--cb-hover-fill); }
+  @media (hover: hover) { .cb-upload-drop:hover .cb-upload-short { background: var(--cb-hover-fill); } }
 }
 /* upload: forms-soft, from [shape] in the rules. */
 /* [shape] forms = "soft": the drop area has the dashed edge drop areas usually have (a disabled field no longer uses

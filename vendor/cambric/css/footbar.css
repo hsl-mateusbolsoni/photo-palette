@@ -50,7 +50,7 @@
   .cb-footbar:has(> .cb-footbar-actions) > .cb-footbar-ask { padding-block: 0; }
   .cb-footbar > .cb-footbar-actions { flex: 1 0 100%; flex-wrap: nowrap; gap: var(--cb-space-100); margin: 0; }
   .cb-footbar > .cb-footbar-actions > .cb-button { flex: 1 1 0; min-width: 0; justify-content: center; text-align: center; border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius); }
-  .cb-footbar > .cb-footbar-actions > .cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+  .cb-footbar > .cb-footbar-actions > .cb-button-primary:not(:disabled, .cb-is-disabled, .cb-is-inactive, [aria-disabled="true"]:not([aria-busy="true"])) { border-color: var(--cb-accent, var(--cb-selected)); }
   .cb-footbar > .cb-footbar-actions:has(> :nth-child(3)) { flex-direction: column-reverse; reading-flow: flex-visual; }
   .cb-footbar > .cb-footbar-actions:has(> :nth-child(3)) > .cb-button { flex: none; width: 100%; }
   :where(:has(.cb-footbar-actions)) { scroll-padding-bottom: calc(var(--cb-target) * 3); }
@@ -87,7 +87,7 @@
 .cb-footbar { padding: var(--cb-gap-tight) var(--cb-inset-2) calc(var(--cb-gap-tight) + env(safe-area-inset-bottom)); }
 .cb-footbar-actions { align-self: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--cb-space-100) var(--cb-inset-1); } /* on a small phone a third button takes a row of its own, rather than split its word */
 .cb-footbar-actions .cb-button { border: var(--cb-line-width) solid var(--cb-line); border-radius: var(--cb-radius); }
-.cb-footbar-actions .cb-button-primary { border-color: var(--cb-accent, var(--cb-selected)); }
+.cb-footbar-actions .cb-button-primary:not(:disabled, .cb-is-disabled, .cb-is-inactive, [aria-disabled="true"]:not([aria-busy="true"])) { border-color: var(--cb-accent, var(--cb-selected)); }
 .cb-footbar-actions .cb-button-tertiary { border-color: transparent; }
 .cb-footbar > .cb-toolbar { padding-inline-end: 0; }
 /* The status wraps to a second line rather than being cut, since the spaced buttons take more room on a phone. When even

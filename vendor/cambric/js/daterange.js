@@ -7,6 +7,7 @@
   const day = d => d.toISOString().slice(0, 10);
   const check = range => {
     const [from, to] = range.querySelectorAll("input[type=date]");
+    if (!from || !to) return; // not both boxes: nothing to compare
     const error = range.querySelector(".cb-daterange-error");
     const wrong = Boolean(from.value && to.value && to.value < from.value);
     if (wrong) to.setAttribute("aria-invalid", "true");
@@ -27,8 +28,10 @@
     const range = preset && preset.closest(".cb-daterange");
     if (!range || preset.disabled) return;
     const [from, to] = range.querySelectorAll("input[type=date]");
+    if (!from || !to) return;
     const now = new Date();
     const today = range.dataset.today ? new Date(range.dataset.today + "T00:00:00Z") : new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    if (isNaN(today)) return; // data-today that isn't a date
     const start = new Date(today);
     const last = /^last-(\d+)$/.exec(preset.value);
     if (last) start.setUTCDate(start.getUTCDate() - Number(last[1]) + 1);

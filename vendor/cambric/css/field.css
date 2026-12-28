@@ -11,7 +11,8 @@
 /* A group's question keeps the same gap over its choices. The ones left out bring the gap themselves. */
 .cb-field > legend:not(:has(+ :is(.cb-listbox, .cb-choicecards, .cb-multiselect-options[hidden]))) { margin-block-end: var(--cb-gap-tight); }
 .cb-field-label { padding: 0; text-underline-offset: calc(var(--cb-line-width) * 3); }
-.cb-field > label:hover .cb-field-label, .cb-field > label.cb-is-hover .cb-field-label { text-decoration: underline; }
+.cb-field > label.cb-is-hover .cb-field-label { text-decoration: underline; }
+@media (hover: hover) { .cb-field > label:hover .cb-field-label { text-decoration: underline; } }
 .cb-field > label:has(:disabled) { color: var(--cb-disabled); cursor: not-allowed; }
 .cb-field > label:has(:disabled) .cb-field-label { text-decoration: none; }
 .cb-field-help { margin: var(--cb-gap-tight) 0 0; color: var(--cb-muted); }
@@ -33,7 +34,8 @@
 @media (max-width: 599px) { .cb-field > .cb-button-primary { justify-self: stretch; justify-content: center; text-align: center; } }
 /* field: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the label stays plain. */
-.cb-field > label:hover .cb-field-label, .cb-field > label.cb-is-hover .cb-field-label { text-decoration: none; }
+.cb-field > label.cb-is-hover .cb-field-label { text-decoration: none; }
+@media (hover: hover) { .cb-field > label:hover .cb-field-label { text-decoration: none; } }
 /* field: status-colour, from [shape] in the rules. */
 /* [shape] status = "colour": a kind of message takes its status colour as well as its icon and leading word, which still
    carry the meaning. Text stays in the text colour on the tint; the build checks it, and the icon, for contrast. */

@@ -29,10 +29,18 @@
 .cb-facts dd > a { position: relative; display: inline-block; }
 /* The way back to a value is a pencil; its hidden words name the row. */
 .cb-facts .cb-facts-edit { color: var(--cb-muted); text-decoration: none; }
-.cb-facts .cb-facts-edit:hover, .cb-facts .cb-facts-edit.cb-is-hover { color: var(--cb-text); }
+.cb-facts .cb-facts-edit.cb-is-hover { color: var(--cb-text); }
+@media (hover: hover) { .cb-facts .cb-facts-edit:hover { color: var(--cb-text); } }
 .cb-facts .cb-facts-edit:focus-visible, .cb-facts .cb-facts-edit.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 .cb-facts .cb-facts-edit::before { min-width: var(--cb-target); inset-inline: auto calc(var(--cb-gap-tight) / -2); } /* reaches inwards, so the page never scrolls for it */
 .cb-facts dd > a::before { content: ""; position: absolute; inset-block: calc((var(--cb-line-height) - var(--cb-target)) / 2); inset-inline: calc(var(--cb-gap-tight) / -2); }
+/* Stacked (.cb-facts-stack): the label over its value, both from the start edge, for values that are a sentence or
+   more. The value reads as text, wrapping at every width. */
+.cb-facts-stack > div { flex-direction: column; gap: 0; }
+.cb-facts-stack dt { flex: none; min-width: 0; }
+.cb-facts-stack dt::after { content: none; }
+.cb-facts-stack dd { text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.cb-facts-stack > div + div { margin-top: var(--cb-space-1); }
 /* facts: rows-ruled, from [shape] in the rules. */
 /* Ruled rows: with no leader, a rule under each row carries the eye from label to value, and the list stays narrow. */
 .cb-facts { max-width: calc(var(--cb-inset-2) * 24); }
@@ -44,6 +52,8 @@
 .cb-facts > div:is([data-density="compact"] *) { padding-block: var(--cb-pad-compact); }
 /* No leader to draw, and an empty one would set the value higher than its label. */
 .cb-facts:has(.cb-facts-action) > div > dd:not(.cb-facts-action)::before { content: none; }
+/* The rule already parts one stacked fact from the next. */
+.cb-facts-stack > div + div { margin-top: 0; }
 /* facts: buttons-spaced, from [shape] in the rules. */
 /* [shape] buttons = "spaced": inside a sheet, dialog or popover the facts fill the box, so their values line up with
    the buttons' right edge instead of stopping short of it. */

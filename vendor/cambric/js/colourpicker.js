@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -50,7 +53,7 @@ const each = (() => {
     if (pick && !pick.disabled) pick.checked = true;
     if (p.other && !same) {
       p.other.value = colour;
-      p.other.closest(".cb-swatch").style.setProperty("--cb-value-colour", colour);
+      p.other.closest(".cb-swatch")?.style.setProperty("--cb-value-colour", colour);
     }
     if (p.well && from !== p.well) p.well.value = colour.toLowerCase();
     if (p.field && from !== p.field) p.field.value = colour;

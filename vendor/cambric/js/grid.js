@@ -15,7 +15,10 @@ const each = (() => {
     const run = root => {
       const found = root.matches && root.matches(selector) ? [root] : [];
       for (const el of [...found, ...root.querySelectorAll(selector)]) {
-        if (!done.has(el)) { done.add(el); setup(el, count++); }
+        if (done.has(el)) continue;
+        done.add(el);
+        // One element a part can't set up (markup it doesn't expect) is reported, and must not stop the rest of the page's parts.
+        try { setup(el, count++); } catch (err) { console.error(err, el); }
       }
     };
     runs.push(run);
@@ -29,6 +32,7 @@ const each = (() => {
 each("table.cb-grid", grid => {
   grid.setAttribute("role", "grid");
   const body = grid.tBodies[0];
+  if (!body) return; // a table with no body has no cells to move between
   const rows = () => [...body.rows].map(r => [...r.querySelectorAll(".cb-grid-cell")]);
   const where = c => { const m = rows(), r = m.findIndex(row => row.includes(c)); return [m, r, m[r].indexOf(c)]; };
   const step = (m, r, k, dr, dk) => {
@@ -41,7 +45,7 @@ each("table.cb-grid", grid => {
     c.focus();
   };
   const edit = (c, on) => { c.classList.toggle("cb-is-editing", on); if (on) c.dataset.was = c.value; };
-  const label = (c, r, k) => { c.setAttribute("aria-label", `${grid.tHead.rows[0].cells[k].textContent.trim()}, row ${r + 1}`); };
+  const label = (c, r, k) => { c.setAttribute("aria-label", `${grid.tHead?.rows[0]?.cells[k]?.textContent.trim() || `Column ${k + 1}`}, row ${r + 1}`); };
   [...body.querySelectorAll(".cb-grid-cell")].forEach((c, i) => { c.tabIndex = i ? -1 : 0; });
 
   grid.addEventListener("focusin", e => {
@@ -86,7 +90,8 @@ each("table.cb-grid", grid => {
         });
         go(row.querySelector(".cb-grid-cell"));
       } else if (b.dataset.add === "column") {
-        const head = grid.tHead.rows[0], th = document.createElement("th");
+        const head = grid.tHead?.rows[0], th = document.createElement("th");
+        if (!head) return; // a grid with no heading row has nowhere to name a new column
         th.scope = "col";
         th.textContent = `Column ${head.cells.length + 1}`;
         head.append(th);

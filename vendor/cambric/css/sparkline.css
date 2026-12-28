@@ -22,6 +22,12 @@
 .cb-sparkline-change { color: var(--cb-muted); }
 /* A column of them (.cb-sparkline-list on a table): the lines, numbers and changes end on one edge. */
 .cb-sparkline-list :is(th, td):last-child { text-align: end; }
+/* As a fact's value on a narrow screen, the line gives up width before the row pushes the page sideways. */
+@media (max-width: 760px) {
+  .cb-facts dd:has(> .cb-sparkline) { min-width: 0; }
+  .cb-facts .cb-sparkline { --cb-digits: 3; }
+  .cb-facts .cb-sparkline svg { flex: 0 1 auto; min-width: calc(var(--cb-inset-1) * 3); }
+}
 /* sparkline: knob-round, from [shape] in the rules. */
 /* [shape] knob = "round": the dot at the end of a line is round, like the knob on a slider. */
 .cb-sparkline-dot { stroke-linecap: round; }

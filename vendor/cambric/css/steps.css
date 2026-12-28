@@ -78,7 +78,8 @@
 .cb-steps-label::before { content: var(--cb-mark-here-before) / ""; color: transparent; }
 .cb-steps-label::after { content: var(--cb-mark-here-after) / ""; color: transparent; }
 .cb-steps > li[aria-current="step"] .cb-steps-label::before, .cb-steps > li[aria-current="step"] .cb-steps-label::after { color: inherit; }
-a.cb-steps-label:hover, a.cb-steps-label.cb-is-hover { text-decoration: underline; }
+a.cb-steps-label.cb-is-hover { text-decoration: underline; }
+@media (hover: hover) { a.cb-steps-label:hover { text-decoration: underline; } }
 a.cb-steps-label:focus-visible, a.cb-steps-label.cb-is-focus { outline: var(--cb-focus-width) solid var(--cb-focus, var(--cb-text)); outline-offset: var(--cb-focus-offset); }
 /* Across, from a tablet up. */
 @media (not (max-width: 599px)) {
@@ -187,4 +188,5 @@ a.cb-steps-label:focus-visible, a.cb-steps-label.cb-is-focus { outline: var(--cb
 /* steps: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": a done step's link fills, no underline. */
 a.cb-steps-label { border-radius: var(--cb-radius); }
-a.cb-steps-label:hover, a.cb-steps-label.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); box-shadow: calc(var(--cb-space-050) * -1) 0 0 var(--cb-hover-fill), var(--cb-space-050) 0 0 var(--cb-hover-fill); }
+a.cb-steps-label.cb-is-hover { text-decoration: none; background: var(--cb-hover-fill); box-shadow: calc(var(--cb-space-050) * -1) 0 0 var(--cb-hover-fill), var(--cb-space-050) 0 0 var(--cb-hover-fill); }
+@media (hover: hover) { a.cb-steps-label:hover { text-decoration: none; background: var(--cb-hover-fill); box-shadow: calc(var(--cb-space-050) * -1) 0 0 var(--cb-hover-fill), var(--cb-space-050) 0 0 var(--cb-hover-fill); } }

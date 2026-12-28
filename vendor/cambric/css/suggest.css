@@ -40,7 +40,8 @@
 }
 .cb-suggest-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cb-suggest-note { flex: none; color: var(--cb-muted); white-space: nowrap; }
-.cb-suggest-option:hover .cb-suggest-label, .cb-suggest-option.cb-is-hover .cb-suggest-label { text-decoration: underline; }
+.cb-suggest-option.cb-is-hover .cb-suggest-label { text-decoration: underline; }
+@media (hover: hover) { .cb-suggest-option:hover .cb-suggest-label { text-decoration: underline; } }
 .cb-suggest-option[aria-selected="true"] { background: var(--cb-selected); color: var(--cb-on-selected); }
 .cb-suggest-option[aria-selected="true"] .cb-suggest-note { color: var(--cb-on-selected); }
 @media (max-width: 760px) {
@@ -48,9 +49,11 @@
 }
 /* suggest: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": options fill on hover and the chosen one sits on the tint. */
-.cb-suggest-option { border-radius: var(--cb-radius); }
-.cb-suggest-option:hover, .cb-suggest-option.cb-is-hover { background: var(--cb-hover-fill); }
-.cb-suggest-option:hover .cb-suggest-label, .cb-suggest-option.cb-is-hover .cb-suggest-label { text-decoration: none; }
+.cb-suggest-option { border-radius: min(var(--cb-radius), var(--cb-radius-outer) - var(--cb-line-width) - var(--cb-space-050)); }
+.cb-suggest-option.cb-is-hover { background: var(--cb-hover-fill); }
+@media (hover: hover) { .cb-suggest-option:hover { background: var(--cb-hover-fill); } }
+.cb-suggest-option.cb-is-hover .cb-suggest-label { text-decoration: none; }
+@media (hover: hover) { .cb-suggest-option:hover .cb-suggest-label { text-decoration: none; } }
 .cb-suggest-option[aria-selected="true"] { background: var(--cb-tint); color: var(--cb-text); }
 .cb-suggest-option[aria-selected="true"] .cb-suggest-note { color: var(--cb-muted); }
 .cb-suggest { padding: var(--cb-space-050); }

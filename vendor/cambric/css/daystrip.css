@@ -136,7 +136,7 @@
    first in the strip, and the script writes the day there instead. */
 .cb-daystrip > .cb-daystrip-value { grid-column: 1 / -1; order: -1; margin-bottom: var(--cb-space-1); }
 .cb-daystrip > figcaption, .cb-daystrip > details { grid-column: 1 / -1; }
-.cb-daystrip > figcaption { margin-top: var(--cb-space-1); color: var(--cb-muted); }
+.cb-daystrip > figcaption { max-width: var(--cb-width-text); text-wrap: pretty; margin-top: var(--cb-space-1); color: var(--cb-muted); }
 /* Figures take one width each, so numbers line up down a column and don't shift as they change. */
 .cb-daystrip { font-variant-numeric: tabular-nums; }
 /* In a .cb-chart-slide the scale stays put and keeps the plot's height; on a phone each day keeps a width to see and touch. */

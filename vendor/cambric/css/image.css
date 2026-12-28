@@ -86,7 +86,8 @@
   border: var(--cb-line-width) solid var(--cb-line);
   border-radius: var(--cb-radius);
 }
-.cb-image-open:is(:hover, .cb-is-hover) .cb-image-zoom { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+.cb-image-open:is(.cb-is-hover) .cb-image-zoom { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); }
+@media (hover: hover) { .cb-image-open:is(:hover, .cb-is-hover) .cb-image-zoom { background: var(--cb-selected); color: var(--cb-on-selected); border-color: var(--cb-selected); } }
 /* Row of thumbnails: they wrap, a gap apart. */
 .cb-images { display: flex; flex-wrap: wrap; gap: var(--cb-inset-1); margin: 0; padding: 0; list-style: none; }
 /* The preview: the full-screen dialog, its body centring the larger picture, never taller than the room it has. */
@@ -100,6 +101,11 @@
   .cb-images > * { flex: 0 1 calc((100% - var(--cb-inset-1) * 2) / 3); min-width: 0; }
   .cb-images .cb-image-thumb { width: 100%; }
 }
+/* A picture still to come (.cb-image-empty on the frame, with no <img>): the box the picture will take, in dashes, with
+   words that say what goes there. --cb-image-ratio sets its shape. The words are read, since there is no alt text. */
+.cb-image-empty { --cb-image-ratio: calc(16 / 9); box-sizing: border-box; width: 100%; aspect-ratio: var(--cb-image-ratio); background: none; border: var(--cb-line-width) dashed var(--cb-edge); }
+.cb-image-empty > .cb-image-alt { position: static; box-sizing: border-box; min-height: 100%; color: var(--cb-muted); } /* in the flow, so long words make the box taller rather than being cut */
 /* image: hover-soft, from [shape] in the rules. */
 /* [shape] hover = "soft": the mark in the corner fills with the hover grey and its outline darkens; nothing inverts. */
-.cb-image-open:is(:hover, .cb-is-hover) .cb-image-zoom { background: var(--cb-hover-fill); color: var(--cb-text); border-color: var(--cb-hover); }
+.cb-image-open:is(.cb-is-hover) .cb-image-zoom { background: var(--cb-hover-fill); color: var(--cb-text); border-color: var(--cb-hover); }
+@media (hover: hover) { .cb-image-open:is(:hover, .cb-is-hover) .cb-image-zoom { background: var(--cb-hover-fill); color: var(--cb-text); border-color: var(--cb-hover); } }
