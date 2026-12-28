@@ -34,6 +34,22 @@
 
 -->
 
+## 2026-12-28 — Colour count stays 3 to 10, default 6
+
+**Decision:** The palette's colour count stays adjustable from 3 to 10, with 6 as the default. Coach's decision; Mateus asked Coach to decide the open questions in all projects.
+**Alternatives considered:** A fixed count; a narrower or wider range.
+**Why:** The range has been in use since slice 1 and hasn't got in the way.
+**Affects:** Nothing changes. Closes the open question in `GET_STARTED.md`.
+**Status:** Active
+
+## 2026-12-28 — Anthurium's two near-identical reds: left as is
+
+**Decision:** Leave the two near-identical reds the Anthurium sample gives. Reopen only if a second real photo shows the same. Coach's decision; Mateus asked Coach to decide the open questions in all projects.
+**Alternatives considered:** A minimum-distance rule (tried earlier; it didn't fix it); special handling for one photo.
+**Why:** One photo isn't enough to change the method for every photo.
+**Affects:** Nothing changes. Closes the open question in `GET_STARTED.md`.
+**Status:** Active
+
 ## 2026-12-28 — Cambric 0.13.2; the no-hue script stays
 
 **Decision:** Move from Cambric 0.12.3 to 0.13.2 (`npm run update-cambric -- 0.13.2`) and keep `scripts/neutral-theme.mjs`. Cambric 0.13.0 added `data-accent="ink"`, but it only takes the hue out of buttons, links and focus. Cambric's greys are still warm (19 of its grey steps carry a hue) and its status colours keep theirs (the red of an error, the green of "Copied"), so with it the photo would not be the only colour on the page.

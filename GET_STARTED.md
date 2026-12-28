@@ -81,8 +81,7 @@ A page that takes a photo and returns a colour palette a designer can use: check
 
 *Once answered, move the answer to `decision-log.md`.*
 
-- How many colours Graphic mode gives. It's adjustable from 3 to 10 (default 6) for now; keep that unless it gets in the way.
-- Anthurium gives two near-identical reds. A minimum-distance rule didn't fix it; revisit if it shows up on other photos.
+None.
 
 ## Next Steps
 
