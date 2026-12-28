@@ -109,6 +109,14 @@ document.addEventListener("change", e => {
   if (input.dispatchEvent(ask)) said.textContent = `Opened ${input.files[0].name}`;
   else if (ask.detail.say) said.textContent = ask.detail.say;
 });
+// A file the page can only judge later (a picture that won't decode): send "cb-upload-said" from the input with the
+// words in detail.say, and the line says them. An empty say clears the line.
+document.addEventListener("cb-upload-said", e => {
+  const input = e.target;
+  if (!(input.matches && input.matches(".cb-upload-single .cb-upload-input"))) return;
+  const said = input.closest(".cb-upload")?.querySelector(".cb-upload-file");
+  if (said) said.textContent = (e.detail && e.detail.say) || "";
+});
 // data-drop="page": a file dropped anywhere on the page goes to that input, as if dropped on its area.
 let uploadHeld = 0;
 const uploadPageInput = () => document.querySelector('.cb-upload-input[data-drop="page"]:not(:disabled)');

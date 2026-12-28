@@ -20,9 +20,9 @@ function showError(message) {
 // object URL the preview reads, which is freed when another photo takes its place.
 let shown = { sample: null, name: '', url: '' };
 // Cambric's upload says "Opened <name>" as soon as the input is handed a file, before the page knows whether it
-// decodes as a photo (its `cb-upload-open` question, new in 0.13.2, has to be answered at once, and decoding takes
-// time). The page corrects the line after: the name of the photo actually shown.
-const sayFile = () => setTimeout(() => { document.querySelector('.cb-upload-file').textContent = shown.name ? `Opened ${shown.name}` : ''; });
+// decodes as a photo. Once it knows, the page sets the line the way Cambric offers (`cb-upload-said`, since 0.13.3):
+// the name of the photo actually shown, or nothing. After a tick, so it lands after Cambric's own line.
+const sayFile = () => setTimeout(() => $('file').dispatchEvent(new CustomEvent('cb-upload-said', { bubbles: true, detail: { say: shown.name ? `Opened ${shown.name}` : '' } })));
 
 async function loadFile(file) {
   if (!file) return sayFile(); // the file dialog was cancelled: what's on screen stays, and it's no error

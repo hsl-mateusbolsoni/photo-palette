@@ -34,6 +34,15 @@
 
 -->
 
+## 2026-12-28 — Only the Cambric files the project reads; Cambric 0.13.3
+
+**Decision:** `vendor/cambric/` holds only what the project reads: `VERSION`, `LICENSE`, `tokens.css`, `icons.svg`, `icons/LICENSE`, `manifest.json`, `fonts/` and, in `js/`, the three part scripts `index.html` loads. 223 files became 12; the repo went from 337 tracked files to 126. `scripts/update-cambric.sh` extracts the release to a temporary folder, bundles there, and swaps the folder in only when every piece is ready. The site build ships whatever is in `js/`. Cambric moves to 0.13.3, and the page sets the upload's "Opened" line with its new `cb-upload-said` event in place of writing into Cambric's element.
+**Alternatives considered:** Keeping every script the bundle tool names (11): the page loads three, and the rest would be unread files. Dropping `manifest.json`: nothing here reads it, but it is small and says what the release holds.
+**Why:** Coach passed on the reduction Health made at Mateus's request. Unread files made every update a 200-file diff.
+**Affects:** `scripts/update-cambric.sh`, `scripts/build-site.mjs`, `vendor/cambric/`, `src/app.js` (the upload line). `scripts/neutral-theme.mjs` still reads `vendor/cambric/tokens.css`; `brand/make-card.mjs` still reads the fonts.
+**Checked:** The built site is byte-identical before and after the reduction (at 0.13.2). On 0.13.3: `npm test` 37 of 37, built site 4 of 4, 270 sample palettes and ramp sets unchanged, every element's box, colour and text identical on 12 screens, the error message identical. Not checked: Safari, Firefox, real phones, screen readers. Not deployed yet.
+**Status:** Active
+
 ## 2026-12-28 — Colour count stays 3 to 10, default 6
 
 **Decision:** The palette's colour count stays adjustable from 3 to 10, with 6 as the default. Coach's decision; Mateus asked Coach to decide the open questions in all projects.

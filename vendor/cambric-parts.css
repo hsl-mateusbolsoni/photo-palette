@@ -1,4 +1,4 @@
-/* Cambric components bundle, version 0.13.2+9492ddce5c, parts accordion,bar,button,checkbox,disclosure,field,footbar,footer,icon,inlinemessage,input,link,list,notice,palette,panel,progress,radio,stepper,table,thumbs,toolbar,upload. Made by generator/bundle.py from css/: load tokens.css first. Don't edit: run it again after an upgrade. */
+/* Cambric components bundle, version 0.13.3+da0743ba83, parts accordion,bar,button,checkbox,disclosure,field,footbar,footer,icon,inlinemessage,input,link,list,notice,palette,panel,progress,radio,stepper,table,thumbs,toolbar,upload. Made by generator/bundle.py from css/: load tokens.css first. Don't edit: run it again after an upgrade. */
 /* Base: the page itself. Every value is a token; "cb-" becomes the system's prefix in the build. */
 *, *::before, *::after { box-sizing: border-box; }
 :where(html) {
@@ -895,7 +895,8 @@
 /* A small picture before the words (.cb-list-image), and one short value at the row's end (.cb-list-value), such as a price. */
 .cb-list-image { display: block; flex: none; box-sizing: border-box; width: calc(var(--cb-target) * 1.25); height: calc(var(--cb-target) * 1.25); border-radius: var(--cb-radius); background: var(--cb-tint); color: var(--cb-text); object-fit: contain; }
 .cb-list > li:has(.cb-list-image), .cb-split-row:has(.cb-list-image) { gap: var(--cb-inset-1); }
-.cb-list-value { flex: none; text-align: end; }
+/* A long value takes half the row at most and wraps there, so the name beside it keeps its half and its words whole. */
+.cb-list-value { flex: 0 1 auto; min-width: 0; max-width: 50%; overflow-wrap: anywhere; text-align: end; }
 /* A row that opens a page (.cb-list-open on the <li>): the name is the link and its target is the whole row, with an
    arrow at the end (.cb-list-go) to say so. Such a row has no other action. */
 .cb-list > .cb-list-open { position: relative; gap: var(--cb-inset-1); }
