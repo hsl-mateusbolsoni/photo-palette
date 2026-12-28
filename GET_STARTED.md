@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-28
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on Cambric 0.12.3 and palette-engine v0.1.4 (version cbdd8fa3). Cambric 0.13.2 is in the repo, checked and pushed, waiting for Mateus's yes to deploy: `npm test` 37 of 37, 270 sample palettes unchanged, 12 screens identical to 0.12.3. `scripts/neutral-theme.mjs` stays: 0.13's `data-accent="ink"` only greys buttons, links and focus, so a full neutral theme is asked of DS Generator.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on Cambric 0.13.2 with its hue taken out and palette-engine v0.1.4, deployed 2026-12-28 (version c4b5e05e). Live checks passed: all 91 served files match the build, 270 sample palettes and ramp sets unchanged, no errors or outside requests. `npm test` passes 37 of 37. `scripts/neutral-theme.mjs` stays until Cambric has a full neutral theme (asked of DS Generator; 0.13's `data-accent="ink"` only greys buttons, links and focus).
 
 ---
 

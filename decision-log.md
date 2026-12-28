@@ -40,7 +40,8 @@
 **Alternatives:** Switch to the ink accent and accept warm greys and red errors (breaks the brief's rule; would be Mateus's call). Use the ink accent for buttons and focus and the script for the rest (two mechanisms for no visible gain).
 **Why:** The brief's rule is that the photo's colours are the only colour. Coach is told so DS Generator can queue a full neutral theme.
 **Affects:** `vendor/cambric/`, `vendor/cambric-parts.css` (23 parts, 139 KB, 31 KB gzipped), `vendor/cambric-tokens.css`. The page keeps its own correction of the upload's "Opened" line: 0.13.2's `cb-upload-open` question is answered at once, before a file is known to decode.
-**Checked:** `npm test` 37 of 37; 270 sample palettes and ramp sets unchanged; every element's box, colour and text identical to 0.12.3 on 12 screens (start, sample, own photo with all open; 375 and 1280; light and dark); the error message identical at both widths. Not checked: Safari, Firefox, real phones, screen readers. Not deployed yet.
+**Checked:** `npm test` 37 of 37; 270 sample palettes and ramp sets unchanged; every element's box, colour and text identical to 0.12.3 on 12 screens (start, sample, own photo with all open; 375 and 1280; light and dark); the error message identical at both widths. Not checked: Safari, Firefox, real phones, screen readers.
+**Deployed:** 2026-12-28 on Mateus's yes, version c4b5e05e. Live: all 91 served files match the build (VERSION 0.13.2), the 270 live sample sets match, the file-handling fixes run with no errors or outside requests at 375 light and 1280 dark.
 **Status:** Active
 
 ## 2026-12-28 — palette-engine v0.1.4
