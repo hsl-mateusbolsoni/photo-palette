@@ -40,7 +40,9 @@
 
 **Checked:** `npm test` 37/37; built site 4/4, and `dist/` holds `guard.js`. All 270 sample palettes and ramp sets match v0.1.0. The engine fuzz (64 odd images) finds one change: a count of 0 now throws, as v0.1.4 says it will; the page only ever asks for 3 to 10. The page stress scenarios that reach the engine's edges (transparent, 1 pixel, strips, flat, SVG, odd counts, hammered stepper, 320 px) behave as before, with no errors.
 
-**Status:** Active. Not live until Mateus says so in this chat.
+**Deployed:** 2026-12-28 on Mateus's yes in this chat, version cbdd8fa3. All 91 served files match the build byte for byte, `guard.js` among them; the 270 sets from the live engine match the local build; the stress-test fixes still work on the live page at 375 px light and 1280 px dark, with no errors or outside requests.
+
+**Status:** Active
 
 ## 2026-12-28 — Stress test: a photo only replaces the one on screen once it has been read
 
