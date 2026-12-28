@@ -16,13 +16,24 @@ function showError(message) {
   $('error').hidden = !message;
 }
 
+// What's on screen now: the sample it came from (or null), and for a photo of the user's own its name and the
+// object URL the preview reads, which is freed when another photo takes its place.
+let shown = { sample: null, name: '', url: '' };
+// Cambric's upload says "Opened <name>" for whatever file the input was handed, even one that turned out not to be a
+// photo, or no file at all (a cancelled dialog). The page corrects it after: the name of the photo actually shown.
+const sayFile = () => setTimeout(() => { document.querySelector('.cb-upload-file').textContent = shown.name ? `Opened ${shown.name}` : ''; });
+
 async function loadFile(file) {
+  if (!file) return sayFile(); // the file dialog was cancelled: what's on screen stays, and it's no error
   showError('');
-  if (!file || !file.type.startsWith('image/')) {
+  // Some systems give a photo no type (HEIC on some, files from a share sheet): let the decoder decide those.
+  if (file.type && !file.type.startsWith('image/')) {
     showError('That file isn’t an image. Try a JPEG, PNG or WebP photo.');
-    return;
+    return sayFile();
   }
-  await loadImage(URL.createObjectURL(file), null);
+  const url = URL.createObjectURL(file);
+  if (!await loadImage(url, null, file.name)) URL.revokeObjectURL(url);
+  sayFile();
 }
 
 // Samples: a random 6 of the 30 photos saved with the page (src/samples.js), to try before choosing one's own, as a
@@ -85,49 +96,63 @@ const nextPaint = () => new Promise((ok) => {
   setTimeout(ok, 100);
 });
 
-async function loadImage(src, sample) {
+// Reads a photo and shows its palette. Nothing on screen changes until the photo has been read and has colours: a
+// file that fails leaves the photo and palette that were there. Says whether this photo is the one now shown.
+async function loadImage(src, sample, name = '') {
   showError('');
   startLoading();
-  for (const input of sampleInputs) input.checked = input === sample;
+  for (const input of sampleInputs) input.checked = input === sample; // the choice shows at once, while it loads
+  const mine = ++loads; // a newer choice wins over one still decoding
+  const failed = (message) => {
+    if (mine !== loads) return false;
+    stopLoading();
+    for (const input of sampleInputs) input.checked = input === shown.sample; // back to the one still on screen
+    showError(message);
+    return false;
+  };
+  const probe = new Image();
+  probe.src = src;
+  try {
+    await probe.decode();
+  } catch {
+    // A sample is the page's own file, so a failure there is the connection, not the photo.
+    return failed(sample
+      ? 'That sample didn’t load. Check your connection, or choose a photo of your own: those work offline.'
+      : 'This photo couldn’t be read. Try saving it as a JPEG first.');
+  }
+  if (mine !== loads) return false;
+  setStage(1);
+  await nextPaint(); // let the stage show before the colour maths holds the thread
+  if (mine !== loads) return false;
+  const scale = Math.min(1, MAX_SIDE / Math.max(probe.naturalWidth, probe.naturalHeight));
+  const w = Math.max(1, Math.round(probe.naturalWidth * scale));
+  const h = Math.max(1, Math.round(probe.naturalHeight * scale));
+  const canvas = new OffscreenCanvas(w, h);
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(probe, 0, 0, w, h);
+  const data = ctx.getImageData(0, 0, w, h).data;
+  // A fully transparent image has no colour to read: say so, instead of an empty palette.
+  if (!extractPalette(data, { count: 3 }).length) return failed('This image is fully transparent, so it has no colours to read. Try another photo.');
+  const img = $('photo');
+  img.alt = sample ? sample.dataset.alt : 'The photo the palette comes from';
+  img.src = src;
+  // A very small image (an icon, a pixel test) would preview as a sliver: show it larger, as sharp pixels.
+  img.classList.toggle('small', Math.max(probe.naturalWidth, probe.naturalHeight) < 120);
   $('credit').hidden = !sample;
   if (sample) {
     $('credit-link').textContent = sample.dataset.by;
     $('credit-link').href = sample.dataset.page;
   }
-  const img = $('photo');
-  img.alt = sample ? sample.dataset.alt : 'The photo the palette comes from';
-  img.src = src;
-  const mine = ++loads; // a newer choice wins over one still decoding
-  try {
-    await img.decode();
-  } catch {
-    if (mine !== loads) return;
-    stopLoading();
-    // A sample is the page's own file, so a failure there is the connection, not the photo.
-    showError(sample
-      ? 'That sample didn’t load. Check your connection, or choose a photo of your own: those work offline.'
-      : 'This photo couldn’t be read. Try saving it as a JPEG first.');
-    return;
-  }
-  if (mine !== loads) return;
-  // A very small image (an icon, a pixel test) would preview as a sliver: show it larger, as sharp pixels.
-  img.classList.toggle('small', Math.max(img.naturalWidth, img.naturalHeight) < 120);
   // Once a photo of their own is in, the samples have done their job: they go and don't come back this visit.
   if (!sample) document.querySelector('.samples').hidden = true;
-  setStage(1);
-  await nextPaint(); // let the stage show before the colour maths holds the thread
-  if (mine !== loads) return;
-  const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
-  const w = Math.max(1, Math.round(img.naturalWidth * scale));
-  const h = Math.max(1, Math.round(img.naturalHeight * scale));
-  const canvas = new OffscreenCanvas(w, h);
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(img, 0, 0, w, h);
-  pixels = ctx.getImageData(0, 0, w, h).data;
+  if (shown.url) URL.revokeObjectURL(shown.url); // the photo this one replaces
+  shown = { sample, name, url: sample ? '' : src };
+  pixels = data;
   ramps = null;
   render();
   showRamps();
   stopLoading();
+  return true;
 }
 
 // What's on screen now. Swatches first; contrast and ramps only when opened.
@@ -150,7 +175,15 @@ function render() {
   document.body.dataset.ready = 'true';
 }
 
-const clampCount = () => Math.min(10, Math.max(3, Math.round(Number($('count').value)) || 6));
+// The count in use: what's typed, held to 3 to 10 (0 or 2 give 3, 99 gives 10). An empty field or one that isn't a
+// number keeps the count it had, so clearing the field to type a new number doesn't jump the palette.
+let count = 6;
+function clampCount() {
+  const typed = $('count').value.trim();
+  const n = Math.round(Number(typed));
+  if (typed !== '' && Number.isFinite(n)) count = Math.min(10, Math.max(3, n));
+  return count;
+}
 
 function showRamps() {
   if (!pixels || !$('ui').open) return;

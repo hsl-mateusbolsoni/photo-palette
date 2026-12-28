@@ -47,6 +47,9 @@ body[data-ready] .samples .cb-thumb { flex: none; width: calc(var(--cb-target) *
 .settings > * + * { margin-top: var(--cb-space-1); }
 .photo { margin: 0; }
 .photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(var(--cb-line-height) * 16); border-radius: var(--cb-radius); }
+/* A very thin image (a 4000 by 2 strip) would preview with no height or no width: it keeps a touch-target's worth of
+   each, showing its middle. */
+.photo img { min-width: var(--cb-target); min-height: var(--cb-target); object-fit: cover; }
 /* A tiny image (under 120px) is shown larger, as sharp pixels, instead of as a sliver. */
 .photo img.small { width: calc(var(--cb-line-height) * 6); height: auto; image-rendering: pixelated; }
 .credit { margin-top: var(--cb-gap-tight); }

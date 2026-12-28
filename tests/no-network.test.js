@@ -222,3 +222,122 @@ test('flat images, the count limits, copying a ramp step and a failed sample', a
     server.close();
   }
 });
+
+// Found by stress testing (2026-12-28): each of these once left the page saying something untrue.
+test('bad files, a cancelled dialog, thin images and odd counts leave the page true', async () => {
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ channel: 'chrome' });
+  try {
+    const page = await (await browser.newContext({ viewport: { width: 375, height: 812 } })).newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(origin + '/');
+    await page.waitForSelector('[data-sample]');
+    // Draws a w by h image in the page and drops it, as a person would drop a file.
+    const drop = (name, w, h, fill) => page.evaluate(async ([name, w, h, fill]) => {
+      const c = new OffscreenCanvas(w, h), x = c.getContext('2d');
+      if (fill === 'bands') for (let i = 0; i < 8; i++) { x.fillStyle = `hsl(${i * 45} 70% 50%)`; x.fillRect((w / 8) * i, 0, w / 8 + 1, h / 2); x.fillRect(0, (h / 8) * i, w / 2, h / 8 + 1); }
+      const dt = new DataTransfer();
+      dt.items.add(new File([await c.convertToBlob()], name, { type: 'image/png' }));
+      document.body.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
+    }, [name, w, h, fill]);
+    const said = () => page.textContent('.cb-upload-file');
+    const settled = () => page.waitForFunction(() => !document.querySelector('main').hasAttribute('aria-busy'));
+
+    // Closing the file dialog without choosing is not an error.
+    await page.setInputFiles('#file', []);
+    await page.waitForTimeout(100);
+    assert.equal(await page.isVisible('#error'), false, 'a cancelled dialog showed an error');
+
+    // A fully transparent image has no colours: an error, not an empty palette.
+    await drop('clear.png', 40, 40, 'none');
+    await page.waitForSelector('#error:not([hidden])');
+    await settled();
+    assert.match(await page.textContent('#error-text'), /fully transparent/);
+    assert.equal(await page.isVisible('#result'), false, 'an empty palette was shown');
+    await page.waitForFunction(() => document.querySelector('.cb-upload-file').textContent === '');
+
+    // A file that isn't a photo is not named as opened.
+    await page.setInputFiles('#file', { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') });
+    await page.waitForSelector('#error:not([hidden])');
+    assert.match(await page.textContent('#error-text'), /isn’t an image/);
+    await page.waitForFunction(() => document.querySelector('.cb-upload-file').textContent === '');
+
+    // A good photo, then files that fail: the photo, its palette and its name stay as they were.
+    await page.setInputFiles('#file', { name: 'test.bmp', mimeType: 'image/bmp', buffer: fixtureBmp() });
+    await page.waitForSelector('body[data-ready="true"]');
+    await page.waitForFunction(() => document.querySelector('.cb-upload-file').textContent === 'Opened test.bmp');
+    const before = await page.locator('#palette li .cb-colour-value').allTextContents();
+    for (const bad of [{ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a png') }, { name: 'empty.png', mimeType: 'image/png', buffer: Buffer.alloc(0) }]) {
+      await page.setInputFiles('#file', bad);
+      await page.waitForSelector('#error:not([hidden])');
+      await settled();
+      assert.match(await page.textContent('#error-text'), /couldn’t be read/);
+      assert.ok(await page.evaluate(() => document.getElementById('photo').naturalWidth > 0), `${bad.name} broke the preview of the photo before it`);
+      assert.deepEqual(await page.locator('#palette li .cb-colour-value').allTextContents(), before);
+      await page.waitForFunction(() => document.querySelector('.cb-upload-file').textContent === 'Opened test.bmp');
+    }
+    // Cancelling the dialog now keeps the photo, and its name.
+    await page.setInputFiles('#file', []);
+    await page.waitForTimeout(100);
+    assert.equal(await said(), 'Opened test.bmp');
+    assert.equal(await page.locator('#palette li').count(), before.length);
+
+    // The count: nothing typed or not a number keeps the count in use; 0 and negatives give 3, like 2 does.
+    await page.fill('#count', '8');
+    await page.waitForFunction(() => document.querySelectorAll('#palette li').length === 8);
+    for (const [typed, want] of [['', 8], ['0', 3], ['-5', 3], ['7.6', 8], ['1e3', 10]]) {
+      await page.fill('#count', typed);
+      await page.locator('#count').blur();
+      assert.equal(await page.inputValue('#count'), String(want), `typing ${JSON.stringify(typed)} gave ${await page.inputValue('#count')}`);
+      assert.equal(await page.locator('#palette li').count(), want);
+      if (typed === '') { await page.fill('#count', '8'); }
+    }
+
+    // A strip a few pixels thin still has a preview you can see, and a palette.
+    for (const [name, w, h] of [['wide.png', 3000, 2], ['tall.png', 2, 3000]]) {
+      await drop(name, w, h, 'bands');
+      await settled();
+      await page.waitForFunction((name) => document.querySelector('.cb-upload-file').textContent === `Opened ${name}`, name);
+      const box = await page.locator('#photo').boundingBox();
+      assert.ok(box.width >= 24 && box.height >= 24, `${name} previews at ${Math.round(box.width)} by ${Math.round(box.height)} px`);
+      assert.ok(await page.locator('#palette li').count() >= 2);
+    }
+
+    // Each photo's memory is given back when the next one replaces it.
+    await page.evaluate(() => {
+      window.urls = { made: 0, freed: 0 };
+      const make = URL.createObjectURL, free = URL.revokeObjectURL;
+      URL.createObjectURL = (b) => { window.urls.made++; return make.call(URL, b); };
+      URL.revokeObjectURL = (u) => { window.urls.freed++; return free.call(URL, u); };
+    });
+    for (let i = 0; i < 6; i++) {
+      await drop(`p${i}.png`, 40 + i, 40, 'bands');
+      await settled();
+    }
+    const urls = await page.evaluate(() => window.urls);
+    // Six read; six freed: the strip that was on screen before, and five of the six. Only the last is still held.
+    assert.equal(urls.freed, urls.made, `${urls.made} photos read, ${urls.freed} freed: only the one on screen should be held`);
+
+    // Many quick choices: the last one wins, with no error. The sixth sample is left alone, for the next check.
+    await page.reload();
+    await page.waitForSelector('[data-sample]');
+    for (let i = 0; i < 15; i++) await page.evaluate((i) => document.querySelectorAll('[data-sample]')[i % 5].click(), i);
+    await page.waitForSelector('body[data-ready="true"]');
+    await settled();
+    assert.equal(await page.isChecked('[data-sample] >> nth=4'), true);
+    assert.equal(await page.evaluate(() => document.getElementById('photo').src.endsWith(document.querySelectorAll('[data-sample]')[4].dataset.sample)), true, 'the photo shown is not the last one chosen');
+    assert.equal(await page.isVisible('#error'), false);
+    // A sample that fails after one that worked: the earlier one stays chosen and shown.
+    await page.route('**/samples/*.jpg', (r) => (r.request().url().includes('-thumb') ? r.continue() : r.fulfill({ status: 404 })));
+    await page.click('[data-sample] >> nth=5');
+    await page.waitForSelector('#error:not([hidden])', { timeout: 5000 });
+    assert.equal(await page.isChecked('[data-sample] >> nth=4'), true, 'a failed sample stayed marked as the one shown');
+    assert.ok(await page.evaluate(() => document.getElementById('photo').naturalWidth > 0));
+    assert.deepEqual(errors, [], `page errors: ${errors.join('; ')}`);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

@@ -34,6 +34,23 @@
 
 -->
 
+## 2026-12-28 — Stress test: a photo only replaces the one on screen once it has been read
+
+**Decision:** Mateus asked for a stress test and every bug fixed. The engine got 64 odd images (empty, 1 pixel, transparent, flat, greys, noise, strips) at counts from 0 to 50; the page got 33 hostile scenarios in Chrome (bad, empty, cut-off and mistyped files, SVGs, strips, photos up to 16000 px a side, 24 quick sample switches, a hammered stepper, odd counts, drops of text and of two files, no clipboard, 320 px wide with everything open). Six bugs, all in `src/app.js` and `src/styles.css`, all fixed:
+- Closing the file dialog without choosing showed "That file isn't an image". Now nothing happens.
+- A fully transparent image gave an empty palette and "This image has 0 colours". Now an error says it has no colours to read.
+- A file that failed after a good photo broke the preview while the old palette stayed, and a failed sample stayed marked as chosen. A photo is now read apart from the page and takes over only once it has colours; a failure leaves the photo, palette and chosen sample as they were.
+- "Opened notes.txt" showed beside the error for a file that wasn't opened (Cambric's upload names whatever the input was handed). The page now corrects it to the photo actually shown.
+- A strip a few pixels thin (4000 by 2) previewed with no height. The preview keeps a minimum size and shows the strip's middle.
+- Each photo's object URL was never freed (40 photos, 0 freed). The one replaced is now freed.
+Also: a count of 0 gave 6 while 1 and 2 gave 3; now 0 gives 3, and an empty field keeps the count in use. A file with no type is tried, not refused.
+
+**Not bugs:** the engine had no throw, bad value, AA miss or non-determinism. A 16000 by 16000 JPEG gives a palette in about 4 s. Nothing overflows sideways at 320 px. A cut-off PNG that Chrome still decodes gives the colours of the part it could read, with no warning; left as is.
+
+**Checked:** `npm test` 37/37 with a new browser test for each fix; built site 4/4. Every element's box on 12 normal screens (start, sample, own photo with all open, at 375 and 1280 px, light and dark) is unchanged from the last commit. Not checked: Safari and Firefox, real phones, screen readers.
+
+**Status:** Active. Not live until Mateus says so in this chat.
+
 ## 2026-12-20 — Cambric 0.12.3: the bundle is back to the parts the page uses
 
 **Decision:** Move to Cambric 0.12.3 (VERSION `0.12.3+cbbacdc0b2`), as Coach asked. Its bundler gives a class to a part only if that part alone defines it, so `cb-hidden` no longer pulls in `agentsteps` and `loading`. The bundle is back to the same 23 parts as 0.12.1: 132 KB, 30 KB gzipped (0.12.2 shipped 25 parts, 143 KB and 33 KB). This closes the gap reported with 0.12.2.
