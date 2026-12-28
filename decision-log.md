@@ -49,7 +49,9 @@ Also: a count of 0 gave 6 while 1 and 2 gave 3; now 0 gives 3, and an empty fiel
 
 **Checked:** `npm test` 37/37 with a new browser test for each fix; built site 4/4. Every element's box on 12 normal screens (start, sample, own photo with all open, at 375 and 1280 px, light and dark) is unchanged from the last commit. Not checked: Safari and Firefox, real phones, screen readers.
 
-**Status:** Active. Not live until Mateus says so in this chat.
+**Deployed:** 2026-12-28 on Mateus's "Publish" in this chat, version b48167eb. All 90 served files match the build byte for byte. On the live page, at 375 px light and 1280 px dark: a cancelled dialog shows no error, a transparent image is explained, a broken file leaves the photo and its name, a count of 0 gives 3, with no errors or outside requests.
+
+**Status:** Active
 
 ## 2026-12-20 — Cambric 0.12.3: the bundle is back to the parts the page uses
 

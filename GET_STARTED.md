@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-28
-**Current Status:** Live on Cambric 0.12.3 (version 82ae1820). A stress test on 2026-12-28 found six bugs in how files are handled (cancelled dialog, transparent image, failed file after a good one, wrong "Opened" name, thin strips, memory); all are fixed in the repo with a test each, `npm test` 37 of 37, not yet live. Waiting on Mateus's yes to deploy, and on Cambric's next minor (a neutral theme) to retire `scripts/neutral-theme.mjs`.
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on Cambric 0.12.3 with its hue taken out and palette-engine v0.1.0, deployed 2026-12-28 (version b48167eb) with the six file-handling fixes from the stress test. Live checks passed: all 90 served files match the build, the fixes work on the live page, no errors or outside requests. `npm test` passes 37 of 37. Waiting on Cambric's next minor (a neutral theme) to retire `scripts/neutral-theme.mjs`.
 
 ---
 
