@@ -1,6 +1,6 @@
 // Copies only the files the live site needs into dist/, the folder that gets uploaded. Everything else in the
 // repo (decision log, reviews, tests, brand sources, private/) stays out. Run with `npm run site`.
-import { cp, mkdir, rm, writeFile, access } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { SAMPLES } from '../src/samples.js';
@@ -13,9 +13,10 @@ const FILES = [
   'src/app.js', 'src/color.js', 'src/ramps.js', 'src/tokens.js', 'src/samples.js', 'src/styles.css',
   'vendor/palette-engine/src/color.js', 'vendor/palette-engine/src/ramps.js', 'vendor/palette-engine/src/photo.js', 'vendor/palette-engine/src/guard.js',
   'vendor/palette-engine/LICENSE', 'vendor/palette-engine/VERSION',
-  // Cambric: its tokens with no hue, the parts bundle, the three part scripts the page loads, Inter, icons, licences.
+  // Cambric: its tokens with no hue, the parts bundle, the part scripts (vendor/cambric/js holds only the ones the
+  // page loads; scripts/update-cambric.sh sees to that), Inter, icons, licences.
   'vendor/cambric-tokens.css', 'vendor/cambric-parts.css',
-  'vendor/cambric/js/upload.js', 'vendor/cambric/js/palette.js', 'vendor/cambric/js/stepper.js',
+  ...(await readdir(join(root, 'vendor/cambric/js'))).filter((f) => f.endsWith('.js')).sort().map((f) => `vendor/cambric/js/${f}`),
   'vendor/cambric/fonts/Inter-Regular.woff2', 'vendor/cambric/fonts/Inter-Bold.woff2', 'vendor/cambric/fonts/OFL.txt',
   'vendor/cambric/icons.svg', 'vendor/cambric/icons/LICENSE', 'vendor/cambric/LICENSE', 'vendor/cambric/VERSION',
   'samples/CREDITS.md', ...SAMPLES.map((s) => s.name).flatMap((n) => [`samples/${n}.jpg`, `samples/${n}-thumb.jpg`]),
