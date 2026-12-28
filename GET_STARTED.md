@@ -4,7 +4,7 @@
 
 **Started:** 2026-12-11
 **Last Updated:** 2026-12-28
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on Cambric 0.12.3 with its hue taken out and palette-engine v0.1.0, deployed 2026-12-28 (version b48167eb) with the six file-handling fixes from the stress test. Live checks passed: all 90 served files match the build, the fixes work on the live page, no errors or outside requests. `npm test` passes 37 of 37. Waiting on Cambric's next minor (a neutral theme) to retire `scripts/neutral-theme.mjs`.
+**Current Status:** Live on Cambric 0.12.3 and palette-engine v0.1.0, with the stress-test fixes (version b48167eb, 2026-12-28). palette-engine v0.1.4 is in the repo and checked, not yet live: 270 palettes and ramp sets unchanged, `npm test` 37 of 37. Waiting on Mateus's yes to deploy, and on Cambric's next minor (a neutral theme) to retire `scripts/neutral-theme.mjs`.
 
 ---
 

@@ -11,7 +11,7 @@ const out = join(root, 'dist');
 const FILES = [
   'index.html', 'og.png', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
   'src/app.js', 'src/color.js', 'src/ramps.js', 'src/tokens.js', 'src/samples.js', 'src/styles.css',
-  'vendor/palette-engine/src/color.js', 'vendor/palette-engine/src/ramps.js', 'vendor/palette-engine/src/photo.js',
+  'vendor/palette-engine/src/color.js', 'vendor/palette-engine/src/ramps.js', 'vendor/palette-engine/src/photo.js', 'vendor/palette-engine/src/guard.js',
   'vendor/palette-engine/LICENSE', 'vendor/palette-engine/VERSION',
   // Cambric: its tokens with no hue, the parts bundle, the three part scripts the page loads, Inter, icons, licences.
   'vendor/cambric-tokens.css', 'vendor/cambric-parts.css',

@@ -1,5 +1,6 @@
 // Colour-blindness simulation (Machado et al. 2009, full severity, on linear sRGB) and how far apart colours stay.
 // From DS Generator's palette.py.
+import { show } from './guard.js';
 import { fromLinear, hexToRgb, rgbToHex, rgbToOklab, toLinear } from './color.js';
 
 export const CVD = {
@@ -9,7 +10,7 @@ export const CVD = {
 };
 
 export function simulate(hex, kind) {
-  if (!CVD[kind]) throw new TypeError(`unknown vision: ${kind} (${Object.keys(CVD).join(', ')})`);
+  if (typeof kind !== 'string' || !Object.hasOwn(CVD, kind)) throw new TypeError(`unknown vision: ${show(kind)} (${Object.keys(CVD).join(', ')})`);
   const lin = hexToRgb(hex).map(toLinear);
   return rgbToHex(CVD[kind].map((r) => fromLinear(r[0] * lin[0] + r[1] * lin[1] + r[2] * lin[2])));
 }
@@ -22,8 +23,10 @@ export function gap(a, b) {
 
 // The two colours of {name: hex} that come closest, with normal sight and each kind of colour blindness.
 export function closestPair(colours) {
-  let worst = { distance: Infinity, vision: '', a: '', b: '' };
+  if (!colours || typeof colours !== 'object') throw new TypeError('colours must be { name: "#rrggbb" }');
   const names = Object.keys(colours);
+  if (names.length < 2) throw new TypeError('closestPair needs at least two colours');
+  let worst = { distance: Infinity, vision: '', a: '', b: '' };
   for (const vision of ['normal', ...Object.keys(CVD)]) {
     const seen = Object.fromEntries(names.map((n) => [n, vision === 'normal' ? colours[n] : simulate(colours[n], vision)]));
     names.forEach((a, i) => names.slice(i + 1).forEach((b) => {

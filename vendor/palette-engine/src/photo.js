@@ -2,6 +2,7 @@
 // Pixels are RGBA bytes (a Uint8ClampedArray or a plain array); the same pixels always give the same palette.
 import { maxChroma, oklabToOklch, oklabToRgb, rgbToHex, rgbToOklab } from './color.js';
 import { LIGHTNESS, STEPS, NEUTRAL_CHROMA, rampFromKey } from './ramps.js';
+import { needWhole, show } from './guard.js';
 
 // Small seeded random generator (mulberry32).
 function rng(seed) {
@@ -25,13 +26,14 @@ const pickDistance = (p, q) =>
 const unweight = ([L, a, b]) => [L, a / AB_WEIGHT, b / AB_WEIGHT];
 
 function samplePoints(pixels, maxPoints) {
-  const total = pixels.length / 4;
+  const total = Math.floor(pixels.length / 4); // a stray byte or two at the end is not a pixel
   const step = Math.max(1, Math.ceil(total / maxPoints));
   const pts = [];
   for (let i = 0; i < total; i += step) {
     const o = i * 4;
     if (pixels[o + 3] < 128) continue;
     const [L, a, b] = rgbToOklab([pixels[o], pixels[o + 1], pixels[o + 2]]);
+    if (L !== L) throw new TypeError(`pixels must be numbers from 0 to 255, got ${show(pixels[o])}, ${show(pixels[o + 1])}, ${show(pixels[o + 2])}`);
     pts.push([L, a * AB_WEIGHT, b * AB_WEIGHT]);
   }
   return pts;
@@ -79,11 +81,17 @@ function kmeans(pts, k, iterations, random) {
 // Find many small colour groups, then pick `count`: the largest first, then each next pick balancing how much of
 // the photo it covers, how vivid it is, and how different it is from the picks so far. Sorted dark to light.
 // Returns [{ hex, rgb, oklch, share }], shares adding up to 1.
-export function extractPalette(pixels, { count = 6, clusters = 32, maxPoints = 40000 } = {}) {
+export function extractPalette(pixels, options) {
+  const { count = 6, clusters = 32, maxPoints = 40000 } = options ?? {};
+  if (pixels === null || typeof pixels !== 'object' || typeof pixels.length !== 'number') throw new TypeError('pixels must be RGBA bytes, four numbers a pixel: a Uint8ClampedArray or an array');
+  needWhole('count', count);
+  needWhole('clusters', clusters);
+  if (typeof maxPoints !== 'number' || !(maxPoints >= 1)) throw new RangeError(`maxPoints must be 1 or more, got ${show(maxPoints)}`);
   const pts = samplePoints(pixels, maxPoints);
   if (!pts.length) return [];
   const random = rng(20261212);
-  const groups = kmeans(pts, clusters, 12, random).filter((g) => g.share >= 0.002);
+  const found = kmeans(pts, clusters, 12, random), big = found.filter((g) => g.share >= 0.002);
+  const groups = big.length ? big : found; // with very many clusters every group can be tiny: keep them all then
 
   // Accent pass: a small vivid thing covers too little to get a group of its own, so group the vivid pixels again.
   const vivid = pts.filter((p) => Math.hypot(p[1], p[2]) / AB_WEIGHT >= ACCENT_CHROMA);
@@ -139,7 +147,13 @@ const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 3
 
 // The key colours for UI ramps: a neutral with the hue of the colour covering most of the photo, then up to three
 // hues, the most prominent first, each at least 45° apart.
+const needPalette = (palette, min) => {
+  if (!Array.isArray(palette) || palette.length < min || palette.some((c) => !Array.isArray(c?.oklch) || typeof c.share !== 'number'))
+    throw new TypeError(`palette must be what extractPalette returns${min ? ', with at least one colour' : ''}`);
+};
+
 export function pickKeys(palette) {
+  needPalette(palette, 1);
   const keys = [];
   const base = [...palette].sort((a, b) => b.share - a.share)[0];
   const isNeutralLike = (c) => c.oklch[1] < DULL_CHROMA && hueGap(c.oklch[2], base.oklch[2]) < MIN_HUE_GAP;
@@ -170,6 +184,7 @@ const STATUS_CHROMA = { floor: 0.13, ceiling: 0.19, base: 0.06, scale: 0.8 };
 const signedGap = (from, to) => ((to - from + 540) % 360) - 180;
 
 export function statusKeys(palette) {
+  needPalette(palette, 0);
   const total = palette.reduce((n, c) => n + c.share, 0) || 1;
   const vividness = palette.reduce((n, c) => n + c.oklch[1] * c.share, 0) / total;
   const C = Math.min(STATUS_CHROMA.ceiling, Math.max(STATUS_CHROMA.floor, STATUS_CHROMA.base + STATUS_CHROMA.scale * vividness));

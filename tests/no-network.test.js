@@ -15,7 +15,7 @@ import { SAMPLES } from '../src/samples.js';
 const root = fileURLToPath(new URL(process.env.SITE_ROOT ? `../${process.env.SITE_ROOT}/` : '..', import.meta.url));
 const OWN_FILES = new Set(['/', '/index.html', '/src/app.js', '/src/color.js', '/src/ramps.js', '/src/tokens.js', '/src/samples.js', '/src/styles.css',
   // The colour engine (palette-engine), copied into this repo and served from the same place.
-  '/vendor/palette-engine/src/color.js', '/vendor/palette-engine/src/photo.js', '/vendor/palette-engine/src/ramps.js',
+  '/vendor/palette-engine/src/color.js', '/vendor/palette-engine/src/photo.js', '/vendor/palette-engine/src/ramps.js', '/vendor/palette-engine/src/guard.js',
   // The Cambric design system, copied into this repo and served from the same place: its tokens with no hue, the
   // parts bundle, three part scripts, Inter and the icons.
   '/vendor/cambric-tokens.css', '/vendor/cambric-parts.css', '/vendor/cambric/js/upload.js', '/vendor/cambric/js/palette.js',

@@ -1,6 +1,8 @@
 // Colour maths: sRGB <-> OKLab <-> OKLCH, gamut, WCAG contrast. Pure functions, no DOM, no randomness.
 // Grown from Photo Palette's src/color.js (MIT, Mateus Bolsoni); sRGB to OKLab uses Björn Ottosson's published matrices.
 
+import { needNumber, needTriple, show } from './guard.js';
+
 // Python's round(): halves go to the even neighbour. DS Generator's build is Python, so its colours round this way;
 // the engine rounds the same way everywhere so one function gives the Python build's colours exactly.
 // (Math.round differs only when a channel lands on exactly k.5 / 255, which no fixture colour does; see the tests.)
@@ -22,13 +24,24 @@ export const fromLinear = (c) => {
 };
 
 export function hexToRgb(hex) {
-  let h = String(hex).trim().replace(/^#/, '');
+  // Text only: the number 123456 or a list holding a hex is someone's mistake, not a colour.
+  let h = typeof hex === 'string' ? hex.trim().replace(/^#/, '') : '';
   if (h.length === 3) h = [...h].map((c) => c + c).join('');
-  if (!/^[0-9a-fA-F]{6}$/.test(h)) throw new TypeError(`not a colour: ${hex} (give #rrggbb or #rgb)`);
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) throw new TypeError(`not a colour: ${show(hex)} (give #rrggbb or #rgb)`);
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 }
 
-export const rgbToHex = (rgb) => '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
+// Every hex the engine returns is made here, so a bad number anywhere upstream stops here instead of leaving as
+// "#NaNNaNNaN".
+export function rgbToHex(rgb) {
+  let hex = '#';
+  for (let i = 0; i < 3; i++) {
+    const v = rgb?.[i];
+    if (rgb?.length !== 3 || !Number.isInteger(v) || v < 0 || v > 255) throw new TypeError(`can't make a colour from ${show(rgb)} (needs three whole numbers, 0 to 255)`);
+    hex += v.toString(16).padStart(2, '0');
+  }
+  return hex;
+}
 
 export function rgbToOklab([r, g, b]) {
   const lr = toLinear(r), lg = toLinear(g), lb = toLinear(b);
@@ -72,7 +85,7 @@ export const rgbToOklch = (rgb) => oklabToOklch(rgbToOklab(rgb));
 
 // OKLCH straight to hex. Out-of-gamut channels are clipped, so pass a colour that fits (see maxChroma, fitChroma).
 export const oklchToRgb = (lch) => oklabToRgb(oklchToOklab(lch));
-export const oklchToHex = (lch) => rgbToHex(oklchToRgb(lch));
+export const oklchToHex = (lch) => rgbToHex(oklchToRgb(needTriple('oklch', lch)));
 
 export const inGamut = (lch) => oklabToLinearRgb(oklchToOklab(lch)).every((v) => v >= -1e-4 && v <= 1 + 1e-4);
 
@@ -89,10 +102,12 @@ export function maxChroma(L, h) {
 // Two ways to bring a colour into sRGB keeping hue and lightness. 'clip' (the default; Photo Palette, DS Generator):
 // chroma becomes at most maxChroma. 'scale' (Brand Generator): chroma shrinks by 5% a time, up to 60 times, until
 // it fits; it lands a little below the edge. They give different hexes for vivid colours, so each consumer keeps its own.
-export function fitChroma([L, C, h], gamut = 'clip') {
+export function fitChroma(lch, gamut = 'clip') {
+  let [L, C, h] = needTriple('oklch', lch);
   if (gamut === 'clip') return [L, Math.min(C, maxChroma(L, h)), h];
   if (gamut === 'scale') {
     for (let i = 0; i < 60 && !inGamut([L, C, h]); i++) C *= 0.95;
+    if (!inGamut([L, C, h])) C = Math.min(C, maxChroma(L, h)); // 60 steps weren't enough: very near black or white
     return [L, C, h];
   }
   throw new TypeError(`unknown gamut method: ${gamut} (clip or scale)`);
@@ -123,7 +138,7 @@ export function wcagLevel(ratio) {
 // A neutral grey at this CIELAB lightness (0..1 for L* 0..100). L* rather than OKLab L, because OKLab's ramp crowds
 // near black. From DS Generator's build.py.
 export function grey(lightness) {
-  const L = lightness * 100;
+  const L = needNumber('lightness', lightness) * 100;
   const y = L > 8 ? ((L + 16) / 116) ** 3 : L / 903.3;
   const s = y <= 0.0031308 ? 12.92 * y : 1.055 * y ** (1 / 2.4) - 0.055;
   const n = roundHalfEven(Math.min(1, Math.max(0, s)) * 255).toString(16).padStart(2, '0');
