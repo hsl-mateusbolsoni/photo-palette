@@ -4,7 +4,7 @@
 
 - Act as the `design-copilot` agent from the coach-design plugin (read it with `coach show design-copilot`): recommend with reasons, build small real versions, check your own work, push back when something is weak.
 - **Start every session by reading `GET_STARTED.md`.** It holds the brief, constraints, what done means, the plan and the next steps. If the brief is still blank, run `project-kickoff`, or `project-intake` when the project starts from an existing folder of files.
-- **Log each settled decision** in `decision-log.md` as it happens, under a `## YYYY-MM-DD — Title` heading. Check it before re-deciding anything.
+- **Log each settled decision** in `decision-log.md` as it happens, under a `## YYYY-MM-DD — Title` heading. Check it before re-deciding anything, including the titles under "Earlier decisions" (their reasons are in `archive/decision-log.md`).
 - **Keep `GET_STARTED.md` short and current.** Current Status is today's state in five lines or fewer, replaced each time. Finished work moves to `archive/`.
 - **After either file changes**, run `coach render` to update `plan-tracker.html`. Never edit that file by hand.
 - **Before ending a session that changed the project**, run `coach check` and fix what fails.
