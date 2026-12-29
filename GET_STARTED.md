@@ -3,8 +3,8 @@
 *The living plan: what we're building, where it stands, what's next. Not a transcript.*
 
 **Started:** 2026-12-11
-**Last Updated:** 2026-12-28
-**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on Cambric 0.13.2 and palette-engine v0.1.4 (version c4b5e05e). In the repo, checked and pushed, waiting for Mateus's yes to deploy: Cambric 0.13.3, with `vendor/cambric/` cut from 223 files to the 12 the project reads. `npm test` 37 of 37; 270 sample palettes unchanged. `scripts/neutral-theme.mjs` stays until Cambric has a full neutral theme (asked of DS Generator).
+**Last Updated:** 2026-12-29
+**Current Status:** Live at https://photo-palette.mateusbolsoni.workers.dev on Cambric 0.13.3 with its hue taken out and palette-engine v0.1.4, deployed 2026-12-29 (version dab8611f). `vendor/cambric/` holds only the 12 files the project reads. Live checks passed: all 91 served files match the build, 270 sample palettes and ramp sets unchanged, no errors or outside requests. `npm test` passes 37 of 37. `scripts/neutral-theme.mjs` stays until Cambric has a full neutral theme (asked of DS Generator).
 
 ---
 

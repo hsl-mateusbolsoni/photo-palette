@@ -40,7 +40,8 @@
 **Alternatives considered:** Keeping every script the bundle tool names (11): the page loads three, and the rest would be unread files. Dropping `manifest.json`: nothing here reads it, but it is small and says what the release holds.
 **Why:** Coach passed on the reduction Health made at Mateus's request. Unread files made every update a 200-file diff.
 **Affects:** `scripts/update-cambric.sh`, `scripts/build-site.mjs`, `vendor/cambric/`, `src/app.js` (the upload line). `scripts/neutral-theme.mjs` still reads `vendor/cambric/tokens.css`; `brand/make-card.mjs` still reads the fonts.
-**Checked:** The built site is byte-identical before and after the reduction (at 0.13.2). On 0.13.3: `npm test` 37 of 37, built site 4 of 4, 270 sample palettes and ramp sets unchanged, every element's box, colour and text identical on 12 screens, the error message identical. Not checked: Safari, Firefox, real phones, screen readers. Not deployed yet.
+**Checked:** The built site is byte-identical before and after the reduction (at 0.13.2). On 0.13.3: `npm test` 37 of 37, built site 4 of 4, 270 sample palettes and ramp sets unchanged, every element's box, colour and text identical on 12 screens, the error message identical. Not checked: Safari, Firefox, real phones, screen readers.
+**Deployed:** 2026-12-29 on Mateus's yes, version dab8611f. Live: all 91 served files match the build (VERSION 0.13.3), the 270 live sample sets match, the file-handling fixes (now through `cb-upload-said`) run with no errors or outside requests at 375 light and 1280 dark.
 **Status:** Active
 
 ## 2026-12-28 — Colour count stays 3 to 10, default 6
